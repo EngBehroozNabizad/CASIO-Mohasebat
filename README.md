@@ -4,7 +4,7 @@
 
 ## وضعیت فعلی
 - مخزن GitHub آماده شده و ساختار اولیه مستندات/تصمیمات/گزارش‌ها ثبت شده است.
-- مرجع جاری ثبت‌شده: [MASTER_REFERENCE_CASIO_REV11](docs/MASTER_REFERENCE_CASIO_REV10.md)
+- مرجع جاری ثبت‌شده: [MASTER_REFERENCE_CASIO_REV11](docs/MASTER_REFERENCE_CASIO_REV11.md)
 - گزینه اصلی در مرحله آزمایش: Casio fx-CG50؛ خرید هنوز تأیید نشده است.
 - شبیه‌ساز fx-CG Manager PLUS با مدل fx-CG50 اجرا شده است؛ آزمون `2+3×4` در Run-Matrix اجرا شد و خروجی 14 به‌صورت تصویری تأیید شده است.
 - بسته آزمایشی طبق سوابق قبلی تهیه شده، اما فایل اصلی ZIP در محیط فعلی در دسترس نیست.
