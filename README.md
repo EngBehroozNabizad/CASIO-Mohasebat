@@ -3,7 +3,7 @@
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
 ## وضعیت فعلی
-- آخرین نسخه مرجع ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV26](docs/MASTER_REFERENCE_CASIO_REV25.md).
+- آخرین نسخه مرجع ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV26](docs/MASTER_REFERENCE_CASIO_REV26.md).
 - کاربر صریحاً تأیید کرده REV24 در Project Sources جایگزین نسخه قبل شده است؛ REV26 برای جایگزینی REV24 تحویل شده و تا تأیید بعدی، Project Sources را REV24 در نظر می‌گیریم.
 - گزینه اصلی در مرحله آزمایش: Casio fx-CG50؛ خرید هنوز تأیید نشده است.
 - شبیه‌ساز رسمی fx-CG Manager PLUS و انتقال/اجرای فایل‌های Python از رایانه به شبیه‌ساز طبق گزارش کاربر موفق بوده‌اند.
