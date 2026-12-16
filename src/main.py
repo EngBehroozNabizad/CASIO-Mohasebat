@@ -1,6 +1,13 @@
 # FX-CG50 engineering calculator test menu
 # Each module exposes run(); imports are cached, but run() is called every time.
 
+def pause():
+    try:
+        input("Press EXE to return to menu: ")
+    except (EOFError, KeyboardInterrupt):
+        print("PAUSE SKIPPED")
+
+
 def run_module(choice):
     try:
         if choice == "1":
@@ -51,9 +58,11 @@ def run():
 
         if choice not in ("1", "2", "3", "4"):
             print("Invalid selection")
+            pause()
             continue
 
         run_module(choice)
+        pause()
 
 
 # Casio Python launches selected scripts through an import statement.
