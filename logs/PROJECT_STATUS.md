@@ -96,3 +96,9 @@
 - گزارش: `logs/2026-12-17-batch01-ocr-review.md`.
 - بنابراین دسته اول هنوز برای حذف PDFها آماده نیست؛ کاربر باید چهار PDF را در Project Sources نگه دارد تا رونویسی دقیق و تطبیق بصری روابط و جدول‌ها تکمیل شود.
 - تیپ‌بندی، تحلیل مهندسی و تصحیح پاسخ‌ها عمداً انجام نشده‌اند.
+
+## تأیید ثبت REV48 و OCR خام دسته اول — 2026-12-17
+- فایل کامل `docs/MASTER_REFERENCE_CASIO_REV48.md` در GitHub ثبت و read-back شد؛ SHA blob: `99f88214d075a4e17e7c49cbdb00c4e4ea84d2bc`.
+- آرشیو OCR خام 37 صفحه تصویری در `docs/extracted/OCR_SUPPLEMENT_BATCH01.txt.gz` ثبت شد؛ SHA blob: `8e07affcc053561baf7df23d0274087b95f3e95c`.
+- گزارش تکمیلی در `logs/2026-12-17-batch01-ocr-review.md` ثبت شد.
+- OCR در روابط و جدول‌ها خطاپذیر است؛ رونویسی دقیق بصری صفحات فنی ناقص و حذف PDFهای اصلی از Project Sources فعلاً مجاز نیست.
