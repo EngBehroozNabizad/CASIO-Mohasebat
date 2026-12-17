@@ -102,3 +102,13 @@
 - آرشیو OCR خام 37 صفحه تصویری در `docs/extracted/OCR_SUPPLEMENT_BATCH01.txt.gz` ثبت شد؛ SHA blob: `8e07affcc053561baf7df23d0274087b95f3e95c`.
 - گزارش تکمیلی در `logs/2026-12-17-batch01-ocr-review.md` ثبت شد.
 - OCR در روابط و جدول‌ها خطاپذیر است؛ رونویسی دقیق بصری صفحات فنی ناقص و حذف PDFهای اصلی از Project Sources فعلاً مجاز نیست.
+
+
+## وضعیت پروژه — 2026-12-17 (پس از REV49)
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV49.md`؛ فایل کامل ثبت و read-back شد.
+- کاربر تأیید کرد REV48 در Project Sources جایگزین نسخه قبل شده بود؛ REV49 اکنون در GitHub ثبت شده و باید پس از تحویل، توسط کاربر در Project Sources جایگزین REV48 شود.
+- دسته دوم: چهار PDF (شهریور 1401، اردیبهشت 1402، اسفند 1402، مهر 1402)، مجموع 283 صفحه؛ استخراج متنی کامل و OCR خام 56 صفحه کم‌متن/تصویری انجام شده است. جزئیات و محدودیت OCR در Master Reference REV49 ثبت شده است.
+- آرشیو محلی دسته دوم: `/mnt/data/CASIO_BATCH02_ARCHIVE_WITH_ORIGINALS.zip`؛ حدود 22.2MB؛ ZIP integrity check موفق. این فایل هنوز در GitHub یا Project Sources نیست.
+- آرشیو دسته اول: `CASIO_BATCH01_ARCHIVE_WITH_ORIGINALS.zip`، 92 فایل و حدود 29.4MB؛ هنوز در GitHub ثبت نشده است.
+- محدودیت عملیاتی: GitHub connector فعلی ابزار بارگذاری مستقیم فایل باینری محلی بزرگ را ارائه نمی‌کند؛ writeهای متنی امکان‌پذیرند اما انتقال آرشیو ZIP باینری از محیط کاری به GitHub در این نشست ممکن نشد. هیچ ادعای آپلود آرشیو نشده است.
+- تیپ‌بندی سؤال‌ها آغاز نشده است؛ باید تا استخراج تمام 13 PDF صبر شود.
