@@ -7,7 +7,7 @@
 - شناسه مخزن: `1497102981`
 - مالک: `EngBehroozNabizad`
 - شاخه: `main`
-- آخرین مرجع ثبت‌شده در GitHub: `docs/MASTER_REFERENCE_CASIO_REV46.md`.
+- آخرین مرجع ثبت‌شده در GitHub: `docs/MASTER_REFERENCE_CASIO_REV47.md`.
 - کاربر تأیید کرده REV45 در Project Sources جایگزین نسخه قبل شده است؛ REV46 نسخه کامل بعدی و آماده جایگزینی توسط کاربر است.
 - مخزن `EngBehroozNabizad/RASTA` خارج از محدوده است و نباید تغییر کند.
 
