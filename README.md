@@ -5,7 +5,7 @@
 ## وضعیت جاری — 2026-12-18
 - آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV54](docs/MASTER_REFERENCE_CASIO_REV54.md)؛ کاربر باید آن را جایگزین REV53 در Project Sources کند.
 - منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
-- هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ تعداد صفحات 1,012 و متن دیجیتال بازاستخراج‌شده 2,025,147 بایت UTF-8 است. 108 صفحه با متن بسیار کم و 37 صفحه با لایه متن خالی برای بررسی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
+- هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
 - فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
 - چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.2.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.2.md). ماتریس‌های نمونه 60 سؤال آبان 1405 و مرداد 1400: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md). طبقه‌بندی نهایی 780 سؤال هنوز تکمیل نشده است.
@@ -28,7 +28,7 @@
 - tests/: تست‌ها و داده‌های آزمون
 - test-reports/: گزارش اجرا و اعتبارسنجی
 
-گزارش بازاستخراج و کنترل کیفیت: [EXTRACTION_QA_AND_INDEXING_2026-12-18.md](logs/2026-12-18-clean-archive-extraction-and-cross-exam-progress.md).
+گزارش بازاستخراج و کنترل کیفیت: [EXTRACTION_QA_AND_INDEXING_2026-12-18.md](logs/2026-12-18-clean-archive-extraction-and-cross-exam-progress.md). فهرست متن‌های ثبت‌شده و checksumها: [EXTRACTED_TEXT_MANIFEST_2026-12-18.md](docs/question-archive/EXTRACTED_TEXT_MANIFEST_2026-12-18.md).
 
 ## گام بعدی
 نگاشت دستی سؤال/راه‌حل دو سند 1398 و 1399، بازبینی صفحات تصویری ضروری، تکمیل ماتریس 780 سؤال و محاسبه پوشش واقعی تیپ‌ها. پس از تأیید کاربر، منابع آیین‌نامه‌ای برای تدوین روابط و برنامه‌های ماشین‌حساب به کار گرفته می‌شوند.
