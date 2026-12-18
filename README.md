@@ -2,13 +2,13 @@
 
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
-## وضعیت جاری — 2026-12-18 (REV69)
-- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV69](docs/MASTER_REFERENCE_CASIO_REV69.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV68 را جایگزین آن کند. برای دانلود موبایلی، Workflow بسته ZIP حاوی MD/TXT/راهنما می‌سازد.
+## وضعیت جاری — 2026-12-18 (REV70)
+- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV70](docs/MASTER_REFERENCE_CASIO_REV70.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV70 را جایگزین آن کند. برای دانلود موبایلی، Workflow بسته ZIP حاوی MD/TXT/راهنما می‌سازد.
 - منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
 - هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
 - فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
-- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.7.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.7.md). ماتریس‌ها: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md)، [مرداد 1403](docs/question-archive/QUESTION_MATRIX_1403_MORDAD.md)، [آبان 1403](docs/question-archive/QUESTION_MATRIX_1403_ABAN.md)، [خرداد 1404](docs/question-archive/QUESTION_MATRIX_1404_KHORDAD.md)، [دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
+- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.8.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.7.md). ماتریس‌ها: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md)، [مرداد 1403](docs/question-archive/QUESTION_MATRIX_1403_MORDAD.md)، [آبان 1403](docs/question-archive/QUESTION_MATRIX_1403_ABAN.md)، [خرداد 1404](docs/question-archive/QUESTION_MATRIX_1404_KHORDAD.md)، [دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
 - یازده دفترچه دارای متن سؤال از 1400 تا 1405، هرکدام با 60 سؤال، اکنون ماتریس کامل دارند؛ مجموعاً 660 ردیف. 120 واحد پاسخ‌نامه مهر 1398/1399 در دو نمایه اولیه ثبت شده‌اند؛ این نگاشت‌ها هنوز با دفترچه خام به‌طور رسمی جفت نشده و پاسخ‌هایشان مستقل حل/اعتبارسنجی نشده است.
 - دسته سوم جدیدی جدا از این مجموعه آغاز نشود؛ تمام 13 PDF فعلی یکجا مبنای تحلیل هستند.
 
@@ -40,3 +40,11 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 
 ## گام بعدی
 محاسبه فراوانی و هم‌پوشانی تیپ‌های کاندید T01-T31 بر اساس 780 ردیف اولیه، بازبینی موارد کم‌اطمینان، سپس حل مستقل نمونه‌های تیپ‌های پرتکرار و اعتبارسنجی روابط با منابع جاری.
+
+
+## تحلیل فراوانی تیپ‌های الگوریتمی — REV70
+- گزارش: [TYPE_FREQUENCY_ANALYSIS_0.1.md](docs/question-archive/TYPE_FREQUENCY_ANALYSIS_0.1.md). ماتریس آبان 1405 نیز اکنون ستون تیپ الگوریتمی کاندید دارد؛ 57 از 60 سؤال تیپ‌گذاری شده‌اند.
+- از 780 ردیف 13 سند، 777 ردیف تیپ کاندید دارند و 3 سؤال آبان 1405 (5، 11، 34) تیپ نامشخص‌اند. خانواده اصلی برای 778 ردیف مشخص و برای 2 سؤال نامشخص است.
+- taxonomy نسخه 0.8 دارای 34 تیپ کاندید است. T18 به برش یک‌طرفه اعضا محدود شد؛ T32 پیچش، T33 پانچ/برش دوطرفه و T34 برش اصطکاکی به‌صورت جداگانه اضافه شدند. 30 انتساب قبلی T18 در ماتریس‌های مبدأ اصلاح شد.
+- فراوانی مهم‌ترین تیپ‌ها: T22=73، T23=62، T17=57، T24=56، T02=54، T08=46، T09=43، T19=41، T18=40. این‌ها شمارش انتساب‌های اولیه‌اند و تعداد برنامه‌های نهایی را تعیین نمی‌کنند.
+- گام بعدی: ممیزی الگوریتمی T23 و T22، بازبینی موارد کم‌اطمینان، سپس حل مستقل نمونه‌های پرتکرار.
