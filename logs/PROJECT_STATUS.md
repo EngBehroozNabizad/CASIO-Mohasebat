@@ -7,8 +7,8 @@
 - شناسه مخزن: `1497102981`
 - مالک: `EngBehroozNabizad`
 - شاخه: `main`
-- Master Reference پیش از این بازنگری: `docs/MASTER_REFERENCE_CASIO_REV74.md`؛ فایل کامل 5,157 خطی و 535,521 بایت در GitHub ثبت و read-back شده بود.
-- کاربر تأیید کرده REV73 در Project Sources جایگزین نسخه پیشین شده، اما دانلود REV74 از منوی سه‌نقطه برایش ممکن نبوده است؛ تا تحویل و تأیید جایگزینی REV75، Project Sources را REV73 در نظر بگیرید.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV75.md`؛ 5,259 خط و 548,223 بایت، با blob SHA `d1d17df6fe5517810bc5c98d1f51699a60e764ab` ثبت و از GitHub دوباره خوانده شد.
+- کاربر تأیید کرده REV73 در Project Sources جایگزین نسخه پیشین شده، اما فایل REV74 را نتوانسته دانلود کند؛ تا دریافت و تأیید جایگزینی REV75، Project Sources را REV73 در نظر بگیرید.
 - `EngBehroozNabizad/RASTA` خارج از پروژه است و هیچ تغییری در آن انجام نشده است.
 
 ## دستگاه و شبیه‌ساز
@@ -59,7 +59,7 @@
 6. بررسی سرعت/حافظه/پایداری در شبیه‌ساز و آزمون سخت‌افزار فیزیکی پیش از تصمیم خرید.
 
 ## تفکیک وضعیت GitHub و Project Sources
-- GitHub مستقل Casio با اسناد و شمارش‌های REV75 همگام می‌شود.
+- REV75 در GitHub مستقل Casio ثبت و read-back شده است؛ Project Sources هنوز REV73 است.
 - Project Sources بر اساس تأیید کاربر REV73 است؛ REV75 تا جایگزینی دستی و تأیید صریح، نسخه Project Sources نیست.
 - تاریخچه GitHub مکمل تداوم کار است؛ شمارش‌های REV73/REV74 تاریخی‌اند و برای وضعیت جاری از گزارش 0.6 استفاده شود.
 
