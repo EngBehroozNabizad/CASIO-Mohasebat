@@ -1,0 +1,66 @@
+name: Package mobile-friendly Master Reference
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'docs/MASTER_REFERENCE_CASIO_REV*.md'
+      - '.github/workflows/package-master-reference.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Prepare phone-friendly bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -n "${GITHUB_EVENT_PATH:-}" ]] && [[ "${GITHUB_EVENT_NAME}" == "push" ]]; then
+            FILE="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" | grep -E '^docs/MASTER_REFERENCE_CASIO_REV[0-9]+\.md$' | head -n 1 || true)"
+          else
+            FILE=""
+          fi
+
+          if [[ -z "$FILE" ]]; then
+            FILE="$(git ls-files 'docs/MASTER_REFERENCE_CASIO_REV*.md' | sort -V | tail -n 1)"
+          fi
+
+          test -n "$FILE"
+          test -f "$FILE"
+
+          NAME="$(basename "$FILE" .md)"
+          OUT="mobile-download"
+          mkdir -p "$OUT"
+
+          cp "$FILE" "$OUT/$NAME.md"
+          cp "$FILE" "$OUT/$NAME.txt"
+
+          cat > "$OUT/START_HERE.txt" <<'EOF'
+          بسته دانلود مناسب گوشی
+
+          1) فایل MD نسخه اصلی و کامل Master Reference است؛ برای Project Sources همین فایل را بارگذاری کنید.
+          2) فایل TXT فقط نسخه خواندنی جایگزین برای برنامه‌هایی است که Markdown را خوب نمایش نمی‌دهند.
+          3) ZIP را در iPhone با Files و در Android با Files / Downloads باز و Extract کنید.
+          4) نسخه داخل این بسته از همان فایل ثبت‌شده در مخزن GitHub ساخته شده است.
+          EOF
+
+          cd "$OUT"
+          zip -9 "../${NAME}_MOBILE.zip" "$NAME.md" "$NAME.txt" START_HERE.txt
+
+          echo "REV_FILE=$FILE" >> "$GITHUB_OUTPUT"
+        id: package
+      - name: Upload downloadable ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: master-reference-mobile
+          path: '*_MOBILE.zip'
+          if-no-files-found: error
+          retention-days: 90
