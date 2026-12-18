@@ -2,13 +2,13 @@
 
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
-## وضعیت جاری — 2026-12-18 (پس از ماتریس شهریور 1401) (پس از ماتریس شهریور 1401)
-- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV58](docs/MASTER_REFERENCE_CASIO_REV58.md)؛ REV57 در Project Sources توسط کاربر تأیید شده و REV58 پس از ثبت باید جایگزین آن شود.
+## وضعیت جاری — 2026-12-18 (REV62)
+- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV62](docs/MASTER_REFERENCE_CASIO_REV62.md)؛ REV57 نسخه تأییدشده فعلی Project Sources است و کاربر باید REV62 را جایگزین آن کند.
 - منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
 - هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
 - فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
-- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.5.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.5.md). ماتریس‌های نمونه: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md). طبقه‌بندی نهایی 780 سؤال هنوز تکمیل نشده است.
+- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.5.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.5.md). ماتریس‌های نمونه: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md). طبقه‌بندی نهایی 780 سؤال هنوز تکمیل نشده است.
 - از 11 دفترچه دارای متن سؤال، 660 شناسه 1 تا 60 قابل بازیابی است؛ سؤال 15 آزمون مهر 1402 با تصویر صفحه تأیید شد. دو سند 1398 و 1399 پاسخ‌نامه‌محورند و نگاشت دستی 120 سؤال آن‌ها باقی است. هفت ماتریس کامل 60 سؤالی، مجموعاً 420 ردیف، ثبت شده‌اند؛ 360 سؤال دیگر هنوز ماتریس‌بندی نشده‌اند.
 - دسته سوم جدیدی جدا از این مجموعه آغاز نشود؛ تمام 13 PDF فعلی یکجا مبنای تحلیل هستند.
 
