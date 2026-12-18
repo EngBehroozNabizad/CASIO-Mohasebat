@@ -2,15 +2,20 @@
 
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
-## وضعیت جاری — 2026-12-18 (REV73)
-- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV73](docs/MASTER_REFERENCE_CASIO_REV73.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV73 را دستی جایگزین آن کند.
-- منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
-- هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
-- فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
-- فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
-- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.12.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.12.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.12.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.12.md). ماتریس‌ها: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md)، [مرداد 1403](docs/question-archive/QUESTION_MATRIX_1403_MORDAD.md)، [آبان 1403](docs/question-archive/QUESTION_MATRIX_1403_ABAN.md)، [خرداد 1404](docs/question-archive/QUESTION_MATRIX_1404_KHORDAD.md)، [دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
-- یازده دفترچه دارای متن سؤال از 1400 تا 1405، هرکدام با 60 سؤال، اکنون ماتریس کامل دارند؛ مجموعاً 660 ردیف. 120 واحد پاسخ‌نامه مهر 1398/1399 در دو نمایه اولیه ثبت شده‌اند؛ این نگاشت‌ها هنوز با دفترچه خام به‌طور رسمی جفت نشده و پاسخ‌هایشان مستقل حل/اعتبارسنجی نشده است.
-- دسته سوم جدیدی جدا از این مجموعه آغاز نشود؛ تمام 13 PDF فعلی یکجا مبنای تحلیل هستند.
+## وضعیت جاری — 2026-12-19 (REV74)
+- آخرین Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV74.md](docs/MASTER_REFERENCE_CASIO_REV74.md). کاربر تأیید کرده REV73 در Project Sources جایگزین نسخه قبل شده بود؛ REV74 باید اکنون به‌صورت دستی جایگزین REV73 شود. تا تأیید کاربر، Project Sources را REV73 در نظر بگیرید.
+- مخزن هدف دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ مخزن `EngBehroozNabizad/RASTA` خارج از محدوده است و دست‌نخورده باقی مانده است.
+- دو RAR پاک‌سازی‌شده بارگذاری‌شده در گفت‌وگوی جاری استخراج شدند؛ 13 فایل PDF با مجموع 1,012 صفحه مطابق inventory پروژه به دست آمدند. این فایل‌ها در محیط گفت‌وگو در دسترس بوده‌اند؛ انتقال RAR/PDFها به Project Sources یا GitHub ادعا نمی‌شود.
+- دامنه نمایه‌سازی: 11 دفترچه × 60 سؤال و دو نمایه پاسخ‌نامه 1398/1399 × 60 واحد راه‌حل؛ مجموع 780 ردیف.
+- آخرین شمارش پس از ممیزی T24: 764 واحد دارای تیپ کاندید و 16 واحد بدون تیپ؛ 778 خانواده اصلی مشخص و 2 خانواده نامشخص. 16 مورد بدون تیپ عمداً به نزدیک‌ترین تیپ نسبت داده نشده‌اند.
+- T24 با 58 انتساب تاریخی به‌عنوان تیپ فعال بازنشسته شد. هفت نمونه به الگوریتم‌های موجود T08/T21/T40/T35 ارجاع شدند و 49 نمونه در هشت تیپ کاندید T45 تا T52 قرار گرفتند.
+- taxonomy جاری: [QUESTION_TAXONOMY_DRAFT_0.13.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.13.md).
+- گزارش فراوانی جاری: [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.5.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.5.md).
+- گزارش ممیزی: [T24_AUDIT_AND_RECLASSIFICATION_0.1.md](docs/question-archive/T24_AUDIT_AND_RECLASSIFICATION_0.1.md).
+- ماتریس دی 1404 در ردیف‌های Q10 و Q50 تا Q56 با PDF اصلی تطبیق و اصلاح شد؛ کل 60 سؤال این دفترچه هنوز ممیزی نشده است. [ماتریس اصلاح‌شده](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
+- شمارش و دسته‌بندی، حل مستقل سؤال یا اعتبارسنجی روابط مهندسی نیست. هیچ رابطه، ضریب یا بند آیین‌نامه‌ای در ممیزی T24 برای کدنویسی تأیید نشده است. تیپ‌های T45 تا T52 هنوز برنامه Python ندارند و روی شبیه‌ساز/سخت‌افزار اجرا نشده‌اند.
+- وضعیت FX-CG50 و شبیه‌ساز نسبت به REV73 تغییری نکرده است؛ سخت‌افزار فیزیکی آزمایش نشده و تصمیم خرید تأیید نشده.
+- بسته‌بندی موبایلی Master Reference در GitHub workflow فعال است؛ فایل Markdown کامل REV74 در همین گفت‌وگو نیز به‌صورت فایل قابل دانلود تحویل کاربر می‌شود.
 
 ## اصول پروژه
 1. پاسخ‌ها و مستندات فارسی؛ نام فایل‌ها و سورس‌ها ASCII.
@@ -39,10 +44,10 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 - گزارش: [نگاشت پاسخ‌نامه‌های 1398 و 1399](logs/2026-12-18-1398-1399-answerkey-mapping.md).
 
 ## گزارش فراوانی تیپ‌ها
-[QUESTION_TYPE_FREQUENCY_780_DRAFT_0.4.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.4.md) — شمارش اصلاح‌شده 780 ردیف، شامل 777 تیپ مشخص و 3 تیپ نامشخص؛ 34 شناسه کاندید در ماتریس‌ها مشاهده شده‌اند.
+[QUESTION_TYPE_FREQUENCY_780_DRAFT_0.5.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.5.md) — شمارش REV74: 780 واحد، 764 تیپ مشخص و 16 بدون تیپ؛ T24 بازنشسته و T45 تا T52 اضافه شده‌اند.
 
 ## گام بعدی
-ممیزی الگوریتمی مرزهای T22 و T23 و سایر تیپ‌های پرتکرار، بازبینی موارد کم‌اطمینان، سپس حل مستقل نمونه‌های نماینده و اعتبارسنجی روابط با منابع جاری.
+تکمیل ممیزی 60 سؤال دفترچه دی 1404، بازخوانی متقاطع نمونه‌های T45 تا T52، سپس حل مستقل نمونه‌های نماینده و استخراج ضوابط منبع‌دار از مقررات جاری.
 
 
 ## تحلیل فراوانی تیپ‌های الگوریتمی — REV70
