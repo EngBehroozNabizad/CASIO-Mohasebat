@@ -2,13 +2,13 @@
 
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
-## وضعیت جاری — 2026-12-18 (REV71)
-- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV71](docs/MASTER_REFERENCE_CASIO_REV71.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV71 را جایگزین آن کند. برای دانلود موبایلی، Workflow بسته ZIP حاوی MD/TXT/راهنما می‌سازد.
+## وضعیت جاری — 2026-12-18 (REV72)
+- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV72](docs/MASTER_REFERENCE_CASIO_REV71.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV71 را جایگزین آن کند. برای دانلود موبایلی، Workflow بسته ZIP حاوی MD/TXT/راهنما می‌سازد.
 - منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
 - هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
 - فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
-- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.8.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.8.md). ماتریس‌ها: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md)، [مرداد 1403](docs/question-archive/QUESTION_MATRIX_1403_MORDAD.md)، [آبان 1403](docs/question-archive/QUESTION_MATRIX_1403_ABAN.md)، [خرداد 1404](docs/question-archive/QUESTION_MATRIX_1404_KHORDAD.md)، [دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
+- چارچوب خانواده‌ها: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). پیش‌نویس تیپ‌های الگوریتمی کاندید: [QUESTION_TAXONOMY_DRAFT_0.9.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.8.md). ماتریس‌ها: [آبان 1405](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md)، [مرداد 1400](docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md)، [دی 1401](docs/question-archive/QUESTION_MATRIX_1401_DEY.md)، [شهریور 1401](docs/question-archive/QUESTION_MATRIX_1401_SHAHRIVAR.md)، [اردیبهشت 1402](docs/question-archive/QUESTION_MATRIX_1402_ORDIBEHESHT.md)، [اسفند 1402](docs/question-archive/QUESTION_MATRIX_1402_ESFAND.md)، [مهر 1402](docs/question-archive/QUESTION_MATRIX_1402_MEHR.md)، [مرداد 1403](docs/question-archive/QUESTION_MATRIX_1403_MORDAD.md)، [آبان 1403](docs/question-archive/QUESTION_MATRIX_1403_ABAN.md)، [خرداد 1404](docs/question-archive/QUESTION_MATRIX_1404_KHORDAD.md)، [دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md).
 - یازده دفترچه دارای متن سؤال از 1400 تا 1405، هرکدام با 60 سؤال، اکنون ماتریس کامل دارند؛ مجموعاً 660 ردیف. 120 واحد پاسخ‌نامه مهر 1398/1399 در دو نمایه اولیه ثبت شده‌اند؛ این نگاشت‌ها هنوز با دفترچه خام به‌طور رسمی جفت نشده و پاسخ‌هایشان مستقل حل/اعتبارسنجی نشده است.
 - دسته سوم جدیدی جدا از این مجموعه آغاز نشود؛ تمام 13 PDF فعلی یکجا مبنای تحلیل هستند.
 
@@ -39,7 +39,7 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 - گزارش: [نگاشت پاسخ‌نامه‌های 1398 و 1399](logs/2026-12-18-1398-1399-answerkey-mapping.md).
 
 ## گزارش فراوانی تیپ‌ها
-[QUESTION_TYPE_FREQUENCY_780_DRAFT_0.2.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.2.md) — شمارش اصلاح‌شده 780 ردیف، شامل 777 تیپ مشخص و 3 تیپ نامشخص؛ 34 شناسه کاندید در ماتریس‌ها مشاهده شده‌اند.
+[TYPE_FREQUENCY_ANALYSIS_0.2.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.2.md) — شمارش اصلاح‌شده 780 ردیف، شامل 777 تیپ مشخص و 3 تیپ نامشخص؛ 34 شناسه کاندید در ماتریس‌ها مشاهده شده‌اند.
 
 ## گام بعدی
 ممیزی الگوریتمی مرزهای T22 و T23 و سایر تیپ‌های پرتکرار، بازبینی موارد کم‌اطمینان، سپس حل مستقل نمونه‌های نماینده و اعتبارسنجی روابط با منابع جاری.
@@ -57,3 +57,10 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 - گزارش فراوانی اولیه 0.1 حذف شده و تنها گزارش جاری [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.2.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.2.md) است.
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV71.md](docs/MASTER_REFERENCE_CASIO_REV71.md). REV57 آخرین نسخه تأییدشده Project Sources است تا کاربر REV71 را جایگزین کند.
 - شمارش کنترل‌شده: 780 ردیف، 777 تیپ مشخص، 3 تیپ نامشخص، 778 خانواده مشخص، 2 خانواده نامشخص، 34 شناسه کاندید.
+
+
+## ممیزی تیپ‌های اتصال فولادی — REV72
+- T23 که قبلاً 62 مورد داشت، تفکیک شد: T35 اتصالات پیچی=21، T36 جوش=11، T37 حالت‌های حدی موضعی=7، T38 مهار/انکر به بتن=5؛ T23 برای 5 اتصال ترکیبی/چندمسیره باقی ماند.
+- دو مورد اتصال لرزه‌ای ویژه به T24 منتقل شد؛ 11 ردیف نامرتبط یا فاقد متن کافی از T23 خارج شدند و بدون تیپ باقی ماندند.
+- در کل آرشیو 780 واحد، 766 ردیف تیپ کاندید و 14 ردیف بدون تیپ وجود دارد؛ 778 خانواده اصلی مشخص و 2 خانواده نامشخص‌اند.
+- taxonomy نسخه 0.9 شامل 38 شناسه کاندید و گزارش فراوانی جاری [TYPE_FREQUENCY_ANALYSIS_0.2.md](docs/question-archive/TYPE_FREQUENCY_ANALYSIS_0.2.md) است.
