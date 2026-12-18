@@ -2,8 +2,8 @@
 
 مخزن مستقل برای بررسی، انتخاب و آماده‌سازی ماشین‌حساب برنامه‌پذیر جهت آزمون محاسبات نظام مهندسی عمران.
 
-## وضعیت جاری — 2026-12-18 (REV67)
-- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV67](docs/MASTER_REFERENCE_CASIO_REV67.md)؛ REV57 آخرین نسخه‌ای است که کاربر جایگزینی آن در Project Sources را تأیید کرده؛ REV67 باید توسط کاربر جایگزین شود.
+## وضعیت جاری — 2026-12-18 (REV68)
+- آخرین Master Reference ثبت‌شده: [MASTER_REFERENCE_CASIO_REV68](docs/MASTER_REFERENCE_CASIO_REV68.md)؛ REV57 آخرین نسخه تأییدشده Project Sources است و کاربر باید REV68 را جایگزین آن کند. برای دانلود موبایلی، Workflow بسته ZIP حاوی MD/TXT/راهنما می‌سازد.
 - منبع جدید تحلیل سؤال‌ها: دو RAR پاک‌سازی‌شده موجود در Project Sources که مجموعاً 13 PDF از آزمون‌های مهر 1398 تا آبان 1405 دارند.
 - هر دو RAR پاک‌سازی‌شده materialize و 13 PDF از آن‌ها استخراج شد؛ مجموع 1,012 صفحه است. متن دیجیتال هر 13 سند در `docs/extracted/` ثبت و read-back شد؛ مجموع متن‌های قابل جست‌وجو پس از افزودن نشانگر صفحه 2,054,495 بایت است. Manifest شامل SHA-256 فایل‌های PDF و متن‌هاست. 108 صفحه کم‌متن و 37 صفحه بدون لایه متنی برای بازبینی تصویری علامت‌گذاری شده‌اند؛ OCR کامل نشده است.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
@@ -29,6 +29,9 @@
 - test-reports/: گزارش اجرا و اعتبارسنجی
 
 گزارش بازاستخراج و کنترل کیفیت: [EXTRACTION_QA_AND_INDEXING_2026-12-18.md](logs/2026-12-18-clean-archive-extraction-and-cross-exam-progress.md). فهرست متن‌های ثبت‌شده و checksumها: [EXTRACTED_TEXT_MANIFEST_2026-12-18.md](docs/question-archive/EXTRACTED_TEXT_MANIFEST_2026-12-18.md).
+
+## تحویل موبایلی Master Reference
+Workflow دائمی `.github/workflows/package-master-reference.yml` با هر ثبت Master Reference جدید، بسته ZIP موبایلی (فایل MD اصلی، نسخه TXT و راهنمای START_HERE) را به‌عنوان Artifact می‌سازد.
 
 ## نمایه پاسخ‌نامه‌های قدیمی
 - مهر 1398: [نمایه 60 واحد راه‌حل](docs/question-archive/SOLUTION_INDEX_1398_MEHR_DRAFT.md). صفحه‌های 16-17 و 44-45 ادامه یکدیگرند؛ شناسه‌های S01-S60 داخلی‌اند و با دفترچه خام تطبیق رسمی نشده‌اند.
