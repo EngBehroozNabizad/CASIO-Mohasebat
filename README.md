@@ -8,7 +8,7 @@
 - تمام 13 PDF از RARها استخراج و متن دیجیتال اولیه آن‌ها با pdftotext -layout دریافت شده است؛ مجموع 1,012 صفحه و حدود 2.03MB متن UTF-8.
 - فایل‌های متنی، OCR و گزارش‌های استخراج قبلی هشت PDF که از نسخه‌های تبلیغ‌دار تهیه شده بودند از شاخه جاری GitHub حذف شدند. آن داده‌ها مبنای تحلیل جدید نیستند.
 - فهرست آرشیو پاک‌سازی‌شده: [13-PDF-CLEAN-INVENTORY.md](docs/question-archive/13-PDF-CLEAN-INVENTORY.md).
-- چارچوب اولیه تیپ‌بندی جامع: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). این چارچوب پیش‌نویس است؛ طبقه‌بندی نهایی 780 سؤال هنوز تکمیل نشده است.
+- چارچوب اولیه تیپ‌بندی جامع: [QUESTION_TAXONOMY_DRAFT_0.1.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.1.md). ماتریس نمونه 60 سؤال آبان 1405: [QUESTION_MATRIX_1405_ABAN.md](docs/question-archive/QUESTION_MATRIX_1405_ABAN.md). طبقه‌بندی نهایی 780 سؤال هنوز تکمیل نشده است.
 - دامنه هدف: 13 آزمون × 60 سؤال = 780 سؤال؛ شمارش مستقل همه شناسه‌ها و تطبیق صفحات تصویری هنوز در جریان است.
 - دسته سوم جدیدی جدا از این مجموعه آغاز نشود؛ تمام 13 PDF فعلی یکجا مبنای تحلیل هستند.
 
