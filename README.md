@@ -3,6 +3,7 @@
 ## آخرین وضعیت ثبت‌شده — REV82 (2026-12-19)
 
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV82.md](docs/MASTER_REFERENCE_CASIO_REV82.md)؛ Blob SHA: `e05b5d537f47d08265f44f7f1893a0c927592b3f`.
+- مسیرهای جاری REV80 و REV81 از شاخه main حذف شده‌اند؛ REV82 تنها Master جاری GitHub است. تاریخچه commitهای نسخه‌های قبلی حفظ شده است.
 - بسته موبایلی REV82: GitHub Actions Run `50479710960` با نتیجه `success`؛ Artifact ID `17305654571`. فایل ZIP موبایلی محلی SHA-256: `e2d4e20f8c0064e1ab7c623f685b4b2bf940442d970e6786cd9e7599a5fb12d0`.
 - وضعیت Project Sources: کاربر REV81 را جایگزین و تأیید کرده است؛ REV82 در GitHub ثبت و تحویل می‌شود و تا جایگزینی دستی/تأیید کاربر، Project Sources همچنان REV81 محسوب می‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
