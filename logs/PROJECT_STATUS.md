@@ -5,7 +5,7 @@
 ## مخزن و مرجع
 - مخزن هدف دقیق: `EngBehroozNabizad/CASIO-Mohasebat`.
 - شناسه مخزن: `1497102981`؛ مالک: `EngBehroozNabizad`؛ شاخه: `main`؛ مجوز push پیش از ثبت کنترل شد.
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV83.md`؛ Blob SHA: `f5648d92735882875a49190d3061445fc3cefd98`.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV83.md`؛ Blob SHA: `f052edcf7df8b33ed030d9bf370d3627e2516910`.
 - Project Sources: کاربر REV81 را جایگزین و تأیید کرده است؛ REV83 تا زمان جایگزینی دستی و تأیید بعدی کاربر در Project Sources جاری محسوب نمی‌شود.
 - مخزن RASTA متعلق به پروژه دیگر است و خارج از محدوده/دست‌نخورده باقی مانده است.
 
@@ -19,6 +19,7 @@
 ## اصلاحات و ممیزی REV83
 - مرداد 1403 Q33، PDF page 49/51: سؤال ظرفیت خمشی دال تخت بتن‌آرمه در ناحیه کتیبه (Drop Panel) است؛ از F06/T19 به F06/T17 منتقل شد.
 - مرداد 1403 Q28، PDF pages 37–38: شرح اصلاح شد؛ شاخص پایداری طبقه Q و اثرات مرتبه دوم P-Delta در F03/T09.
+- مهر 1398 S33 (PDF page 34) نیز بازخوانی تصویری شد؛ مسئله تعیین بار زنده متناظر با رسیدن لنگر دال به M_cr است، نه محاسبه خیز/Ie. شرح نمایه اصلاح شد و T17 حفظ شد، نه T60.
 - مهر 1398 S45، PDF page 47: شرط طراحی تیرهای B1 برای حداقل پیچش باقی ماند؛ مجهول لنگر مثبت به B2 اصلاح شد و در F06/T32 ثبت است.
 - 108 صفحه کم‌متن/خالی لایه متن در 34 contact sheet تصویری غربال شدند؛ برای همه آن‌ها رونویسی کامل/حل مستقل انجام نشده است.
 - T17=44 و T19=29؛ خانواده‌ها و تعداد کل تغییر نکردند. اطمینان بالا=777، متوسط=3، پایین=0.
@@ -39,11 +40,11 @@
 - آزمایش‌های پیشین شبیه‌ساز مطابق مستندات تاریخی پابرجاست؛ سخت‌افزار فیزیکی FX-CG50 آزمایش نشده و خرید باز است.
 
 ## اسناد و commitهای REV83
-- Master REV83: commit `518ab9e70191c36032bb33c62b7547e01f339ea8`؛ Blob SHA: `f5648d92735882875a49190d3061445fc3cefd98`.
+- Master REV83: commit `518ab9e70191c36032bb33c62b7547e01f339ea8`؛ Blob SHA: `f052edcf7df8b33ed030d9bf370d3627e2516910`.
 - Taxonomy 0.26: commit `6305d1d5177f2c056c9e40b09e914ff810cd74c8`؛ مسیر نهایی 0.26 با commit `cfe2db4282d81f257c1b9788c88cf6ba277e66b3`.
 - Frequency 0.21: commit `58d22f2569c100e6bbfeda081f295cbdeff8e031`؛ مسیر نهایی 0.21 با commit `828f1f009c28ca88fd05e24d275446f0dcaa5c1d`.
 - Targeted audit 0.8: commit `37016e438e2ed42dcf3cc43a25fb6ed55fbfec8b`.
-- GitHub Actions Run `50482770978` با نتیجه `success`؛ Artifact موبایلی `master-reference-mobile` با ID `17307392703`.
+- GitHub Actions Run `50483210903` با نتیجه `success`؛ Artifact موبایلی `master-reference-mobile` با ID `17307792809`.
 - مسیر Master REV82 پس از بررسی مسیر/محتوای REV83 از شاخه جاری حذف می‌شود؛ تاریخچه commitها حفظ خواهد شد.
 
 ## تاریخچه جلسات قبلی
