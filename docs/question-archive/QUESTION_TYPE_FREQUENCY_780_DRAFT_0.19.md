@@ -49,7 +49,7 @@
 | T19 | 34 |
 | T20 | 38 |
 | T21 | 25 |
-| T23 | 4 |
+| T23 | 3 |
 | T25 | 17 |
 | T26 | 3 |
 | T27 | 2 |
@@ -61,7 +61,7 @@
 | T33 | 14 |
 | T34 | 2 |
 | T35 | 21 |
-| T36 | 11 |
+| T36 | 12 |
 | T37 | 8 |
 | T38 | 8 |
 | T39 | 7 |
@@ -131,7 +131,7 @@ T22 و T24 شناسه تاریخی/بازنشسته‌اند؛ هیچ ردیف �
 | QUESTION_MATRIX_1402_ORDIBEHESHT.md | 60 | `4d74f2ed03b0fbdefd66ef88bfc9bd21a478d333` |
 | QUESTION_MATRIX_1402_ESFAND.md | 60 | `eb0cec21cf0ca476761f3b96b6775e740f2111c3` |
 | QUESTION_MATRIX_1402_MEHR.md | 60 | `1ab5ab59d1e7bb5b0d3c5bf3f416277de936bd82` |
-| QUESTION_MATRIX_1403_MORDAD.md | 60 | `d6ff27c8b39b83008a3504eca2d7226a37bbec17` |
+| QUESTION_MATRIX_1403_MORDAD.md | 60 | `6c882f02b5f3e7f33030f4c39e2a2624b1de114d` |
 | QUESTION_MATRIX_1403_ABAN.md | 60 | `cc6e4023aa7eb1cc96fb0dc971ab9c43cf8102ab` |
 | QUESTION_MATRIX_1404_KHORDAD.md | 60 | `2a842e9531095ac2c9ecf09403ee7bbde39a11e3` |
 | QUESTION_MATRIX_1404_DEY.md | 60 | `ab860079b9ce12aa8305a6da823d87607534168c` |
