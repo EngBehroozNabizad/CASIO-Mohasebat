@@ -1,6 +1,6 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV94 (2026-12-19)
+## آخرین وضعیت ثبت‌شده — REV95 (2026-12-19)
 
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV88.md](docs/MASTER_REFERENCE_CASIO_REV88.md)؛ Blob SHA: `a793cc7a4f3d6d0efec00da014d56a2423212658`. Commit ثبت REV88: `59bd0ed32c1cbb677c87a9048c5e13e5803c13a9`. فایل محلی تحویلی SHA-256: `c159af3f25bcca45df11f0f5a8880e8172322d9cec462d7deaeb3a6b726cbd42`.
 - Project Sources: کاربر REV86 را جایگزین و تأیید کرده است؛ REV88 تا جایگزینی دستی/تأیید کاربر، در Project Sources جاری محسوب نمی‌شود.
@@ -148,4 +148,4 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 
 ## مرجع جاری — REV94
-[MASTER_REFERENCE_CASIO_REV94.md](docs/MASTER_REFERENCE_CASIO_REV94.md) نسخه کامل مرجع جاری در GitHub است؛ شامل بازبینی تصویری پنج سؤال مرداد 1400 (Q32/Q33/Q44/Q58/Q60). کاربر تأیید کرده REV93 در Project Sources جایگزین شده است؛ REV94 هنوز نیازمند جایگزینی و تأیید کاربر است.
+[MASTER_REFERENCE_CASIO_REV95.md](docs/MASTER_REFERENCE_CASIO_REV94.md) نسخه کامل مرجع جاری در GitHub است؛ شامل بازبینی تصویری پنج سؤال مرداد 1400 (Q9/Q32/Q33/Q44/Q52/Q56/Q58/Q59/Q60). کاربر تأیید کرده REV93 در Project Sources جایگزین شده است؛ REV94 هنوز نیازمند جایگزینی و تأیید کاربر است.
