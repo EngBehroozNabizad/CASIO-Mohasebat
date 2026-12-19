@@ -4,7 +4,7 @@
 
 ## مرجع و مخزن
 - Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV84.md`؛ Blob SHA: `022654aba0c76d33e76d33db36b5d61f2412c9eb`.
-- Commit ثبت REV84: `204726b4d7e72fc68900c3b4ecb179229c7a3489`.
+- Commit ثبت REV84: `204726b4d7e72fc68900c3b4ecb179229c7a3489`؛ Blob SHA: `022654aba0c76d33e76d33db36b5d61f2412c9eb`.
 - Project Sources: REV81 آخرین نسخه تأییدشده کاربر است؛ REV84 تا زمان جایگزینی دستی/تأیید بعدی، فقط نسخه جاری GitHub و فایل تحویلی است.
 - مخزن دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ ID `1497102981`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push permission کنترل شد. RASTA دست‌نخورده است.
 
