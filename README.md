@@ -2,10 +2,10 @@
 
 ## آخرین وضعیت ثبت‌شده — REV83 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV83.md](docs/MASTER_REFERENCE_CASIO_REV83.md)؛ Blob SHA: `b2978ffd49af760d64568ae388643a357626b3ba`.
-- بسته موبایلی REV83: GitHub Actions Run `50482384679` با نتیجه `success`؛ Artifact ID `17306988427`.
-- فایل محلی Markdown از Artifact همان Run استخراج و با Git Blob SHA تطبیق شد؛ SHA-256 فایل MD/TXT: `593024dcf2531a965e63db6987e1fe4bab7e630a2a85f2b1e81a24c19c3685c6`.
-- بسته ZIP موبایلی محلی SHA-256: `eec69bcf8a23d5110f3a8f5c453fad9e45790dba95547845a49c697cb298a9b8`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV83.md](docs/MASTER_REFERENCE_CASIO_REV83.md)؛ Blob SHA: `f5648d92735882875a49190d3061445fc3cefd98`.
+- بسته موبایلی REV83: GitHub Actions Run `50482770978` با نتیجه `success`؛ Artifact ID `17307392703`.
+- فایل محلی Markdown از Artifact همان Run استخراج و با Git Blob SHA تطبیق شد؛ SHA-256 فایل MD/TXT: `8835e9c752ae2b8830b811c49b790a828c7e41769b3d71bb73b2f0052bc44dfd`.
+- بسته ZIP موبایلی محلی SHA-256: `76a838f6c845a3f860f4c5d008ebeada63b1b39145d77fc96021292b94062a57`.
 - وضعیت Project Sources: کاربر REV81 را جایگزین و تأیید کرده است؛ REV83 در GitHub ثبت و تحویل می‌شود و تا جایگزینی دستی/تأیید کاربر، Project Sources همچنان REV81 محسوب می‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
 - آرشیو منبع: 13 PDF، مجموع 1,012 صفحه؛ SHA-256 هر 13 PDF با Manifest در GitHub تطبیق دارد. فایل‌های PDF باینری در محیط محلی استخراج شده‌اند و به GitHub منتقل نشده‌اند.
