@@ -126,3 +126,6 @@ Master REV78 با Blob SHA `02318adb26c8dffbd3cb0d0755ade2986532b990` ثبت ش�
 
 ## تکمیل بازبینی تصویری موارد ابهام‌دار — REV90
 چهار مورد دی 1401 Q40، اردیبهشت 1402 Q35، مرداد 1403 Q30 و Q41 از PDF اصلی بازبینی شدند؛ تصاویر ابهام‌های ثبت‌شده را تأیید کرد و تیپ‌ها تغییر نکردند. هر چهار مورد همچنان فعال و EXCLUSION_UNVERIFIED هستند، زیرا مدرک رسمی حذف از نمره نهایی وجود ندارد. جزئیات در [گزارش ممیزی 0.11](docs/question-archive/TARGETED_SOURCE_AUDIT_0.11.md)، بخش 26 و [Master REV90](docs/MASTER_REFERENCE_CASIO_REV90.md)، بخش 33.
+
+## وضعیت OCR صفحات کم‌متن — REV90
+هر دو RAR به 13 PDF استخراج و هش/تعداد صفحات با Manifest تطبیق داده شد. 108 صفحه کم‌متن شناسایی شد؛ تلاش دوم OCR پس از 300 ثانیه timeout شد و خروجی‌های ناقص آن تأیید نشده‌اند. هیچ اصلاحی بر مبنای OCR انجام نشده است. جزئیات در [گزارش ممیزی 0.11](docs/question-archive/TARGETED_SOURCE_AUDIT_0.11.md)، بخش 28 و [Master REV90](docs/MASTER_REFERENCE_CASIO_REV90.md)، بخش 35.
