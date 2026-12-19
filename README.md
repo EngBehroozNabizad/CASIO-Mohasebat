@@ -2,8 +2,8 @@
 
 ## آخرین وضعیت ثبت‌شده — REV85 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV85.md](docs/MASTER_REFERENCE_CASIO_REV85.md)؛ Blob SHA: `e1bad2790c9964f9043ec653d87cc8444d28622b`.
-- Commit ثبت REV85: `1d7247e8fa9f49416a1023ed45bcada43832bd47`. فایل محلی تحویلی SHA-256: `c5b5e98067f96640a8ae69d6445312298aa195120bf323468bac0b5031896e57`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV85.md](docs/MASTER_REFERENCE_CASIO_REV85.md)؛ Blob SHA: `5bf365f97d7e197b3e035150c8c6b0c870a8bcb7`.
+- Commit ثبت REV85: `ea122220206b0b311ef55da8fa1777720148f711`. فایل محلی تحویلی SHA-256: `1c5c9ff695f5d8721ac0a0332a72b317388a1c09087ccfa73ec99654bded72cc`.
 - Project Sources: کاربر REV84 را صریحاً جایگزین و تأیید کرده است؛ REV85 تا جایگزینی دستی/تأیید کاربر، در Project Sources ثبت‌شده محسوب نمی‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
 - آرشیو: 13 PDF منبع از دو RAR استخراج شدند؛ تعداد صفحات و SHA-256 هر 13 فایل با Manifest تطبیق کامل دارد. 13 ماتریس/نمایه × 60 ردیف = 780 واحد آرشیوی (11 دفترچه/660 سؤال و دو نمایه پاسخ‌نامه/120 واحد راه‌حل)، نه 780 سؤال رسمی یکتا.
