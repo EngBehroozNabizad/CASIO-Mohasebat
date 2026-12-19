@@ -88,3 +88,14 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 - Q24 دی 1404 به T56 و Q55 به T39 منتقل شدند.
 - گزارش فراوانی 0.7: 780 واحد تیپ کاندید، 56 تیپ فعال، T24 بازنشسته؛ شمارش کلی بر پایه گزارش 0.6 است و 12 سند دیگر در این دور ممیزی محتوایی کامل نشده‌اند.
 - هیچ حل مستقل یا اعتبارسنجی آیین‌نامه‌ای برای 780 واحد ادعا نمی‌شود؛ T54 تا T57 هنوز کدنویسی یا اجرا نشده‌اند.
+
+
+## اسناد اصلی ممیزی REV76
+- [MASTER_REFERENCE_CASIO_REV76.md](docs/MASTER_REFERENCE_CASIO_REV76.md)
+- [ماتریس بازسازی‌شده دی 1404](docs/question-archive/QUESTION_MATRIX_1404_DEY.md)
+- [گزارش ممیزی کامل دی 1404](docs/question-archive/DEY1404_FULL_AUDIT_0.1.md)
+- [Taxonomy نسخه 0.15](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.15.md)
+- [گزارش فراوانی نسخه 0.7](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.7.md)
+
+Master REV76 با Blob SHA زیر در مخزن بازخوانی شده است:
+f59a947c11fd04f8c4d36ed0f856fa06fd3264d5
