@@ -57,6 +57,17 @@
 - REV80 در GitHub ثبت شده است؛ Project Sources فعلاً REV78 است تا کاربر REV80 را جایگزین و تأیید کند.
 - تاریخچه GitHub مکمل تداوم کار است؛ نسخه‌های قبلی در تاریخچه نگهداری می‌شوند و REV80 تنها Master جاری GitHub است.
 
+
+## ثبت و راستی‌آزمایی REV80 در GitHub
+- مسیر Master: `docs/MASTER_REFERENCE_CASIO_REV80.md`.
+- Blob SHA بازخوانی‌شده: `0aec654ac9bb275f4e8895ab9ffef86b558debea`؛ commit نهایی عنوان/نسخه: `cc1c5bffb552db860dbdcb22ef7ed6977e3c5985`.
+- ماتریس اسفند 1402: `QUESTION_MATRIX_1402_ESFAND.md`؛ commit بازبینی Q56–Q60: `ec3c51237cd83ced0e389c80c91f3b0b771f4c27`.
+- گزارش فراوانی 0.18: commit نهایی `86d120369e485dc5cf3f542b2b042458767a84d8`.
+- گزارش ممیزی هدفمند 0.5: commit `52022c71c5207249ef274d46fe41d4d94f106a08`.
+- README و PROJECT_STATUS پس از اصلاحات read-back شدند.
+- GitHub Actions workflow بسته موبایلی REV80 با Run ID `50467634521` و نتیجه `success` پایان یافت؛ Artifact با ID `17301776573` و نام `master-reference-mobile` ایجاد شد.
+- فایل ZIP موبایلی محلی نیز در محیط این گفتگو ساخته و آزمون سلامت ZIP آن با موفقیت انجام شد؛ ساخت محلی/Artifact به معنی جایگزینی Project Sources نیست.
+
 ## تاریخچه جلسات قبلی
 ## دریافت و استخراج دسته اول پاسخ‌نامه‌ها — 2026-12-17
 - چهار PDF در Project Sources موجود و دریافت شدند: مهر 1398 (63 صفحه)، مهر 1399 (65 صفحه)، مرداد 1400 (101 صفحه)، دی 1401 (104 صفحه).
