@@ -3,8 +3,8 @@
 آخرین به‌روزرسانی: 2026-12-19 — REV98
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV98.md`؛ Blob SHA: `7ecdc9ba661a3a5b157a9ffe6add9c8e7ae6d055`؛ Commit ایجاد فایل: `32f970e66431310848819d8d1087bbe5f527b25c`.
-- Project Sources: کاربر REV96 را جایگزین و تأیید کرده است؛ REV97 تا تأیید جایگزینی دستی، در Project Sources جاری نیست.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV98.md`؛ Blob SHA: `9aceb3c9fd72bf715cae41d927759ed55b1d409c`.
+- Project Sources: کاربر REV96 را جایگزین و تأیید کرده است؛ REV98 تا تأیید جایگزینی دستی، در Project Sources جاری نیست.
 - مخزن دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ ID `1497102981`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push permission کنترل شد. RASTA دست‌نخورده است.
 
 ## دامنه کاری جاری
