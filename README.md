@@ -3,8 +3,8 @@
 
 ## آخرین وضعیت تأییدشده — REV78 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV78.md](docs/MASTER_REFERENCE_CASIO_REV77.md)؛ مشتق کامل از REV76 و شامل الحاقیه ممیزی این موج. Blob SHA: `undefined`.
-- وضعیت Project Sources: کاربر REV76 را جایگزین کرده است؛ REV77 هنوز منتظر جایگزینی دستی و تأیید کاربر است.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV78.md](docs/MASTER_REFERENCE_CASIO_REV78.md)؛ مشتق کامل از REV76 و شامل الحاقیه ممیزی این موج. Blob SHA: `02318adb26c8dffbd3cb0d0755ade2986532b990`.
+- وضعیت Project Sources: کاربر REV76 را جایگزین کرده است؛ REV78 هنوز منتظر جایگزینی دستی و تأیید کاربر است.
 - 13 سند مبدأ (11 ماتریس آزمون + دو نمایه پاسخ‌نامه) دوباره parse شدند: 780 ردیف، هر سند 60 ردیف؛ 780 ردیف دارای خانواده، تیپ کاندید و سطح اطمینان‌اند.
 - 58 تیپ فعال؛ T22 و T24 بازنشسته‌اند. اطمینان تشخیص موضوع/الگوریتم: 640 بالا، 140 متوسط، صفر پایین.
 - taxonomy جاری: [QUESTION_TAXONOMY_DRAFT_0.23.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.23.md).
