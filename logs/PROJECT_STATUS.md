@@ -472,6 +472,6 @@
 
 
 ## تأیید نهایی REV78 — 2026-12-19
-- Master کامل: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ Blob SHA `undefined`؛ طول `353337` نویسه.
+- Master کامل: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ Blob SHA `02318adb26c8dffbd3cb0d0755ade2986532b990`؛ طول `353337` نویسه.
 - گزارش ممیزی هدفمند 0.4: Blob SHA `de173b44a276e22ad64e95fd156d450d3700abac`.
 - README به REV78 اشاره می‌کند؛ Project Sources هنوز REV76 است و فقط پس از تأیید کاربر تغییر می‌کند.
