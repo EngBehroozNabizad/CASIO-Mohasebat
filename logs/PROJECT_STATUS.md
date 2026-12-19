@@ -7,7 +7,7 @@
 - شناسه مخزن: `1497102981`
 - مالک: `EngBehroozNabizad`
 - شاخه: `main`
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV79.md`؛ نسخه کامل REV78 به‌همراه الحاقیه REV79.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV80.md`؛ نسخه کامل REV78 به‌همراه الحاقیه REV79.
 - کاربر تأیید کرده REV78 در Project Sources جایگزین نسخه قبل شده است؛ REV79 پس از تحویل فقط با جایگزینی دستی و تأیید کاربر، نسخه Project Sources خواهد شد.
 - مجوز push پیش از عملیات ثبت کنترل شد؛ مخزن `EngBehroozNabizad/RASTA` خارج از محدوده است و دست‌نخورده باقی مانده است.
 
@@ -30,8 +30,8 @@
 
 ## وضعیت تیپ‌بندی پس از REV78
 - taxonomy جاری: `docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.23.md`؛ 58 تیپ فعال کاندید، T22 و T24 بازنشسته.
-- گزارش فراوانی جاری: `docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.17.md`.
-- ممیزی هدفمند جاری: `docs/question-archive/TARGETED_SOURCE_AUDIT_0.4.md`.
+- گزارش فراوانی جاری: `docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.18.md`.
+- ممیزی هدفمند جاری: `docs/question-archive/TARGETED_SOURCE_AUDIT_0.5.md`.
 - شمار تجمیعی: 780 واحد؛ همه دارای خانواده، تیپ کاندید و سطح اطمینان ساختاری.
 - خانواده‌ها: F06=159، F04=118، F03=110، F05=98، F01=74، F09=66، F02=63، F08=50، F07=39، F10=3.
 - اطمینان تشخیص موضوع/الگوریتم: بالا=640، متوسط=140، پایین=0.
@@ -54,7 +54,7 @@
 6. بررسی سرعت/حافظه/پایداری در شبیه‌ساز و آزمون سخت‌افزار فیزیکی پیش از تصمیم خرید.
 
 ## تفکیک وضعیت GitHub و Project Sources
-- REV79 در GitHub ثبت شده است؛ Project Sources فعلاً REV78 است تا کاربر REV79 را جایگزین و تأیید کند.
+- REV80 در GitHub ثبت شده است؛ Project Sources فعلاً REV78 است تا کاربر REV79 را جایگزین و تأیید کند.
 - تاریخچه GitHub مکمل تداوم کار است؛ نسخه‌های قبلی در تاریخچه نگهداری می‌شوند و REV79 تنها Master جاری GitHub است.
 
 ## تاریخچه جلسات قبلی
