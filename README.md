@@ -3,7 +3,7 @@
 ## آخرین وضعیت ثبت‌شده — REV84 (2026-12-19)
 
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV84.md](docs/MASTER_REFERENCE_CASIO_REV84.md)؛ Blob SHA: `022654aba0c76d33e76d33db36b5d61f2412c9eb`.
-- Commit ثبت REV84: `204726b4d7e72fc68900c3b4ecb179229c7a3489`. بسته‌بندی موبایلی REV84 پس از اجرای GitHub Actions باید جداگانه تأیید شود.
+- Commit ثبت REV84: `204726b4d7e72fc68900c3b4ecb179229c7a3489`؛ Blob SHA: `022654aba0c76d33e76d33db36b5d61f2412c9eb`. بسته موبایلی REV84: GitHub Actions Run `50497563722` موفق؛ Artifact ID `17313856156`؛ SHA-256 فایل MD/TXT `54ec560daec790ef05dedb11d918ef44ab50e3a42a611cc848e362755f669c17`؛ ZIP داخلی SHA-256 `2fa243e1394b87abedd47e8dbbfe0a3bb586e173efb4009422b93771b2f3189e`؛ بسته بیرونی SHA-256 `b5210c515c7d69f7ca044556b8f90854250b8ff436223b1e6546678f22ab7956`.
 - Project Sources: کاربر REV81 را جایگزین و تأیید کرده است؛ REV84 تحویل می‌شود و تا جایگزینی دستی/تأیید کاربر، Project Sources همچنان REV81 است.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
 - آرشیو: 13 سند 60‌ردیفی، مجموع 780 ردیف آرشیوی (11 دفترچه/660 سؤال و دو نمایه پاسخ‌نامه/120 واحد راه‌حل)، نه 780 سؤال رسمی یکتا.
