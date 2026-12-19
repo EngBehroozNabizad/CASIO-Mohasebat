@@ -2,10 +2,10 @@
 
 ## آخرین وضعیت ثبت‌شده — REV83 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV83.md](docs/MASTER_REFERENCE_CASIO_REV83.md)؛ Blob SHA: `f052edcf7df8b33ed030d9bf370d3627e2516910`.
-- بسته موبایلی REV83: GitHub Actions Run `50483210903` با نتیجه `success`؛ Artifact ID `17307792809`.
-- فایل محلی Markdown از Artifact همان Run استخراج و با Git Blob SHA تطبیق شد؛ SHA-256 فایل MD/TXT: `031b88f2d3ad06a0a2df6302311bc87b2d8fa850366583d937e5b65d531d13af`.
-- بسته ZIP موبایلی محلی SHA-256: `16997e02b21a9587676921167fc027f7220fde137d0d0ae90b1e4d55e8c18342`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV83.md](docs/MASTER_REFERENCE_CASIO_REV83.md)؛ Blob SHA: `86c114695e503a50b95b4ad596df469237dcf656`.
+- بسته موبایلی REV83: GitHub Actions Run `50483916684` با نتیجه `success`؛ Artifact ID `17307379468`.
+- فایل محلی Markdown از Artifact همان Run استخراج و با Git Blob SHA تطبیق شد؛ SHA-256 فایل MD/TXT: `bbb571cc8af6a42bdac33e20ec078d3b3cacea2ea2382103acf4f2d112fb5a8b`.
+- بسته ZIP موبایلی محلی SHA-256: `b00aaf2e27aea060fa5d3b1b261e73a3cecf8925373c557728d34a294c81a3e4`.
 - وضعیت Project Sources: کاربر REV81 را جایگزین و تأیید کرده است؛ REV83 در GitHub ثبت و تحویل می‌شود و تا جایگزینی دستی/تأیید کاربر، Project Sources همچنان REV81 محسوب می‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
 - آرشیو منبع: 13 PDF، مجموع 1,012 صفحه؛ SHA-256 هر 13 PDF با Manifest در GitHub تطبیق دارد. فایل‌های PDF باینری در محیط محلی استخراج شده‌اند و به GitHub منتقل نشده‌اند.
@@ -14,9 +14,10 @@
 - اصلاح سؤال 45 مهر 1398 از B1 به B2 در مجهول لنگر مثبت قبلاً در REV82 ثبت شده و در REV83 حفظ شد؛ شرط طراحی B1 برای حداقل پیچش باقی است.
 - سطح اطمینان: بالا=777، متوسط=3، پایین=0. سه مورد باز: مرداد 1400 Q24، شهریور 1401 Q60 و آبان 1403 Q12.
 - خانواده‌ها: F06=160، F04=120، F03=113، F05=95، F01=72، F09=65، F02=63، F08=51، F07=38، F10=3؛ جمع 780.
-- طبقه‌بندی جاری: [Taxonomy 0.26](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.26.md)، 59 تیپ فعال کاندید و T22/T24 بازنشسته؛ T61 دارای 9 نمونه کاندید گره تیر–ستون بتن‌آرمه است.
+- T17 و T19 به‌عنوان ماژول‌های چتری با شاخه‌های حل مستقل ثبت شده‌اند؛ T60 فقط خیز آنی با ممان اینرسی مؤثر را می‌پوشاند و S33 مهر 1398 با لنگر ترک‌خوردگی در T17 باقی می‌ماند.
+- طبقه‌بندی جاری: [Taxonomy 0.27](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.27.md)، 59 تیپ فعال کاندید و T22/T24 بازنشسته؛ T61 دارای 9 نمونه کاندید گره تیر–ستون بتن‌آرمه است.
 - گزارش بازشماری: [Frequency 0.21](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.21.md)؛ T17=44 و T19=29، جمع خانواده‌ها و تیپ‌ها هر دو 780.
-- گزارش ممیزی: [Targeted Source Audit 0.8](docs/question-archive/TARGETED_SOURCE_AUDIT_0.8.md).
+- گزارش ممیزی: [Targeted Source Audit 0.10](docs/question-archive/TARGETED_SOURCE_AUDIT_0.10.md).
 - غربال بصری: 108 صفحه کم‌متن/فاقد لایه متن در 34 contact sheet بررسی شدند؛ همه آن‌ها رونویسی کامل نشدند. این غربال یک خطای واقعی T19/T17 را پیدا کرد، اما تضمین صفر ایراد یا ممیزی مهندسی کامل 780 سؤال نیست.
 - هیچ آیین‌نامه جدیدی در این مرحله دریافت/بررسی نشده و هیچ رابطه/ضریب جدیدی تأیید نشده است. هیچ برنامه جدیدی برای تیپ‌های کاندید نوشته/اجرا/اعتبارسنجی نشده است.
 - FX-CG50 فیزیکی آزمایش نشده و تصمیم خرید باز است.
