@@ -35,6 +35,8 @@
 
 ## اسناد و commitهای REV81
 - Master REV81: commit `285b164f2398cd18620d505d76d7cafc59a6cb2a`.
+- پس از ثبت Master، workflow Run `50475838129` با نتیجه `success` پایان یافت؛ Artifact موبایلی `master-reference-mobile` با ID `17305415148` ساخته شد.
+- مسیر قدیمی `docs/MASTER_REFERENCE_CASIO_REV80.md` با commit `a3423bbfac53fe854d60eea43febcb06bd82606c` از شاخه جاری حذف شد؛ تاریخچه commitهای آن حفظ است.
 - Taxonomy 0.24: commit `a1795ec4c9848822d75e7f29073e8e086a032a78`.
 - Frequency 0.19: commit `902ac0a473d426feb9e7660494852eefa10049ec`.
 - Targeted audit 0.6: commit `e3103ded6295ffb76c79fd62ca4e7c0d711f4adf`.
