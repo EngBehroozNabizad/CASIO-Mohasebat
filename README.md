@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
 
-## آخرین وضعیت تأییدشده — REV77 (2026-12-19)
+## آخرین وضعیت تأییدشده — REV78 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV77.md](docs/MASTER_REFERENCE_CASIO_REV77.md)؛ مشتق کامل از REV76 و شامل الحاقیه ممیزی این موج. Blob SHA: `e049a902d63f1ae24fff0bdb1834ad296c5e44c8`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV78.md](docs/MASTER_REFERENCE_CASIO_REV77.md)؛ مشتق کامل از REV76 و شامل الحاقیه ممیزی این موج. Blob SHA: `undefined`.
 - وضعیت Project Sources: کاربر REV76 را جایگزین کرده است؛ REV77 هنوز منتظر جایگزینی دستی و تأیید کاربر است.
 - 13 سند مبدأ (11 ماتریس آزمون + دو نمایه پاسخ‌نامه) دوباره parse شدند: 780 ردیف، هر سند 60 ردیف؛ 780 ردیف دارای خانواده، تیپ کاندید و سطح اطمینان‌اند.
 - 58 تیپ فعال؛ T22 و T24 بازنشسته‌اند. اطمینان تشخیص موضوع/الگوریتم: 640 بالا، 140 متوسط، صفر پایین.
@@ -116,3 +116,6 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 
 Master REV76 با Blob SHA زیر در مخزن بازخوانی شده است:
 f59a947c11fd04f8c4d36ed0f856fa06fd3264d5
+
+
+Master REV78 با Blob SHA `undefined` ثبت شد؛ گزارش ممیزی هدفمند 0.4 با Blob SHA `de173b44a276e22ad64e95fd156d450d3700abac` بازخوانی شده است.
