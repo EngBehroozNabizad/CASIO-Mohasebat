@@ -152,7 +152,7 @@ T22 و T24 شناسه‌های تاریخی/بازنشسته‌اند و هیچ 
 - 108 صفحه کم‌متن/خالی لایه متن در 34 contact sheet غربال بصری شدند؛ غربال تصویری به معنی حل مستقل تمام صفحات/سؤالات نیست.
 
 ## 10. اسناد جاری
-- taxonomy: QUESTION_TAXONOMY_DRAFT_0.26.md
+- taxonomy: QUESTION_TAXONOMY_DRAFT_0.27.md
 - frequency: QUESTION_TYPE_FREQUENCY_780_DRAFT_0.21.md
 - targeted audit: TARGETED_SOURCE_AUDIT_0.8.md
 - master: MASTER_REFERENCE_CASIO_REV82.md
