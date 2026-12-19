@@ -3,6 +3,7 @@
 ## آخرین وضعیت تأییدشده — REV81 (2026-12-19)
 
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV81.md](docs/MASTER_REFERENCE_CASIO_REV81.md)؛ Blob SHA: `29460eaa400dfdbde912992b2a0da608122242c7`.
+- بسته موبایلی REV81: GitHub Actions Run `50475838129` با نتیجه `success`؛ Artifact ID `17305415148` (نام: `master-reference-mobile`).
 - وضعیت Project Sources: کاربر REV80 را جایگزین و تأیید کرده است؛ REV81 در GitHub ثبت و به کاربر تحویل می‌شود و تا جایگزینی دستی/تأیید کاربر، Project Sources همچنان REV80 محسوب می‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. مخزن RASTA دست‌نخورده است.
 - آرشیو منبع: 13 PDF، مجموع 1,012 صفحه؛ SHA-256 هر 13 PDF با Manifest در GitHub تطبیق دارد. فایل‌های PDF باینری در محیط محلی استخراج شده‌اند و به GitHub منتقل نشده‌اند.
