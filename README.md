@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV98 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV98.md](docs/MASTER_REFERENCE_CASIO_REV98.md)؛ Blob SHA: `7ecdc9ba661a3a5b157a9ffe6add9c8e7ae6d055`؛ Commit ایجاد فایل: `32f970e66431310848819d8d1087bbe5f527b25c`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV98.md](docs/MASTER_REFERENCE_CASIO_REV98.md)؛ Blob SHA: `9aceb3c9fd72bf715cae41d927759ed55b1d409c`.
 - Project Sources: کاربر REV96 را جایگزین و تأیید کرده است؛ REV97 هنوز نیازمند جایگزینی دستی و تأیید کاربر است.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. RASTA دست‌نخورده است.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد (660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل در دو نمایه 1398/1399).
