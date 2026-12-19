@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV88 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV88.md](docs/MASTER_REFERENCE_CASIO_REV88.md)؛ پس از ثبت، Blob SHA در همین بخش به‌روزرسانی می‌شود.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV88.md](docs/MASTER_REFERENCE_CASIO_REV88.md)؛ Blob SHA: `a793cc7a4f3d6d0efec00da014d56a2423212658`. Commit ثبت REV88: `59bd0ed32c1cbb677c87a9048c5e13e5803c13a9`. فایل محلی تحویلی SHA-256: `c159af3f25bcca45df11f0f5a8880e8172322d9cec462d7deaeb3a6b726cbd42`.
 - Project Sources: کاربر REV86 را جایگزین و تأیید کرده است؛ REV88 تا جایگزینی دستی/تأیید کاربر، در Project Sources جاری محسوب نمی‌شود.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. RASTA دست‌نخورده است.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد (660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل در دو نمایه 1398/1399).
