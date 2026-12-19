@@ -43,7 +43,7 @@
 - Frequency 0.20: commit `c9f60ebb8542e109cb7a2e790da01538df8512c5`.
 - Targeted audit 0.7: commit `88e67332d05930d7f976052f59cd7b0030a7e92f`.
 - GitHub Actions Run `50479710960` با نتیجه `success`؛ Artifact موبایلی `master-reference-mobile` با ID `17305654571`.
-- مسیر قدیمی `docs/MASTER_REFERENCE_CASIO_REV81.md` پس از تأیید مسیر/محتوای REV82 از شاخه جاری حذف می‌شود؛ تاریخچه commitها حفظ خواهد شد.
+- مسیر جاری قدیمی `docs/MASTER_REFERENCE_CASIO_REV81.md` با commit `6f4eab6c3b36743cf8c2a0911742b53a62935b2f` از شاخه main حذف شد؛ تاریخچه commitها حفظ است. فقط REV82 در مسیر جاری Master باقی مانده است.
 
 ## تاریخچه جلسات قبلی
 ## دریافت و استخراج دسته اول پاسخ‌نامه‌ها — 2026-12-17
