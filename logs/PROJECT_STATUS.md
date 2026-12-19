@@ -7,7 +7,7 @@
 - شناسه مخزن: `1497102981`
 - مالک: `EngBehroozNabizad`
 - شاخه: `main`
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV77.md`؛ 5,427 خط و 352,811 نویسه؛ Blob SHA `e049a902d63f1ae24fff0bdb1834ad296c5e44c8` ثبت و بازخوانی شد.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ 5,427 خط و 352,811 نویسه؛ Blob SHA `undefined` ثبت و بازخوانی شد.
 - کاربر تأیید کرده REV76 در Project Sources جایگزین نسخه قبلی شده است؛ REV77 تا زمان جایگزینی دستی و تأیید صریح کاربر، فقط نسخه جاری GitHub است.
 - `EngBehroozNabizad/RASTA` خارج از پروژه است و هیچ تغییری در آن انجام نشده است.
 
@@ -469,3 +469,9 @@
 - آزمایش‌های قبلی شبیه‌ساز مطابق سوابق REV76 برقرار است؛ سخت‌افزار فیزیکی FX-CG50 هنوز آزمایش نشده و خرید باز است.
 - مقصد نوشتن: `EngBehroozNabizad/CASIO-Mohasebat`؛ مخزن RASTA دست‌نخورده باقی مانده است.
 
+
+
+## تأیید نهایی REV78 — 2026-12-19
+- Master کامل: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ Blob SHA `undefined`؛ طول `353337` نویسه.
+- گزارش ممیزی هدفمند 0.4: Blob SHA `de173b44a276e22ad64e95fd156d450d3700abac`.
+- README به REV78 اشاره می‌کند؛ Project Sources هنوز REV76 است و فقط پس از تأیید کاربر تغییر می‌کند.
