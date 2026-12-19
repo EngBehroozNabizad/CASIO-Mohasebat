@@ -5323,3 +5323,19 @@ T54 تا T57 تیپ‌های کاندید هستند؛ ضابطه‌های مر�
 6. تصمیم خرید FX-CG50 تا روشن‌شدن محدودیت‌ها و آزمون‌های لازم باز می‌ماند.
 
 **پایان الحاقیه REV76**
+
+
+## 9. ثبت نتیجه commit و بازخوانی — 2026-12-19
+فایل‌های زیر با موفقیت در شاخه main مخزن مستقل Casio ثبت و سپس با fetch_file بازخوانی شدند:
+
+| سند | مسیر | Blob SHA | Commit ثبت |
+|---|---|---|---|
+| Master REV76 | docs/MASTER_REFERENCE_CASIO_REV76.md | f5da1c5b716f6eb5ee014a3e31c9f18355e546f3 | b1a1d9b6a79f12cda77336f05bb6f28f657ca6b0 |
+| ماتریس دی 1404 | docs/question-archive/QUESTION_MATRIX_1404_DEY.md | ab860079b9ce12aa8305a6da823d87607534168c | 7854b6f730d6f29f86347bed39d10cc8cdb41212 |
+| گزارش ممیزی دی 1404 | docs/question-archive/DEY1404_FULL_AUDIT_0.1.md | 8cf134e931cf824ddfeb6d0c745c6aeb2714afa2 | 2eb6acd3ee5c9e9340ec932e4c713700e9a4a913 |
+| taxonomy 0.15 | docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.15.md | 2881e25d769fa76d1b729b6af32a913e369ec209 | be2ca1bb0137e70ba66efdff61cefb5777af2dd7 |
+| frequency 0.7 | docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.7.md | 78525e16db60a5197fc121cb23f4af0ab93e1db5 | 486d57f4f23bb2d48455b857ac8f518b4a55e4fc |
+
+همچنین README و PROJECT_STATUS به‌روزرسانی شدند تا وضعیت REV76، محدودیت اعتبارسنجی و وضعیت Project Sources را ثبت کنند. بازخوانی هفت فایل (Master، ماتریس، ممیزی، taxonomy، فراوانی، README و PROJECT_STATUS) موفق بود. شمار ردیف‌های ماتریس دی 1404 برابر 60 است؛ Q41 صفحه شروع 51 دارد و Q60 صفحه شروع 84 ثبت شده است.
+
+توجه: Blob SHA و commitهای جدول برای نسخه‌های ثبت‌شده پیش از این الحاقیه‌اند؛ این الحاقیه خود با commit بعدی در Master REV76 درج می‌شود. هیچ‌یک از این commitها به معنای جایگزینی خودکار Project Sources نیست.
