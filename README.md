@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV97 (2026-12-19)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV97.md](docs/MASTER_REFERENCE_CASIO_REV97.md)؛ Blob SHA: `e682b7a594efed074698d447576da4aafc5cc070`؛ Commit ایجاد فایل: `55185f979b9855737ae9acc2658bdd365fdcba30`.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV97.md](docs/MASTER_REFERENCE_CASIO_REV97.md)؛ Blob SHA: `b041ee1368093b7c16bbbc428ece80ef941dd86f`؛ Commit اصلاح نهایی: `cde2bff77c7611deff371b2cb9bc9e525b8393dc`.
 - Project Sources: کاربر REV96 را جایگزین و تأیید کرده است؛ REV97 هنوز نیازمند جایگزینی دستی و تأیید کاربر است.
 - مخزن هدف: `EngBehroozNabizad/CASIO-Mohasebat`، شناسه `1497102981`، مالک `EngBehroozNabizad`، شاخه `main`؛ هویت مقصد و مجوز push پیش از نوشتن بررسی شد. RASTA دست‌نخورده است.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد (660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل در دو نمایه 1398/1399).
@@ -59,7 +59,7 @@ Workflow دائمی `.github/workflows/package-master-reference.yml` با هر �
 
 ## تصحیح نهایی و Master Reference جاری — REV71
 - گزارش فراوانی اولیه 0.1 حذف شده و تنها گزارش جاری [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.4.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.4.md) است.
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV71.md](docs/MASTER_REFERENCE_CASIO_REV71.md). REV57 آخرین نسخه تأییدشده Project Sources است تا کاربر REV71 را جایگزین کند.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV97.md](docs/MASTER_REFERENCE_CASIO_REV97.md)؛ Blob SHA: `b041ee1368093b7c16bbbc428ece80ef941dd86f`؛ Commit اصلاح نهایی: `cde2bff77c7611deff371b2cb9bc9e525b8393dc`.
 - شمارش کنترل‌شده: 780 ردیف، 777 تیپ مشخص، 3 تیپ نامشخص، 778 خانواده مشخص، 2 خانواده نامشخص، 34 شناسه کاندید.
 
 
