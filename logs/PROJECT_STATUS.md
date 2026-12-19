@@ -3,9 +3,9 @@
 آخرین به‌روزرسانی: 2026-12-19 — REV85
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV85.md`؛ Blob SHA: `21ec1491d36cb8ba5a0b0a0bdab37895e95ed377`.
-- Commit ثبت REV85: `1ecb17229174677af153d26984678bccafb9bfd5`.
-- فایل محلی تحویلی SHA-256: `6e8d9e4b64e6d2a534332c11ea07d4a5df99293fd2f8facb0861901cf551dd4f`.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV85.md`؛ Blob SHA: `e1bad2790c9964f9043ec653d87cc8444d28622b`.
+- Commit ثبت REV85: `1d7247e8fa9f49416a1023ed45bcada43832bd47`.
+- فایل محلی تحویلی SHA-256: `c5b5e98067f96640a8ae69d6445312298aa195120bf323468bac0b5031896e57`.
 - Project Sources: کاربر REV84 را جایگزین کرده است؛ REV85 هنوز فقط نسخه GitHub/محلی است تا کاربر آن را دستی جایگزین کند و تأیید دهد.
 - مخزن دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ ID `1497102981`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push permission کنترل شد. RASTA دست‌نخورده است.
 
