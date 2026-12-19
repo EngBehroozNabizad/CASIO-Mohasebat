@@ -7,8 +7,8 @@
 - شناسه مخزن: `1497102981`
 - مالک: `EngBehroozNabizad`
 - شاخه: `main`
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ 5,427 خط و 352,811 نویسه؛ Blob SHA `undefined` ثبت و بازخوانی شد.
-- کاربر تأیید کرده REV76 در Project Sources جایگزین نسخه قبلی شده است؛ REV77 تا زمان جایگزینی دستی و تأیید صریح کاربر، فقط نسخه جاری GitHub است.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV78.md`؛ 5437 خط و 353337 نویسه؛ Blob SHA `02318adb26c8dffbd3cb0d0755ade2986532b990` ثبت و بازخوانی شد.
+- کاربر تأیید کرده REV76 در Project Sources جایگزین نسخه قبلی شده است؛ REV78 تا زمان جایگزینی دستی و تأیید صریح کاربر، فقط نسخه جاری GitHub است.
 - `EngBehroozNabizad/RASTA` خارج از پروژه است و هیچ تغییری در آن انجام نشده است.
 
 ## دستگاه و شبیه‌ساز
