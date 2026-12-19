@@ -3,7 +3,7 @@
 آخرین به‌روزرسانی: 2026-12-19 — REV97
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV97.md`؛ Blob SHA: `e682b7a594efed074698d447576da4aafc5cc070`؛ Commit ایجاد فایل: `55185f979b9855737ae9acc2658bdd365fdcba30`.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV97.md`؛ Blob SHA: `b041ee1368093b7c16bbbc428ece80ef941dd86f`؛ Commit اصلاح نهایی: `cde2bff77c7611deff371b2cb9bc9e525b8393dc`.
 - Project Sources: کاربر REV96 را جایگزین و تأیید کرده است؛ REV97 تا تأیید جایگزینی دستی، در Project Sources جاری نیست.
 - مخزن دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ ID `1497102981`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push permission کنترل شد. RASTA دست‌نخورده است.
 
@@ -63,7 +63,7 @@
 
 
 ## وضعیت پروژه — 2026-12-17 (پس از REV49)
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV49.md`؛ فایل کامل ثبت و read-back شد.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV97.md`؛ Blob SHA: `b041ee1368093b7c16bbbc428ece80ef941dd86f`؛ Commit اصلاح نهایی: `cde2bff77c7611deff371b2cb9bc9e525b8393dc`.
 - کاربر تأیید کرد REV48 در Project Sources جایگزین نسخه قبل شده بود؛ REV49 اکنون در GitHub ثبت شده و باید پس از تحویل، توسط کاربر در Project Sources جایگزین REV48 شود.
 - دسته دوم: چهار PDF (شهریور 1401، اردیبهشت 1402، اسفند 1402، مهر 1402)، مجموع 283 صفحه؛ استخراج متنی کامل و OCR خام 56 صفحه کم‌متن/تصویری انجام شده است. جزئیات و محدودیت OCR در Master Reference REV49 ثبت شده است.
 - آرشیو محلی دسته دوم: `/mnt/data/CASIO_BATCH02_ARCHIVE_WITH_ORIGINALS.zip`؛ حدود 22.2MB؛ ZIP integrity check موفق. این فایل هنوز در GitHub یا Project Sources نیست.
@@ -453,7 +453,7 @@
 - فایل Master REV89 هنوز ساخته و تحویل نشده؛ Project Sources آخرین بار REV86 تأیید شده است.
 
 ## وضعیت جاری پس از REV90 — 2026-12-19
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV90.md`; REV89 در Project Sources توسط کاربر جایگزین و تأیید شده است. REV90 هنوز نیازمند جایگزینی دستی و تأیید کاربر است.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV97.md`؛ Blob SHA: `b041ee1368093b7c16bbbc428ece80ef941dd86f`؛ Commit اصلاح نهایی: `cde2bff77c7611deff371b2cb9bc9e525b8393dc`.
 - ممیزی متنی ده ردیف علامت‌گذاری‌شده آبان 1405 (Q5/Q11/Q16/Q17/Q18/Q20/Q25/Q30/Q34/Q55) بر مبنای متن استخراج‌شده پاسخ‌نامه انجام شد؛ هر ده انتساب موجود به‌ترتیب T42/T41/T02/T03/T02/T02/T09/T09/T06/T18 تأیید شد و هیچ ردیفی تغییر تیپ نداد.
 - محدودیت این دسته: شکل‌ها/ابعاد/هندسه/موقعیت بارها از PDF تصویری در این دور بازخوانی نشده‌اند؛ بنابراین تکمیل استخراج تصویری ادعا نمی‌شود.
 - 13 سند × 60 ردیف = 780؛ 16 حذف رسمی تأییدشده؛ 5 مورد EXCLUSION_UNVERIFIED؛ 764 واحد فعال؛ 61 تیپ فعال. ممیزی ساختاری و تطبیق شمارش موفق است.
