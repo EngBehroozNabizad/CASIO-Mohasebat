@@ -437,3 +437,15 @@
 - برنامه‌نویسی، اجرا و اعتبارسنجی مستقل تیپ‌های جدید: انجام نشده. هیچ ضابطه آیین‌نامه‌ای در این ممیزی تأیید نشده است.
 - Project Sources: کاربر REV75 را تأیید کرده است؛ REV76 فقط در صورت تأیید کاربر جایگزین می‌شود.
 - مخزن مقصد پس از کنترل owner/repository ID/branch/push permission همان EngBehroozNabizad/CASIO-Mohasebat بود؛ مخزن RASTA دست‌نخورده باقی ماند.
+
+
+## تأیید نهایی ثبت و بازخوانی REV76 — 2026-12-19
+- مخزن: EngBehroozNabizad/CASIO-Mohasebat، ID=1497102981، branch=main؛ owner و push permission مجدداً بررسی شدند.
+- Master REV76: Blob SHA f59a947c11fd04f8c4d36ed0f856fa06fd3264d5؛ commit 674d7abca4febca1d7bc93839b8706538b8d09d4.
+- ماتریس دی 1404: Blob SHA ab860079b9ce12aa8305a6da823d87607534168c؛ 60 ردیف؛ Q41 صفحه شروع 51.
+- گزارش ممیزی: Blob SHA 8cf134e931cf824ddfeb6d0c745c6aeb2714afa2.
+- taxonomy 0.15: Blob SHA 2881e25d769fa76d1b729b6af32a913e369ec209.
+- frequency 0.7: Blob SHA 78525e16db60a5197fc121cb23f4af0ab93e1db5؛ جمع 780؛ 56 تیپ فعال.
+- بازخوانی فایل‌های Master، ماتریس، گزارش ممیزی، taxonomy و فراوانی موفق بوده است.
+- Project Sources پس از تأیید قبلی کاربر REV75 است؛ REV76 فقط پس از جایگزینی دستی و تأیید صریح او، نسخه جاری Project Sources محسوب می‌شود.
+- طبقه‌بندی انجام شده؛ کدنویسی/اجرا/اعتبارسنجی مستقل تیپ‌های جدید T54 تا T57 انجام نشده است. هیچ ضابطه مهندسی جدیدی تأیید نشده است.
