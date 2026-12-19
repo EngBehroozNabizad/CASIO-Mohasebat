@@ -148,4 +148,4 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 
 ## مرجع جاری — REV94
-[MASTER_REFERENCE_CASIO_REV95.md](docs/MASTER_REFERENCE_CASIO_REV94.md) نسخه کامل مرجع جاری در GitHub است؛ شامل بازبینی تصویری پنج سؤال مرداد 1400 (Q9/Q32/Q33/Q44/Q52/Q56/Q58/Q59/Q60). کاربر تأیید کرده REV93 در Project Sources جایگزین شده است؛ REV94 هنوز نیازمند جایگزینی و تأیید کاربر است.
+[MASTER_REFERENCE_CASIO_REV95.md](docs/MASTER_REFERENCE_CASIO_REV95.md) نسخه کامل مرجع جاری در GitHub است؛ شامل بازبینی تصویری پنج سؤال مرداد 1400 (Q9/Q32/Q33/Q44/Q52/Q56/Q58/Q59/Q60). کاربر تأیید کرده REV93 در Project Sources جایگزین شده است؛ REV95 هنوز نیازمند جایگزینی و تأیید کاربر است.
