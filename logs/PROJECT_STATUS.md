@@ -1,9 +1,9 @@
 # وضعیت جاری پروژه Casio Mohasebat
 
-آخرین به‌روزرسانی: 2026-12-19 — REV95
+آخرین به‌روزرسانی: 2026-12-19 — REV96
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV95.md`؛ Blob SHA: `a793cc7a4f3d6d0efec00da014d56a2423212658`؛ Commit: `59bd0ed32c1cbb677c87a9048c5e13e5803c13a9`؛ فایل محلی SHA-256: `c159af3f25bcca45df11f0f5a8880e8172322d9cec462d7deaeb3a6b726cbd42`.
+- Master Reference جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV96.md`؛ Blob SHA: `a793cc7a4f3d6d0efec00da014d56a2423212658`؛ Commit: `59bd0ed32c1cbb677c87a9048c5e13e5803c13a9`؛ فایل محلی SHA-256: `c159af3f25bcca45df11f0f5a8880e8172322d9cec462d7deaeb3a6b726cbd42`.
 - Project Sources: کاربر REV86 را جایگزین کرده است؛ REV88 تا تأیید جایگزینی دستی کاربر، در Project Sources جاری نیست.
 - مخزن دقیق: `EngBehroozNabizad/CASIO-Mohasebat`؛ ID `1497102981`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push permission کنترل شد. RASTA دست‌نخورده است.
 
@@ -524,3 +524,11 @@
 - جزئیات در TARGETED_SOURCE_AUDIT_0.13.md بخش 33 ثبت شد.
 - 16 حذف تأییدشده، 764 واحد فعال و پنج مورد حذف نامشخص فعال بدون تغییر.
 - REV95 در GitHub ثبت می‌شود؛ Project Sources فقط پس از جایگزینی و تأیید کاربر به REV95 ارتقا می‌یابد.
+
+
+### بازبینی تصویری ده سؤال مهر 1402 — REV96
+- Q5 p.3: F04/T41؛ Q8 p.5: F03/T08؛ Q13 p.7: F04/T41؛ Q18 p.9: F09/T14؛ Q20 p.10: F09/T12؛ Q27 p.13: F06/T17؛ Q40 p.20: F06/T19؛ Q43 p.22: F04/T21؛ Q58 p.31 و Q59 p.32: هر دو F01/T02.
+- هر ده صفحه اصلی با متن/شکل و خلاصه ماتریس تطبیق داده شدند؛ خطای قابل اثبات استخراج/تیپ‌بندی پیدا نشد و هیچ انتسابی تغییر نکرد.
+- جزئیات در TARGETED_SOURCE_AUDIT_0.14.md بخش 34 ثبت شد.
+- 16 حذف تأییدشده، 764 واحد فعال و پنج مورد حذف نامشخص فعال بدون تغییر؛ ممیزی کل هنوز کامل نیست.
+- REV96 در GitHub ثبت می‌شود؛ Project Sources فقط پس از جایگزینی و تأیید کاربر به REV96 ارتقا می‌یابد.
