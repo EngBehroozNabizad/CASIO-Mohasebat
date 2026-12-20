@@ -1,12 +1,18 @@
 # وضعیت جاری پروژه Casio Mohasebat
 
-آخرین به‌روزرسانی: 2026-12-20 — REV121 / ممیزی 0.42
+آخرین به‌روزرسانی: 2026-12-20 — REV122 / ممیزی 0.44
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV121.md.
-- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
-- Project Sources: کاربر در ابتدای چت جاری جایگزینی REV109 را تأیید کرده است؛ REV121 از صفحه GitHub دانلود و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV122.md.
+- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
+- Project Sources: کاربر جایگزینی REV121 را در آغاز این چت تأیید کرد؛ REV122 هنوز باید دستی از صفحه Blob دانلود و جایگزین شود. تا تأیید بعدی، Project Sources برابر REV121 است.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
+
+## راستی‌آزمایی مجدد آرشیو و شواهد حذف در REV122
+- دو RAR دوباره استخراج شدند؛ 13 PDF از نظر SHA-256 و تعداد صفحات با manifest تطبیق کامل داشتند (13/13، مجموع 1,012 صفحه).
+- Q30/Q41 مرداد 1403 در راهنمای تشریحی میزبان ثالث به‌ترتیب گزینه 1 و 2 دارند؛ گزارش حذف چهار سؤال پیشنهادی، شماره‌ها را آشکار نمی‌کند؛ هر دو نامشخص و فعال باقی می‌مانند.
+- Q43 آبان 1405 در کلید اولیه حذف گزارش شده؛ طبق اطلاعیه شورای مرکزی نتایج در دی 1405 اعلام می‌شود؛ تا انتشار کلید نهایی وضعیت حذف قطعی نیست.
+- Q35 همچنان به علت ابهام علامت Pu و Vc/φVc باز است؛ کنترل Av,min در REV121 بسته شده است.
 
 ## نتیجه کلان آرشیو
 - 660 سؤال رسمی در 11 دفترچه + 120 واحد راه‌حل تاریخی = 780 واحد.
@@ -18,7 +24,7 @@
 - شش دفترچه اسفند 1402، مهر 1402، خرداد 1404، مرداد 1403، اردیبهشت 1402 و آبان 1403 هرکدام 60/60 سؤال تصویری بازبینی شده‌اند.
 
 ## ممیزی و محاسبات منتخب
-- گزارش جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md.
+- گزارش جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.44.md.
 - Q6 اسفند 1402: به‌علت نبود تغییرمکان طبقه زیرین، نسبت دریفت قابل محاسبه نیست؛ گزینه د پاسخ‌نامه درست است.
 - Q8 اسفند 1402: با رابطه 6-5-1 مبحث ششم 1398، تیر BA کاهش دقیق 1.3478% و تیر CD کاهش 20.3478% دارد؛ گزینه د درست است و متن 1.2% برای BA خطای جزئی است.
 - Q35 اردیبهشت 1402: کنترل حداقل خاموت بسته شد؛ Av=157.08 mm² در برابر Av,min=35.0 mm². با فرض فشار محوری و Vc اسمی، مقدار دقیق 75.64 kN (حدود 76 kN) است؛ ابهام علامت Pu و Vc/φVc حل‌نشده است.
@@ -34,8 +40,8 @@
 - **تمام آزمون‌های شبیه‌ساز FX-CG50، از جمله مجموعه کامل M3ALL، قبلاً اجرا و تکمیل شده‌اند؛ این آزمون‌ها کار باز نیستند و نباید مجدداً درخواست یا پیشنهاد شوند.**
 
 ## وضعیت مرجع
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV121.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV122.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.44.md.
 - Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV121 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
 
