@@ -1,15 +1,21 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV129 / ممیزی 0.51
+آخرین به‌روزرسانی: 2026-12-20 — REV130 / ممیزی 0.51
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV129.md.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV130.md.
 - گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.51.md.
 - ماتریس مرداد 1400: docs/question-archive/QUESTION_MATRIX_1400_MORDAD.md؛ دو اصلاح Q11/Q15 در بسته قبل و اصلاح Q25 در این بسته ثبت شده‌اند.
 - Taxonomy جاری: docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.33.md؛ تعریف T11 توسعه یافت و T64 کاندید است.
 - Frequency جاری: docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.26.md؛ 780 تاریخی و 762 فعال پس از بازشماری سلولی.
-- Project Sources: کاربر در این چت تأیید کرده REV128 را جایگزین نسخه قبل کرده است؛ REV129 باید دستی از صفحه Blob دانلود و جایگزین شود. تا تأیید صریح بعدی، Project Sources برابر REV128 است.
+- Project Sources: کاربر در این چت تأیید کرده REV128 را جایگزین نسخه قبل کرده است؛ REV130 باید دستی از صفحه Blob دانلود و جایگزین شود. تا تأیید صریح بعدی، Project Sources برابر REV128 است.
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ push=true پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
+
+## قاعده اندازه بسته ممیزی — REV130
+- حداقل 30 و حداکثر 40 سؤال کامل در هر پاسخ؛ ترجیح تعداد 35–40 در صورت امکان بدون افت دقت.
+- کمتر از 30 سؤال نباید به‌عنوان بسته نهایی بسته‌شده اعلام شود؛ بیش از 40 سؤال در یک بسته ممنوع است.
+- سؤال نیمه‌بررسی‌شده به بسته بعد منتقل نمی‌شود؛ هر سؤال شمرده‌شده باید از نظر متن/شکل، پاسخ‌نامه، نتیجه، حذف/فعال، خانواده/تیپ و ابهام‌ها تعیین تکلیف شود.
+- Q41–Q60 مرداد 1400 با 10–20 سؤال از دفترچه بعدی ادغام می‌شود تا حداقل 30 سؤال در بسته بعدی بررسی شود.
 
 ## وضعیت آرشیو
 - 660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل تاریخی = 780 واحد.
