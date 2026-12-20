@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV135 / ممیزی 0.56
+آخرین به‌روزرسانی: 2026-12-20 — REV137 / ممیزی کامل Q1–Q60 اسفند 1402
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV135.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.56.md.
-- کاربر جایگزینی REV134 در Project Sources را تأیید کرده است؛ REV135 باید دستی از صفحه عادی Blob دانلود و جایگزین شود. تا تأیید بعدی Project Sources=REV134 است.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV137.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.57.md.
+- کاربر جایگزینی REV136 در Project Sources را تأیید کرده است؛ REV137 باید دستی از صفحه عادی Blob دانلود و جایگزین شود. تا تأیید بعدی Project Sources=REV136 است.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
