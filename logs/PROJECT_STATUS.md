@@ -1,11 +1,11 @@
 # وضعیت جاری پروژه Casio Mohasebat
 
-آخرین به‌روزرسانی: 2026-12-20 — REV119 / ممیزی 0.42
+آخرین به‌روزرسانی: 2026-12-20 — REV120 / ممیزی 0.42
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV119.md.
-- **روش قطعی تحویل Master Reference: فقط لینک مستقیم RAW GitHub به فایل کامل نسخه‌دار در مسیر docs با الگوی https://raw.githubusercontent.com/EngBehroozNabizad/CASIO-Mohasebat/main/docs/MASTER_REFERENCE_CASIO_REVxx.md. این روش توسط کاربر در چت قبلی آزمایش و تأیید شده است؛ از sandbox، پیوست گفتگو یا لینک blob استفاده نشود.**
-- Project Sources: کاربر در ابتدای چت جاری جایگزینی REV109 را تأیید کرده است؛ REV119 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV120.md.
+- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
+- Project Sources: کاربر در ابتدای چت جاری جایگزینی REV109 را تأیید کرده است؛ REV120 از صفحه GitHub دانلود و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
 
 ## نتیجه کلان آرشیو
@@ -31,12 +31,12 @@
 ## وضعیت منابع
 - دو RAR بارگذاری‌شده استخراج شدند؛ 13 PDF از نظر SHA-256 با manifest تطبیق کامل داشتند؛ مجموع صفحات 1012.
 - مبحث 6 ویرایش 1398، مبحث 9 ویرایش 1399 و مبحث 10 ویرایش 1401 از میزبان ثالث بررسی شدند. اصالت مستقیم دولتی/نسخه چاپی هنوز احراز نشده است؛ نتیجه فعلی مقابله با متن نسخه‌دار قابل دسترس است.
-- هیچ برنامه‌ای در این موج نوشته، روی شبیه‌ساز اجرا یا مستقل اعتبارسنجی نشده است.
+- **تمام آزمون‌های شبیه‌ساز FX-CG50، از جمله مجموعه کامل M3ALL، قبلاً اجرا و تکمیل شده‌اند؛ این آزمون‌ها کار باز نیستند و نباید مجدداً درخواست یا پیشنهاد شوند.**
 
 ## وضعیت مرجع
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV119.md.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV120.md.
 - گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.42.md.
-- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV119 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
+- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV120 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
 - **روش قطعی تحویل Master Reference: فقط لینک مستقیم RAW GitHub به فایل کامل نسخه‌دار در مسیر docs با الگوی https://raw.githubusercontent.com/EngBehroozNabizad/CASIO-Mohasebat/main/docs/MASTER_REFERENCE_CASIO_REVxx.md. این روش توسط کاربر در چت قبلی آزمایش و تأیید شده است؛ از sandbox، پیوست گفتگو یا لینک blob استفاده نشود.**
 
 ## تاریخچه جلسات قبلی
