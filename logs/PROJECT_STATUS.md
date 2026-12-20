@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV138 / ممیزی کامل اسفند 1402 و مهر 1402 تا Q60
+آخرین به‌روزرسانی: 2026-12-20 — REV139 / ممیزی کامل اسفند 1402، مهر 1402 و آبان 1403
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV138.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.58.md.
-- کاربر هنوز REV137 را در Project Sources جایگزین نکرده است؛ REV138 باید به‌صورت دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV139.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.59.md.
+- کاربر هنوز REV138 را در Project Sources جایگزین نکرده است؛ REV139 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
@@ -664,3 +664,13 @@
 - گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.58.md.
 - Master: docs/MASTER_REFERENCE_CASIO_REV138.md؛ Project Sources تا تأیید کاربر هنوز REV136 محسوب می‌شود.
 - گام بعدی: 1403 - آبان.pdf، Q1؛ ابتدا30 سؤال و سپس ادامه بدون سقف40.
+
+## ممیزی کامل دفترچه آبان 1403، Q1–Q60 — REV139 / 2026-12-20
+- PDF آبان 1403: 69 صفحه و 60 سؤال؛ پاسخ‌نامه متنی و صفحات اصلی مقابله شدند.
+- Q1–Q30 ابتدا و سپس Q31–Q60 بررسی شدند.
+- Q1–Q11 و Q13–Q60 فعال؛ Q12 از قبل EXCLUDED_CONFIRMED؛ 59 فعال، یک حذف تأییدشده، حذف جدید صفر.
+- Q43 به علت تفاوت معنای «ظرفیت قابل تحمل» و «نیروی محوری موردنیاز» نیازمند روشن‌سازی است.
+- Q58: بازخوانی صفحه68 نشان داد L=3Z/Aw و گزینه1؛ اختلاف قبلی ناشی از ضریب نادرست در بازحساب بود و بسته شد.
+- گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.59.md.
+- Master: docs/MASTER_REFERENCE_CASIO_REV139.md؛ Project Sources تا تأیید کاربر همچنان REV136.
+- گام بعدی: 1403 - مرداد.pdf، Q1؛ ابتدا30 سؤال، سپس ادامه بدون سقف40.
