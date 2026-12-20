@@ -4,7 +4,7 @@
 
 - Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV125.md](docs/MASTER_REFERENCE_CASIO_REV125.md).
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
-- Project Sources: کاربر در آغاز این چت جایگزینی REV122 را تأیید کرد؛ REV123 پس از دانلود از صفحه Blob باید دستی جایگزین شود. کاربر جایگزینی REV124 را تأیید کرده است؛ تا تأیید بعدی، Project Sources برابر REV124 است.
+- Project Sources: کاربر جایگزینی REV124 را در این چت تأیید کرده است؛ REV125 پس از ثبت باید از همین صفحه Blob دانلود و دستی جایگزین شود. تا تأیید بعدی، Project Sources برابر REV124 است.
 - مخزن مقصد: EngBehroozNabizad/CASIO-Mohasebat، شناسه 1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
 - دو RAR دوباره استخراج و 13 PDF از نظر SHA-256 و تعداد صفحات با manifest تطبیق داده شدند: 13/13 از نظر متن استخراج‌شده و تعداد صفحات، مجموع 1,012 صفحه؛ در snapshot تازه 7/13 هش باینری با snapshot قبلی یکسان و 6/13 متفاوت است.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد؛ 660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل تاریخی.
