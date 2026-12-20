@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV137 / ممیزی کامل Q1–Q60 اسفند 1402
+آخرین به‌روزرسانی: 2026-12-20 — REV138 / ممیزی کامل اسفند 1402 و مهر 1402 تا Q60
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV137.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.57.md.
-- کاربر جایگزینی REV136 در Project Sources را تأیید کرده است؛ REV137 باید دستی از صفحه عادی Blob دانلود و جایگزین شود. تا تأیید بعدی Project Sources=REV136 است.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV138.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.58.md.
+- کاربر هنوز REV137 را در Project Sources جایگزین نکرده است؛ REV138 باید به‌صورت دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
@@ -653,3 +653,14 @@
 - گزارش کامل: docs/question-archive/TARGETED_SOURCE_AUDIT_0.57.md.
 - Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV137.md. کاربر باید آن را جایگزین REV136 در Project Sources کند؛ تا تأیید صریح کاربر، Project Sources=REV136.
 - گام بعدی: دفترچه مهر 1402، Q1؛ ابتدا 30 سؤال کامل، سپس ادامه بدون سقف 40 تا هر تعداد سؤال کامل قابل ممیزی.
+
+## ممیزی کامل دفترچه مهر 1402، Q1–Q60 — REV138 / 2026-12-20
+- PDF مهر 1402: 2,346,217 بایت، CRC32=31F496A1 و SHA-256=c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2؛ 33 صفحه و 60 سؤال.
+- Q1–Q30 ابتدا و سپس Q31–Q60 کامل بررسی شد.
+- Q1–Q49 و Q51–Q60 فعال؛ Q50 از قبل EXCLUDED_CONFIRMED. جمع: 59 فعال، 1 حذف تأییدشده، حذف جدید صفر.
+- Q13 پاسخ چاپی نداشت؛ 88kN·m از صورت سؤال بازسازی شد.
+- ناسازگاری گزینه/محاسبه در Q15، Q19، Q24 و Q41؛ اختلاف عددی Q54 و یادداشت دو جواب نزدیک برای Q55 ثبت شد.
+- ردیف Q31 در ماتریس از صفحه15 به صفحه16 اصلاح شد.
+- گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.58.md.
+- Master: docs/MASTER_REFERENCE_CASIO_REV138.md؛ Project Sources تا تأیید کاربر هنوز REV136 محسوب می‌شود.
+- گام بعدی: 1403 - آبان.pdf، Q1؛ ابتدا30 سؤال و سپس ادامه بدون سقف40.
