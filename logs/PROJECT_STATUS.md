@@ -37,7 +37,7 @@
 - Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV121.md.
 - گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md.
 - Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV121 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
-- **روش قطعی تحویل Master Reference: فقط لینک مستقیم RAW GitHub به فایل کامل نسخه‌دار در مسیر docs با الگوی https://raw.githubusercontent.com/EngBehroozNabizad/CASIO-Mohasebat/main/docs/MASTER_REFERENCE_CASIO_REVxx.md. این روش توسط کاربر در چت قبلی آزمایش و تأیید شده است؛ از sandbox، پیوست گفتگو یا لینک blob استفاده نشود.**
+- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
 
 ## تاریخچه جلسات قبلی
 ## دریافت و استخراج دسته اول پاسخ‌نامه‌ها — 2026-12-17
