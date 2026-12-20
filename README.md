@@ -1,10 +1,10 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV120 (2026-12-20)
+## آخرین وضعیت ثبت‌شده — REV121 (2026-12-20)
 
-- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV119.md](docs/MASTER_REFERENCE_CASIO_REV120.md).
+- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV119.md](docs/MASTER_REFERENCE_CASIO_REV121.md).
 - **روش قطعی تحویل Master Reference به کاربر: فقط لینک مستقیم RAW GitHub به فایل نسخه‌دار در مسیر docs با الگوی https://raw.githubusercontent.com/EngBehroozNabizad/CASIO-Mohasebat/main/docs/MASTER_REFERENCE_CASIO_REVxx.md. این روش در چت قبلی توسط کاربر آزمایش و تأیید شده است؛ از sandbox، پیوست گفتگو یا لینک blob استفاده نشود.**
-- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرد؛ REV120 از صفحه GitHub دانلود و سپس توسط کاربر در Project Sources جایگزین شود.
+- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرد؛ REV121 از صفحه GitHub دانلود و سپس توسط کاربر در Project Sources جایگزین شود.
 - مخزن مقصد: EngBehroozNabizad/CASIO-Mohasebat، شناسه 1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد؛ 660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل تاریخی.
 - حذف قطعی کل آرشیو: 17 سؤال؛ مجموعه فعال: 643 سؤال رسمی + 120 واحد راه‌حل تاریخی = 763 واحد.
@@ -13,8 +13,8 @@
 - Q6 اسفند 1402: داده طبقه زیرین برای محاسبه دریفت موجود نیست؛ گزینه د پاسخ‌نامه تأیید شد. Q8 اسفند: گزینه د تأیید شد؛ کاهش BA دقیقاً 1.3478% و گزینه 1.3% است، نه 1.2% متن تشریحی.
 - Q47 و Q57 اردیبهشت 1402 با مبحث دهم 1401 مقابله شدند؛ پاسخ‌های 72.32 kN و 72.27 kN با گزینه‌های پاسخ‌نامه منطبق‌اند. Q59 خرداد 1404 تحت فرض طول توسعه‌یافته ورق، مقاومت برشی دو مقطع را 115.2 kN و برابر می‌دهد.
 - Q58 آبان 1403: اختلاف عددی قبلی رفع شد؛ با \(\phi_v=1.0\) برای جان I نوردشده و برابری نسبت‌های بهره‌برداری، \(L=3Z/A_w\) به دست می‌آید. فرض فشرده بودن مقطع برای \(M_n=F_yZ\) باید صریحاً کنترل شود.
-- Q35 اردیبهشت 1402 همچنان مشروط/باز است: گزینه موردنظر پاسخ‌نامه حدود 76 kN برای \(V_c\) اسمی با فرض فشار محوری است؛ اما علامت \(P_u\)، تمایز \(V_c\) و \(\phi V_c\)، و شرط حداقل فولاد عرضی ابهام دارند.
-- گزارش ممیزی جاری: [TARGETED_SOURCE_AUDIT_0.42.md](docs/question-archive/TARGETED_SOURCE_AUDIT_0.42.md).
+- Q35 اردیبهشت 1402 همچنان از نظر علامت Pu و Vc/φVc باز است؛ کنترل حداقل خاموت بسته شد (Av=157.08 mm² در برابر Av,min=35.0 mm²). گزینه موردنظر پاسخ‌نامه حدود 76 kN برای \(V_c\) اسمی با فرض فشار محوری است؛ اما علامت \(P_u\)، تمایز \(V_c\) و \(\phi V_c\)، و شرط حداقل فولاد عرضی ابهام دارند.
+- گزارش ممیزی جاری: [TARGETED_SOURCE_AUDIT_0.43.md](docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md).
 - فراوانی جاری: [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.25.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.25.md).
 - Taxonomy جاری: [QUESTION_TAXONOMY_DRAFT_0.31.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.31.md).
 - نسخه‌های مباحث 6، 9 و 10 از میزبان ثالث دریافت شدند؛ اصالت مستقیم دولتی/نسخه چاپی هنوز احراز نشده است. 13 PDF آرشیو با SHA-256 manifest تطبیق داده شدند و مجموع صفحات 1012 است.
