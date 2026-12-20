@@ -1,11 +1,12 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV121 (2026-12-20)
+## آخرین وضعیت ثبت‌شده — REV122 (2026-12-20)
 
-- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV121.md](docs/MASTER_REFERENCE_CASIO_REV121.md).
-- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
-- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرد؛ REV121 از صفحه GitHub دانلود و سپس توسط کاربر در Project Sources جایگزین شود.
+- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV122.md](docs/MASTER_REFERENCE_CASIO_REV122.md).
+- **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
+- Project Sources: کاربر در آغاز این چت جایگزینی REV121 را تأیید کرد؛ REV122 پس از دانلود از صفحه Blob باید دستی جایگزین شود. تا تأیید کاربر، Project Sources برابر REV121 است.
 - مخزن مقصد: EngBehroozNabizad/CASIO-Mohasebat، شناسه 1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
+- دو RAR دوباره استخراج و 13 PDF از نظر SHA-256 و تعداد صفحات با manifest تطبیق داده شدند: 13/13، مجموع 1,012 صفحه.
 - آرشیو تاریخی: 13 سند × 60 ردیف = 780 واحد؛ 660 سؤال رسمی در 11 دفترچه و 120 واحد راه‌حل تاریخی.
 - حذف قطعی کل آرشیو: 17 سؤال؛ مجموعه فعال: 643 سؤال رسمی + 120 واحد راه‌حل تاریخی = 763 واحد.
 - چهار وضعیت حذف نامشخص و فعلاً فعال: اردیبهشت 1402 Q35، مرداد 1403 Q30/Q41 و آبان 1405 Q43. راهنمای تشریحی با سربرگ دفتر مقررات برای Q30/Q41 گزینه و حل دارد، اما گزارش ثانویه حذف چهار سؤال پس از اعتراض‌ها مانع بستن قطعی وضعیت است؛ برای Q43 نیز گزارش ثانویه حذف توسط سازمان وجود دارد ولی کلید رسمی مستقیم هنوز بررسی نشده است.
@@ -14,7 +15,7 @@
 - Q47 و Q57 اردیبهشت 1402 با مبحث دهم 1401 مقابله شدند؛ پاسخ‌های 72.32 kN و 72.27 kN با گزینه‌های پاسخ‌نامه منطبق‌اند. Q59 خرداد 1404 تحت فرض طول توسعه‌یافته ورق، مقاومت برشی دو مقطع را 115.2 kN و برابر می‌دهد.
 - Q58 آبان 1403: اختلاف عددی قبلی رفع شد؛ با \(\phi_v=1.0\) برای جان I نوردشده و برابری نسبت‌های بهره‌برداری، \(L=3Z/A_w\) به دست می‌آید. فرض فشرده بودن مقطع برای \(M_n=F_yZ\) باید صریحاً کنترل شود.
 - Q35 اردیبهشت 1402 همچنان از نظر علامت Pu و Vc/φVc باز است؛ کنترل حداقل خاموت بسته شد (Av=157.08 mm² در برابر Av,min=35.0 mm²). با فرض فشار محوری و Vc اسمی، گزینه موردنظر پاسخ‌نامه حدود 76 kN است.
-- گزارش ممیزی جاری: [TARGETED_SOURCE_AUDIT_0.43.md](docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md).
+- گزارش ممیزی جاری: [TARGETED_SOURCE_AUDIT_0.44.md](docs/question-archive/TARGETED_SOURCE_AUDIT_0.44.md).
 - فراوانی جاری: [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.25.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.25.md).
 - Taxonomy جاری: [QUESTION_TAXONOMY_DRAFT_0.31.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.31.md).
 - نسخه‌های مباحث 6، 9 و 10 از میزبان ثالث دریافت شدند؛ اصالت مستقیم دولتی/نسخه چاپی هنوز احراز نشده است. 13 PDF آرشیو با SHA-256 manifest تطبیق داده شدند و مجموع صفحات 1012 است.
