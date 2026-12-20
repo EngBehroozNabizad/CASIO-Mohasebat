@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV143 / ممیزی کامل اسفند 1402، مهر 1402، آبان 1403، مرداد 1403، خرداد 1404، دی 1404 و آبان 1405
+آخرین به‌روزرسانی: 2026-12-20 — REV144 / ممیزی کامل اسفند 1402، مهر 1402، آبان 1403، مرداد 1403، خرداد 1404، دی 1404، آبان 1405 و مهر 1398
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV143.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.63.md.
-- کاربر هنوز REV142 را در Project Sources جایگزین نکرده است؛ REV143 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV144.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.64.md.
+- کاربر هنوز REV143 را در Project Sources جایگزین نکرده است؛ REV144 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
@@ -711,3 +711,12 @@
 - گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.63.md.
 - Master: docs/MASTER_REFERENCE_CASIO_REV143.md؛ Project Sources تا تأیید کاربر همچنان REV136.
 - دو PDF مهر 1398 و مهر 1399 (120 سؤال) هنوز باقی مانده‌اند.
+
+## ممیزی کامل دفترچه مهر 1398، Q1–Q60 — REV144 / 2026-12-20
+- PDF مهر 1398: 62 صفحه و 60 سؤال؛ 3,152,481 بایت؛ CRC32=44FC7645؛ SHA-256=6e7ccb2b1222494324b0e7a8090dfccfaae800f2673e018e4b88597519c7c5b3.
+- 60 سؤال ACTIVE_NOT_EXCLUDED؛ حذف تأییدشده صفر.
+- موارد باز: Q14، Q16، Q21، Q34، Q43، Q45، Q49، Q59.
+- ماتریس جدید: docs/question-archive/QUESTION_MATRIX_1398_MEHR.md.
+- گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.64.md.
+- Master: docs/MASTER_REFERENCE_CASIO_REV144.md؛ Project Sources تا تأیید کاربر همچنان REV136.
+- گام بعدی: 1399 - مهر.pdf، 60 سؤال.
