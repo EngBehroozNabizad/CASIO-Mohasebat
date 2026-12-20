@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV123 (2026-12-20)
 
-- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV123.md](docs/MASTER_REFERENCE_CASIO_REV122.md).
+- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV123.md](docs/MASTER_REFERENCE_CASIO_REV123.md).
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
 - Project Sources: کاربر در آغاز این چت جایگزینی REV122 را تأیید کرد؛ REV123 پس از دانلود از صفحه Blob باید دستی جایگزین شود. تا تأیید کاربر، Project Sources برابر REV122 است.
 - مخزن مقصد: EngBehroozNabizad/CASIO-Mohasebat، شناسه 1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
@@ -16,7 +16,7 @@
 - Q58 آبان 1403: اختلاف عددی قبلی رفع شد؛ با \(\phi_v=1.0\) برای جان I نوردشده و برابری نسبت‌های بهره‌برداری، \(L=3Z/A_w\) به دست می‌آید. فرض فشرده بودن مقطع برای \(M_n=F_yZ\) باید صریحاً کنترل شود.
 - Q35 اردیبهشت 1402 همچنان از نظر علامت Pu و Vc/φVc باز است؛ کنترل حداقل خاموت بسته شد (Av=157.08 mm² در برابر Av,min=35.0 mm²). با فرض فشار محوری و Vc اسمی، گزینه موردنظر پاسخ‌نامه حدود 76 kN است.
 - گزارش ممیزی جاری: [TARGETED_SOURCE_AUDIT_0.45.md](docs/question-archive/TARGETED_SOURCE_AUDIT_0.45.md).
-- فراوانی جاری: [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.26.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.25.md).
+- فراوانی جاری: [QUESTION_TYPE_FREQUENCY_780_DRAFT_0.26.md](docs/question-archive/QUESTION_TYPE_FREQUENCY_780_DRAFT_0.26.md).
 - Taxonomy جاری: [QUESTION_TAXONOMY_DRAFT_0.31.md](docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.31.md).
 - نسخه‌های مباحث 6، 9 و 10 از میزبان ثالث دریافت شدند؛ اصالت مستقیم دولتی/نسخه چاپی هنوز احراز نشده است. 13 PDF آرشیو با SHA-256 manifest تطبیق داده شدند و مجموع صفحات 1012 است.
 - **تمام آزمون‌های شبیه‌ساز FX-CG50، از جمله مجموعه کامل M3ALL، قبلاً اجرا و تکمیل شده‌اند؛ این آزمون‌ها کار باز نیستند و نباید مجدداً درخواست یا پیشنهاد شوند.** بازبینی کامل همه 643 سؤال فعال و اعتبارسنجی همه روابط/پاسخ‌ها هنوز تمام نشده؛ صفر ایراد کل پروژه اعلام نمی‌شود.
@@ -157,6 +157,12 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 ## سابقه مرجع — REV102 (تاریخی)
 [MASTER_REFERENCE_CASIO_REV99.md](docs/MASTER_REFERENCE_CASIO_REV99.md) نسخه کامل مرجع جاری در GitHub است. در این بازنگری، 180 سؤال از سه دفترچه دی 1402، آبان 1403 و دی 1404 با متن پاسخ‌نامه تطبیق شدند؛ خطای قابل اثباتی در دسته‌های تکمیل‌شده مشاهده نشد؛ تطبیق کامل اردیبهشت 1402 و شهریور 1401 هنوز باز است. کاربر REV99 را در Project Sources جایگزین و تأیید کرده است؛ REV102 هنوز نیازمند جایگزینی و تأیید کاربر است.
+
+
+## اصلاح رسمی وضعیت حذف — REV123
+- Q35 اردیبهشت 1402، Q30 و Q41 مرداد 1403 در راهنماهای رسمی inbr.ir پاسخ گزینه‌دار دارند و فعال‌اند.
+- Q43 آبان 1405 در کلید رسمی مستقیم inbr.ir حذف است.
+- آمار جاری: 18 حذف، 642 سؤال رسمی فعال و 762 واحد فعال با احتساب 120 واحد راه‌حل تاریخی.
 
 
 ## اصلاح رسمی وضعیت حذف — REV123
