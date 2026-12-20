@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV140 / ممیزی کامل اسفند 1402، مهر 1402، آبان 1403 و مرداد 1403
+آخرین به‌روزرسانی: 2026-12-20 — REV141 / ممیزی کامل اسفند 1402، مهر 1402، آبان 1403، مرداد 1403 و خرداد 1404
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV140.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.60.md.
-- کاربر هنوز REV139 را در Project Sources جایگزین نکرده است؛ REV140 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV141.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.61.md.
+- کاربر هنوز REV140 را در Project Sources جایگزین نکرده است؛ REV141 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
@@ -684,3 +684,12 @@
 - گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.60.md.
 - Master: docs/MASTER_REFERENCE_CASIO_REV140.md؛ Project Sources تا تأیید کاربر همچنان REV136.
 - گام بعدی: 1404 - خرداد.pdf، Q1؛ ابتدا30 سؤال و سپس ادامه بدون سقف40.
+
+## ممیزی کامل دفترچه خرداد 1404، Q1–Q60 — REV141 / 2026-12-20
+- PDF خرداد 1404: 85 صفحه و 60 سؤال؛ 1,797,142 بایت؛ CRC32=D9330516؛ SHA-256=0452dd1e8177d055148b7a4597a5087485d5f70734623dd45bef1dbe4683699a.
+- Q1–Q30 ابتدا و سپس Q31–Q60 بررسی شدند.
+- 51 سؤال فعال و 9 سؤال حذف‌شده تأییدشده: Q12، Q16، Q19، Q22، Q28، Q30، Q41، Q42، Q43.
+- اختلاف گزینه/محاسبه Q1 (125/253 در برابر گزینه3) و Q36 (Smax=131.25mm در برابر گزینه4=150mm) ثبت شد.
+- گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.61.md.
+- Master: docs/MASTER_REFERENCE_CASIO_REV141.md؛ Project Sources تا تأیید کاربر همچنان REV136.
+- گام بعدی: 1404 - دی.pdf، Q1؛ ابتدا30 سؤال و سپس ادامه بدون سقف40.
