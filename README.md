@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV124 (2026-12-20)
 
-- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV124.md](docs/MASTER_REFERENCE_CASIO_REV123.md).
+- Master Reference کامل و جاری در GitHub: [MASTER_REFERENCE_CASIO_REV124.md](docs/MASTER_REFERENCE_CASIO_REV124.md).
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
 - Project Sources: کاربر در آغاز این چت جایگزینی REV122 را تأیید کرد؛ REV123 پس از دانلود از صفحه Blob باید دستی جایگزین شود. تا تأیید کاربر، Project Sources برابر REV122 است.
 - مخزن مقصد: EngBehroozNabizad/CASIO-Mohasebat، شناسه 1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
