@@ -1,11 +1,11 @@
 # وضعیت جاری پروژه Casio Mohasebat
 
-آخرین به‌روزرسانی: 2026-12-20 — REV120 / ممیزی 0.42
+آخرین به‌روزرسانی: 2026-12-20 — REV121 / ممیزی 0.42
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV120.md.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV121.md.
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل را از همان صفحه دانلود می‌کند. لینک RAW، sandbox و پیوست گفتگو ممنوع است.**
-- Project Sources: کاربر در ابتدای چت جاری جایگزینی REV109 را تأیید کرده است؛ REV120 از صفحه GitHub دانلود و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
+- Project Sources: کاربر در ابتدای چت جاری جایگزینی REV109 را تأیید کرده است؛ REV121 از صفحه GitHub دانلود و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
 
 ## نتیجه کلان آرشیو
@@ -18,10 +18,10 @@
 - شش دفترچه اسفند 1402، مهر 1402، خرداد 1404، مرداد 1403، اردیبهشت 1402 و آبان 1403 هرکدام 60/60 سؤال تصویری بازبینی شده‌اند.
 
 ## ممیزی و محاسبات منتخب
-- گزارش جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.42.md.
+- گزارش جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md.
 - Q6 اسفند 1402: به‌علت نبود تغییرمکان طبقه زیرین، نسبت دریفت قابل محاسبه نیست؛ گزینه د پاسخ‌نامه درست است.
 - Q8 اسفند 1402: با رابطه 6-5-1 مبحث ششم 1398، تیر BA کاهش دقیق 1.3478% و تیر CD کاهش 20.3478% دارد؛ گزینه د درست است و متن 1.2% برای BA خطای جزئی است.
-- Q35 اردیبهشت 1402: با فرض فشار محوری و منظور بودن Vc اسمی، مقدار دقیق بازحساب‌شده 75.65 kN (حدود 76 kN) است؛ اما علامت Pu، ابهام Vc/φVc و شرط حداقل فولاد عرضی حل‌نشده‌اند.
+- Q35 اردیبهشت 1402: کنترل حداقل خاموت بسته شد؛ Av=157.08 mm² در برابر Av,min=35.0 mm². با فرض فشار محوری و Vc اسمی، مقدار دقیق 75.64 kN (حدود 76 kN) است؛ ابهام علامت Pu و Vc/φVc حل‌نشده است.
 - Q47 اردیبهشت 1402: Pu=72.32kN، گزینه 1؛ تعریف λf=b/tf در مبحث دهم 1401 با پاسخ‌نامه مقابله شد.
 - Q57 اردیبهشت 1402: φT Tn=72.27kN.m، گزینه 1؛ روابط پیچش لوله در مبحث دهم 1401 مقابله شد.
 - Q59 خرداد 1404: با تفسیر طول 200mm به‌عنوان طول توسعه‌یافته ورق، مقاومت اسمی نبشی و لوله هر دو 115.2kN است؛ گزینه 2. تعریف قطر خارجی در کد ثبت شد.
@@ -34,9 +34,9 @@
 - **تمام آزمون‌های شبیه‌ساز FX-CG50، از جمله مجموعه کامل M3ALL، قبلاً اجرا و تکمیل شده‌اند؛ این آزمون‌ها کار باز نیستند و نباید مجدداً درخواست یا پیشنهاد شوند.**
 
 ## وضعیت مرجع
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV120.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.42.md.
-- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV120 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV121.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.43.md.
+- Project Sources: کاربر در آغاز چت جاری جایگزینی REV109 را تأیید کرده است؛ REV121 باید با لینک مستقیم RAW تحویل و سپس دستی توسط کاربر جایگزین شود. تا آن زمان Project Sources نسخه REV109 است.
 - **روش قطعی تحویل Master Reference: فقط لینک مستقیم RAW GitHub به فایل کامل نسخه‌دار در مسیر docs با الگوی https://raw.githubusercontent.com/EngBehroozNabizad/CASIO-Mohasebat/main/docs/MASTER_REFERENCE_CASIO_REVxx.md. این روش توسط کاربر در چت قبلی آزمایش و تأیید شده است؛ از sandbox، پیوست گفتگو یا لینک blob استفاده نشود.**
 
 ## تاریخچه جلسات قبلی
