@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-20 — REV139 / ممیزی کامل اسفند 1402، مهر 1402 و آبان 1403
+آخرین به‌روزرسانی: 2026-12-20 — REV140 / ممیزی کامل اسفند 1402، مهر 1402، آبان 1403 و مرداد 1403
 
 ## مرجع و مخزن
-- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV139.md.
-- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.59.md.
-- کاربر هنوز REV138 را در Project Sources جایگزین نکرده است؛ REV139 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
+- Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV140.md.
+- گزارش ممیزی جاری: docs/question-archive/TARGETED_SOURCE_AUDIT_0.60.md.
+- کاربر هنوز REV139 را در Project Sources جایگزین نکرده است؛ REV140 باید دستی جایگزین REV136 شود. تا تأیید کاربر، Project Sources=REV136.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ شاخه main؛ هویت و مجوز push پیش از نوشتن کنترل شده است. مخزن RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - روش قطعی تحویل Master Reference فقط لینک صفحه عادی فایل در GitHub (Blob) است.
 
@@ -674,3 +674,13 @@
 - گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.59.md.
 - Master: docs/MASTER_REFERENCE_CASIO_REV139.md؛ Project Sources تا تأیید کاربر همچنان REV136.
 - گام بعدی: 1403 - مرداد.pdf، Q1؛ ابتدا30 سؤال، سپس ادامه بدون سقف40.
+
+## ممیزی کامل دفترچه مرداد 1403، Q1–Q60 — REV140 / 2026-12-20
+- PDF مرداد 1403: 98 صفحه، 60 سؤال؛ 4,160,236 بایت؛ CRC32=5332CCC0؛ SHA-256=c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba.
+- ابتدا Q1–Q30 و سپس Q31–Q60 بررسی شدند.
+- هر60 سؤال ACTIVE_NOT_EXCLUDED؛ Q30 دارای EXCLUSION_UNVERIFIED است و حذف رسمی تأیید نشده؛ حذف جدید صفر.
+- Q9: متن صورت سؤال «ساختمان بتنی» است اما راه‌حل قاب خمشی فولادی ویژه را فرض می‌کند؛ پاسخ‌نامه آن را غلط تایپی می‌داند.
+- Q30: h≈700mm مشروط به فرض حداکثر خاموت مجاز و صفرگرفتن کاهش ناشی از فشار خاک؛ داده‌ها کامل نیستند.
+- گزارش: docs/question-archive/TARGETED_SOURCE_AUDIT_0.60.md.
+- Master: docs/MASTER_REFERENCE_CASIO_REV140.md؛ Project Sources تا تأیید کاربر همچنان REV136.
+- گام بعدی: 1404 - خرداد.pdf، Q1؛ ابتدا30 سؤال و سپس ادامه بدون سقف40.
