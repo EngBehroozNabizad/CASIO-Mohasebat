@@ -1,14 +1,14 @@
 # وضعیت جاری پروژه Casio Mohasebat
 
-آخرین به‌روزرسانی: 2026-12-20 — REV125 / ممیزی 0.46
+آخرین به‌روزرسانی: 2026-12-20 — REV125 / ممیزی 0.47
 
 ## مرجع و مخزن
 - Master Reference جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV125.md.
 - **روش قطعی تحویل Master Reference: فقط لینک صفحه عادی فایل در GitHub (Blob) با الگوی `https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/docs/MASTER_REFERENCE_CASIO_REVxx.md`؛ کاربر فایل کامل را از همان صفحه دانلود می‌کند. این تنها روش مجاز و دائمی است.**
-- Project Sources: کاربر در آغاز این چت جایگزینی REV122 را در Project Sources تأیید کرد؛ REV123 پس از ثبت باید دستی از صفحه Blob دانلود و جایگزین شود. کاربر جایگزینی REV124 را تأیید کرده است؛ تا تأیید بعدی، Project Sources برابر REV124 است.
+- Project Sources: کاربر جایگزینی REV124 را در این چت تأیید کرده است؛ REV125 باید دستی از صفحه Blob دانلود و جایگزین شود. تا تأیید بعدی، Project Sources برابر REV124 است.
 - مقصد دقیق: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true پیش از نوشتن کنترل شد. RASTA دست‌نخورده است.
 
-## راستی‌آزمایی مجدد آرشیو و شواهد حذف در REV122
+## سابقه راستی‌آزمایی آرشیو و شواهد حذف در REV122 (تاریخی)
 - دو RAR دوباره استخراج شدند؛ 13 PDF از نظر SHA-256 و تعداد صفحات با manifest تطبیق کامل داشتند (13/13، مجموع 1,012 صفحه).
 - Q30/Q41 مرداد 1403 در راهنمای تشریحی رسمی روی دامنه inbr.ir به‌ترتیب گزینه 1 و 2 دارند؛ هر دو فعال و حذف‌نشده‌اند.
 - Q43 آبان 1405 در PDF رسمی دفترچه و کلید منتشرشده در inbr.ir، صفحه 25، صریحاً «حذف» درج شده و EXCLUDED_CONFIRMED است.
