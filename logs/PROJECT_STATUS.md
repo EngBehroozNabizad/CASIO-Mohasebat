@@ -5,7 +5,7 @@
 - Master Reference کامل: docs/MASTER_REFERENCE_CASIO_REV153.md.
 - گزارش ممیزی: docs/question-archive/TARGETED_SOURCE_AUDIT_0.69.md.
 - ماتریس‌های اصلاح‌شده: QUESTION_MATRIX_1398_MEHR.md، QUESTION_MATRIX_1399_MEHR.md، QUESTION_MATRIX_1402_ORDIBEHESHT.md، QUESTION_MATRIX_1403_MORDAD.md.
-- کاربر تأیید کرده REV151 در Project Sources جایگزین نسخه قبل شده است؛ REV152 برای جایگزینی دستی تحویل می‌شود. تا تأیید کاربر، Project Sources=REV151 باقی می‌ماند.
+- کاربر جایگزینی REV152 در Project Sources را تأیید کرده است؛ REV153 برای جایگزینی دستی تحویل می‌شود. تا تأیید کاربر، Project Sources=REV152 باقی می‌ماند.
 - مقصد GitHub: EngBehroozNabizad/CASIO-Mohasebat، شناسه1497102981، مالک EngBehroozNabizad، شاخه main؛ هویت قبل از نوشتن بررسی شد. RASTA دست‌نخورده است.
 
 
