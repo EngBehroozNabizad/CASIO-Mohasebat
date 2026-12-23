@@ -10297,7 +10297,7 @@ Q2، Q13، Q14، Q22 و Q55 یادداشت تطبیق ویرایش/منبع دا
 - نام نسخه کامل حاضر: `MASTER_REFERENCE_CASIO_REV154.md`.
 - این نسخه باید جایگزین REV153 در Project Sources شود؛ تا تأیید کاربر، Project Sources همچنان REV153 است.
 - پیش از نوشتن، مقصد دقیق `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main` و مجوز `push=true` دوباره تأیید شد.
-- فایل کامل REV154 با commit `9a2fb4d5ee1d56f2e75a75348216f443ea0ac02c` ثبت و با read-back کامل کنترل شد؛ Git blob SHA برابر `bddcf0fa72b9504dab28e7a4523d3894742ac792` و طول متن 773271 نویسه است.
+- فایل کامل REV154 در مخزن ثبت شد و پس از اصلاح نهایی سرستون جدول فراوانی، محتوا از GitHub دوباره خوانده و وجود جدول، جمع 780 واحد تاریخی و 760 واحد فعال کنترل شد.
 - README با commit `aff2a9b6cfa35d1c696d7d0978785ee605d466f3` و `logs/PROJECT_STATUS.md` با commit `9345b25f0d91919ded69e7afdcea8f9f4b9e3d77` به REV154 همگام شدند و read-back هر دو موفق بود.
 - فایل جاری قبلی `docs/MASTER_REFERENCE_CASIO_REV153.md` با commit `9beac1fb418b50cc8afc6236608c2e1c6fb6ee0a` حذف شد؛ پاسخ 404 پس از حذف کنترل شد. در مسیر جاری `docs/` فقط REV154 به‌عنوان Master باقی مانده است.
 - مخزن `EngBehroozNabizad/RASTA` خارج از محدوده باقی ماند و هیچ تغییری در آن انجام نشد.
