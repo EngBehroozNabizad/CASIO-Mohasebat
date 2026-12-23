@@ -2,7 +2,7 @@
 
 ## آخرین وضعیت ثبت‌شده — REV152 (2026-12-23)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV152.md](docs/MASTER_REFERENCE_CASIO_REV151.md).
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV152.md](docs/MASTER_REFERENCE_CASIO_REV152.md).
 - ممیزی تکمیلی منابع مقرراتی و تثبیت ویرایش‌های هدف آزمون: بخش 180؛ پیوندهای جایگزین 2800 و پیوست ششم، وضعیت دو جلد آبا، دستورالعمل دیوارهای محوطه و محدودیت‌های باقی‌مانده ثبت شده‌اند.
 - وضعیت آرشیو سؤال‌ها بدون تغییر است: 780 شناسه، 20 حذف قطعی و 760 فعال؛ مرحله ممیزی سؤال‌ها CLOSED_WITH_QUARANTINE است.
 - کاربر تأیید کرده REV151 در Project Sources جایگزین نسخه قبل شده است. REV152 در GitHub ثبت شده و برای جایگزینی دستی تحویل می‌شود؛ تا تأیید بعدی کاربر Project Sources همچنان REV151 است.
