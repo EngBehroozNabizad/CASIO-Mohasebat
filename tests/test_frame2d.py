@@ -507,5 +507,43 @@ class Frame2DTests(unittest.TestCase):
             analyze(nodes, [], {}, {}, rigid_links={'master':0,'slave':1})
 
 
+
+
+    def test_grounded_spring_at_rigid_slave_transfers_stiffness_and_reaction_to_root(self):
+        r = analyze({0:(0.0,0.0),1:(2.0,1.0)}, [], {0:(True,True,False)},
+            {0:(0.0,0.0,50.0)},
+            springs=[{'node':1,'type':'translational','k':100.0,'angle_rad':0.0}],
+            rigid_links=[{'master':0,'slave':1}])
+        self.assertAlmostEqual(r['displacements'][0][2], 0.5, places=12)
+        self.assertAlmostEqual(r['displacements'][1][0], -0.5, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], 1.0, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['deformation'], -0.5, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['fx'], 50.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][0], -50.0, places=10)
+
+    def test_rigid_link_with_released_member_end_keeps_root_rotation_kinematic(self):
+        E, A, I = 200000.0, 0.02, 8e-6
+        nodes = {0:(0.0,0.0),1:(0.0,1.0),2:(3.0,1.0)}
+        r = analyze(nodes, [(1,2,E,A,I)],
+            {0:(True,True,False),2:(True,True,True)},
+            {1:(10.0,0.0,0.0)}, [], {0:(True,False)},
+            springs=[{'node':0,'type':'rotational','k':100.0}],
+            rigid_links=[{'master':0,'slave':1}])
+        self.assertNotAlmostEqual(r['displacements'][0][2], 0.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][0],
+                               -r['displacements'][0][2], places=12)
+        self.assertAlmostEqual(r['element_end_forces_local'][0][2], 0.0, places=9)
+        self.assertGreater(abs(r['element_end_forces_local'][0][0]), 1e-6)
+        total_fx = sum(v[0] for v in r['reactions'].values()) + 10.0
+        total_fy = sum(v[1] for v in r['reactions'].values())
+        self.assertAlmostEqual(total_fx, 0.0, places=7)
+        self.assertAlmostEqual(total_fy, 0.0, places=7)
+        reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
+                              for nid,v in r['reactions'].items())
+        applied_moment = -10.0
+        self.assertAlmostEqual(reaction_moment + applied_moment
+                               + r['spring_forces'][0]['moment'], 0.0, places=5)
+
+
 if __name__ == '__main__':
     unittest.main()
