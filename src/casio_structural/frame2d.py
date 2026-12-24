@@ -1,5 +1,6 @@
 """Linear 2D frame solver (Euler-Bernoulli, direct stiffness method).
-Units must be consistent. Node DOFs: ux, uy, rz. Nodal loads only in milestone 0.1.
+Units must be consistent. Node DOFs: ux, uy, rz.
+Supports nodal loads and equivalent nodal loads from local member loads.
 """
 
 class StructuralError(Exception):
@@ -62,7 +63,6 @@ def frame_local_stiffness(E, A, I, L, axial=True):
     k[0][3] = k[3][0] = -ea
     vals = [12*ei/l3, 6*ei/l2, 4*ei/L, 2*ei/L]
     v, r, a, b = vals
-    # DOFs [u1,v1,r1,u2,v2,r2]
     block = [
         [v, r, -v, r],
         [r, a, -r, b],
@@ -78,8 +78,6 @@ def frame_local_stiffness(E, A, I, L, axial=True):
 
 def transformation(c, s):
     t = _zeros(6)
-    rows = [0, 1, 3, 4]
-    block = [[c, s], [-s, c]]
     for base in (0, 3):
         t[base][base] = c
         t[base][base + 1] = s
@@ -104,10 +102,81 @@ def _element_data(nodes, element):
     return length, t, kl, kg
 
 
-def analyze(nodes, elements, restraints, loads):
-    """nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
-    restraints={node_id:(fix_ux,fix_uy,fix_rz)}; loads={node_id:(Fx,Fy,Mz)}.
-    Returns displacements, reactions, and local end forces by element index.
+def _shape_values(r, length):
+    """Axial linear and transverse Hermite interpolation functions."""
+    r2, r3 = r*r, r*r*r
+    axial = (1.0-r, r)
+    beam = (1.0-3.0*r2+2.0*r3,
+            length*(r-2.0*r2+r3),
+            3.0*r2-2.0*r3,
+            length*(-r2+r3))
+    dbeam = ((-6.0*r+6.0*r2)/length,
+             1.0-4.0*r+3.0*r2,
+             (6.0*r-6.0*r2)/length,
+             -2.0*r+3.0*r2)
+    return axial, beam, dbeam
+
+
+def _member_load_vector(length, load):
+    """Return consistent local nodal load [Fx1,Fy1,M1,Fx2,Fy2,M2].
+
+    Load dictionaries:
+      {'type':'uniform_local','qx':..., 'qy':...}
+      {'type':'linear_local','qx0':..., 'qy0':..., 'qx1':..., 'qy1':...}
+      {'type':'point_local','x':..., 'px':..., 'py':..., 'mz':...}
+    qx/qy are force per unit length in local axes; point values are forces
+    and a local couple. Positive signs follow local +x, +y and +rz.
+    """
+    if not isinstance(load, dict):
+        raise StructuralError("بار عضو باید دیکشنری باشد")
+    kind = load.get('type')
+    f = [0.0] * 6
+    if kind in ('uniform_local', 'linear_local'):
+        if kind == 'uniform_local':
+            qx0 = qx1 = float(load.get('qx', 0.0))
+            qy0 = qy1 = float(load.get('qy', 0.0))
+        else:
+            qx0 = float(load.get('qx0', 0.0))
+            qy0 = float(load.get('qy0', 0.0))
+            qx1 = float(load.get('qx1', 0.0))
+            qy1 = float(load.get('qy1', 0.0))
+        points = (0.1127016653792583, 0.5, 0.8872983346207417)
+        weights = (0.2777777777777778, 0.4444444444444444, 0.2777777777777778)
+        for r, w in zip(points, weights):
+            axial, beam, unused = _shape_values(r, length)
+            qx = qx0 + (qx1-qx0)*r
+            qy = qy0 + (qy1-qy0)*r
+            fac = length*w
+            f[0] += axial[0]*qx*fac
+            f[3] += axial[1]*qx*fac
+            for j, dof in enumerate((1, 2, 4, 5)):
+                f[dof] += beam[j]*qy*fac
+    elif kind == 'point_local':
+        x = float(load.get('x', -1.0))
+        if x < 0.0 or x > length:
+            raise StructuralError("محل بار متمرکز خارج از طول عضو است")
+        px = float(load.get('px', 0.0))
+        py = float(load.get('py', 0.0))
+        mz = float(load.get('mz', 0.0))
+        axial, beam, dbeam = _shape_values(x/length, length)
+        f[0] += axial[0]*px
+        f[3] += axial[1]*px
+        for j, dof in enumerate((1, 2, 4, 5)):
+            f[dof] += beam[j]*py + dbeam[j]*mz
+    else:
+        raise StructuralError("نوع بار درون‌عضوی پشتیبانی نمی‌شود")
+    return f
+
+
+def analyze(nodes, elements, restraints, loads, member_loads=None):
+    """Analyze a 2D frame.
+
+    nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
+    restraints={node_id:(fix_ux,fix_uy,fix_rz)};
+    loads={node_id:(Fx,Fy,Mz)}.
+    member_loads is a list of {'element': element_index, 'type': ...} dicts;
+    see _member_load_vector for supported load keys and sign conventions.
+    Returns displacements, reactions, local element end forces, and K.
     """
     ids = sorted(nodes)
     index = {nid: i for i, nid in enumerate(ids)}
@@ -120,6 +189,7 @@ def analyze(nodes, elements, restraints, loads):
         for j in range(3):
             F[base+j] += float(load[j])
     edata = []
+    member_vectors = [[0.0]*6 for unused in elements]
     for eidx, e in enumerate(elements):
         n1, n2 = e[:2]
         if n1 not in index or n2 not in index:
@@ -130,7 +200,21 @@ def analyze(nodes, elements, restraints, loads):
         for i in range(6):
             for j in range(6):
                 K[dofs[i]][dofs[j]] += kg[i][j]
-        edata.append((dofs, t, kl))
+        edata.append((dofs, t, kl, length))
+    if member_loads is not None:
+        for load in member_loads:
+            if not isinstance(load, dict) or 'element' not in load:
+                raise StructuralError("تعریف بار عضو یا اندیس عضو نامعتبر است")
+            eidx = load['element']
+            if not isinstance(eidx, int) or eidx < 0 or eidx >= len(elements):
+                raise StructuralError("اندیس عضو نامعتبر است")
+            local_f = _member_load_vector(edata[eidx][3], load)
+            for j in range(6):
+                member_vectors[eidx][j] += local_f[j]
+            dofs, t, kl, length = edata[eidx]
+            global_f = _mat_vec(_transpose(t), local_f)
+            for j, dof in enumerate(dofs):
+                F[dof] += global_f[j]
     fixed = set()
     for nid, flags in restraints.items():
         if nid not in index or len(flags) != 3:
@@ -154,10 +238,11 @@ def analyze(nodes, elements, restraints, loads):
                  for nid in ids if any(abs(reactions_all[3*index[nid]+j]) > 1e-9 for j in range(3))}
     displacements = {nid: tuple(u[3*index[nid]+j] for j in range(3)) for nid in ids}
     end_forces = []
-    for dofs, t, kl in edata:
+    for eidx, (dofs, t, kl, length) in enumerate(edata):
         ug = [u[d] for d in dofs]
         ul = _mat_vec(t, ug)
         fl = _mat_vec(kl, ul)
+        fl = [fl[j] - member_vectors[eidx][j] for j in range(6)]
         end_forces.append(tuple(fl))
     return {"displacements": displacements, "reactions": reactions,
             "element_end_forces_local": end_forces, "global_stiffness": K}
