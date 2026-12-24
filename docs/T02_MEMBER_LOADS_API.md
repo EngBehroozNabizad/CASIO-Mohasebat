@@ -1,7 +1,7 @@
 # T02 Frame2D API — Member Loads, End Releases and Grounded Springs — Milestone 0.4
 
 ## Call signature
-analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None)
+analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None)
 
 member_loads is an optional list of dictionaries. Each dictionary must contain an integer element index and a type.
 
@@ -114,5 +114,61 @@ Spring stiffness is assembled into the global stiffness matrix before the releas
 - Translational springs require a finite `angle_rad`; no implicit direction is assumed.
 - Gap, preload, nonlinear behavior, spring damping, inter-node springs, local-member-axis spring orientation, and member-end spring definitions are not implemented.
 
+
+## Exact rigid-link MPC
+
+The optional `rigid_links` argument imposes exact rigid-body kinematic relations between selected pairs of existing nodes. It is not a high-stiffness approximation and does not add a physical beam/column element.
+
+Input:
+
+~~~python
+rigid_links = [
+    {'master': 0, 'slave': 1},
+    {'master': 1, 'slave': 2},
+]
+~~~
+
+The global coordinates already stored in `nodes` define each link arm. For a link from master (m) to slave (s):
+
+- `dx = x_s - x_m` and `dy = y_s - y_m`.
+- `ux_s = ux_m - dy * rz_m`.
+- `uy_s = uy_m + dx * rz_m`.
+- `rz_s = rz_m).
+
+Here `rz` is the small-rotation DOF in radians and coordinates/displacements must use consistent length units. The equations are the exact linearized rigid-body kinematic relations used by the small-displacement 2D frame formulation.
+
+### Graph rules and support rules
+
+- `rigid_links` must be a list/tuple of dictionaries containing `master` and `slave` node IDs.
+- Both node IDs must exist and must be different.
+- A slave may have only one direct master. A master may have several slaves.
+- Chains are allowed; link order in the input list does not determine the resolution order.
+- Cycles and malformed graphs are rejected with `StructuralError`.
+- Links form a directed forest. Nodes that are not slaves are independent roots.
+- **Every nonzero/fixed support restraint must be assigned to a root/master node. A restraint flag set to True on a slave node is rejected.** When a support is physically located at one point of a rigid group, define that point as the root/master for the group.
+- Springs may be defined at root or slave nodes. Their stiffness/load effects are transformed with the same MPC matrix.
+
+### Exact reduction and result interpretation
+
+The solver constructs a transformation (u=Tq), where (u) contains all physical node DOFs and (q) contains the three independent DOFs of each root node. It assembles the reduced system by congruence and virtual-work-consistent load transfer:
+
+[
+K_r = T^T K T, qquad F_r = T^T F.
+]
+
+Member stiffness, member equivalent loads, nodal loads and grounded spring stiffness are all included before reduction. No penalty stiffness is introduced.
+
+- `global_stiffness` remains the full physical nodal matrix before MPC reduction.
+- `rigid_link_stiffness` is returned when rigid links are used and contains the reduced matrix (K_r).
+- `displacements` reports physical DOFs for every original node, including derived slave displacements.
+- `reactions` reports support/resultant reactions at root nodes only. Slave-level MPC constraint forces are internal to the rigid-link group and are not returned as separate nodal support reactions.
+- `element_end_forces_local` remains the local end-force result for each flexible frame element; rigid links are constraints, not force-reporting elements.
+
+The released-rotation inactive-DOF shortcut is not applied when rigid links are present. A linked node rotation is a physical rigid-body DOF; a true unsupported mechanism must remain visible and be rejected by the reduced stiffness singularity check.
+
+### Current limitations
+
+This milestone implements rigid-link trees only. It does not implement arbitrary cyclic MPC equations, multiple independent masters for one slave, prescribed support displacements/settlements, support restraints applied directly to slave nodes, finite-stiffness semi-rigid links, or rigid-link element force recovery. A rigid link imposes the full 3-DOF planar rigid relation; partial-DOF constraints require a later general MPC feature.
+
 ## Scope limitations
-This API does not implement springs between two nodes, member-end springs, MPC, independent truss elements, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
+This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, independent truss elements, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
