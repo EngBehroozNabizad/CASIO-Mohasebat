@@ -1195,3 +1195,41 @@ class Frame2DTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class FxCG50SmokeTests(unittest.TestCase):
+    def test_fx_cg50_cantilever_closed_form(self):
+        E, I, A, L, P = 200e9, 8e-6, 0.02, 3.0, -1200.0
+        r = analyze({0:(0.0,0.0), 1:(L,0.0)}, [(0,1,E,A,I)],
+                    {0:(True,True,True)}, {1:(0.0,P,0.0)})
+        self.assertAlmostEqual(r["displacements"][1][1], -0.00675, places=10)
+        self.assertAlmostEqual(r["displacements"][1][2], -0.003375, places=10)
+
+    def test_fx_cg50_simply_supported_uniform_load(self):
+        E, I, A, q = 200e9, 8e-6, 0.02, -1000.0
+        L = 2.0
+        nodes = {0:(0.0,0.0), 1:(L,0.0), 2:(2.0*L,0.0)}
+        elements = [(0,1,E,A,I), (1,2,E,A,I)]
+        restraints = {0:(True,True,False), 2:(False,True,False)}
+        member_loads = [
+            {"element":0,"type":"uniform_local","qy":q},
+            {"element":1,"type":"uniform_local","qy":q}
+        ]
+        r = analyze(nodes,elements,restraints,{},member_loads=member_loads)
+        self.assertAlmostEqual(r["displacements"][1][1], -0.0020833333333333333, places=9)
+        self.assertAlmostEqual(r["reactions"][0][1], 2000.0, places=7)
+        self.assertAlmostEqual(r["reactions"][2][1], 2000.0, places=7)
+
+    def test_fx_cg50_two_span_continuous_beam_uniform_load(self):
+        E, I, A, q, L = 200e9, 8e-6, 0.02, -1000.0, 4.0
+        nodes = {0:(0.0,0.0), 1:(L,0.0), 2:(2.0*L,0.0)}
+        elements = [(0,1,E,A,I), (1,2,E,A,I)]
+        restraints = {0:(True,True,False), 1:(False,True,False), 2:(False,True,False)}
+        member_loads = [
+            {"element":0,"type":"uniform_local","qy":q},
+            {"element":1,"type":"uniform_local","qy":q}
+        ]
+        r = analyze(nodes,elements,restraints,{},member_loads=member_loads)
+        self.assertAlmostEqual(r["reactions"][0][1], 1500.0, places=7)
+        self.assertAlmostEqual(r["reactions"][1][1], 5000.0, places=7)
+        self.assertAlmostEqual(r["reactions"][2][1], 1500.0, places=7)
