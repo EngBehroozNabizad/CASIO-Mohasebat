@@ -400,5 +400,104 @@ class Frame2DTests(unittest.TestCase):
             analyze(nodes, [], restraints, {}, springs={'node':0,'type':'rotational','k':1.0})
 
 
+
+
+    def test_rigid_link_transfers_slave_load_and_moment_to_root_support(self):
+        r = analyze({0:(0.0,0.0),1:(2.0,1.0)}, [],
+            {0:(True,True,True)}, {1:(100.0,0.0,20.0)},
+            rigid_links=[{'master':0,'slave':1}])
+        self.assertAlmostEqual(r['reactions'][0][0], -100.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][1], 0.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][2], 80.0, places=10)
+        self.assertNotIn(1, r['reactions'])
+        for nid in (0,1):
+            for value in r['displacements'][nid]:
+                self.assertAlmostEqual(value, 0.0, places=12)
+        self.assertEqual(len(r['global_stiffness']), 6)
+        self.assertEqual(len(r['rigid_link_stiffness']), 3)
+
+    def test_rigid_link_chain_exact_kinematics_and_load_transformation(self):
+        nodes = {0:(0.0,0.0),1:(2.0,1.0),2:(3.0,3.0)}
+        r = analyze(nodes, [], {}, {2:(40.0,50.0,60.0)},
+            springs=[
+                {'node':0,'type':'translational','k':10.0,'angle_rad':0.0},
+                {'node':0,'type':'translational','k':20.0,'angle_rad':math.pi/2.0},
+                {'node':0,'type':'rotational','k':30.0},
+            ],
+            # Deliberately reverse the dependency order to test resolution.
+            rigid_links=[{'master':1,'slave':2},{'master':0,'slave':1}])
+        self.assertAlmostEqual(r['displacements'][0][0], 4.0, places=12)
+        self.assertAlmostEqual(r['displacements'][0][1], 2.5, places=12)
+        self.assertAlmostEqual(r['displacements'][0][2], 3.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][0], 1.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], 8.5, places=12)
+        self.assertAlmostEqual(r['displacements'][1][2], 3.0, places=12)
+        self.assertAlmostEqual(r['displacements'][2][0], -5.0, places=12)
+        self.assertAlmostEqual(r['displacements'][2][1], 11.5, places=12)
+        self.assertAlmostEqual(r['displacements'][2][2], 3.0, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['force'], -40.0, places=10)
+        self.assertAlmostEqual(r['spring_forces'][1]['force'], -50.0, places=10)
+        self.assertAlmostEqual(r['spring_forces'][2]['moment'], -90.0, places=10)
+        self.assertEqual(len(r['rigid_link_stiffness']), 3)
+
+    def test_rigid_link_allows_multiple_slaves_from_one_master(self):
+        nodes = {0:(0.0,0.0),1:(1.0,0.0),2:(2.0,1.0)}
+        r = analyze(nodes, [], {}, {1:(10.0,0.0,0.0),2:(0.0,20.0,0.0)},
+            springs=[
+                {'node':0,'type':'translational','k':10.0,'angle_rad':0.0},
+                {'node':0,'type':'translational','k':20.0,'angle_rad':math.pi/2.0},
+                {'node':0,'type':'rotational','k':30.0},
+            ],
+            rigid_links=[{'master':0,'slave':1},{'master':0,'slave':2}])
+        self.assertAlmostEqual(r['displacements'][0][0], 1.0, places=12)
+        self.assertAlmostEqual(r['displacements'][0][1], 1.0, places=12)
+        self.assertAlmostEqual(r['displacements'][0][2], 4.0/3.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][0], 1.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], 7.0/3.0, places=12)
+        self.assertAlmostEqual(r['displacements'][2][0], -1.0/3.0, places=12)
+        self.assertAlmostEqual(r['displacements'][2][1], 11.0/3.0, places=12)
+
+    def test_rigid_link_with_frame_element_preserves_global_equilibrium(self):
+        E, A, I = 200.0, 0.02, 8e-6
+        nodes = {0:(0.0,0.0),1:(0.0,1.0),2:(3.0,1.0)}
+        r = analyze(nodes, [(1,2,E,A,I)],
+            {0:(True,True,True),2:(True,True,True)},
+            {1:(0.0,-10.0,0.0)},
+            rigid_links=[{'master':0,'slave':1}])
+        self.assertEqual(set(r['reactions']), {0,2})
+        total_fx = sum(v[0] for v in r['reactions'].values())
+        total_fy = sum(v[1] for v in r['reactions'].values()) - 10.0
+        self.assertAlmostEqual(total_fx, 0.0, places=9)
+        self.assertAlmostEqual(total_fy, 0.0, places=9)
+        reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
+                              for nid,v in r['reactions'].items())
+        self.assertAlmostEqual(reaction_moment, 0.0, places=8)
+        self.assertAlmostEqual(r['displacements'][1][0], 0.0, places=12)
+        self.assertAlmostEqual(r['displacements'][2][1], 0.0, places=12)
+
+    def test_rigid_link_rejects_restraint_on_slave_node(self):
+        with self.assertRaises(StructuralError):
+            analyze({0:(0.0,0.0),1:(1.0,0.0)}, [], {1:(True,False,False)}, {},
+                rigid_links=[{'master':0,'slave':1}])
+
+    def test_invalid_rigid_link_graphs_are_rejected(self):
+        nodes = {0:(0.0,0.0),1:(1.0,0.0),2:(2.0,0.0)}
+        invalid = [
+            [None],
+            [{}],
+            [{'master':0,'slave':0}],
+            [{'master':0,'slave':9}],
+            [{'master':0,'slave':1},{'master':2,'slave':1}],
+            [{'master':0,'slave':1},{'master':1,'slave':0}],
+            [{'master':[],'slave':1}],
+        ]
+        for links in invalid:
+            with self.subTest(links=links):
+                with self.assertRaises(StructuralError):
+                    analyze(nodes, [], {}, {}, rigid_links=links)
+        with self.assertRaises(StructuralError):
+            analyze(nodes, [], {}, {}, rigid_links={'master':0,'slave':1})
+
+
 if __name__ == '__main__':
     unittest.main()
