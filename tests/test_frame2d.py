@@ -545,5 +545,80 @@ class Frame2DTests(unittest.TestCase):
                                + r['spring_forces'][0]['moment'], 0.0, places=5)
 
 
+
+    def test_rigid_link_supports_multiple_independent_roots(self):
+        nodes = {
+            0:(0.0,0.0), 1:(2.0,1.0),
+            2:(10.0,0.0), 3:(11.0,-2.0),
+        }
+        r = analyze(nodes, [], {
+            0:(True,True,True), 2:(True,True,True),
+        }, {
+            1:(100.0,0.0,20.0),
+            3:(0.0,50.0,5.0),
+        }, rigid_links=[
+            {'master':0,'slave':1},
+            {'master':2,'slave':3},
+        ])
+        self.assertEqual(set(r['reactions']), {0,2})
+        self.assertAlmostEqual(r['reactions'][0][0], -100.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][1], 0.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][2], 80.0, places=10)
+        self.assertAlmostEqual(r['reactions'][2][0], 0.0, places=10)
+        self.assertAlmostEqual(r['reactions'][2][1], -50.0, places=10)
+        self.assertAlmostEqual(r['reactions'][2][2], -55.0, places=10)
+        self.assertNotIn(1, r['reactions'])
+        self.assertNotIn(3, r['reactions'])
+
+    def test_rigid_link_multiple_slave_springs_and_root_rotation_spring_superpose(self):
+        theta = 100.0 / (20.0*1.0**2 + 10.0*2.0**2 + 5.0)
+        r = analyze(
+            {0:(0.0,0.0), 1:(1.0,0.0), 2:(0.0,2.0)},
+            [], {0:(True,True,False)}, {0:(0.0,0.0,100.0)},
+            springs=[
+                {'node':1,'type':'translational','k':20.0,'angle_rad':math.pi/2.0},
+                {'node':2,'type':'translational','k':10.0,'angle_rad':0.0},
+                {'node':0,'type':'rotational','k':5.0},
+            ],
+            rigid_links=[
+                {'master':0,'slave':1},
+                {'master':0,'slave':2},
+            ])
+        self.assertAlmostEqual(r['displacements'][0][2], theta, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], theta, places=12)
+        self.assertAlmostEqual(r['displacements'][2][0], -2.0*theta, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['fy'], -20.0*theta, places=10)
+        self.assertAlmostEqual(r['spring_forces'][1]['fx'], 20.0*theta, places=10)
+        self.assertAlmostEqual(r['spring_forces'][2]['moment'], -5.0*theta, places=10)
+
+    def test_rigid_links_with_both_frame_end_rotations_released(self):
+        E, A, I = 200000.0, 0.02, 8e-6
+        nodes = {
+            0:(0.0,0.0), 1:(0.0,1.0),
+            2:(4.0,1.0), 3:(4.0,0.0),
+        }
+        r = analyze(
+            nodes, [(1,2,E,A,I)],
+            {0:(True,True,True), 3:(True,True,True)}, {},
+            [{'element':0,'type':'uniform_local','qy':-10.0}],
+            {0:(True,True)},
+            rigid_links=[
+                {'master':0,'slave':1},
+                {'master':3,'slave':2},
+            ])
+        end = r['element_end_forces_local'][0]
+        self.assertAlmostEqual(end[2], 0.0, places=9)
+        self.assertAlmostEqual(end[5], 0.0, places=9)
+        self.assertAlmostEqual(end[1] + end[4] - 40.0, 0.0, places=8)
+        self.assertAlmostEqual(sum(v[1] for v in r['reactions'].values()) - 40.0, 0.0, places=8)
+        self.assertEqual(set(r['reactions']), {0,3})
+
+    def test_rigid_link_does_not_hide_unrestrained_root_rotation_mechanism(self):
+        with self.assertRaises(StructuralError):
+            analyze(
+                {0:(0.0,0.0), 1:(0.0,1.0)}, [],
+                {0:(True,True,False)}, {},
+                rigid_links=[{'master':0,'slave':1}])
+
 if __name__ == '__main__':
     unittest.main()
