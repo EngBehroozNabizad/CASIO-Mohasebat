@@ -1,20 +1,20 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV161 (2026-12-24)
+## آخرین وضعیت ثبت‌شده — REV162 (2026-12-24)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV161.md](docs/MASTER_REFERENCE_CASIO_REV161.md).
-- **قاعده دائمی توسعه: هر پیشرفت معنادار کدنویسی، تصمیم فنی، تست، نتیجه واقعی، خطا و گام بعدی باید به‌صورت پیوسته و با commit توصیفی در همین مخزن ثبت شود؛ در آغاز چت بعدی، وضعیت GitHub و آخرین commitها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** متن کامل تصمیم: [DEC-0003](decisions/DEC-0003-continuous-development-checkpoint.md).
-- REV161 تمام متن REV160 را حفظ کرده و الحاقیه 189 را افزوده است. Project Sources فقط پس از دانلود، جایگزینی شخصی کاربر و تأیید او به‌روز محسوب می‌شود.
-- مقصد تأییدشده: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد این پروژه نیست.
-- بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال شامل 13 P1، 14 P2 و 34 P3.
+- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV162.md](docs/MASTER_REFERENCE_CASIO_REV162.md).
+- **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** جزئیات: [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
+- کاربر تأیید کرده REV161 در Project Sources جایگزین شده است. REV162 پس از ثبت باید توسط کاربر جایگزین شود.
+- مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
+- بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال.
 
-## موتور تحلیل T02 — وضعیت ممیزی در REV161
+## موتور T02 — سورس واقعی ثبت‌شده
 
-- REV160 قابلیت‌های Milestone 0.2 و 9/9 آزمون میزبان را از گفتگوی قبلی گزارش کرده بود؛ این نتایج در REV161 بازاجرا نشدند.
-- در درخت فعلی GitHub، سورس موتور T02 (`T02.py`, `frame2d.py`, بسته `casio_structural`) و تست‌های آن یافت نشدند؛ `docs/MEMBER_LOADS_API.md` نیز 404 داد.
-- محیط محلی این نشست سورس T02 یا ZIP milestone نداشت؛ بنابراین هیچ کد حدسی به نام Milestone 0.2 ساخته یا ثبت نشد.
-- گام بعدی: بازیابی سورس دقیق 0.2 و تست‌ها؛ اگر بازیابی ممکن نشد، تصمیم صریح درباره baseline مستقل جدید. تا آن زمان هیچ ادعای اجرای جدید، تست موفق یا اعتبارسنجی مطرح نیست.
-- جزئیات: [گزارش ممیزی و نقطه توقف](logs/2026-12-24-t02-source-recovery-and-continuity-rule.md).
+- آرشیو دریافت‌شده: `T02_engine_milestone_0_1(1).zip`; محتوا صریحاً Milestone 0.1 است.
+- سورس ثبت‌شده: `src/T02.py`, `src/casio_structural/frame2d.py`, `src/casio_structural/__init__.py`; تست: `tests/test_frame2d.py`.
+- گزارش اجرای میزبان: 3/3 PASS با `PYTHONPATH=src`; `py_compile` موفق. اجرای fx-CG50/MicroPython و اعتبارسنجی مستقل مهندسی انجام نشده‌اند.
+- اختلاف با گزارش Milestone 0.2 و 9/9 تست در REV160 باز است؛ این آرشیو را بدون شواهد بیشتر 0.2 نمی‌نامیم.
+- گزارش: [T02 host test report](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_1.md) و [گزارش بازیابی](logs/2026-12-24-t02-source-recovery-and-tests.md).
 
 ## اصول پروژه
 
