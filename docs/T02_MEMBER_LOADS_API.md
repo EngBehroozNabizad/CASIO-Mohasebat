@@ -91,7 +91,7 @@ springs = [
 ~~~
 
 - `node` is an existing node identifier.
-- `k` is the positive finite rotational stiffness about the node's global `rz) degree of freedom, with moment/radian units.
+- `k` is the positive finite rotational stiffness about the node's global `rz` degree of freedom, with moment/radian units.
 - The spring deformation is the nodal rotation `rz`.
 - The restoring moment acting on the node is `-k*rz`.
 
