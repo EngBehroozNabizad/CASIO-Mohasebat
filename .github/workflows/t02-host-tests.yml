@@ -8,6 +8,8 @@ on:
       - 'src/casio_structural/**'
       - 'src/T02.py'
       - 'tests/test_frame2d.py'
+      - 'tests/test_fx_cg50_core.py'
+      - 'calculator/fx_cg50/**'
       - '.github/workflows/t02-host-tests.yml'
   workflow_dispatch:
 
@@ -26,7 +28,7 @@ jobs:
           python-version: '3.13'
       - name: Run T02 unit tests
         env:
-          PYTHONPATH: src
+          PYTHONPATH: src:calculator/fx_cg50
         run: python -m unittest discover -s tests -v
       - name: Compile T02 sources and tests
-        run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
+        run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py calculator/fx_cg50/T02CORE.py calculator/fx_cg50/T02CHECK.py tests/test_fx_cg50_core.py
