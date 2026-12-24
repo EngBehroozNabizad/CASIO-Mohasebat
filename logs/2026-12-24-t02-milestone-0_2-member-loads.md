@@ -19,7 +19,7 @@
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
-نتیجه مشاهده‌شده: **10/10 PASS**.
+نتیجه مشاهده‌شده: **13/13 PASS**.
 فرمان:
 ```bash
 python -m py_compile T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
@@ -34,7 +34,7 @@ python -m py_compile T02.py src/casio_structural/__init__.py src/casio_structura
 - `src/T02.py` — `2640031f29c0e3ff2b0d3a512101abe99d9babc6`
 - `src/casio_structural/README.md` — `ff3d6f77306e24674b68ff88ec181a689f235edc`
 - `docs/T02_MEMBER_LOADS_API.md` — `04636f8d92b364646c1b2184133ccbf96139c608`
-- `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2.md` — `7dfe32aa4fce2d1d3ed9d6331b74c15f033f965e`
+- `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2.md (13/13 PASS)` — `7dfe32aa4fce2d1d3ed9d6331b74c15f033f965e`
 
 ## حدود اعتبار
 - تست‌ها روی Python میزبان اجرا شده‌اند.
