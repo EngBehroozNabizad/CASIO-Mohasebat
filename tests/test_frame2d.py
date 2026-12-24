@@ -710,5 +710,81 @@ class Frame2DTests(unittest.TestCase):
         with self.assertRaises(StructuralError):
             analyze(nodes, [], {}, {}, truss_elements={'nodes':(0,1),'E':1.0,'A':1.0})
 
+
+    def test_truss_between_independent_rigid_link_groups_with_root_and_slave_springs(self):
+        E, A, length = 2000.0, 1.0, 4.0
+        nodes = {
+            0:(0.0,0.0), 1:(0.0,1.0),
+            2:(length,0.0), 3:(length,1.0)
+        }
+        r = analyze(
+            nodes, [],
+            {0:(True,True,True), 2:(True,True,False)},
+            {2:(0.0,0.0,80.0)},
+            springs=[
+                {'node':3,'type':'translational','k':200.0,'angle_rad':0.0},
+                {'node':2,'type':'rotational','k':100.0}
+            ],
+            rigid_links=[
+                {'master':0,'slave':1},
+                {'master':2,'slave':3}
+            ],
+            truss_elements=[(1,3,E,A)]
+        )
+        # The truss contributes EA/L=500, the slave spring contributes
+        # k*dy^2=200, and the root rotational spring contributes 100.
+        self.assertAlmostEqual(r['displacements'][2][2], 80.0/800.0, places=12)
+        self.assertAlmostEqual(r['displacements'][3][0], -0.1, places=12)
+        self.assertAlmostEqual(r['displacements'][3][2], 0.1, places=12)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][0], 50.0, places=10)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][3], -50.0, places=10)
+        self.assertAlmostEqual(r['spring_forces'][0]['deformation'], -0.1, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['fx'], 20.0, places=10)
+        self.assertAlmostEqual(r['spring_forces'][1]['moment'], -10.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][0], 50.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][2], -50.0, places=10)
+        self.assertAlmostEqual(r['reactions'][2][0], -70.0, places=10)
+        # Global force and moment equilibrium, including grounded springs.
+        self.assertAlmostEqual(r['reactions'][0][0] + r['reactions'][2][0] +
+                               r['spring_forces'][0]['fx'], 0.0, places=10)
+        self.assertAlmostEqual(80.0 + r['reactions'][0][2] -
+                               r['spring_forces'][0]['fx'] -
+                               10.0, 0.0, places=10)
+
+    def test_truss_rigid_link_combination_does_not_hide_common_rotation_mechanism(self):
+        nodes = {
+            0:(0.0,0.0), 1:(0.0,1.0),
+            2:(4.0,0.0), 3:(4.0,1.0)
+        }
+        with self.assertRaises(StructuralError):
+            analyze(
+                nodes, [],
+                {0:(True,True,False), 2:(True,True,False)},
+                {},
+                rigid_links=[
+                    {'master':0,'slave':1},
+                    {'master':2,'slave':3}
+                ],
+                truss_elements=[(1,3,2000.0,1.0)]
+            )
+
+    def test_truss_rigid_link_rejects_support_on_slave(self):
+        nodes = {
+            0:(0.0,0.0), 1:(0.0,1.0),
+            2:(4.0,0.0), 3:(4.0,1.0)
+        }
+        with self.assertRaises(StructuralError):
+            analyze(
+                nodes, [],
+                {0:(True,True,True), 1:(False,True,False),
+                 2:(True,True,True)},
+                {},
+                rigid_links=[
+                    {'master':0,'slave':1},
+                    {'master':2,'slave':3}
+                ],
+                truss_elements=[(1,3,2000.0,1.0)]
+            )
+
 if __name__ == '__main__':
     unittest.main()
