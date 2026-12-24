@@ -225,6 +225,41 @@ def _finite_float(value, label):
     return number
 
 
+
+def temperature_initial_deformations(records):
+    """Convert uniform member temperature fields to initial strain/curvature.
+
+    Frame records may include a linear local-y temperature gradient.
+    Truss records support only uniform temperature. The result can be passed
+    directly as analyze(..., initial_deformations=...).
+    """
+    if not isinstance(records, (list, tuple)):
+        raise StructuralError("تعریف بارهای دمایی باید فهرست باشد")
+    result = []
+    for record in records:
+        if not isinstance(record, dict):
+            raise StructuralError("هر رکورد دمایی باید دیکشنری باشد")
+        member_type = record.get("member_type")
+        element = record.get("element")
+        if type(element) is not int or element < 0:
+            raise StructuralError("اندیس عضو در رکورد دمایی نامعتبر است")
+        if member_type not in ("frame", "truss"):
+            raise StructuralError("member_type دمایی باید frame یا truss باشد")
+        alpha = _finite_float(record.get("alpha"), "ضریب انبساط حرارتی")
+        delta_t = _finite_float(record.get("delta_T_mean"), "تغییر دمای میانگین")
+        gradient_y = _finite_float(record.get("gradient_y", 0.0), "گرادیان دما در راستای +y محلی")
+        if member_type == "truss" and gradient_y != 0.0:
+            raise StructuralError("گرادیان دما برای عضو خرپایی در این مدل پشتیبانی نمی‌شود")
+        converted = {
+            "member_type": member_type,
+            "element": element,
+            "axial_strain": alpha * delta_t
+        }
+        if member_type == "frame":
+            converted["curvature"] = -alpha * gradient_y
+        result.append(converted)
+    return result
+
 def _normalize_springs(springs, node_index):
     """Validate grounded nodal springs and return normalized records.
 
@@ -393,7 +428,7 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
     }
 
 
-def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None):
+def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None, prescribed_displacements=None):
     """Analyze a 2D frame.
 
     nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
@@ -406,7 +441,9 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     rigid_links is a forest of exact master/slave rigid-body kinematic links.
     truss_elements is a separate list of (ni,nj,E,A) axial-only members.
     initial_deformations supports constant axial free strain on frames/trusses and
-    constant free curvature on frame members.
+    constant free curvature on frame members. prescribed_displacements applies
+    nonzero values only to explicitly restrained root DOFs. Temperature input is
+    converted separately by temperature_initial_deformations().
     Supports must be assigned to root/master nodes of each rigid-link group.
     Returns physical nodal displacements, root support reactions, local member
     end forces, the full global K, spring forces and (when used) reduced K.
@@ -579,6 +616,37 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         for j, flag in enumerate(flags):
             if flag:
                 fixed.add(base+j)
+    prescribed_values = {}
+    if prescribed_displacements is not None:
+        if not isinstance(prescribed_displacements, (list, tuple)):
+            raise StructuralError("تعریف prescribed_displacements باید فهرست باشد")
+        dof_map = {"ux": 0, "uy": 1, "rz": 2}
+        for record in prescribed_displacements:
+            if not isinstance(record, dict):
+                raise StructuralError("هر جابه‌جایی تحمیلی باید دیکشنری باشد")
+            node = record.get("node")
+            try:
+                node_exists = node in index
+            except TypeError:
+                node_exists = False
+            if not node_exists:
+                raise StructuralError("گره جابه‌جایی تحمیلی تعریف نشده است")
+            if rigid_data is not None and node in rigid_data["slave_nodes"]:
+                raise StructuralError("اعمال جابه‌جایی تحمیلی مستقیم روی rigid-link Slave مجاز نیست")
+            dof_name = record.get("dof")
+            if dof_name not in dof_map:
+                raise StructuralError("dof باید یکی از ux، uy یا rz باشد")
+            dof_number = dof_map[dof_name]
+            flags = restraints.get(node)
+            if (not isinstance(flags, (tuple, list)) or len(flags) != 3 or
+                    flags[dof_number] is not True):
+                raise StructuralError("جابه‌جایی تحمیلی فقط روی DOF دارای قید True مجاز است")
+            solve_node = rigid_data["node_to_root"][node] if rigid_data is not None else node
+            reduced_dof = 3 * solve_index[solve_node] + dof_number
+            if reduced_dof in prescribed_values:
+                raise StructuralError("برای هر DOF فقط یک مقدار تحمیلی مجاز است")
+            prescribed_values[reduced_dof] = _finite_float(
+                record.get("value"), "مقدار جابه‌جایی/دوران تحمیلی")
     # In a rigid-link model, every linked rz is a physical rigid-body DOF.
     # Do not classify it as an inactive released member-end rotation; a true
     # mechanism must remain visible to the reduced-system singularity check.
@@ -591,13 +659,17 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                     raise StructuralError("بار روی درجه آزادی دورانی بدون اتصال اعمال شده است")
                 fixed.add(dof)
     free = [i for i in range(len(F)) if i not in fixed]
-    if not free:
-        q = [0.0] * len(F)
-    else:
+    fixed_ordered = sorted(fixed)
+    q = [0.0] * len(F)
+    for dof, value in prescribed_values.items():
+        q[dof] = value
+    if free:
         kff = [[K[i][j] for j in free] for i in free]
-        ff = [F[i] for i in free]
+        ff = [
+            F[i] - sum(K[i][j] * q[j] for j in fixed_ordered)
+            for i in free
+        ]
         qf = solve_linear(kff, ff)
-        q = [0.0] * len(F)
         for i, val in zip(free, qf):
             q[i] = val
     if rigid_data is not None:
