@@ -1,7 +1,7 @@
-# T02 Member Loads and End Releases API — Milestone 0.3
+# T02 Frame2D API — Member Loads, End Releases and Grounded Springs — Milestone 0.4
 
 ## Call signature
-analyze(nodes, elements, restraints, loads, member_loads=None, releases=None)
+analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None)
 
 member_loads is an optional list of dictionaries. Each dictionary must contain an integer element index and a type.
 
@@ -59,5 +59,60 @@ Positive qx/px act along local +x; positive qy/py act along local +y; positive m
 ## Error handling
 Unsupported load types, non-dictionary loads, missing/invalid member indices, point loads outside the member length, invalid release definitions, and nodal moments on disconnected released rotations raise StructuralError.
 
+
+## Grounded nodal springs
+
+The optional `springs` argument is a list of grounded spring dictionaries. Every spring connects one existing model node to fixed ground. A spring between two model nodes or a spring attached directly to a member end is not supported by this API.
+
+### Translational spring
+
+~~~python
+springs = [
+    {'node': 2, 'type': 'translational', 'k': 25000.0, 'angle_rad': 1.5707963267948966}
+]
+~~~
+
+- `node` is an existing node identifier.
+- `k` is the positive finite translational stiffness, with force/length units.
+- `angle_rad` is required and is measured in radians counter-clockwise from global +X. It defines the spring axis in the global XY plane; it is not a local member angle.
+- The positive unit direction is `e = (cos(angle_rad), sin(angle_rad))`.
+- The signed spring deformation is `delta = ux*cos(angle_rad) + uy*sin(angle_rad)`.
+- The stiffness contribution to the node's global XY block is `k * [[c*c, c*s], [c*s, s*s]]`.
+- The restoring force acting on the node is `-k*delta*e`.
+
+A zero angle gives a spring along global +X; pi/2 radians gives a spring along global +Y. Multiple springs can be defined at one node. Their stiffness contributions are assembled additively, including the global coupling terms of inclined springs.
+
+### Rotational spring
+
+~~~python
+springs = [
+    {'node': 2, 'type': 'rotational', 'k': 18000.0}
+]
+~~~
+
+- `node` is an existing node identifier.
+- `k` is the positive finite rotational stiffness about the node's global `rz) degree of freedom, with moment/radian units.
+- The spring deformation is the nodal rotation `rz`.
+- The restoring moment acting on the node is `-k*rz`.
+
+### Output and interaction with releases
+
+The result dictionary contains `spring_forces`, with one record per spring in input order:
+- Translational: `node`, `type`, `deformation`, scalar `force`, and global restoring components `fx` and `fy`.
+- Rotational: `node`, `type`, `rotation`, and restoring `moment`.
+
+The reported spring force/moment uses the restoring sign acting on the node. It is not a support reaction at a separately modelled support object.
+
+Spring stiffness is assembled into the global stiffness matrix before the released-rotation inactive-DOF check. Thus a grounded rotational spring can provide stiffness to a node rotation whose incident member ends are all released. Other unrestrained zero-stiffness DOFs and mechanisms are not automatically restrained by this feature; the linear solver must still reject unstable free systems.
+
+### Input validation and scope
+
+- `springs` must be a list or tuple of dictionaries.
+- Every node identifier must exist in `nodes`.
+- `type` must be `translational` or `rotational`.
+- `k` must be numeric, finite, and strictly positive; Boolean values are rejected.
+- Translational springs require a finite `angle_rad`; no implicit direction is assumed.
+- Gap, preload, nonlinear behavior, spring damping, inter-node springs, local-member-axis spring orientation, and member-end spring definitions are not implemented.
+
 ## Scope limitations
-This API does not implement translational/rotational springs, MPC, thermal/imposed deformations, geometric nonlinearity, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
+This API does not implement springs between two nodes, member-end springs, MPC, independent truss elements, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
