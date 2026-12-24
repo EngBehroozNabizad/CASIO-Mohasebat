@@ -3,6 +3,9 @@ Units must be consistent. Node DOFs: ux, uy, rz.
 Supports nodal loads and equivalent nodal loads from local member loads.
 """
 
+import math
+
+
 class StructuralError(Exception):
     pass
 
@@ -209,7 +212,59 @@ def _recover_released_rotations(local_displacements, local_load, active, release
     return local_displacements
 
 
-def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None):
+
+def _finite_float(value, label):
+    if isinstance(value, bool):
+        raise StructuralError(label + " باید عدد متناهی باشد")
+    try:
+        number = float(value)
+    except (TypeError, ValueError, OverflowError):
+        raise StructuralError(label + " باید عدد متناهی باشد")
+    if number != number or number == float("inf") or number == -float("inf"):
+        raise StructuralError(label + " باید عدد متناهی باشد")
+    return number
+
+
+def _normalize_springs(springs, node_index):
+    """Validate grounded nodal springs and return normalized records.
+
+    A translational spring acts along a global XY direction defined by
+    angle_rad (counter-clockwise from global +X). A rotational spring acts
+    about the global node rz DOF. Both are connected to fixed ground.
+    """
+    if springs is None:
+        return []
+    if not isinstance(springs, (list, tuple)):
+        raise StructuralError("تعریف فنرها باید فهرست باشد")
+    normalized = []
+    for spring in springs:
+        if not isinstance(spring, dict):
+            raise StructuralError("هر فنر باید دیکشنری باشد")
+        node = spring.get("node")
+        if node not in node_index:
+            raise StructuralError("فنر به گره تعریف‌نشده متصل است")
+        kind = spring.get("type")
+        stiffness = _finite_float(spring.get("k"), "سختی فنر")
+        if stiffness <= 0.0:
+            raise StructuralError("سختی فنر باید مثبت باشد")
+        if kind == "translational":
+            if "angle_rad" not in spring:
+                raise StructuralError("زاویه فنر انتقالی با angle_rad الزامی است")
+            angle = _finite_float(spring.get("angle_rad"), "زاویه فنر")
+            try:
+                c = math.cos(angle)
+                s = math.sin(angle)
+            except (ValueError, OverflowError):
+                raise StructuralError("زاویه فنر انتقالی نامعتبر است")
+            normalized.append((node, kind, stiffness, c, s))
+        elif kind == "rotational":
+            normalized.append((node, kind, stiffness, 0.0, 0.0))
+        else:
+            raise StructuralError("نوع فنر پشتیبانی نمی‌شود")
+    return normalized
+
+
+def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None):
     """Analyze a 2D frame.
 
     nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
@@ -217,8 +272,9 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     loads={node_id:(Fx,Fy,Mz)}.
     member_loads is a list of {'element': element_index, 'type': ...} dicts;
     releases maps element indices to (release_start_rotation, release_end_rotation).
+    springs is a list of grounded nodal translational/rotational spring dicts.
     Released local end rotations are statically condensed.
-    Returns displacements, reactions, local element end forces, and K.
+    Returns displacements, reactions, local element end forces, K, and spring forces.
     """
     ids = sorted(nodes)
     index = {nid: i for i, nid in enumerate(ids)}
@@ -233,6 +289,19 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                 not isinstance(flags, (tuple, list)) or len(flags) != 2 or
                 any(type(flag) is not bool for flag in flags)):
             raise StructuralError("تعریف release یا اندیس عضو نامعتبر است")
+    spring_data = _normalize_springs(springs, index)
+    for node, kind, stiffness, c, s in spring_data:
+        base = 3 * index[node]
+        if kind == "translational":
+            kxx = stiffness * c * c
+            kxy = stiffness * c * s
+            kyy = stiffness * s * s
+            K[base][base] += kxx
+            K[base][base+1] += kxy
+            K[base+1][base] += kxy
+            K[base+1][base+1] += kyy
+        else:
+            K[base+2][base+2] += stiffness
     for nid, load in loads.items():
         if nid not in index or len(load) != 3:
             raise StructuralError("گره/بار گره‌ای نامعتبر است")
@@ -320,5 +389,22 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         fl = _mat_vec(kl, ul)
         fl = [fl[j] - member_vectors[eidx][j] for j in range(6)]
         end_forces.append(tuple(fl))
+    spring_forces = []
+    for node, kind, stiffness, c, s in spring_data:
+        base = 3 * index[node]
+        if kind == "translational":
+            deformation = c*u[base] + s*u[base+1]
+            scalar_force = -stiffness * deformation
+            spring_forces.append({
+                "node": node, "type": kind, "deformation": deformation,
+                "force": scalar_force, "fx": scalar_force*c, "fy": scalar_force*s
+            })
+        else:
+            rotation = u[base+2]
+            spring_forces.append({
+                "node": node, "type": kind, "rotation": rotation,
+                "moment": -stiffness * rotation
+            })
     return {"displacements": displacements, "reactions": reactions,
-            "element_end_forces_local": end_forces, "global_stiffness": K}
+            "element_end_forces_local": end_forces, "global_stiffness": K,
+            "spring_forces": spring_forces}
