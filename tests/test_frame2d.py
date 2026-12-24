@@ -786,5 +786,44 @@ class Frame2DTests(unittest.TestCase):
                 truss_elements=[(1,3,2000.0,1.0)]
             )
 
+
+    def test_two_truss_members_across_three_independent_rigid_link_groups(self):
+        E, A, length = 2000.0, 1.0, 4.0
+        nodes = {
+            0:(0.0,0.0), 1:(0.0,1.0),
+            2:(length,0.0), 3:(length,1.0),
+            4:(2.0*length,0.0), 5:(2.0*length,1.0)
+        }
+        r = analyze(
+            nodes, [],
+            {0:(True,True,True), 2:(True,True,False),
+             4:(True,True,False)},
+            {2:(0.0,0.0,100.0), 4:(0.0,0.0,50.0)},
+            rigid_links=[
+                {'master':0,'slave':1},
+                {'master':2,'slave':3},
+                {'master':4,'slave':5}
+            ],
+            truss_elements=[(1,3,E,A),(3,5,E,A)]
+        )
+        self.assertAlmostEqual(r['displacements'][2][2], 0.3, places=12)
+        self.assertAlmostEqual(r['displacements'][4][2], 0.4, places=12)
+        self.assertAlmostEqual(r['displacements'][3][0], -0.3, places=12)
+        self.assertAlmostEqual(r['displacements'][5][0], -0.4, places=12)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][0], 150.0, places=10)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][3], -150.0, places=10)
+        self.assertAlmostEqual(r['truss_end_forces_local'][1][0], 50.0, places=10)
+        self.assertAlmostEqual(r['truss_end_forces_local'][1][3], -50.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][0], 150.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][2], -150.0, places=10)
+        self.assertAlmostEqual(r['reactions'][2][0], -100.0, places=10)
+        self.assertAlmostEqual(r['reactions'][4][0], -50.0, places=10)
+        self.assertAlmostEqual(
+            r['reactions'][0][0] + r['reactions'][2][0] +
+            r['reactions'][4][0], 0.0, places=10
+        )
+        self.assertAlmostEqual(100.0 + 50.0 + r['reactions'][0][2],
+                               0.0, places=10)
+
 if __name__ == '__main__':
     unittest.main()
