@@ -5,6 +5,7 @@
 - Master Reference کامل: [MASTER_REFERENCE_CASIO_REV162.md](docs/MASTER_REFERENCE_CASIO_REV162.md).
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** جزئیات: [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
 - کاربر تأیید کرده REV161 در Project Sources جایگزین شده است. REV162 پس از ثبت باید توسط کاربر جایگزین شود.
+- متن کامل دستورالعمل‌های REV05 (حفظ بندهای 1 تا 15 و افزودن بند 16 حیاتی) در [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md) ثبت و بازخوانی شده است؛ تا تأیید جایگزینی کاربر، REV04 نسخه فعال محسوب می‌شود.
 - مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
 - بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال.
 
