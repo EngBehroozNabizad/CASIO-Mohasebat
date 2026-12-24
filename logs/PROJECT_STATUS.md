@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - آخرین Master تأییدشده در Project Sources: REV174؛ کاربر در آغاز این چت جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV175.md`؛ Blob SHA `c158e514eb5aca6bf3d368be61c046c0670d9490`؛ نسخه کامل 912388 کاراکتری read-back شد؛ عنوان، بخش 203، انتهای فایل و حفظ کامل REV174 کنترل شدند؛ REV174 پس از read-back موفق REV175 حذف می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV175.md`؛ Blob SHA `c158e514eb5aca6bf3d368be61c046c0670d9490`؛ نسخه کامل 912388 کاراکتری read-back شد؛ عنوان، بخش 203، انتهای فایل و حفظ کامل REV174 کنترل شدند؛ REV174 پس از read-back کامل REV175 حذف شد؛ فهرست docs فقط REV175 را به‌عنوان Master دارد و درخواست بازخوانی REV174 پاسخ 404 داد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شناسه 1497102981؛ branch `main`؛ مجوز `push=true`.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - Project Instructions فعال: REV05؛ متن دقیق در `docs/PROJECT_INSTRUCTIONS_REV05.md` ثبت و کنترل شده؛ بند 16 بولد و حفظ شده است.
