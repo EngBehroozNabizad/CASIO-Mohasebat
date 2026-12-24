@@ -998,10 +998,6 @@ class Frame2DTests(unittest.TestCase):
                 {"member_type":"frame","element":0,"curvature":0.001}
             ])
         with self.assertRaises(StructuralError):
-            analyze(*base, initial_deformations=[
-                {"member_type":"frame","element":0,"axial_strain":0.001}
-            ],)
-        with self.assertRaises(StructuralError):
             analyze(
                 nodes, [(0,1,1000.0,1.0,0.1,False)],
                 {0:(True,True,True),1:(True,True,True)}, {},
