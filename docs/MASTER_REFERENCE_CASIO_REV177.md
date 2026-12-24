@@ -12327,7 +12327,7 @@ truss_elements = [
 - صفحه رسمی محصول: https://www.casio-intl.com/asia/en/calc/products/ClassPad330/
 - راهنمای نرم‌افزار/Program: https://support.casio.com/pdf/004/CP330ver303_Eng.pdf ؛ فصل 12، به‌ویژه صفحات 12-2-1 تا 12-2-8.
 - مشخصات/ارتباط سخت‌افزار: https://support.casio.com/storage/en/manual/pdf/EN/004/CP330ver306_Hard_EN.pdf.
-- مسیر Add-in با CPSDK/C++ در منابع جامعه کاربران قدیمی و فاقد پشتیبانی رسمی Casio معرفی شده است؛ به‌عنوان زیرساخت مطمئن پروژه انتخاب نمی‌شود. منبع ثالث: https://wiki.planet-casio.com/fr/CPSDK.
+- محیط داخلی با نام CPBasic در منبع جامعه کاربران معرفی شده است. همان منبع می‌گوید SDK قدیمی CPSDK برای Add-inهای C/C++ فقط روی CP300(+) و CP330 کار می‌کند و Add-inهای آن با CP330 PLUS ناسازگارند؛ همچنین Casio این SDK را رسماً پشتیبانی نمی‌کند. این منبع ثالث و قدیمی است و صرفاً برای سنجش ریسک مسیر Add-in استفاده می‌شود: https://wiki.planet-casio.com/fr/CPSDK.
 - تصمیم DEC-0011: ClassPad 330 برای بستر اصلی پروژه انتخاب نشد؛ FX-CG50 همچنان بستر اصلی آزمایش می‌ماند. دلیل، عدم اجرای Python و هزینه بازنویسی/اعتبارسنجی مستقل موتور و تمام تیپ‌هاست.
 - این تصمیم به معنی نامناسب‌بودن ClassPad برای همه محاسبات نیست؛ دستگاه برای CAS و برنامه‌های BASIC مستقل قابل استفاده است. هیچ برنامه‌ای روی ClassPad اجرا یا benchmark نشده است.
 
