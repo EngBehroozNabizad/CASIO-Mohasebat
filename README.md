@@ -1,3 +1,13 @@
+## وضعیت جاری — REV167 / 2026-12-24
+
+- آخرین Master جاری GitHub: [MASTER_REFERENCE_CASIO_REV167.md](docs/MASTER_REFERENCE_CASIO_REV167.md). کاربر REV166 را در Project Sources جایگزین کرده است؛ REV167 تا تأیید جایگزینی دستی، نسخه Project Sources محسوب نمی‌شود.
+- Project Instructions: کاربر متن فشرده REV05 را در تنظیمات پروژه جایگزین و عین متن را در گفتگو ارائه کرد. فایل [PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md) در GitHub با همان متن ارسالی ثبت و بازخوانی شد؛ 5,620 کاراکتر، تطابق دقیق بایت‌به‌بایت متن Unicode و حفظ بند 16 به‌صورت بولد تأیید شد.
+- مخزن مقصد انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA خارج از محدوده و دست‌نخورده است.
+- کد پروژه در مسیرهای سورس، تست و مستندات متناظر نگهداری می‌شود؛ قطعه‌کدهای موقت گفتگو تا زمانی که وارد سورس نشوند، بخشی از کد ثبت‌شده پروژه نیستند.
+- T02 Milestone 0.3: بارهای عضو، ترکیب بار و release دورانی ابتدا/انتهای عضو؛ 22/22 تست میزبان PASS و py_compile موفق. اجرای MicroPython/FX-CG50 و benchmark هنوز انجام نشده‌اند.
+- نقطه بعدی T02: طراحی و پیاده‌سازی فنرهای انتقالی/دورانی، تست مستقل و کنترل پایداری.
+
+
 # پروژه Casio Mohasebat
 
 ## آخرین وضعیت ثبت‌شده — REV166 (2026-12-24)
