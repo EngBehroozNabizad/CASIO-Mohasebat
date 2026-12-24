@@ -393,7 +393,7 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
     }
 
 
-def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None):
+def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None):
     """Analyze a 2D frame.
 
     nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
@@ -405,6 +405,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     Released local end rotations are statically condensed.
     rigid_links is a forest of exact master/slave rigid-body kinematic links.
     truss_elements is a separate list of (ni,nj,E,A) axial-only members.
+    initial_deformations currently supports constant axial free strain on truss members.
     Supports must be assigned to root/master nodes of each rigid-link group.
     Returns physical nodal displacements, root support reactions, local member
     end forces, the full global K, spring forces and (when used) reduced K.
@@ -449,8 +450,26 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         truss_elements = []
     if not isinstance(truss_elements, (list, tuple)):
         raise StructuralError("تعریف truss_elements باید فهرست باشد")
+    truss_initial_strains = {}
+    if initial_deformations is not None:
+        if not isinstance(initial_deformations, (list, tuple)):
+            raise StructuralError("تعریف initial_deformations باید فهرست باشد")
+        for record in initial_deformations:
+            if not isinstance(record, dict):
+                raise StructuralError("هر تغییرشکل اولیه خرپا باید دیکشنری باشد")
+            if record.get("member_type") != "truss":
+                raise StructuralError("در این مرحله initial_deformations فقط برای عضو خرپایی پشتیبانی می‌شود")
+            eidx = record.get("element")
+            if type(eidx) is not int or eidx < 0 or eidx >= len(truss_elements):
+                raise StructuralError("اندیس عضو خرپایی در initial_deformations نامعتبر است")
+            if eidx in truss_initial_strains:
+                raise StructuralError("برای هر عضو خرپایی فقط یک رکورد تغییرشکل اولیه مجاز است")
+            if "curvature" in record:
+                raise StructuralError("عضو خرپایی curvature ندارد")
+            truss_initial_strains[eidx] = _finite_float(
+                record.get("axial_strain", 0.0), "کرنش آزاد محوری خرپا")
     truss_data = []
-    for truss in truss_elements:
+    for truss_index, truss in enumerate(truss_elements):
         n1, n2, c, s, axial_stiffness, length = _truss_element_data(nodes, truss, index)
         dofs = [3*index[n1], 3*index[n1]+1,
                 3*index[n2], 3*index[n2]+1]
@@ -458,9 +477,16 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         for i in range(4):
             for j in range(4):
                 K[dofs[i]][dofs[j]] += axial_stiffness * direction[i] * direction[j]
+        epsilon_0 = truss_initial_strains.get(truss_index, 0.0)
+        ea = axial_stiffness * length
+        # Consistent equivalent nodal loads for constant axial free strain.
+        F[dofs[0]] -= ea * epsilon_0 * c
+        F[dofs[1]] -= ea * epsilon_0 * s
+        F[dofs[2]] += ea * epsilon_0 * c
+        F[dofs[3]] += ea * epsilon_0 * s
         released_rotation_candidates.add(3*index[n1]+2)
         released_rotation_candidates.add(3*index[n2]+2)
-        truss_data.append((dofs, c, s, axial_stiffness, length))
+        truss_data.append((dofs, c, s, axial_stiffness, length, epsilon_0))
     for eidx, e in enumerate(elements):
         n1, n2 = e[:2]
         if n1 not in index or n2 not in index:
@@ -563,10 +589,10 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         fl = [fl[j] - member_vectors[eidx][j] for j in range(6)]
         end_forces.append(tuple(fl))
     truss_end_forces = []
-    for dofs, c, s, axial_stiffness, length in truss_data:
+    for dofs, c, s, axial_stiffness, length, epsilon_0 in truss_data:
         u1 = c*u[dofs[0]] + s*u[dofs[1]]
         u2 = c*u[dofs[2]] + s*u[dofs[3]]
-        axial_force = axial_stiffness * (u2 - u1)
+        axial_force = axial_stiffness * (u2 - u1 - epsilon_0*length)
         truss_end_forces.append((-axial_force, 0.0, 0.0,
                                   axial_force, 0.0, 0.0))
     spring_forces = []
