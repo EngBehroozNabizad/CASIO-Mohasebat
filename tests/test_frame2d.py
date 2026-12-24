@@ -1,4 +1,5 @@
 import unittest
+import math
 from casio_structural.frame2d import analyze, StructuralError
 
 
@@ -286,6 +287,116 @@ class Frame2DTests(unittest.TestCase):
             analyze(nodes,elements,{0:(True,True,True)}, {}, releases={1:(True,False)})
         with self.assertRaises(StructuralError):
             analyze(nodes,elements,{0:(True,True,True)}, {}, releases={0:(1,False)})
+
+
+    def test_isolated_node_translational_spring(self):
+        force, stiffness = 1200.0, 300.0
+        r = analyze({0:(0.0,0.0)}, [], {0:(False,True,True)},
+            {0:(force,0.0,0.0)},
+            springs=[{'node':0,'type':'translational','k':stiffness,'angle_rad':0.0}])
+        self.assertAlmostEqual(r['displacements'][0][0], force/stiffness, places=12)
+        self.assertAlmostEqual(r['global_stiffness'][0][0], stiffness, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['force'], -force, places=10)
+        self.assertAlmostEqual(r['spring_forces'][0]['fx'], -force, places=10)
+
+    def test_isolated_node_rotational_spring(self):
+        moment, stiffness = 60.0, 30.0
+        r = analyze({0:(0.0,0.0)}, [], {0:(True,True,False)},
+            {0:(0.0,0.0,moment)},
+            springs=[{'node':0,'type':'rotational','k':stiffness}])
+        self.assertAlmostEqual(r['displacements'][0][2], moment/stiffness, places=12)
+        self.assertAlmostEqual(r['spring_forces'][0]['moment'], -moment, places=10)
+
+    def test_two_orthogonal_translational_springs_at_one_node(self):
+        px, py = 500.0, -600.0
+        kx, ky = 1000.0, 2000.0
+        r = analyze({0:(0.0,0.0)}, [], {0:(False,False,True)},
+            {0:(px,py,0.0)},
+            springs=[
+                {'node':0,'type':'translational','k':kx,'angle_rad':0.0},
+                {'node':0,'type':'translational','k':ky,'angle_rad':math.pi/2.0},
+            ])
+        self.assertAlmostEqual(r['displacements'][0][0], px/kx, places=12)
+        self.assertAlmostEqual(r['displacements'][0][1], py/ky, places=12)
+        self.assertAlmostEqual(r['global_stiffness'][0][1], 0.0, places=10)
+
+    def test_inclined_translational_spring_global_coupling(self):
+        stiffness, angle, force = 800.0, math.pi/3.0, 200.0
+        c, s = math.cos(angle), math.sin(angle)
+        r = analyze({0:(0.0,0.0)}, [], {0:(False,True,True)},
+            {0:(force,0.0,0.0)},
+            springs=[{'node':0,'type':'translational','k':stiffness,'angle_rad':angle}])
+        expected_kxx = stiffness*c*c
+        expected_kxy = stiffness*c*s
+        expected_ux = force/expected_kxx
+        expected_ry = stiffness*c*s*expected_ux
+        self.assertAlmostEqual(r['global_stiffness'][0][0], expected_kxx, places=10)
+        self.assertAlmostEqual(r['global_stiffness'][0][1], expected_kxy, places=10)
+        self.assertAlmostEqual(r['displacements'][0][0], expected_ux, places=12)
+        self.assertAlmostEqual(r['reactions'][0][1], expected_ry, places=9)
+        self.assertAlmostEqual(r['spring_forces'][0]['fy'], -expected_ry, places=9)
+
+    def test_translational_spring_in_parallel_with_axial_member(self):
+        E, A, L = 100.0, 2.0, 4.0
+        member_k = E*A/L
+        spring_k = 50.0
+        load = 100.0
+        r = analyze({0:(0.0,0.0),1:(L,0.0)}, [(0,1,E,A,1.0)],
+            {0:(True,True,True),1:(False,True,True)}, {1:(load,0.0,0.0)},
+            springs=[{'node':1,'type':'translational','k':spring_k,'angle_rad':0.0}])
+        expected_u = load/(member_k+spring_k)
+        self.assertAlmostEqual(r['displacements'][1][0], expected_u, places=12)
+        self.assertAlmostEqual(r['reactions'][0][0], -member_k*expected_u, places=10)
+        self.assertAlmostEqual(r['spring_forces'][0]['force'], -spring_k*expected_u, places=10)
+
+    def test_rotational_spring_stabilizes_released_member_end_rotation(self):
+        E, A, I, L = 200e9, 0.02, 8e-6, 4.0
+        moment, spring_k = 60.0, 30.0
+        r = analyze({0:(0.0,0.0),1:(L,0.0)}, [(0,1,E,A,I)],
+            {0:(True,True,True),1:(True,True,False)},
+            {1:(0.0,0.0,moment)}, [], {0:(False,True)},
+            springs=[{'node':1,'type':'rotational','k':spring_k}])
+        self.assertAlmostEqual(r['displacements'][1][2], moment/spring_k, places=12)
+        self.assertAlmostEqual(r['element_end_forces_local'][0][5], 0.0, places=9)
+        self.assertAlmostEqual(r['spring_forces'][0]['moment'], -moment, places=9)
+
+    def test_parallel_translational_springs_sum_stiffness(self):
+        force = 100.0
+        r = analyze({0:(0.0,0.0)}, [], {0:(False,True,True)},
+            {0:(force,0.0,0.0)},
+            springs=[
+                {'node':0,'type':'translational','k':25.0,'angle_rad':0.0},
+                {'node':0,'type':'translational','k':75.0,'angle_rad':0.0},
+            ])
+        self.assertAlmostEqual(r['global_stiffness'][0][0], 100.0, places=12)
+        self.assertAlmostEqual(r['displacements'][0][0], 1.0, places=12)
+        self.assertAlmostEqual(sum(item['force'] for item in r['spring_forces']), -force, places=10)
+
+    def test_spring_does_not_hide_unrestrained_mechanisms(self):
+        with self.assertRaises(StructuralError):
+            analyze({0:(0.0,0.0)}, [], {},
+                {0:(0.0,0.0,0.0)},
+                springs=[{'node':0,'type':'translational','k':100.0,'angle_rad':0.0}])
+
+    def test_invalid_spring_definitions_are_rejected(self):
+        nodes = {0:(0.0,0.0)}
+        restraints = {0:(True,True,True)}
+        invalid = [
+            [{'node':9,'type':'rotational','k':1.0}],
+            [{'node':0,'type':'translational','k':1.0}],
+            [{'node':0,'type':'translational','k':0.0,'angle_rad':0.0}],
+            [{'node':0,'type':'translational','k':1.0,'angle_rad':float('inf')}],
+            [{'node':0,'type':'rotational','k':float('inf')}],
+            [{'node':0,'type':'axial','k':1.0}],
+            [None],
+        ]
+        for springs in invalid:
+            with self.subTest(springs=springs):
+                with self.assertRaises(StructuralError):
+                    analyze(nodes, [], restraints, {}, springs=springs)
+        with self.assertRaises(StructuralError):
+            analyze(nodes, [], restraints, {}, springs={'node':0,'type':'rotational','k':1.0})
+
 
 if __name__ == '__main__':
     unittest.main()
