@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-25 / REV177
 
 - کاربر تأیید کرده REV176 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV176 است تا کاربر REV177 را دریافت و شخصاً جایگزین کند.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV177.md؛ Blob SHA: 5589fba5368dd7560c3ac999c8fb2e094683792f؛ 927,936 کاراکتر؛ عنوان، بخش 205 و پایان فایل read-back و کنترل شد.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV177.md؛ Blob SHA: 80c69d0a3b31007a10d0f6eb01fc1e59f81e02ce؛ 928,104 کاراکتر؛ عنوان، بخش 205 و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
 - T02 host port: 145/145 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق.
