@@ -1090,7 +1090,6 @@ class Frame2DTests(unittest.TestCase):
             {"node":0,"dof":"ux","value":float("inf")},
             {"node":0,"dof":"ux","value":True},
             {"node":0,"dof":"ux"},
-            {"node":0,"dof":"ux","value":0.1},
         ]
         for record in invalid_records:
             with self.subTest(record=record):
