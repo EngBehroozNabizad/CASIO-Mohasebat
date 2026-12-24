@@ -195,5 +195,19 @@ truss_elements = [
 Invalid container/item shape, missing/equal nodes, zero length, non-finite properties, or non-positive `E`/`A` raise `StructuralError`.
 
 
+
+## Interaction with exact rigid links and grounded springs
+
+Truss stiffness is assembled into the full physical global matrix before any exact rigid-link reduction. When `rigid_links` are supplied, the same transformation is applied to the combined frame, truss, and grounded-spring system:
+
+- `K_r = T^T K_global T` and `F_r = T^T F_global`.
+- A truss may connect nodes belonging to two different rigid-link groups; the resulting axial stiffness couples the independent root DOFs through the linked-node kinematics.
+- Grounded translational or rotational springs may be attached to a root or a slave node. A spring on a slave contributes through the same transformation and its physical force is recovered at that slave.
+- Supports with any active restraint flag remain forbidden directly on a slave node; define supports at the group's root/master.
+- The reduced-system singularity check remains authoritative. A truss or a set of rigid links must not be assumed to restrain a common/free rotation merely because the member has axial stiffness.
+
+The regression suite includes a truss joining two independent rigid-link groups with both a slave translational spring and a root rotational spring, checks force/moment equilibrium and end-force recovery, rejects an unconstrained common-rotation mechanism, and rejects a support assigned directly to a slave.
+
+
 ## Scope limitations
 This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, distributed/point loads along truss members, rotational releases on trusses, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
