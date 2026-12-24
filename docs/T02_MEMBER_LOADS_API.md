@@ -210,7 +210,7 @@ The regression suite includes a truss joining two independent rigid-link groups 
 
 
 ## Scope limitations
-This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, distributed/point loads along truss members, rotational releases on trusses, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
+This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, distributed/point loads along truss members, rotational releases on trusses, frame initial strain/curvature and prescribed support displacements, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
 
 
 ## Constant axial initial strain on truss members
