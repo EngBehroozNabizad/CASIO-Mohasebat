@@ -265,8 +265,49 @@ def _normalize_springs(springs, node_index):
             normalized.append((node, kind, stiffness, 0.0, 0.0))
         else:
             raise StructuralError("نوع فنر پشتیبانی نمی‌شود")
+
     return normalized
 
+
+def _truss_element_data(nodes, element, node_index):
+    """Validate an independent 2D axial member and return its global data.
+
+    Input is (node_i, node_j, E, A). The member contributes axial stiffness
+    only; its end rotations and transverse local displacement carry no force.
+    """
+    if not isinstance(element, (tuple, list)) or len(element) != 4:
+        raise StructuralError("هر عضو خرپایی باید به‌صورت (ni, nj, E, A) تعریف شود")
+    n1, n2, modulus, area = element
+    try:
+        valid_nodes = n1 in node_index and n2 in node_index
+    except TypeError:
+        valid_nodes = False
+    if not valid_nodes or n1 == n2:
+        raise StructuralError("گره‌های عضو خرپایی نامعتبر یا یکسان هستند")
+    modulus = _finite_float(modulus, "مدول الاستیسیته عضو خرپایی")
+    area = _finite_float(area, "سطح مقطع عضو خرپایی")
+    if modulus <= 0.0 or area <= 0.0:
+        raise StructuralError("E و A عضو خرپایی باید مثبت باشند")
+    try:
+        coord_i, coord_j = nodes[n1], nodes[n2]
+        if (not isinstance(coord_i, (tuple, list)) or len(coord_i) != 2 or
+                not isinstance(coord_j, (tuple, list)) or len(coord_j) != 2):
+            raise StructuralError("مختصات گره عضو خرپایی باید زوج (x, y) باشد")
+        x1 = _finite_float(coord_i[0], "مختصات X گره خرپایی")
+        y1 = _finite_float(coord_i[1], "مختصات Y گره خرپایی")
+        x2 = _finite_float(coord_j[0], "مختصات X گره خرپایی")
+        y2 = _finite_float(coord_j[1], "مختصات Y گره خرپایی")
+    except (KeyError, TypeError, IndexError):
+        raise StructuralError("مختصات گره عضو خرپایی نامعتبر است")
+    dx, dy = x2 - x1, y2 - y1
+    length = _finite_float(math.sqrt(dx*dx + dy*dy), "طول عضو خرپایی")
+    if length <= 0.0:
+        raise StructuralError("طول عضو خرپایی باید مثبت باشد")
+    c, s = dx / length, dy / length
+    axial_stiffness = _finite_float(modulus * area / length, "سختی محوری عضو خرپایی")
+    if axial_stiffness <= 0.0:
+        raise StructuralError("سختی محوری عضو خرپایی باید مثبت باشد")
+    return n1, n2, c, s, axial_stiffness, length
 
 
 def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
@@ -352,7 +393,7 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
     }
 
 
-def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None):
+def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None):
     """Analyze a 2D frame.
 
     nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
@@ -363,6 +404,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     springs is a list of grounded nodal translational/rotational spring dicts.
     Released local end rotations are statically condensed.
     rigid_links is a forest of exact master/slave rigid-body kinematic links.
+    truss_elements is a separate list of (ni,nj,E,A) axial-only members.
     Supports must be assigned to root/master nodes of each rigid-link group.
     Returns physical nodal displacements, root support reactions, local member
     end forces, the full global K, spring forces and (when used) reduced K.
@@ -403,6 +445,22 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     edata = []
     released_rotation_candidates = set()
     member_vectors = [[0.0]*6 for unused in elements]
+    if truss_elements is None:
+        truss_elements = []
+    if not isinstance(truss_elements, (list, tuple)):
+        raise StructuralError("تعریف truss_elements باید فهرست باشد")
+    truss_data = []
+    for truss in truss_elements:
+        n1, n2, c, s, axial_stiffness, length = _truss_element_data(nodes, truss, index)
+        dofs = [3*index[n1], 3*index[n1]+1,
+                3*index[n2], 3*index[n2]+1]
+        direction = [-c, -s, c, s]
+        for i in range(4):
+            for j in range(4):
+                K[dofs[i]][dofs[j]] += axial_stiffness * direction[i] * direction[j]
+        released_rotation_candidates.add(3*index[n1]+2)
+        released_rotation_candidates.add(3*index[n2]+2)
+        truss_data.append((dofs, c, s, axial_stiffness, length))
     for eidx, e in enumerate(elements):
         n1, n2 = e[:2]
         if n1 not in index or n2 not in index:
@@ -504,6 +562,13 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         fl = _mat_vec(kl, ul)
         fl = [fl[j] - member_vectors[eidx][j] for j in range(6)]
         end_forces.append(tuple(fl))
+    truss_end_forces = []
+    for dofs, c, s, axial_stiffness, length in truss_data:
+        u1 = c*u[dofs[0]] + s*u[dofs[1]]
+        u2 = c*u[dofs[2]] + s*u[dofs[3]]
+        axial_force = axial_stiffness * (u2 - u1)
+        truss_end_forces.append((-axial_force, 0.0, 0.0,
+                                  axial_force, 0.0, 0.0))
     spring_forces = []
     for node, kind, stiffness, c, s in spring_data:
         base = 3 * index[node]
@@ -521,8 +586,9 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                 "moment": -stiffness * rotation
             })
     result = {"displacements": displacements, "reactions": reactions,
-              "element_end_forces_local": end_forces, "global_stiffness": K_global,
-              "spring_forces": spring_forces}
+              "element_end_forces_local": end_forces,
+              "truss_end_forces_local": truss_end_forces,
+              "global_stiffness": K_global, "spring_forces": spring_forces}
     if rigid_data is not None:
         result["rigid_link_stiffness"] = K
     return result

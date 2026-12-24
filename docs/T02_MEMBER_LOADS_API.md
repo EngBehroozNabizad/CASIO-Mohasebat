@@ -1,4 +1,4 @@
-# T02 Frame2D API — Member Loads, End Releases and Grounded Springs — Milestone 0.4
+# T02 Frame2D API — Frame, Truss, Member Loads, Releases, Springs and Rigid Links — Milestone 0.6
 
 ## Call signature
 analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None)
@@ -169,6 +169,31 @@ The released-rotation inactive-DOF shortcut is not applied when rigid links are 
 ### Current limitations
 
 This milestone implements rigid-link trees only. It does not implement arbitrary cyclic MPC equations, multiple independent masters for one slave, prescribed support displacements/settlements, support restraints applied directly to slave nodes, finite-stiffness semi-rigid links, or rigid-link element force recovery. A rigid link imposes the full 3-DOF planar rigid relation; partial-DOF constraints require a later general MPC feature.
+
+
+## Independent axial/truss elements
+
+The optional `truss_elements` argument defines axial-only members independently from the `elements` frame-member list. Each truss entry is a 4-item tuple/list:
+
+~~~python
+truss_elements = [
+    (node_i, node_j, E, A),
+]
+~~~
+
+- `node_i` and `node_j` are existing, distinct node IDs.
+- `E` is the positive finite elastic modulus.
+- `A` is the positive finite cross-sectional area.
+- The global node coordinates determine member length and direction.
+- Each node retains the solver's three global DOFs `(ux, uy, rz)`; the truss contributes stiffness only to the two translational DOFs at each end. It contributes no bending, shear, transverse-local stiffness, or rotational stiffness.
+- Axial stiffness is `EA/L`. The global 4-by-4 translational stiffness is assembled into the corresponding translational rows/columns of the full 6-DOF-per-node model.
+- A zero-stiffness truss-end rotation is treated as an inactive rotation when no rigid-link transformation is active. A nodal moment applied to a rotational DOF with no rotational resistance raises `StructuralError`. In a model with `rigid_links`, the reduced-system singularity check remains authoritative and does not remove linked rotations.
+- `member_loads` and `releases` continue to index only the frame `elements` list. Truss members do not have rotational end releases in this milestone and no equivalent distributed/point truss-member load API is implemented; nodal loads may be applied at their end nodes.
+- Frame end actions remain in `element_end_forces_local`. The separate `truss_end_forces_local` list returns one six-entry tuple per truss in input order: `(-N, 0, 0, +N, 0, 0)`. Positive `N` denotes tension under the adopted local +x orientation; compression is negative.
+- Truss member-end transverse forces and moments are zero by definition in this axial-only element. The output is not a full stress/strain, buckling, or design check.
+
+Invalid container/item shape, missing/equal nodes, zero length, non-finite properties, or non-positive `E`/`A` raise `StructuralError`.
+
 
 ## Scope limitations
 This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, independent truss elements, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.

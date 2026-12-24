@@ -5,13 +5,14 @@ from casio_structural.frame2d import analyze, StructuralError
 
 
 def main():
-    print("T02 - 2D FRAME ENGINE / MILESTONE 0.5")
+    print("T02 - 2D FRAME + TRUSS ENGINE / MILESTONE 0.6")
     print("Core API: casio_structural.frame2d.analyze")
-    print("Current scope: linear frame, nodal/member loads, grounded springs and exact rigid links")
+    print("Current scope: linear frame and independent axial truss, nodal/member loads, grounded springs and exact rigid links")
     print("Member loads: uniform, linear, point force and point couple")
     print("End releases: local start/end rotation release")
     print("Rigid links: exact master/slave kinematic constraints")
-    print("Not yet implemented: independent truss elements, imposed deformations, P-Delta")
+    print("Truss API: truss_elements=[(ni,nj,E,A)]; output: truss_end_forces_local
+Not yet implemented: imposed deformations, P-Delta")
 
 
 if __name__ == '__main__':

@@ -620,5 +620,95 @@ class Frame2DTests(unittest.TestCase):
                 {0:(True,True,False)}, {},
                 rigid_links=[{'master':0,'slave':1}])
 
+
+    def test_truss_axial_bar_response_and_end_force_recovery(self):
+        E, A, L, load = 200e9, 0.01, 2.0, 10000.0
+        r = analyze(
+            {0:(0.0,0.0), 1:(L,0.0)}, [],
+            {0:(True,True,True), 1:(False,True,False)},
+            {1:(load,0.0,0.0)},
+            truss_elements=[(0,1,E,A)])
+        expected_u = load*L/(E*A)
+        self.assertAlmostEqual(r['displacements'][1][0], expected_u, places=14)
+        self.assertAlmostEqual(r['reactions'][0][0], -load, places=7)
+        self.assertEqual(len(r['element_end_forces_local']), 0)
+        end = r['truss_end_forces_local'][0]
+        self.assertAlmostEqual(end[0], -load, places=8)
+        self.assertAlmostEqual(end[3], load, places=8)
+        for dof in (1,2,4,5):
+            self.assertAlmostEqual(end[dof], 0.0, places=12)
+
+    def test_inclined_truss_with_orthogonal_grounded_spring(self):
+        E, A, length, load = 1000.0, 2.0, 5.0, 100.0
+        c, s = 3.0/5.0, 4.0/5.0
+        angle = math.atan2(4.0, 3.0) + math.pi/2.0
+        r = analyze(
+            {0:(0.0,0.0), 1:(3.0,4.0)}, [],
+            {0:(True,True,True)}, {1:(load*c,load*s,0.0)},
+            springs=[{'node':1,'type':'translational','k':800.0,'angle_rad':angle}],
+            truss_elements=[(0,1,E,A)])
+        extension = load*length/(E*A)
+        self.assertAlmostEqual(r['displacements'][1][0], c*extension, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], s*extension, places=12)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][3], load, places=9)
+        self.assertAlmostEqual(r['spring_forces'][0]['deformation'], 0.0, places=10)
+        self.assertAlmostEqual(r['reactions'][0][0], -load*c, places=8)
+        self.assertAlmostEqual(r['reactions'][0][1], -load*s, places=8)
+
+    def test_mixed_frame_and_truss_axial_load_path(self):
+        E, A, I, length, load = 1000.0, 2.0, 3.0, 2.0, 100.0
+        nodes = {0:(0.0,0.0), 1:(length,0.0), 2:(2.0*length,0.0)}
+        r = analyze(
+            nodes, [(0,1,E,A,I)],
+            {0:(True,True,True), 2:(False,True,True)},
+            {2:(load,0.0,0.0)},
+            truss_elements=[(1,2,E,A)])
+        self.assertAlmostEqual(r['displacements'][1][0], load*length/(E*A), places=12)
+        self.assertAlmostEqual(r['displacements'][2][0], 2.0*load*length/(E*A), places=12)
+        self.assertAlmostEqual(r['element_end_forces_local'][0][0], -load, places=8)
+        self.assertAlmostEqual(r['element_end_forces_local'][0][3], load, places=8)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][0], -load, places=8)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][3], load, places=8)
+        self.assertAlmostEqual(r['reactions'][0][0], -load, places=8)
+
+    def test_truss_member_at_released_frame_joint_adds_no_rotational_stiffness(self):
+        E, A, I, length, load = 1000.0, 2.0, 3.0, 2.0, 100.0
+        nodes = {0:(0.0,0.0), 1:(length,0.0), 2:(2.0*length,0.0)}
+        r = analyze(
+            nodes, [(0,1,E,A,I)],
+            {0:(True,True,True), 2:(False,True,True)},
+            {2:(load,0.0,0.0)}, releases={0:(False,True)},
+            truss_elements=[(1,2,E,A)])
+        self.assertAlmostEqual(r['displacements'][2][0], 2.0*load*length/(E*A), places=12)
+        self.assertAlmostEqual(r['element_end_forces_local'][0][5], 0.0, places=10)
+        self.assertAlmostEqual(r['truss_end_forces_local'][0][3], load, places=8)
+
+    def test_truss_free_transverse_mechanism_is_rejected(self):
+        with self.assertRaises(StructuralError):
+            analyze(
+                {0:(0.0,0.0), 1:(2.0,0.0)}, [],
+                {0:(True,True,True)}, {1:(100.0,0.0,0.0)},
+                truss_elements=[(0,1,1000.0,1.0)])
+
+    def test_invalid_truss_element_inputs_are_rejected(self):
+        nodes = {0:(0.0,0.0), 1:(1.0,0.0), 2:(0.0,0.0)}
+        invalid = [
+            [None],
+            [(0,1,1.0,1.0,1.0)],
+            [(0,9,1.0,1.0)],
+            [(0,0,1.0,1.0)],
+            [(0,2,1.0,1.0)],
+            [(0,1,0.0,1.0)],
+            [(0,1,1.0,-1.0)],
+            [(0,1,True,1.0)],
+            [(0,1,float('inf'),1.0)],
+        ]
+        for trusses in invalid:
+            with self.subTest(truss_elements=trusses):
+                with self.assertRaises(StructuralError):
+                    analyze(nodes, [], {0:(True,True,True)}, {}, truss_elements=trusses)
+        with self.assertRaises(StructuralError):
+            analyze(nodes, [], {}, {}, truss_elements={'nodes':(0,1),'E':1.0,'A':1.0})
+
 if __name__ == '__main__':
     unittest.main()
