@@ -7,7 +7,7 @@ Milestone 0.5 بر پایه snapshot واقعی 0.1 توسعه یافته و ب�
 - `src/T02.py`: نقطه ورود مستقل تشخیصی.
 - `src/casio_structural/frame2d.py`: هسته قاب دوبعدی Euler–Bernoulli با روش سختی مستقیم.
 - `src/casio_structural/__init__.py`: exportهای بسته.
-- `tests/test_frame2d.py`: سی‌وهفت آزمون میزبان.
+- `tests/test_frame2d.py`: سی‌ونه آزمون میزبان.
 
 ## دامنه فعلی
 - سه درجه آزادی هر گره: ux, uy, rz.
@@ -45,4 +45,4 @@ Milestone 0.5 بر پایه snapshot واقعی 0.1 توسعه یافته و ب�
 PYTHONPATH=src python -m unittest discover -s tests -v
 python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
 ```
-نتیجه اجرای خودکار GitHub Actions در 2026-12-24: 37/37 آزمون میزبان PASS و py_compile موفق؛ محیط Ubuntu 26.04.1 و CPython 3.13.18، run ID برابر 51585292109. 6 آزمون جدید MPC لینک صلب شامل انتقال بار و لنگر، chain با ترتیب ورودی معکوس، چند slave برای یک master، تعامل با عضو قاب و تعادل کلی، رد تکیه‌گاه روی slave و گراف نامعتبر را پوشش می‌دهند. دو اجرای قبلی در تست قاب به علت هندسه/انتظار نادرست شکست خوردند؛ هندسه اصلاح شد و اجرای سوم موفق بود. گزارش: `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_5_RIGID_LINK_MPC.md`. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل جامع مهندسی هنوز انجام نشده‌اند.
+نتیجه اجرای خودکار GitHub Actions در 2026-12-24: 39/39 آزمون میزبان PASS و py_compile موفق؛ محیط Ubuntu 26.04.1 و CPython 3.13.18، run ID برابر 51586002111. دو تست اضافه‌شده، انتقال فنر از گره Slave به Root و حفظ دوران rigid-link در کنار release عضو را کنترل می‌کنند. دو اجرای اولیه تست قاب به علت هندسه/انتظار نادرست شکست خوردند؛ اجرای سوم 37/37 و اجرای نهایی 39/39 موفق بود. گزارش: `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_5_RIGID_LINK_MPC.md`. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل جامع مهندسی هنوز انجام نشده‌اند.
