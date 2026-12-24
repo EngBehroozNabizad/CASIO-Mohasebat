@@ -2,9 +2,9 @@
 آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.2 / توسعه جدید بارهای درون‌عضوی
 
 ## مرجع و مخزن
-- Master Reference جاری ثبت‌شده در GitHub: docs/MASTER_REFERENCE_CASIO_REV163.md؛ REV163 ثبت و راستی‌آزمایی شد.
+- Master Reference جاری ثبت‌شده در GitHub: docs/MASTER_REFERENCE_CASIO_REV164.md؛ REV164 ثبت و راستی‌آزمایی شد.
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شناسه 1497102981؛ branch main؛ push=true.
-- کاربر تأیید کرده REV161 در Project Sources جایگزین شده است. REV163 تا تأیید بعدی کاربر در Project Sources جایگزین‌شده محسوب نمی‌شود.
+- کاربر تأیید کرده REV161 در Project Sources جایگزین شده است. REV164 تا تأیید بعدی کاربر در Project Sources جایگزین‌شده محسوب نمی‌شود.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - تصمیم تفصیلی: decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md.
 - دستورالعمل REV05 ثبت شده؛ جایگزینی آن در Project Instructions منتظر تأیید کاربر است.
