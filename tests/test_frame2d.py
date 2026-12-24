@@ -873,7 +873,7 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(r["displacements"][1][0], epsilon_0*length/c, places=12)
         self.assertAlmostEqual(r["truss_end_forces_local"][0][0], 0.0, places=10)
         self.assertAlmostEqual(r["truss_end_forces_local"][0][3], 0.0, places=10)
-        self.assertAlmostEqual(r["reactions"][1][1], 0.0, places=10)
+        self.assertNotIn(1, r["reactions"])  # zero reactions are omitted from the result mapping
 
     def test_invalid_truss_initial_deformation_records_are_rejected(self):
         nodes = {0:(0.0,0.0), 1:(2.0,0.0)}
