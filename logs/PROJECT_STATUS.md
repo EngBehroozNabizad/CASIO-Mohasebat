@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - آخرین Master تأییدشده در Project Sources: REV170؛ کاربر در آغاز چت جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV171.md`؛ Blob SHA `fa60431d425bcfdae72647ca6e312bec9781bbd1`؛ full read-back و حفظ محتوای REV170 تأیید شد؛ REV170 پس از راستی‌آزمایی با commit `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0` حذف شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV171.md`؛ Blob SHA `0a82e04b8ffe6ca79319fa32e6011ff120d25b2e`؛ full read-back و حفظ محتوای REV170 تأیید شد؛ REV170 پس از راستی‌آزمایی با commit `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0` حذف شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شناسه 1497102981؛ branch `main`؛ مجوز `push=true`.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - Project Instructions فعال: REV05؛ متن دقیق در `docs/PROJECT_INSTRUCTIONS_REV05.md` ثبت و کنترل شده؛ بند 16 بولد و حفظ شده است.
@@ -21,6 +21,7 @@
 
 ## اجرای واقعی و اعتبارسنجی
 - تعداد متدهای تست `tests/test_frame2d.py`: **52**؛ سه تست جدید تعامل خرپا/MPC/فنر به مجموعه 49تایی افزوده شد.
+- نتیجه نهایی تست میزبان: **52/52 PASS**؛ خروجی واقعی `Ran 52 tests in 0.013s` و `OK`.
 - اجرای موفق GitHub Actions: `T02 Host Regression`، run ID `51641179574`، job ID `159623979083`، commit تست `81d3f888f296056c62fb1a45f8893690ca76daf7`، conclusion=success.
 - محیط: Ubuntu runner، CPython 3.13.18.
 - فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 52 tests in 0.013s` و `OK`.
