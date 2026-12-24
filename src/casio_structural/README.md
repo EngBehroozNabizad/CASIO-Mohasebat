@@ -33,6 +33,6 @@ release، فنرهای انتقالی/دورانی، MPC دقیق اعضای ص�
 از ریشه پروژه:
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests -v
-python -m py_compile T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
+python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
 ```
-نتیجه اجرای مشاهده‌شده در نشست 2026-12-24: 17/17 آزمون میزبان PASS و py_compile موفق. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل مهندسی هنوز انجام نشده‌اند.
+نتیجه اجرای مشاهده‌شده در نشست 2026-12-24: 17/17 آزمون میزبان PASS و py_compile موفق. چهار تست افزوده‌شده، ترکیب سه نوع بار روی عضو مایل، قاب L دو عضوی، تعادل کلی، برهم‌نهی بارهای بین اعضا و تعادل نیروهای انتهایی را کنترل می‌کنند. گزارش: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2_COMBINED_LOADS.md. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل جامع مهندسی هنوز انجام نشده‌اند.
