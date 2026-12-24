@@ -1,42 +1,41 @@
-## وضعیت جاری — REV167 / 2026-12-24
-
-- آخرین Master جاری GitHub: [MASTER_REFERENCE_CASIO_REV167.md](docs/MASTER_REFERENCE_CASIO_REV167.md). کاربر REV166 را در Project Sources جایگزین کرده است؛ REV167 تا تأیید جایگزینی دستی، نسخه Project Sources محسوب نمی‌شود.
-- Project Instructions: کاربر متن فشرده REV05 را در تنظیمات پروژه جایگزین و عین متن را در گفتگو ارائه کرد. فایل [PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md) در GitHub با همان متن ارسالی ثبت و بازخوانی شد؛ 5,620 کاراکتر، تطابق دقیق بایت‌به‌بایت متن Unicode و حفظ بند 16 به‌صورت بولد تأیید شد.
-- مخزن مقصد انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA خارج از محدوده و دست‌نخورده است.
-- کد پروژه در مسیرهای سورس، تست و مستندات متناظر نگهداری می‌شود؛ قطعه‌کدهای موقت گفتگو تا زمانی که وارد سورس نشوند، بخشی از کد ثبت‌شده پروژه نیستند.
-- T02 Milestone 0.3: بارهای عضو، ترکیب بار و release دورانی ابتدا/انتهای عضو؛ 22/22 تست میزبان PASS و py_compile موفق. اجرای MicroPython/FX-CG50 و benchmark هنوز انجام نشده‌اند.
-- نقطه بعدی T02: طراحی و پیاده‌سازی فنرهای انتقالی/دورانی، تست مستقل و کنترل پایداری.
-
-
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV166 (2026-12-24)
+## وضعیت جاری — 2026-12-24
 
-- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV166.md](docs/MASTER_REFERENCE_CASIO_REV166.md). کاربر REV164 را در Project Sources جایگزین کرده؛ REV166 پس از تحویل، منتظر جایگزینی است.
-- **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
-- دستورالعمل کامل REV05: [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md). کاربر جایگزینی متن فشرده REV05 را در Project Instructions تأیید کرده است؛ REV05 نسخه فعال است. فایل GitHub با همان نام هنوز متن بلند قبلی 9821 کاراکتری است؛ متن فشرده 5723 کاراکتری در این نشست قابل بازیابی نبود و تطابق دو محل تأیید نشده است.
-- مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
-- بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال.
+- Master Reference تأییدشده در Project Sources: REV167 (جایگزینی آن را کاربر در آغاز این نشست صریحاً تأیید کرد).
+- Master کامل بعدی در GitHub: REV168؛ پس از ثبت و read-back، لینک Blob آن برای جایگزینی دستی در Project Sources ارائه می‌شود. تا تأیید کاربر، Project Sources را REV168 تلقی نکنید.
+- Project Instructions فعال: REV05 فشرده. فایل docs/PROJECT_INSTRUCTIONS_REV05.md در GitHub با متن کامل ارسالی کاربر ثبت و تطابق دقیق آن قبلاً کنترل شده است؛ بند 16 دست‌نخورده و بولد است.
+- مقصد انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ مجوز push=true. مخزن EngBehroozNabizad/RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
+- قاعده پیوسته توسعه: هر تغییر معنادار با سورس واقعی، تست، نتیجه واقعی، محدودیت و گام بعد در همین مخزن commit و از GitHub read-back می‌شود.
 
-## موتور T02 — وضعیت توسعه فعلی
+## موتور T02 — Milestone 0.4
 
-### Snapshot پایه دریافت‌شده
-- آرشیو کاربر: `T02_engine_milestone_0_1(1).zip`; محتوا صریحاً Milestone 0.1 بود.
-- نسخه پایه و تست‌های اولیه در GitHub ثبت شده‌اند: `src/T02.py`, `src/casio_structural/frame2d.py`, `tests/test_frame2d.py`.
-- گزارش اجرای پایه: [3/3 tests](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_1.md).
+- هسته تحلیل قاب دوبعدی خطی Euler-Bernoulli با روش سختی مستقیم و سه DOF در هر گره (ux, uy, rz).
+- پشتیبانی از بار گره‌ای؛ بار گسترده یکنواخت و خطی محلی؛ نیروی متمرکز و کوپل متمرکز درون‌عضوی؛ ترکیب بارها و قاب چندعضوی.
+- release دورانی ابتدا/انتهای عضو با static condensation، تراکم بردار بار سازگار و بازیابی دوران داخلی.
+- فنر انتقالی گره‌ای متصل به زمین ثابت، با محور دلخواه در صفحه و زاویه الزامی بر حسب رادیان نسبت به global +X؛ مونتاژ سختی شامل جمله‌های کوپل X-Y.
+- فنر دورانی گره‌ای متصل به زمین ثابت حول DOF سراسری rz.
+- نیرو/لنگر بازگرداننده فنرها در spring_forces گزارش می‌شود؛ فنر بین دو گره و فنر انتهای عضو هنوز پشتیبانی نمی‌شوند.
+- قرارداد ورودی، واحدها، علامت‌ها و محدودیت‌ها: docs/T02_MEMBER_LOADS_API.md.
+- تصمیم معماری فنرهای گره‌ای: decisions/DEC-0005-grounded-nodal-springs.md.
 
-### Milestone 0.3 — بارهای عضو و release دورانی
-- بار گسترده یکنواخت محلی، بار گسترده خطی محلی، نیروی متمرکز محلی و کوپل متمرکز درون‌عضوی اضافه شد.
-- بردارهای بار معادل با انتگرال‌گیری گاوس سه‌نقطه‌ای و توابع شکل محوری خطی/خمشی Hermite تشکیل می‌شوند؛ به دستگاه سراسری تبدیل و مونتاژ می‌شوند.
-- نیروهای انتهایی عضو با کسر بار معادل از (k_{local}u_{local}) بازیابی می‌شوند.
-- قرارداد API: [T02_MEMBER_LOADS_API.md](docs/T02_MEMBER_LOADS_API.md).
-- قابلیت‌های 0.2 حفظ شده‌اند: uniform_local، linear_local و point_local؛ بردار بار معادل با انتگرال‌گیری گاوس سه‌نقطه‌ای و توابع شکل خطی/Hermite.
-- در 0.3، release دورانی ابتدا/انتهای عضو با static condensation، بازیابی دوران داخلی و کنترل صفر بودن لنگر release‌شده اضافه شد.
-- API: [T02_MEMBER_LOADS_API.md](docs/T02_MEMBER_LOADS_API.md).
-- آزمون میزبان: [22/22 PASS](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_3_END_RELEASES.md); `py_compile` موفق.
-- تست‌ها شامل بار ترکیبی عضو مایل، قاب L دو عضوی، تعادل انتهایی، release یک‌سر/دو‌سر و release در قاب چندعضوی‌اند.
-- این 0.3 بر پایه توسعه جدید 0.2 است؛ اجرای MicroPython/fx-CG50، رگرسیون 57 سؤال، benchmark حافظه/سرعت و اعتبارسنجی مستقل جامع هنوز انجام نشده‌اند.
-- گزارش: [T02 Milestone 0.3 log](logs/2026-12-24-t02-end-releases.md).
+## اجرای واقعی و وضعیت اعتبارسنجی
+
+- مجموعه تست میزبان: 31/31 PASS.
+- اجرای نهایی GitHub Actions: run 51581425080، job 159424142571، commit checkout شده c34f992f9d7c514b136691ce763abda1f9e82435، Ubuntu 26.04.1، CPython 3.13.18.
+- فرمان تست: PYTHONPATH=src python -m unittest discover -s tests -v؛ خروجی Ran 31 tests, OK.
+- py_compile روی T02، ماژول frame2d و تست‌ها در همان workflow موفق شد.
+- چند رابطه بسته فنر جداگانه با محاسبه عددی کنترل شدند؛ این کنترل محدود است و معادل تأیید جامع مهندسی یا تطبیق با نرم‌افزار FEM مستقل نیست.
+- اجرای MicroPython 1.9.4/FX-CG50، رگرسیون 57 سؤال T02، benchmark سرعت/حافظه و آزمون سخت‌افزار فیزیکی انجام نشده‌اند.
+
+گزارش آزمون: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_4_GROUNDED_SPRINGS.md  
+گزارش توسعه: logs/2026-12-24-t02-grounded-springs.md
+
+## نقطه بعدی T02
+
+1. ادامه کنترل API و آزمون‌های میزبان برای فنرها و اثر آن‌ها بر پایداری/release.
+2. پیاده‌سازی MPC دقیق برای اعضای صلب و سپس عضو خرپایی مستقل، هر کدام با تست و کنترل مستقل.
+3. پس از تثبیت بیشتر هسته، اجرای MicroPython 1.9.4 در شبیه‌ساز FX-CG50، سپس رگرسیون 57 سؤال و benchmark حافظه/سرعت.
 
 ## اصول پروژه
 
