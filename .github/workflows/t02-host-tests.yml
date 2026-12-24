@@ -30,5 +30,9 @@ jobs:
         env:
           PYTHONPATH: src:calculator/fx_cg50
         run: python -m unittest discover -s tests -v
+      - name: Run calculator smoke cases
+        env:
+          PYTHONPATH: src:calculator/fx_cg50
+        run: python calculator/fx_cg50/T02CHECK.py
       - name: Compile T02 sources and tests
         run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py calculator/fx_cg50/T02CORE.py calculator/fx_cg50/T02CHECK.py tests/test_fx_cg50_core.py
