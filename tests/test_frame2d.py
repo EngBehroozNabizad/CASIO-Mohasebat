@@ -119,5 +119,115 @@ class Frame2DTests(unittest.TestCase):
                     [{'element':0,'type':'triangular_unknown'}])
 
 
+
+    def test_combined_loads_on_inclined_member_global_equilibrium(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        nodes = {0:(0.0,0.0), 1:(3.0,4.0)}
+        elements = [(0,1,E,A,I)]
+        nodal = {1:(5.0,-7.0,11.0)}
+        member = [
+            {'element':0,'type':'uniform_local','qx':100.0,'qy':-40.0},
+            {'element':0,'type':'linear_local','qx0':10.0,'qy0':-20.0,'qx1':30.0,'qy1':-40.0},
+            {'element':0,'type':'point_local','x':2.0,'px':30.0,'py':50.0,'mz':20.0},
+        ]
+        r = analyze(nodes,elements,{0:(True,True,True),1:(True,True,True)},nodal,member)
+        # Independent resultants: local qx=630, local qy=-300, point couple=20.
+        total_fx = 0.6*630.0 - 0.8*(-300.0) + 5.0
+        total_fy = 0.8*630.0 + 0.6*(-300.0) - 7.0
+        self.assertAlmostEqual(sum(v[0] for v in r['reactions'].values()) + total_fx, 0.0, places=7)
+        self.assertAlmostEqual(sum(v[1] for v in r['reactions'].values()) + total_fy, 0.0, places=7)
+        # Applied moment about global origin: distributed qy + point + nodal load.
+        applied_moment = (-500.0) + (-416.6666666666667) + 100.0 + 20.0 + (3.0*(-7.0)-4.0*5.0+11.0)
+        reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
+                              for nid,v in r['reactions'].items())
+        self.assertAlmostEqual(reaction_moment + applied_moment, 0.0, places=7)
+
+    def test_two_member_frame_combined_loads_and_global_equilibrium(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        nodes = {0:(0.0,0.0), 1:(4.0,0.0), 2:(4.0,3.0)}
+        elements = [(0,1,E,A,I),(1,2,E,A,I)]
+        restraints = {0:(True,True,True),2:(True,True,True)}
+        nodal = {1:(5.0,-8.0,2.0)}
+        member_a = [
+            {'element':0,'type':'uniform_local','qy':-10.0},
+            {'element':0,'type':'point_local','x':1.5,'px':4.0,'py':-6.0,'mz':3.0},
+        ]
+        member_b = [
+            {'element':1,'type':'linear_local','qx0':2.0,'qy0':-3.0,'qx1':6.0,'qy1':-5.0},
+            {'element':1,'type':'point_local','x':1.0,'px':-2.0,'py':4.0,'mz':-1.0},
+        ]
+        r = analyze(nodes,elements,restraints,nodal,member_a+member_b)
+        # Global load resultants independently integrated for each member.
+        total_fx = 4.0 + 8.0 + 5.0
+        total_fy = -46.0 + 10.0 - 8.0
+        total_m = -86.0 + 23.5 + (4.0*(-8.0)+2.0)
+        self.assertAlmostEqual(sum(v[0] for v in r['reactions'].values()) + total_fx, 0.0, places=7)
+        self.assertAlmostEqual(sum(v[1] for v in r['reactions'].values()) + total_fy, 0.0, places=7)
+        reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
+                              for nid,v in r['reactions'].items())
+        self.assertAlmostEqual(reaction_moment + total_m, 0.0, places=7)
+        self.assertEqual(len(r['element_end_forces_local']),2)
+        self.assertEqual(set(r['reactions']),{0,2})
+
+    def test_multi_member_load_superposition_across_elements(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        nodes = {0:(0.0,0.0), 1:(4.0,0.0), 2:(4.0,3.0)}
+        elements = [(0,1,E,A,I),(1,2,E,A,I)]
+        restraints = {0:(True,True,True),2:(True,True,True)}
+        nodal = {1:(5.0,-8.0,2.0)}
+        load_a = [{'element':0,'type':'uniform_local','qy':-10.0}]
+        load_b = [{'element':1,'type':'linear_local','qx0':2.0,'qy0':-3.0,'qx1':6.0,'qy1':-5.0}]
+        load_c = [{'element':1,'type':'point_local','x':1.0,'px':-2.0,'py':4.0,'mz':-1.0}]
+        base = analyze(nodes,elements,restraints,nodal,{})
+        ra = analyze(nodes,elements,restraints,nodal,load_a)
+        rb = analyze(nodes,elements,restraints,nodal,load_b)
+        rc = analyze(nodes,elements,restraints,nodal,load_c)
+        rab = analyze(nodes,elements,restraints,nodal,load_a+load_b+load_c)
+        for nid in nodes:
+            for dof in range(3):
+                self.assertAlmostEqual(rab['displacements'][nid][dof],
+                    ra['displacements'][nid][dof]+rb['displacements'][nid][dof]+rc['displacements'][nid][dof]
+                    -2.0*base['displacements'][nid][dof], places=10)
+        for nid in {0,2}:
+            for dof in range(3):
+                self.assertAlmostEqual(rab['reactions'][nid][dof],
+                    ra['reactions'][nid][dof]+rb['reactions'][nid][dof]+rc['reactions'][nid][dof]
+                    -2.0*base['reactions'][nid][dof], places=7)
+
+    def test_member_end_force_recovery_equilibrium_for_combined_loads(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        # Inclined member: all three supported load forms act together.
+        nodes = {0:(0.0,0.0),1:(3.0,4.0)}
+        loads = [
+            {'element':0,'type':'uniform_local','qx':100.0,'qy':-40.0},
+            {'element':0,'type':'linear_local','qx0':10.0,'qy0':-20.0,'qx1':30.0,'qy1':-40.0},
+            {'element':0,'type':'point_local','x':2.0,'px':30.0,'py':50.0,'mz':20.0},
+        ]
+        inclined = analyze(nodes,[(0,1,E,A,I)],
+            {0:(True,True,True),1:(True,True,True)},{},loads)
+        f = inclined['element_end_forces_local'][0]
+        self.assertAlmostEqual(f[0]+f[3]+630.0,0.0,places=7)
+        self.assertAlmostEqual(f[1]+f[4]-300.0,0.0,places=7)
+        self.assertAlmostEqual(f[2]+f[5]+f[4]*5.0+(-796.6666666666667),0.0,places=7)
+
+        # Two-member L frame: verify each member's recovered local end actions.
+        nodes = {0:(0.0,0.0),1:(4.0,0.0),2:(4.0,3.0)}
+        elements = [(0,1,E,A,I),(1,2,E,A,I)]
+        loads = [
+            {'element':0,'type':'uniform_local','qy':-10.0},
+            {'element':0,'type':'point_local','x':1.5,'px':4.0,'py':-6.0,'mz':3.0},
+            {'element':1,'type':'linear_local','qx0':2.0,'qy0':-3.0,'qx1':6.0,'qy1':-5.0},
+            {'element':1,'type':'point_local','x':1.0,'px':-2.0,'py':4.0,'mz':-1.0},
+        ]
+        frame = analyze(nodes,elements,
+            {0:(True,True,True),2:(True,True,True)},{1:(5.0,-8.0,2.0)},loads)
+        f0, f1 = frame['element_end_forces_local']
+        self.assertAlmostEqual(f0[0]+f0[3]+4.0,0.0,places=7)
+        self.assertAlmostEqual(f0[1]+f0[4]-46.0,0.0,places=7)
+        self.assertAlmostEqual(f0[2]+f0[5]+4.0*f0[4]+(-86.0),0.0,places=7)
+        self.assertAlmostEqual(f1[0]+f1[3]+10.0,0.0,places=7)
+        self.assertAlmostEqual(f1[1]+f1[4]+(-8.0),0.0,places=7)
+        self.assertAlmostEqual(f1[2]+f1[5]+3.0*f1[4]+(-16.5),0.0,places=7)
+
 if __name__ == '__main__':
     unittest.main()
