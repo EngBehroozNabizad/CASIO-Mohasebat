@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - کاربر صریحاً تأیید کرده REV176 در Project Sources جایگزین نسخه قبل شده است. Project Sources برابر REV176 است تا کاربر REV177 را از GitHub دریافت و شخصاً جایگزین کند.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV177.md؛ Blob SHA: 5589fba5368dd7560c3ac999c8fb2e094683792f؛ 927,936 کاراکتر؛ بخش 205 و پایان فایل read-back شد.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV177.md؛ Blob SHA: 80c69d0a3b31007a10d0f6eb01fc1e59f81e02ce؛ 928,104 کاراکتر؛ بخش 205 و پایان فایل read-back شد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن EngBehroozNabizad/RASTA انجام نشده است.
