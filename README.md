@@ -1,8 +1,8 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV163 در حال آماده‌سازی (2026-12-24)
+## آخرین وضعیت ثبت‌شده — REV163 (2026-12-24)
 
-- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV162.md](docs/MASTER_REFERENCE_CASIO_REV162.md). نسخه بعدی پس از ثبت باید در Project Sources جایگزین شود.
+- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV163.md](docs/MASTER_REFERENCE_CASIO_REV162.md). REV163 پس از ثبت باید در Project Sources جایگزین شود.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
 - دستورالعمل کامل REV05: [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md). تا تأیید جایگزینی کاربر، REV04 نسخه فعال محسوب می‌شود.
 - مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
