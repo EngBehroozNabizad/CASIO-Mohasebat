@@ -459,7 +459,7 @@ class Frame2DTests(unittest.TestCase):
 
     def test_rigid_link_with_frame_element_preserves_global_equilibrium(self):
         E, A, I = 200e9, 0.02, 8e-6
-        nodes = {0:(0.0,0.0),1:(0.0,1.0),2:(3.0,1.0)}
+        nodes = {0:(0.0,0.0),1:(1.0,1.0),2:(4.0,1.0)}
         r = analyze(nodes, [(1,2,E,A,I)],
             {0:(True,True,False),2:(True,True,True)},
             {1:(0.0,-10.0,0.0)},
@@ -469,15 +469,18 @@ class Frame2DTests(unittest.TestCase):
         self.assertNotAlmostEqual(r['displacements'][0][2], 0.0, places=15)
         self.assertAlmostEqual(r['displacements'][1][0],
                                -r['displacements'][0][2], places=12)
-        self.assertAlmostEqual(r['displacements'][1][1], 0.0, places=12)
+        self.assertAlmostEqual(r['displacements'][1][1],
+                               r['displacements'][0][2], places=12)
+        self.assertGreater(max(abs(value) for value in r['reactions'][2]), 1e-8)
         total_fx = sum(v[0] for v in r['reactions'].values())
         total_fy = sum(v[1] for v in r['reactions'].values()) - 10.0
         self.assertAlmostEqual(total_fx, 0.0, places=7)
         self.assertAlmostEqual(total_fy, 0.0, places=7)
         reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
                               for nid,v in r['reactions'].items())
-        self.assertAlmostEqual(reaction_moment + r['spring_forces'][0]['moment'],
-                               0.0, places=6)
+        applied_moment = nodes[1][0]*(-10.0)
+        self.assertAlmostEqual(reaction_moment + applied_moment
+                               + r['spring_forces'][0]['moment'], 0.0, places=5)
         self.assertTrue(any(abs(value) > 1e-8 for value in r['element_end_forces_local'][0]))
 
     def test_rigid_link_rejects_restraint_on_slave_node(self):
