@@ -1,0 +1,32 @@
+name: T02 Host Regression
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/casio_structural/**'
+      - 'src/T02.py'
+      - 'tests/test_frame2d.py'
+      - '.github/workflows/t02-host-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Run T02 unit tests
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests -v
+      - name: Compile T02 sources and tests
+        run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
