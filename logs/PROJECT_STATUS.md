@@ -1,9 +1,9 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.6 / تعامل خرپا، rigid-link و فنرها
+آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.6 / شبکه چندخرپایی در چند گروه rigid-link
 
 ## مرجع و مخزن
 - آخرین Master تأییدشده در Project Sources: REV170؛ کاربر در آغاز چت جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV171.md`؛ Blob SHA `0a82e04b8ffe6ca79319fa32e6011ff120d25b2e`؛ full read-back و حفظ محتوای REV170 تأیید شد؛ REV170 پس از راستی‌آزمایی با commit `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0` حذف شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV172.md`؛ Blob SHA `d2eb923f38e7c2f809323eb2f346c7e4825716f6`؛ full read-back و حفظ محتوای REV171 تأیید شد؛ REV171 پس از راستی‌آزمایی با commit `e0e1ff34ccfa068ece5e0801bed2cb24ee5e351d` حذف شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شناسه 1497102981؛ branch `main`؛ مجوز `push=true`.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - Project Instructions فعال: REV05؛ متن دقیق در `docs/PROJECT_INSTRUCTIONS_REV05.md` ثبت و کنترل شده؛ بند 16 بولد و حفظ شده است.
@@ -16,32 +16,31 @@
 - فنر انتقالی با زاویه سراسری و فنر دورانی گره‌ای متصل به زمین؛ گزارش `spring_forces`.
 - MPC دقیق `rigid_links` به‌صورت directed forest؛ زنجیره، چند Slave برای Root و چند گروه مستقل؛ کاهش `K_r=T^T K T` و `F_r=T^T F` بدون penalty. تکیه‌گاه فعال روی Slave رد و واکنش‌ها روی Root گزارش می‌شوند.
 - عضو خرپایی مستقل `truss_elements=[(ni,nj,E,A)]`؛ سختی فقط محوری `EA/L` در DOFهای انتقالی؛ بدون EI، برش یا سختی دورانی. خروجی جداگانه `truss_end_forces_local`. بار درون‌عضوی و release خرپا پشتیبانی نمی‌شود.
-- تعامل خرپا با دو گروه صلب مستقل و فنر انتقالی روی Slave/فنر دورانی روی Root با تست جدید تأیید شد. مکانیزم دوران مشترک آزاد رد می‌شود و قید مستقیم روی Slave ممنوع باقی می‌ماند.
+- تعامل خرپا با دو گروه صلب و فنرهای Root/Slave، رد مکانیزم دوران مشترک، رد تکیه‌گاه روی Slave، و شبکه دوخرپایی در سه گروه صلب مستقل آزموده شده‌اند.
 - قرارداد API: `docs/T02_MEMBER_LOADS_API.md`؛ تصمیم‌ها: DEC-0005 فنرها، DEC-0006 rigid-link، DEC-0007 خرپا و DEC-0008 تعامل خرپا/MPC/فنر.
 
 ## اجرای واقعی و اعتبارسنجی
-- تعداد متدهای تست `tests/test_frame2d.py`: **52**؛ سه تست جدید تعامل خرپا/MPC/فنر به مجموعه 49تایی افزوده شد.
-- نتیجه نهایی تست میزبان: **52/52 PASS**؛ خروجی واقعی `Ran 52 tests in 0.013s` و `OK`.
-- اجرای موفق GitHub Actions: `T02 Host Regression`، run ID `51641179574`، job ID `159623979083`، commit تست `81d3f888f296056c62fb1a45f8893690ca76daf7`، conclusion=success.
+- تعداد متدهای تست `tests/test_frame2d.py`: **53**؛ 22 قاب/بار/release، 9 فنر، 12 MPC و 10 خرپا/تعامل خرپا با MPC و فنر.
+- نتیجه نهایی تست میزبان: **53/53 PASS**.
+- GitHub Actions: `T02 Host Regression`، run ID `51642008467`، job ID `159626718975`، commit تست `25ebfe20fb4ddc20fdc538919ffb90539359165a`، conclusion=success.
 - محیط: Ubuntu runner، CPython 3.13.18.
-- فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 52 tests in 0.013s` و `OK`.
+- فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 53 tests in 0.018s` و `OK`.
 - فرمان compile: `python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py`؛ موفق.
-- اعتبارسنجی تحلیلی محدود: با `EA/L=500)، فنر انتقالی 200، فنر دورانی 100 و لنگر 80، دوران Root برابر 0.1 rad، نیروی خرپا -50، نیروی فنر +20، لنگر فنر -10 و واکنش‌ها مطابق تعادل به دست آمدند. این کنترل محدود است و جایگزین FEM مستقل نیست.
-- تغییر سورس اجرایی حل‌گر در این مرحله انجام نشد؛ تست و قرارداد API به‌روزرسانی شدند.
-- خطای قبلی run `51590358572` (49 تست PASS ولی compile ناموفق به‌علت SyntaxError در T02.py) مستند و در commit `e24a131` اصلاح شد؛ اجرای کامل قبلی 49/49 در run `51590527749` موفق بود.
+- اعتبارسنجی تحلیلی محدود: شبکه دوخرپایی با سه گروه صلب؛ دوران Rootها 0.3 و 0.4 rad؛ نیروهای محوری -150 و -50؛ واکنش‌های افقی Rootها +150، -100 و -50؛ لنگر واکنشی Root ثابت -150. تعادل نیروی افقی و لنگر کنترل شده است؛ این مقایسه مستقل با FEM نیست.
+- تغییر سورس اجرایی حل‌گر در این مرحله انجام نشد؛ تست، راهنمای تست، DEC-0008، گزارش و log به‌روزرسانی شدند.
 - مقایسه با ETABS/SAP2000/OpenSees، اجرای MicroPython 1.9.4/FX-CG50، سخت‌افزار واقعی، رگرسیون 57 سؤال T02 و benchmark سرعت/حافظه انجام نشده‌اند.
 
 ## فایل‌ها و گزارش‌ها
-- حل‌گر: `src/casio_structural/frame2d.py`؛ نقطه ورود: `src/T02.py`؛ تست: `tests/test_frame2d.py` (52 تست).
-- قرارداد: `docs/T02_MEMBER_LOADS_API.md`؛ راهنمای ماژول: `src/casio_structural/README.md`.
-- تصمیم جدید: `decisions/DEC-0008-truss-rigid-link-spring-interaction.md`.
+- حل‌گر: `src/casio_structural/frame2d.py`؛ نقطه ورود: `src/T02.py`؛ تست: `tests/test_frame2d.py` (53 تست).
+- راهنمای تست: `tests/README.md`؛ قرارداد API: `docs/T02_MEMBER_LOADS_API.md`.
+- تصمیم: `decisions/DEC-0008-truss-rigid-link-spring-interaction.md`.
 - گزارش: `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_6_TRUSS_MPC_SPRINGS.md`.
 - گزارش نشست: `logs/2026-12-24-t02-truss-mpc-spring-interaction.md`.
 - Workflow: `.github/workflows/t02-host-tests.yml`.
 
 ## گام بعدی T02
-1. تست شبکه چندخرپایی در چند گروه rigid-link و فنرهای متعدد؛ کنترل تعادل، واکنش‌های Root و مکانیزم‌های پیچیده‌تر.
-2. طراحی و مستندسازی تغییرشکل حرارتی/تحمیلی برای frame و truss؛ قرارداد ورودی، واحد، علامت، بردار تغییرشکل آزاد، نیروی معادل و بازیابی نیرو.
+1. طراحی قرارداد تغییرشکل حرارتی/تحمیلی برای frame و truss؛ ورودی، واحد، علامت، راستای محلی/سراسری، بردار تغییرشکل آزاد، نیروهای معادل و بازیابی نیروی عضو.
+2. تست مستقل frame، truss، عضو مایل، MPC و release؛ بدون واردکردن رابطه یا فرض حدسی.
 3. تعریف دقیق فرض‌های تحلیل مرتبه دوم و تفکیک P-Delta/P-delta پیش از پیاده‌سازی.
 4. پس از تثبیت هسته: پس‌پردازش کامل نیروهای داخلی، سازگاری MicroPython/FX-CG50، رگرسیون 57 سؤال و benchmark منابع.
 
