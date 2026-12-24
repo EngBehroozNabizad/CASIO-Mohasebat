@@ -405,7 +405,8 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     Released local end rotations are statically condensed.
     rigid_links is a forest of exact master/slave rigid-body kinematic links.
     truss_elements is a separate list of (ni,nj,E,A) axial-only members.
-    initial_deformations currently supports constant axial free strain on truss members.
+    initial_deformations supports constant axial free strain on frames/trusses and
+    constant free curvature on frame members.
     Supports must be assigned to root/master nodes of each rigid-link group.
     Returns physical nodal displacements, root support reactions, local member
     end forces, the full global K, spring forces and (when used) reduced K.
@@ -451,23 +452,38 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     if not isinstance(truss_elements, (list, tuple)):
         raise StructuralError("تعریف truss_elements باید فهرست باشد")
     truss_initial_strains = {}
+    frame_initial_deformations = {}
     if initial_deformations is not None:
         if not isinstance(initial_deformations, (list, tuple)):
             raise StructuralError("تعریف initial_deformations باید فهرست باشد")
         for record in initial_deformations:
             if not isinstance(record, dict):
-                raise StructuralError("هر تغییرشکل اولیه خرپا باید دیکشنری باشد")
-            if record.get("member_type") != "truss":
-                raise StructuralError("در این مرحله initial_deformations فقط برای عضو خرپایی پشتیبانی می‌شود")
+                raise StructuralError("هر تغییرشکل اولیه عضو باید دیکشنری باشد")
+            member_type = record.get("member_type")
             eidx = record.get("element")
-            if type(eidx) is not int or eidx < 0 or eidx >= len(truss_elements):
-                raise StructuralError("اندیس عضو خرپایی در initial_deformations نامعتبر است")
-            if eidx in truss_initial_strains:
-                raise StructuralError("برای هر عضو خرپایی فقط یک رکورد تغییرشکل اولیه مجاز است")
-            if "curvature" in record:
-                raise StructuralError("عضو خرپایی curvature ندارد")
-            truss_initial_strains[eidx] = _finite_float(
-                record.get("axial_strain", 0.0), "کرنش آزاد محوری خرپا")
+            if type(eidx) is not int or eidx < 0:
+                raise StructuralError("اندیس عضو در initial_deformations نامعتبر است")
+            if member_type == "truss":
+                if eidx >= len(truss_elements):
+                    raise StructuralError("اندیس عضو خرپایی در initial_deformations نامعتبر است")
+                if eidx in truss_initial_strains:
+                    raise StructuralError("برای هر عضو خرپایی فقط یک رکورد تغییرشکل اولیه مجاز است")
+                if "curvature" in record:
+                    raise StructuralError("عضو خرپایی curvature ندارد")
+                truss_initial_strains[eidx] = _finite_float(
+                    record.get("axial_strain", 0.0), "کرنش آزاد محوری خرپا")
+            elif member_type == "frame":
+                if eidx >= len(elements):
+                    raise StructuralError("اندیس عضو قاب در initial_deformations نامعتبر است")
+                if eidx in frame_initial_deformations:
+                    raise StructuralError("برای هر عضو قاب فقط یک رکورد تغییرشکل اولیه مجاز است")
+                epsilon_0 = _finite_float(
+                    record.get("axial_strain", 0.0), "کرنش آزاد محوری قاب")
+                curvature_0 = _finite_float(
+                    record.get("curvature", 0.0), "انحنای آزاد قاب")
+                frame_initial_deformations[eidx] = (epsilon_0, curvature_0)
+            else:
+                raise StructuralError("member_type باید frame یا truss باشد")
     truss_data = []
     for truss_index, truss in enumerate(truss_elements):
         n1, n2, c, s, axial_stiffness, length = _truss_element_data(nodes, truss, index)
@@ -507,6 +523,21 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         for i in range(6):
             for j in range(6):
                 K[dofs[i]][dofs[j]] += kg_eff[i][j]
+        epsilon_0, curvature_0 = frame_initial_deformations.get(eidx, (0.0, 0.0))
+        E, A, I = e[2], e[3], e[4]
+        axial_enabled = e[5] if len(e) > 5 else True
+        if not axial_enabled and epsilon_0 != 0.0:
+            raise StructuralError("کرنش آزاد محوری برای قاب بدون سختی محوری مجاز نیست")
+        initial_local = [
+            -E*A*epsilon_0, 0.0, -E*I*curvature_0,
+            E*A*epsilon_0, 0.0, E*I*curvature_0
+        ]
+        member_vectors[eidx] = initial_local
+        initial_active = _condense_member_load(
+            initial_local, active, released, kqq, krq)
+        initial_global = _mat_vec(_transpose(b), initial_active)
+        for j, dof in enumerate(dofs):
+            F[dof] += initial_global[j]
         edata.append((dofs, t, kl, length, active, released, kqq, kqr, krq))
     if member_loads is not None:
         for load in member_loads:
