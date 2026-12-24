@@ -1,68 +1,46 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.5 / MPC دقیق لینک صلب
+آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.6 / عضو محوری مستقل
 
 ## مرجع و مخزن
-- آخرین Master تأییدشده در Project Sources: REV168؛ کاربر در آغاز این چت جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV169.md؛ نسخه کامل ثبت و read-back شد و REV168 پس از راستی‌آزمایی حذف شد. Project Sources تا تأیید جایگزینی دستی کاربر برابر REV168 باقی می‌ماند.
-- مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شناسه 1497102981؛ branch main؛ push=true.
+- آخرین Master تأییدشده در Project Sources: REV169؛ کاربر جایگزینی REV169 را در آغاز این چت صریحاً تأیید کرد.
+- Master جاری GitHub در زمان این ثبت: docs/MASTER_REFERENCE_CASIO_REV169.md؛ ساخت REV170 پس از تثبیت گزارش و read-back انجام خواهد شد.
+- مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شناسه 1497102981؛ branch main؛ مجوز push=true و permission=admin هنگام این تغییر کنترل شد.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - تصمیم تداوم ثبت: decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md.
-- دستورالعمل فعال Project Instructions: REV05 فشرده؛ کاربر جایگزینی را تأیید کرده و متن دقیق در docs/PROJECT_INSTRUCTIONS_REV05.md ثبت و تطابق کامل آن قبلاً کنترل شده است؛ بند 16 بولد و حفظ شده است.
+- دستورالعمل فعال Project Instructions: REV05؛ متن دقیق در docs/PROJECT_INSTRUCTIONS_REV05.md ثبت و کنترل شده است؛ بند 16 بولد و حفظ شده است.
 - مخزن RASTA خارج از محدوده است و هیچ تغییری روی آن انجام نشده است.
 
-## T02 — وضعیت واقعی / Milestone 0.5
-- هسته تحلیل قاب دوبعدی خطی Euler-Bernoulli با روش سختی مستقیم و سه DOF در هر گره: ux، uy، rz.
-- بار گره‌ای؛ بار گسترده یکنواخت و خطی محلی؛ نیروی متمرکز و کوپل متمرکز درون‌عضوی؛ ترکیب بارها و قاب چندعضوی.
-- release دورانی ابتدا/انتهای عضو با static condensation، تراکم بار معادل سازگار و بازیابی دوران داخلی.
-- فنر انتقالی گره‌ای با زاویه سراسری در صفحه و فنر دورانی گره‌ای، هر دو متصل به زمین ثابت؛ خروجی spring_forces نیرو/لنگر بازگرداننده را گزارش می‌کند.
-- MPC دقیق rigid_links برای لینک صلب Master/Slave، با استفاده از مختصات global:
-  - ux_s=ux_m-dy*rz_m
-  - uy_s=uy_m+dx*rz_m
-  - rz_s=rz_m
-- ساخت تبدیل u=Tq از تمام DOFهای فیزیکی به DOFهای سه‌گانه rootها؛ کاهش با K_r=T^T K T و F_r=T^T F؛ هیچ penalty stiffness مصنوعی اضافه نمی‌شود.
-- گراف لینک باید directed forest باشد؛ chain و چند slave برای یک master مجاز است؛ هر slave فقط یک master مستقیم دارد؛ cycle، self-link و گره نامعتبر رد می‌شوند.
-- تکیه‌گاه ثابت باید روی root/master گروه تعریف شود؛ restraint با هر flag=True روی slave رد می‌شود.
-- global_stiffness ماتریس فیزیکی کامل را نگه می‌دارد؛ rigid_link_stiffness ماتریس کاهش‌یافته را ارائه می‌کند. واکنش‌ها به‌صورت برآیند روی rootها گزارش می‌شوند؛ نیروهای داخلی قید slave جداگانه بازیابی نمی‌شوند.
-- فنرهای گره‌ای در master یا slave مجازند و اثر آن‌ها از طریق تبدیل MPC به root منتقل می‌شود.
-- در مدل دارای rigid_links، shortcut حذف DOF دوران آزادشده غیرفعال است تا مکانیزم واقعی پنهان نشود؛ حل‌گر باید سیستم کاهش‌یافته تکین را رد کند.
-- قرارداد ورودی، واحدها، علامت‌ها و محدودیت‌ها: docs/T02_MEMBER_LOADS_API.md.
-- تصمیم فنرها: decisions/DEC-0005-grounded-nodal-springs.md.
-- تصمیم MPC: decisions/DEC-0006-exact-rigid-link-mpc.md.
+## T02 — وضعیت واقعی / Milestone 0.6
+- موتور قاب دوبعدی خطی Euler-Bernoulli با سه DOF گره‌ای (ux, uy, rz)، روش سختی مستقیم، مونتاژ محلی/سراسری و حل دستگاه با محورگیری جزئی.
+- بارهای گره‌ای؛ بارهای گسترده uniform_local و linear_local؛ بار متمرکز/کوپل point_local؛ ترکیب بارها و قاب چندعضوی.
+- release دورانی ابتدا/انتهای اعضای قاب با static condensation و بازیابی دوران داخلی/نیروی انتهایی.
+- فنر انتقالی با زاویه سراسری و فنر دورانی متصل به زمین؛ گزارش spring_forces.
+- MPC دقیق rigid_links به‌صورت directed forest؛ زنجیره و چند slave برای یک master، کاهش K_r=T^T K T و F_r=T^T F؛ بدون penalty. قیود تکیه‌گاهی روی slave رد؛ واکنش‌ها روی root گزارش می‌شوند. تست‌های مرزی چند root، چند فنر هم‌زمان، release دو انتها و مکانیزم آزاد اضافه شده‌اند.
+- عضو خرپایی مستقل با ورودی `truss_elements=[(ni,nj,E,A)]`؛ سختی فقط محوری `EA/L` در DOFهای انتقالی هر گره؛ بدون EI، برش یا سختی دورانی. خروجی جداگانه `truss_end_forces_local` با قرارداد محوری کشش مثبت. این عضو از فهرست frame `elements` جداست؛ `member_loads` و `releases` همچنان فقط اعضای قاب را index می‌کنند.
+- محدودیت‌های خرپا: بار گسترده/متمرکز درون‌عضوی خرپا، release دورانی خرپا، خمش/برش، کمانش و کنترل طراحی در این milestone پشتیبانی نمی‌شوند. مکانیزم‌های عرضی آزاد باید با تکینی حل‌گر رد شوند.
+- قرارداد API: docs/T02_MEMBER_LOADS_API.md؛ تصمیم‌ها: DEC-0005 فنرها، DEC-0006 rigid-link و DEC-0007 عضو خرپایی.
 
 ## اجرای واقعی و اعتبارسنجی
-- تعداد متدهای تست frame2d: 39 (22 آزمون پایه/بار/release + 9 آزمون فنر + 6 آزمون MPC اصلی + 2 آزمون تعامل MPC با فنر/release).
-- آخرین GitHub Actions run: T02 Host Regression، run ID 51586002111، job ID 159439432300، conclusion=success.
-- commit checkout شده در runner: b671adf194834624725c147564f5ca3861427306؛ Ubuntu 26.04.1؛ CPython 3.13.18.
-- فرمان تست: PYTHONPATH=src python -m unittest discover -s tests -v؛ خروجی واقعی: Ran 39 tests in 0.015s؛ هر 39 تست با ok؛ هیچ FAIL/ERROR.
-- فرمان py_compile: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py؛ گام compile در همان Job با success بسته شد.
-- تاریخچه CI: Run 51584901462 و 51585043063 به‌علت هندسه/انتظار نامناسب در تست اولیه قاب یک assertion را fail کردند؛ هر دو در گزارش و log حفظ شده‌اند. Run 51585292109 نسخه 37 تستی را با موفقیت گذراند. پس از افزودن دو تست تعامل، Run 51586002111 نسخه 39 تستی را با موفقیت گذراند.
-- اعتبارسنجی تحلیلی مستقل محدود: روابط بسته جابه‌جایی Slave، انتقال لنگر، فنر روی Slave و اثر release برای چند حالت کنترل شده‌اند؛ تطبیق با نرم‌افزار FEM مستقل یا اعتبارسنجی جامع انجام نشده است.
-- اجرای MicroPython 1.9.4/FX-CG50: انجام نشده.
-- رگرسیون 57 سؤال T02: انجام نشده.
-- benchmark سرعت/حافظه و سخت‌افزار فیزیکی: انجام نشده.
+- تعداد متدهای تست frame2d: 49؛ ترکیب: 22 قاب/بار/release + 9 فنر + 10 MPC و مرزهای آن + 2 MPC-cross-feature + 6 خرپا/قاب-خرپا.
+- اجرای موفق نهایی GitHub Actions: T02 Host Regression، run ID 51590527749، job ID 159454466313، conclusion=success.
+- commit اجراشده در runner: e24a1315875a5f49764017feef1c7629d5ae61f1؛ Ubuntu 26.04.1؛ CPython 3.13.18.
+- فرمان تست: `python -m unittest discover -s tests -v` با `PYTHONPATH=src`؛ خروجی واقعی: `Ran 49 tests in 0.018s` و `OK`.
+- فرمان compile: `python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py`؛ موفق.
+- CI ناموفق قبلی: run 51590358572، job 159453895832؛ تست‌ها 49/49 موفق شدند، اما compile به‌علت SyntaxError در رشته print فایل T02.py شکست خورد. علت ثبت و در commit e24a131 اصلاح شد؛ CI نهایی پس از اصلاح موفق است.
+- اعتبارسنجی تحلیلی محدود: جواب بسته میله محوری `u=PL/(EA))، عضو مایل 3-4-5، عضو قاب و خرپا در مسیر سری، فنر عمود بر خرپا و رد مکانیزم انتقالی آزاد در تست‌ها لحاظ شده‌اند. مقایسه با نرم‌افزار FEM مستقل/اعتبارسنجی مهندسی جامع انجام نشده است.
+- اجرای MicroPython 1.9.4/FX-CG50: انجام نشده؛ سخت‌افزار واقعی: آزمایش نشده؛ رگرسیون 57 سؤال T02: انجام نشده؛ benchmark سرعت/حافظه: انجام نشده.
 
 ## فایل‌ها و گزارش‌ها
-- سورس: src/casio_structural/frame2d.py.
-- نقطه ورود: src/T02.py.
-- تست‌ها: tests/test_frame2d.py (39 test methods).
-- قرارداد: docs/T02_MEMBER_LOADS_API.md.
-- راهنمای ماژول: src/casio_structural/README.md.
-- گزارش آزمون Milestone 0.5: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_5_RIGID_LINK_MPC.md.
-- گزارش توسعه: logs/2026-12-24-t02-rigid-link-mpc.md.
+- سورس: src/casio_structural/frame2d.py؛ نقطه ورود: src/T02.py؛ تست: tests/test_frame2d.py (49 تست).
+- قرارداد: docs/T02_MEMBER_LOADS_API.md؛ راهنمای ماژول: src/casio_structural/README.md.
+- گزارش: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_6_TRUSS.md؛ گزارش نشست: logs/2026-12-24-t02-independent-truss.md.
 - workflow تکرارپذیر: .github/workflows/t02-host-tests.yml.
 
-## محدودیت‌های جاری MPC
-- فقط tree/forest لینک‌های صلب کامل سه‌DOF پشتیبانی می‌شود.
-- cycle، multiple master برای یک slave، partial-DOF MPC و قیود عمومی چندنقطه‌ای پشتیبانی نمی‌شوند.
-- تکیه‌گاه مستقیم روی slave، جابه‌جایی تحمیلی/نشست و نیروی قید داخلی مستقل برای خود لینک پشتیبانی نمی‌شود.
-- لینک صلب یک قید سینماتیکی در مدل تغییرشکل کوچک است، نه عضو فیزیکی و نه مدل دوران محدود.
-- واکنش‌ها در root گزارش می‌شوند؛ تفسیر آن‌ها باید با محل root و برآیند بارهای گروه انجام شود.
-
 ## گام بعدی T02
-1. تست تعامل rigid-link با release، فنرهای Slave/Master و قیود تکیه‌گاهی؛ مکانیزم‌های آزاد نباید پنهان شوند.
-2. پیاده‌سازی عضو خرپایی/محوری مستقل با سه DOF گره‌ای موجود، تست بار محوری، member-force recovery، عضو مایل و خطاهای ورودی.
-3. سپس دما و تغییرشکل تحمیلی، تحلیل مرتبه دوم و پس‌پردازش.
-4. پس از تثبیت هسته: اجرای MicroPython 1.9.4/FX-CG50، رگرسیون 57 سؤال و benchmark سرعت/حافظه.
+1. تست تکمیلی تعامل truss_elements با rigid_links و چند گروه صلب، فنرها و کنترل مکانیزم‌ها.
+2. سپس طراحی تغییرشکل تحمیلی/حرارتی و قرارداد نیروی معادل/پس‌پردازش آن.
+3. طراحی و پیاده‌سازی مرتبه دوم پس از روشن‌کردن قرارداد P-Delta/P-delta و فرضیات هندسی.
+4. سازگاری FX-CG50/MicroPython، رگرسیون 57 سؤال و benchmark منابع پس از تثبیت هسته.
 
 ## دستورالعمل دیوارهای بنایی محوطه — تصمیم نهایی پروژه
 - ویرایش مبنای برنامه‌نویسی تیپ‌های وابسته برای آزمون اسفند 1405: **ویرایش دوم، مهر 1403، 75 صفحه**.

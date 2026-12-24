@@ -1,7 +1,7 @@
 # T02 Frame2D API — Frame, Truss, Member Loads, Releases, Springs and Rigid Links — Milestone 0.6
 
 ## Call signature
-analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None)
+analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None)
 
 member_loads is an optional list of dictionaries. Each dictionary must contain an integer element index and a type.
 
@@ -196,4 +196,4 @@ Invalid container/item shape, missing/equal nodes, zero length, non-finite prope
 
 
 ## Scope limitations
-This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, independent truss elements, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
+This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, distributed/point loads along truss members, rotational releases on trusses, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
