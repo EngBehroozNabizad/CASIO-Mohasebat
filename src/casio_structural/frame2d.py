@@ -216,7 +216,8 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     restraints={node_id:(fix_ux,fix_uy,fix_rz)};
     loads={node_id:(Fx,Fy,Mz)}.
     member_loads is a list of {'element': element_index, 'type': ...} dicts;
-    releases maps element indices to (release_start_rotation, release_end_rotation).\n    Released local end rotations are statically condensed.
+    releases maps element indices to (release_start_rotation, release_end_rotation).
+    Released local end rotations are statically condensed.
     Returns displacements, reactions, local element end forces, and K.
     """
     ids = sorted(nodes)
