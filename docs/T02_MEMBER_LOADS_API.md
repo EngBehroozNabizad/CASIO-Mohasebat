@@ -1,7 +1,7 @@
 # T02 Frame2D API — Frame, Truss, Member Loads, Releases, Springs and Rigid Links — Milestone 0.6
 
 ## Call signature
-analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None)
+analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None)
 
 member_loads is an optional list of dictionaries. Each dictionary must contain an integer element index and a type.
 
@@ -211,3 +211,23 @@ The regression suite includes a truss joining two independent rigid-link groups 
 
 ## Scope limitations
 This API does not implement springs between two nodes, member-end springs, general multi-point constraints beyond the exact rigid-link tree described below, distributed/point loads along truss members, rotational releases on trusses, thermal/imposed deformations, geometric nonlinearity, full N/V/M diagrams, or a full user interface. The solver remains first-order linear elastic Euler-Bernoulli frame analysis.
+
+
+## Constant axial initial strain on truss members
+
+The optional `initial_deformations` argument currently supports a constant axial free strain on independent truss members only:
+
+~~~python
+initial_deformations = [
+    {"member_type": "truss", "element": 0, "axial_strain": 0.0012}
+]
+~~~
+
+- `element` is the zero-based index in `truss_elements`, not in frame `elements`.
+- `axial_strain` is dimensionless and positive for free elongation.
+- The equivalent global nodal load is assembled as the transformed local pair `[-EA*epsilon_0, +EA*epsilon_0]` before exact rigid-link reduction.
+- Recovered axial force is `N=EA/L*(delta_u-epsilon_0*L)`; positive is tension and negative is compression.
+- A free member expands by `epsilon_0*L` and has zero axial force. A fully restrained member under positive free strain is in compression.
+- One record per truss is allowed. Duplicate records, invalid indices, non-finite/Boolean strain, a frame record, or curvature on a truss raise `StructuralError`.
+- Frame initial strain/curvature and prescribed support displacements are not implemented yet; they remain design items in `docs/T02_INITIAL_DEFORMATIONS_CONTRACT.md`.
+
