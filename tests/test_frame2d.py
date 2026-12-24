@@ -458,22 +458,27 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(r['displacements'][2][1], 11.0/3.0, places=12)
 
     def test_rigid_link_with_frame_element_preserves_global_equilibrium(self):
-        E, A, I = 200.0, 0.02, 8e-6
+        E, A, I = 200e9, 0.02, 8e-6
         nodes = {0:(0.0,0.0),1:(0.0,1.0),2:(3.0,1.0)}
         r = analyze(nodes, [(1,2,E,A,I)],
-            {0:(True,True,True),2:(True,True,True)},
+            {0:(True,True,False),2:(True,True,True)},
             {1:(0.0,-10.0,0.0)},
+            springs=[{'node':0,'type':'rotational','k':100000.0}],
             rigid_links=[{'master':0,'slave':1}])
         self.assertEqual(set(r['reactions']), {0,2})
+        self.assertNotAlmostEqual(r['displacements'][0][2], 0.0, places=15)
+        self.assertAlmostEqual(r['displacements'][1][0],
+                               -r['displacements'][0][2], places=12)
+        self.assertAlmostEqual(r['displacements'][1][1], 0.0, places=12)
         total_fx = sum(v[0] for v in r['reactions'].values())
         total_fy = sum(v[1] for v in r['reactions'].values()) - 10.0
-        self.assertAlmostEqual(total_fx, 0.0, places=9)
-        self.assertAlmostEqual(total_fy, 0.0, places=9)
+        self.assertAlmostEqual(total_fx, 0.0, places=7)
+        self.assertAlmostEqual(total_fy, 0.0, places=7)
         reaction_moment = sum(v[2] + nodes[nid][0]*v[1] - nodes[nid][1]*v[0]
                               for nid,v in r['reactions'].items())
-        self.assertAlmostEqual(reaction_moment, 0.0, places=8)
-        self.assertAlmostEqual(r['displacements'][1][0], 0.0, places=12)
-        self.assertAlmostEqual(r['displacements'][2][1], 0.0, places=12)
+        self.assertAlmostEqual(reaction_moment + r['spring_forces'][0]['moment'],
+                               0.0, places=6)
+        self.assertTrue(any(abs(value) > 1e-8 for value in r['element_end_forces_local'][0]))
 
     def test_rigid_link_rejects_restraint_on_slave_node(self):
         with self.assertRaises(StructuralError):
