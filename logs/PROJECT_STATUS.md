@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - آخرین Master تأییدشده در Project Sources: REV167؛ کاربر در آغاز این نشست جایگزینی آن را صریحاً تأیید کرد.
-- Master بعدی در GitHub: REV168؛ پس از ثبت و read-back کامل، لینک Blob برای جایگزینی دستی ارائه می‌شود. تا تأیید صریح کاربر، Project Sources را REV168 تلقی نکنید.
+- Master جاری در GitHub: docs/MASTER_REFERENCE_CASIO_REV168.md؛ ثبت و read-back کامل آن تأیید شد. Project Sources در حال حاضر REV167 است؛ REV168 برای جایگزینی دستی کاربر ارائه می‌شود و تا تأیید بعدی، Project Sources=REV167.
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شناسه 1497102981؛ branch main؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - تصمیم تفصیلی تداوم ثبت: decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md.
