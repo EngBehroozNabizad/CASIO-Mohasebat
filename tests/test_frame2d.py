@@ -896,6 +896,121 @@ class Frame2DTests(unittest.TestCase):
                         {"member_type":"truss","element":0,"axial_strain":0.001},
                         {"member_type":"truss","element":0,"axial_strain":0.002}
                     ])
+    def test_frame_free_axial_strain_and_curvature(self):
+        E, A, I, length = 200000.0, 0.01, 8e-6, 4.0
+        epsilon_0, curvature_0 = 1.2e-4, 8e-4
+        r = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,E,A,I)],
+            {0:(True,True,True)}, {},
+            initial_deformations=[{
+                "member_type":"frame", "element":0,
+                "axial_strain":epsilon_0, "curvature":curvature_0
+            }]
+        )
+        ux, uy, rz = r["displacements"][1]
+        self.assertAlmostEqual(ux, epsilon_0*length, places=12)
+        self.assertAlmostEqual(uy, curvature_0*length**2/2.0, places=12)
+        self.assertAlmostEqual(rz, curvature_0*length, places=12)
+        for force in r["element_end_forces_local"][0]:
+            self.assertAlmostEqual(force, 0.0, places=9)
+
+    def test_frame_fully_restrained_initial_strain_and_curvature(self):
+        E, A, I, length = 200000.0, 0.01, 8e-6, 4.0
+        epsilon_0, curvature_0 = 1.2e-4, 8e-4
+        ea = E*A*epsilon_0
+        ei = E*I*curvature_0
+        r = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,E,A,I)],
+            {0:(True,True,True), 1:(True,True,True)}, {},
+            initial_deformations=[{
+                "member_type":"frame", "element":0,
+                "axial_strain":epsilon_0, "curvature":curvature_0
+            }]
+        )
+        expected = (ea, 0.0, ei, -ea, 0.0, -ei)
+        for actual, target in zip(r["element_end_forces_local"][0], expected):
+            self.assertAlmostEqual(actual, target, places=10)
+        self.assertAlmostEqual(r["reactions"][0][0], ea, places=10)
+        self.assertAlmostEqual(r["reactions"][0][2], ei, places=10)
+        self.assertAlmostEqual(r["reactions"][1][0], -ea, places=10)
+        self.assertAlmostEqual(r["reactions"][1][2], -ei, places=10)
+
+    def test_inclined_frame_initial_deformation_transforms_to_global(self):
+        E, A, I, length = 200000.0, 0.01, 8e-6, 5.0
+        epsilon_0, curvature_0 = 1.2e-4, 8e-4
+        c, s = 0.6, 0.8
+        local_u = epsilon_0*length
+        local_v = curvature_0*length**2/2.0
+        r = analyze(
+            {0:(0.0,0.0), 1:(3.0,4.0)},
+            [(0,1,E,A,I)],
+            {0:(True,True,True)}, {},
+            initial_deformations=[{
+                "member_type":"frame", "element":0,
+                "axial_strain":epsilon_0, "curvature":curvature_0
+            }]
+        )
+        ux, uy, rz = r["displacements"][1]
+        self.assertAlmostEqual(ux, c*local_u-s*local_v, places=12)
+        self.assertAlmostEqual(uy, s*local_u+c*local_v, places=12)
+        self.assertAlmostEqual(rz, curvature_0*length, places=12)
+        for force in r["element_end_forces_local"][0]:
+            self.assertAlmostEqual(force, 0.0, places=9)
+
+    def test_frame_initial_deformation_with_end_release_recovers_zero_moment(self):
+        E, A, I, length = 200000.0, 0.01, 8e-6, 4.0
+        curvature_0 = 8e-4
+        r = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,E,A,I)],
+            {0:(True,True,True)}, {},
+            releases={0:(False,True)},
+            initial_deformations=[{
+                "member_type":"frame", "element":0,
+                "curvature":curvature_0
+            }]
+        )
+        forces = r["element_end_forces_local"][0]
+        self.assertAlmostEqual(forces[5], 0.0, places=10)
+        for force in forces[:5]:
+            self.assertAlmostEqual(force, 0.0, places=9)
+
+    def test_invalid_frame_initial_deformation_records_are_rejected(self):
+        nodes = {0:(0.0,0.0), 1:(2.0,0.0)}
+        elements = [(0,1,1000.0,1.0,0.1)]
+        base = (nodes, elements, {0:(True,True,True), 1:(True,True,True)}, {})
+        invalid_records = [
+            {"member_type":"frame", "element":1, "axial_strain":0.001},
+            {"member_type":"frame", "element":0, "axial_strain":float("nan")},
+            {"member_type":"frame", "element":0, "curvature":float("inf")},
+            {"member_type":"frame", "element":0, "axial_strain":True},
+            {"member_type":"other", "element":0, "axial_strain":0.001},
+        ]
+        for record in invalid_records:
+            with self.subTest(record=record):
+                with self.assertRaises(StructuralError):
+                    analyze(*base, initial_deformations=[record])
+        with self.assertRaises(StructuralError):
+            analyze(*base, initial_deformations=[
+                {"member_type":"frame","element":0,"axial_strain":0.001},
+                {"member_type":"frame","element":0,"curvature":0.001}
+            ])
+        with self.assertRaises(StructuralError):
+            analyze(*base, initial_deformations=[
+                {"member_type":"frame","element":0,"axial_strain":0.001}
+            ],)
+        with self.assertRaises(StructuralError):
+            analyze(
+                nodes, [(0,1,1000.0,1.0,0.1,False)],
+                {0:(True,True,True),1:(True,True,True)}, {},
+                initial_deformations=[{
+                    "member_type":"frame","element":0,"axial_strain":0.001
+                }]
+            )
+
+
 
 
 if __name__ == '__main__':
