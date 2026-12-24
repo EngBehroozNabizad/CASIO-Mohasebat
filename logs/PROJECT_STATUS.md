@@ -14,7 +14,7 @@
 - snapshot پایه دریافت‌شده از کاربر در آرشیو T02_engine_milestone_0_1(1).zip، صریحاً Milestone 0.1 بود؛ سورس و تست‌های آن در GitHub ثبت شدند.
 - Milestone 0.2 جدید روی همان سورس واقعی توسعه یافت؛ این کار بازسازی حدسی نسخه 0.2 قبلی نیست.
 - قابلیت‌ها: uniform_local، linear_local، point_local (نیروی متمرکز و کوپل)، انتگرال‌گیری گاوس سه‌نقطه‌ای، توابع شکل خطی و Hermite، تبدیل T^T، مونتاژ بار کل و بازیابی نیروهای انتهایی با کسر بار معادل.
-- تست میزبان: 10/10 PASS؛ py_compile موفق.
+- تست میزبان: 13/13 PASS؛ py_compile موفق.
 - قرارداد API: docs/T02_MEMBER_LOADS_API.md.
 - گزارش آزمون: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2.md.
 - اجرای fx-CG50/MicroPython: انجام نشده.
