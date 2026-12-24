@@ -2,8 +2,8 @@
 آخرین به‌روزرسانی: 2026-12-24 — T02 Milestone 0.6 / عضو محوری مستقل
 
 ## مرجع و مخزن
-- آخرین Master تأییدشده در Project Sources: REV169؛ کاربر جایگزینی REV169 را در آغاز این چت صریحاً تأیید کرد.
-- Master جاری GitHub در زمان این ثبت: docs/MASTER_REFERENCE_CASIO_REV169.md؛ ساخت REV170 پس از تثبیت گزارش و read-back انجام خواهد شد.
+- آخرین Master تأییدشده در Project Sources: REV169؛ کاربر جایگزینی آن را صریحاً تأیید کرد. REV170 برای جایگزینی دستی تحویل شده و تا تأیید بعدی Project Sources برابر REV169 است.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV170.md؛ Blob SHA `aec5a8eb7936c5dd33ae969c88e85b638d957b3c`؛ full read-back موفق؛ REV169 پس از تأیید REV170 با commit `30c69e6ec81bbbffe7691fd6e918b7d4f9cd4516` حذف شد.
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شناسه 1497102981؛ branch main؛ مجوز push=true و permission=admin هنگام این تغییر کنترل شد.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - تصمیم تداوم ثبت: decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md.
