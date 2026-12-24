@@ -11344,50 +11344,52 @@ python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_struc
 
 ### 196-1. تأیید مرجع و مقصد GitHub
 - کاربر در ابتدای این چت صریحاً اعلام کرد: «مستر رفرنس ۱۶۷ جایگزین نسخه قبل شد.» بنابراین REV167 آخرین Master تأییدشده در Project Sources هنگام شروع توسعه این نشست است.
-- مقصد انحصاری دوباره کنترل شد: مخزن `EngBehroozNabizad/CASIO-Mohasebat)، مالک `EngBehroozNabizad)، شناسه `1497102981)، شاخه `main)، مجوز `push=true).
-- HEAD پیش از توسعه این نشست: `4a83a862c05b272630bc26c3045e67c9de7aeec8).
-- آخرین HEAD پیش از ثبت Master REV168 و همگام‌سازی نهایی README/PROJECT_STATUS: `75e69cb56067bf432d3b5e8fe43faeede6ca864c).
-- هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشد.
+- مقصد انحصاری دوباره کنترل شد: مخزن EngBehroozNabizad/CASIO-Mohasebat، مالک EngBehroozNabizad، شناسه 1497102981، شاخه main، مجوز push=true.
+- HEAD پیش از توسعه این نشست: 4a83a862c05b272630bc26c3045e67c9de7aeec8.
+- HEAD پیش از ثبت Master REV168 و همگام‌سازی نهایی README/PROJECT_STATUS: 75e69cb56067bf432d3b5e8fe43faeede6ca864c.
+- هیچ تغییری در مخزن EngBehroozNabizad/RASTA انجام نشد.
 
 ### 196-2. تصمیم معماری فنرها
 در Milestone 0.4، محدوده فنرها به دو نوع خطی، گره‌ای و متصل به زمین ثابت محدود شد. فنر بین دو گره و فنر انتهای عضو در این API پشتیبانی نمی‌شوند.
 
 **فنر انتقالی گره‌ای**
+
 ساختار ورودی:
 ~~~python
 {'node': node_id, 'type': 'translational', 'k': k, 'angle_rad': theta}
 ~~~
-- `node`: شناسه گره موجود.
-- `k): سختی مثبت و متناهی با واحد نیرو/طول.
-- `angle_rad): اجباری و متناهی، بر حسب رادیان، از محور سراسری `+X) در جهت پادساعتگرد؛ این زاویه محلی عضو نیست.
-- بردار واحد محور فنر: `e=(cos(theta), sin(theta))).
-- تغییرشکل علامت‌دار: `delta=ux*cos(theta)+uy*sin(theta)).
-- ماتریس سختی روی بلوک انتقالی سراسری گره: `K_s=k[[c*c,c*s],[c*s,s*s]] = k e e^T).
-- نیروی بازگرداننده وارد بر گره: `F_s=-k*delta*e).
+- node: شناسه گره موجود.
+- k: سختی مثبت و متناهی با واحد نیرو/طول.
+- angle_rad: اجباری و متناهی، بر حسب رادیان، از محور سراسری +X در جهت پادساعتگرد؛ این زاویه محلی عضو نیست.
+- بردار واحد محور فنر: e=(cos(theta), sin(theta)).
+- تغییرشکل علامت‌دار: delta=ux*cos(theta)+uy*sin(theta).
+- ماتریس سختی روی بلوک انتقالی سراسری گره: K_s=k[[c*c,c*s],[c*s,s*s]]=k*e*e^T.
+- نیروی بازگرداننده وارد بر گره: F_s=-k*delta*e.
 
 **فنر دورانی گره‌ای**
+
 ساختار ورودی:
 ~~~python
 {'node': node_id, 'type': 'rotational', 'k': kr}
 ~~~
-- فنر حول DOF سراسری `rz) گره عمل می‌کند.
-- سختی `kr) مثبت و متناهی و واحد آن لنگر/رادیان است.
-- لنگر بازگرداننده وارد بر گره: `M_s=-kr*rz).
+- فنر حول DOF سراسری rz گره عمل می‌کند.
+- سختی kr مثبت و متناهی و واحد آن لنگر/رادیان است.
+- لنگر بازگرداننده وارد بر گره: M_s=-kr*rz.
 
 **مونتاژ و تعامل با release**
 - ماتریس سختی فنر پیش از بررسی DOFهای دورانی inactive ناشی از release مونتاژ می‌شود.
 - بنابراین فنر دورانی می‌تواند دوران گره‌ای را که تمام اعضای incident آن release شده‌اند نگه دارد.
 - فنر انتقالی در راستای مایل جمله‌های کوپل X-Y ایجاد می‌کند؛ صرفاً دو درایه قطری اضافه نمی‌شود.
 - مکانیزم‌های آزاد دیگر به‌طور عمومی پنهان/مقید نمی‌شوند و باید توسط حل دستگاه تکین تشخیص داده شوند.
-- خروجی `spring_forces) یک رکورد برای هر فنر، به ترتیب ورودی، شامل تغییرشکل و نیروی بازگرداننده (و مؤلفه‌های سراسری `fx/fy)) یا دوران و لنگر بازگرداننده است.
+- خروجی spring_forces یک رکورد برای هر فنر، به ترتیب ورودی، شامل تغییرشکل و نیروی بازگرداننده (و مؤلفه‌های سراسری fx/fy) یا دوران و لنگر بازگرداننده است.
 
 ### 196-3. پیاده‌سازی و تست‌های جدید
-- امضای تابع به `analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None)) گسترش یافت.
-- توابع `_finite_float) و `_normalize_springs) برای کنترل عدد متناهی، رد Boolean، نوع فنر، گره، سختی و زاویه اضافه شدند.
-- اعتبارسنجی شناسه گره غیرقابل hash نیز سخت‌سازی شد؛ خطای نوع خام Python به `StructuralError) تبدیل می‌شود.
+- امضای تابع به analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None) گسترش یافت.
+- توابع _finite_float و _normalize_springs برای کنترل عدد متناهی، رد Boolean، نوع فنر، گره، سختی و زاویه اضافه شدند.
+- اعتبارسنجی شناسه گره غیرقابل hash نیز سخت‌سازی شد؛ خطای نوع خام Python به StructuralError تبدیل می‌شود.
 - سختی فنرهای انتقالی/دورانی در ماتریس کلی مونتاژ می‌شود؛ فنرهای چندگانه به‌صورت افزایشی جمع می‌شوند.
-- خروجی `spring_forces) به result dictionary افزوده شد.
-- 9 متد تست جدید به 22 تست پیشین افزوده شد؛ مجموع `tests/test_frame2d.py) برابر 31 متد تست است:
+- خروجی spring_forces به result dictionary افزوده شد.
+- 9 متد تست جدید به 22 تست پیشین افزوده شد؛ مجموع tests/test_frame2d.py برابر 31 متد تست است:
   1. فنر انتقالی منفرد روی گره بدون عضو.
   2. فنر دورانی منفرد روی گره بدون عضو.
   3. دو فنر انتقالی متعامد در یک گره.
@@ -11399,39 +11401,39 @@ python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_struc
   9. رد ورودی‌های نامعتبر؛ شامل گره ناموجود/غیرقابل hash، نبود زاویه، سختی صفر/نامتناهی/Boolean، زاویه نامتناهی، نوع ناشناخته و container نامعتبر.
 
 ### 196-4. اجرای واقعی GitHub Actions
-- Workflow جدید: `.github/workflows/t02-host-tests.yml` با نام `T02 Host Regression).
-- اجرا: Run ID `51581425080)، Job ID `159424142571)، نتیجه هر دو `success).
-- commit checkout شده در runner: `c34f992f9d7c514b136691ce763abda1f9e82435).
-- محیط مشاهده‌شده: Ubuntu `26.04.1)، CPython `3.13.18).
-- فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v).
-- خروجی واقعی لاگ: `Ran 31 tests in 0.008s)، `OK)؛ هر 31 متد تست به‌صورت مجزا `ok) گزارش شدند.
-- فرمان compile: `python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py).
-- گام compile در همان Job با `success) پایان یافت.
+- Workflow جدید: .github/workflows/t02-host-tests.yml با نام T02 Host Regression.
+- اجرا: Run ID 51581425080، Job ID 159424142571، نتیجه هر دو success.
+- commit checkout شده در runner: c34f992f9d7c514b136691ce763abda1f9e82435.
+- محیط مشاهده‌شده: Ubuntu 26.04.1، CPython 3.13.18.
+- فرمان تست: PYTHONPATH=src python -m unittest discover -s tests -v.
+- خروجی واقعی لاگ: Ran 31 tests in 0.008s، OK؛ هر 31 متد تست به‌صورت مجزا ok گزارش شدند.
+- فرمان compile: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py.
+- گام compile در همان Job با success پایان یافت.
 - این اجرای نهایی پس از دو commit سخت‌سازی ورودی‌ها انجام شد؛ اجرای CI قبلی که پیش از سخت‌سازی بود به‌عنوان نتیجه نهایی استفاده نشده است.
 
 ### 196-5. کنترل تحلیلی مستقل محدود و محدودیت آن
 چند رابطه بسته فنر جداگانه با محاسبه عددی کنترل شدند:
-- فنر انتقالی منفرد: `P=1200)، `k=300)، `ux=4.0)، نیروی بازگرداننده `-1200).
-- فنر دورانی منفرد: `M=60)، `kr=30)، `rz=2.0 rad)، لنگر بازگرداننده `-60).
-- فنر مایل 60 درجه با `k=800): `Kxx=200)، `Kxy=346.4101615)، `Kyy=600). در حالت `uy) مقید و `Fx=200)، `ux=1) و قدر مطلق واکنش قائم `346.4101615) است.
-- عضو محوری با `EA/L=50) موازی فنر `k=50) تحت بار `100): تغییرمکان `1.0) و سهم نیروی هر مسیر `50) است.
+- فنر انتقالی منفرد: P=1200، k=300، ux=4.0، نیروی بازگرداننده -1200.
+- فنر دورانی منفرد: M=60، kr=30، rz=2.0 rad، لنگر بازگرداننده -60.
+- فنر مایل 60 درجه با k=800: Kxx=200، Kxy=346.4101615، Kyy=600. در حالت uy مقید و Fx=200، ux=1 و قدر مطلق واکنش قائم 346.4101615 است.
+- عضو محوری با EA/L=50 موازی فنر k=50 تحت بار 100: تغییرمکان 1.0 و سهم نیروی هر مسیر 50 است.
 - این‌ها کنترل رابطه‌های بسته برای چند حالت منتخب‌اند؛ تطبیق با نرم‌افزار FEM مستقل، آزمون جامع مهندسی یا ارزیابی همه حالات مرزی انجام نشده است.
 
 ### 196-6. ثبت و read-back فایل‌های GitHub
 Blob SHAهایی که پس از ثبت از GitHub دوباره خوانده و markerهای مرتبط در آن‌ها کنترل شدند:
-- `src/casio_structural/frame2d.py): `1a5c39131b895d17dfff07289d9cc435b233d666).
-- `tests/test_frame2d.py): `9f01ee38edf09895c261af48d8ad4b19510f5097)؛ 31 متد تست.
-- `src/T02.py): `8bec0f8ca9e3147ddf7cc233755ef318dd0e6677)؛ عنوان Milestone 0.4.
-- `.github/workflows/t02-host-tests.yml`: `b2198d4eabdcdae9db0c060c698e1ae4fc3b82f0).
-- `docs/T02_MEMBER_LOADS_API.md`: `50dd831802504dd976741a969c8b1df7fc99a90d).
-- `src/casio_structural/README.md`: `65ff02a506c142c689797ee7bce55240fe498db9).
-- `tests/README.md`: `b1d926dcf5da7daf4c78eccdaca4650b56b063a1).
-- `test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_4_GROUNDED_SPRINGS.md`: `7c624990ac308c34b7489d7d5ba60a812ca52121).
-- `logs/2026-12-24-t02-grounded-springs.md`: `c5642f7818afac745627a9a59540abca9a7f5dee).
-- `decisions/DEC-0005-grounded-nodal-springs.md`: `ee6c3a6244b4fb58b10d928652adde4adfea2129).
-- `README.md): پس از همگام‌سازی وضعیت Milestone 0.4، Blob SHA برابر `2179bf976262ed925cfa4e0664b605dd5c2292a3) بود.
-- `logs/PROJECT_STATUS.md): پس از همگام‌سازی وضعیت Milestone 0.4، Blob SHA برابر `ce717a7b43e7c7088c461b0ae534b838e907c6a7) بود.
-- `docs/PROJECT_INSTRUCTIONS_REV05.md): `e64fc10672ad743619ad542b40da7526f25199cb)؛ همان متن فشرده REV05 کاربر، read-back و تطابق کامل آن قبلاً در الحاقیه 195 ثبت شده است.
+- src/casio_structural/frame2d.py: 1a5c39131b895d17dfff07289d9cc435b233d666.
+- tests/test_frame2d.py: 9f01ee38edf09895c261af48d8ad4b19510f5097؛ 31 متد تست.
+- src/T02.py: 8bec0f8ca9e3147ddf7cc233755ef318dd0e6677؛ عنوان Milestone 0.4.
+- .github/workflows/t02-host-tests.yml: b2198d4eabdcdae9db0c060c698e1ae4fc3b82f0.
+- docs/T02_MEMBER_LOADS_API.md: 50dd831802504dd976741a969c8b1df7fc99a90d.
+- src/casio_structural/README.md: 65ff02a506c142c689797ee7bce55240fe498db9.
+- tests/README.md: b1d926dcf5da7daf4c78eccdaca4650b56b063a1.
+- test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_4_GROUNDED_SPRINGS.md: 7c624990ac308c34b7489d7d5ba60a812ca52121.
+- logs/2026-12-24-t02-grounded-springs.md: c5642f7818afac745627a9a59540abca9a7f5dee.
+- decisions/DEC-0005-grounded-nodal-springs.md: ee6c3a6244b4fb58b10d928652adde4adfea2129.
+- README.md پس از اشاره به Master جاری REV168 و همگام‌سازی Milestone 0.4: Blob SHA برابر 39edc1323d57aa079152aa335490596b44cee433.
+- logs/PROJECT_STATUS.md پس از اشاره به Master جاری REV168 و همگام‌سازی Milestone 0.4: Blob SHA برابر 85fbd333d662357fcda02ca549f5729ed0703502.
+- docs/PROJECT_INSTRUCTIONS_REV05.md: e64fc10672ad743619ad542b40da7526f25199cb؛ همان متن فشرده REV05 کاربر، read-back و تطابق کامل آن قبلاً در الحاقیه 195 ثبت شده است.
 
 ### 196-7. تفکیک وضعیت واقعی
 | موضوع | وضعیت |
@@ -11452,6 +11454,6 @@ Blob SHAهایی که پس از ثبت از GitHub دوباره خوانده و 
 1. بازبینی تکمیلی تعامل فنرها با release و حالت‌های مرزی؛ هر اصلاح باید با اجرای مجدد CI همراه باشد.
 2. طراحی و پیاده‌سازی MPC دقیق برای اعضای صلب با قیود سینماتیکی؛ از سختی‌های مصنوعی بسیار بزرگ به‌عنوان جایگزین قید دقیق استفاده نشود.
 3. پیاده‌سازی عضو خرپایی مستقل، سپس دما و تغییرشکل تحمیلی.
-4. پس از تثبیت بیشتر هسته، سازگاری MicroPython 1.9.4/FX-CG50، رگرسیون 57 سؤال T02 و benchmark سرعت/حافظه انجام شود.
+4. پس از تثبیت هسته، سازگاری MicroPython 1.9.4/FX-CG50، رگرسیون 57 سؤال T02 و benchmark سرعت/حافظه انجام شود.
 
 **پایان الحاقیه REV168.**
