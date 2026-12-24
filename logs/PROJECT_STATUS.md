@@ -30,13 +30,13 @@
 - تصمیم MPC: decisions/DEC-0006-exact-rigid-link-mpc.md.
 
 ## اجرای واقعی و اعتبارسنجی
-- تعداد متدهای تست frame2d: 37 (31 مورد Milestone 0.4 + 6 تست MPC).
-- آخرین GitHub Actions run: T02 Host Regression، run ID 51585292109، job ID 159437096552، conclusion=success.
-- commit checkout شده در runner: d65bd9251045a9433b3a3b7b4be3d0a6b2683d73؛ Ubuntu 26.04.1؛ CPython 3.13.18.
-- فرمان تست: PYTHONPATH=src python -m unittest discover -s tests -v؛ خروجی واقعی: Ran 37 tests in 0.009s؛ 37 خطوط test با ok؛ هیچ FAIL/ERROR.
+- تعداد متدهای تست frame2d: 39 (22 آزمون پایه/بار/release + 9 آزمون فنر + 6 آزمون MPC اصلی + 2 آزمون تعامل MPC با فنر/release).
+- آخرین GitHub Actions run: T02 Host Regression، run ID 51586002111، job ID 159439432300، conclusion=success.
+- commit checkout شده در runner: b671adf194834624725c147564f5ca3861427306؛ Ubuntu 26.04.1؛ CPython 3.13.18.
+- فرمان تست: PYTHONPATH=src python -m unittest discover -s tests -v؛ خروجی واقعی: Ran 39 tests in 0.015s؛ هر 39 تست با ok؛ هیچ FAIL/ERROR.
 - فرمان py_compile: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py؛ گام compile در همان Job با success بسته شد.
-- تاریخچه تست: Run 51584901462 و Run 51585043063 به‌علت هندسه/انتظار نادرست در تست frame interaction یک assert را fail کردند؛ هر دو شکست در report و log حفظ شده‌اند. تست با lever arm غیرصفر، دوران آزاد Master و فنر دورانی اصلاح و Run 51585292109 با 37/37 PASS شد.
-- اعتبارسنجی تحلیلی مستقل محدود: روابط بسته جابه‌جایی slave و انتقال لنگر نقطه‌ای به root برای چند حالت محاسبه و با نتایج تست تطبیق داده شدند؛ تطبیق با نرم‌افزار FEM مستقل یا اعتبارسنجی جامع انجام نشده است.
+- تاریخچه CI: Run 51584901462 و 51585043063 به‌علت هندسه/انتظار نامناسب در تست اولیه قاب یک assertion را fail کردند؛ هر دو در گزارش و log حفظ شده‌اند. Run 51585292109 نسخه 37 تستی را با موفقیت گذراند. پس از افزودن دو تست تعامل، Run 51586002111 نسخه 39 تستی را با موفقیت گذراند.
+- اعتبارسنجی تحلیلی مستقل محدود: روابط بسته جابه‌جایی Slave، انتقال لنگر، فنر روی Slave و اثر release برای چند حالت کنترل شده‌اند؛ تطبیق با نرم‌افزار FEM مستقل یا اعتبارسنجی جامع انجام نشده است.
 - اجرای MicroPython 1.9.4/FX-CG50: انجام نشده.
 - رگرسیون 57 سؤال T02: انجام نشده.
 - benchmark سرعت/حافظه و سخت‌افزار فیزیکی: انجام نشده.
@@ -44,7 +44,7 @@
 ## فایل‌ها و گزارش‌ها
 - سورس: src/casio_structural/frame2d.py.
 - نقطه ورود: src/T02.py.
-- تست‌ها: tests/test_frame2d.py (37 test methods).
+- تست‌ها: tests/test_frame2d.py (39 test methods).
 - قرارداد: docs/T02_MEMBER_LOADS_API.md.
 - راهنمای ماژول: src/casio_structural/README.md.
 - گزارش آزمون Milestone 0.5: test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_5_RIGID_LINK_MPC.md.
@@ -59,8 +59,8 @@
 - واکنش‌ها در root گزارش می‌شوند؛ تفسیر آن‌ها باید با محل root و برآیند بارهای گروه انجام شود.
 
 ## گام بعدی T02
-1. تست تکمیلی تعامل rigid-link با release، تکیه‌گاه و فنرها در گراف‌های زنجیره‌ای و حالت‌های مرزی؛ هر اصلاح با CI دوباره اجرا شود.
-2. پیاده‌سازی عضو خرپایی/محوری مستقل با سه DOF گره‌ای موجود، تست بار محوری، member-force recovery و پایداری.
+1. تست تعامل rigid-link با release، فنرهای Slave/Master و قیود تکیه‌گاهی؛ مکانیزم‌های آزاد نباید پنهان شوند.
+2. پیاده‌سازی عضو خرپایی/محوری مستقل با سه DOF گره‌ای موجود، تست بار محوری، member-force recovery، عضو مایل و خطاهای ورودی.
 3. سپس دما و تغییرشکل تحمیلی، تحلیل مرتبه دوم و پس‌پردازش.
 4. پس از تثبیت هسته: اجرای MicroPython 1.9.4/FX-CG50، رگرسیون 57 سؤال و benchmark سرعت/حافظه.
 
