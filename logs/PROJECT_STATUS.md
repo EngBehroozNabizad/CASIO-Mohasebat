@@ -3,31 +3,31 @@
 
 ## مرجع و مخزن
 - آخرین Master تأییدشده در Project Sources: REV172؛ کاربر در آغاز این بازنگری جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV173.md`؛ Blob SHA `229ab8547910b04d3e4ab1b1242ab8d396629829`؛ فایل کامل read-back شد، عنوان/الحاقیه/انتهای فایل و حفظ کامل REV172 کنترل شد؛ REV172 پس از read-back نهایی حذف خواهد شد.
+- Master جاری GitHub در پایان این مرحله باید REV174 باشد؛ REV173 شامل قرارداد طراحی اولیه است و پیشرفت کد بعدی در الحاقیه جدید ثبت می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شناسه 1497102981؛ branch `main`؛ مجوز `push=true`.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار از نقطه توقف ادامه یابد.**
 - Project Instructions فعال: REV05؛ متن دقیق در `docs/PROJECT_INSTRUCTIONS_REV05.md` ثبت و کنترل شده؛ بند 16 بولد و حفظ شده است.
 - مخزن `EngBehroozNabizad/RASTA` خارج از محدوده است و هیچ تغییری روی آن انجام نشده است.
 
-## T02 — وضعیت واقعی / Milestone 0.6
+## T02 — وضعیت واقعی / Milestone 0.6 و کرنش اولیه خرپا
 - موتور قاب دوبعدی خطی Euler-Bernoulli با سه DOF گره‌ای `(ux, uy, rz)`، روش سختی مستقیم و مونتاژ محلی/سراسری.
 - بارهای گره‌ای؛ بارهای گسترده `uniform_local` و `linear_local`؛ بار متمرکز/کوپل `point_local`؛ برهم‌نهی بارها و قاب چندعضوی.
 - release دورانی ابتدا/انتهای اعضای قاب با static condensation و بازیابی دوران داخلی/نیروی انتهایی.
 - فنر انتقالی با زاویه سراسری و فنر دورانی گره‌ای متصل به زمین؛ گزارش `spring_forces`.
 - MPC دقیق `rigid_links` به‌صورت directed forest؛ زنجیره، چند Slave برای Root و چند گروه مستقل؛ کاهش `K_r=T^T K T` و `F_r=T^T F` بدون penalty. تکیه‌گاه فعال روی Slave رد و واکنش‌ها روی Root گزارش می‌شوند.
-- عضو خرپایی مستقل `truss_elements=[(ni,nj,E,A)]`؛ سختی فقط محوری `EA/L` در DOFهای انتقالی؛ بدون EI، برش یا سختی دورانی. خروجی جداگانه `truss_end_forces_local`. بار درون‌عضوی و release خرپا پشتیبانی نمی‌شود.
+- عضو خرپایی مستقل `truss_elements=[(ni,nj,E,A)]`؛ سختی فقط محوری `EA/L` در DOFهای انتقالی؛ بدون EI، برش یا سختی دورانی. خروجی جداگانه `truss_end_forces_local`. کرنش آزاد محوری ثابت از طریق `initial_deformations` برای خرپا پشتیبانی می‌شود؛ بار درون‌عضوی و release خرپا پشتیبانی نمی‌شود.
 - تعامل خرپا با دو گروه صلب و فنرهای Root/Slave، رد مکانیزم دوران مشترک، رد تکیه‌گاه روی Slave، و شبکه دوخرپایی در سه گروه صلب مستقل آزموده شده‌اند.
 - قرارداد API: `docs/T02_MEMBER_LOADS_API.md`؛ تصمیم‌ها: DEC-0005 فنرها، DEC-0006 rigid-link، DEC-0007 خرپا و DEC-0008 تعامل خرپا/MPC/فنر.
 
 ## اجرای واقعی و اعتبارسنجی
-- تعداد متدهای تست `tests/test_frame2d.py`: **53**؛ 22 قاب/بار/release، 9 فنر، 12 MPC و 10 خرپا/تعامل خرپا با MPC و فنر.
-- نتیجه نهایی تست میزبان: **53/53 PASS**.
-- GitHub Actions: `T02 Host Regression`، run ID `51642008467`، job ID `159626718975`، commit تست `25ebfe20fb4ddc20fdc538919ffb90539359165a`، conclusion=success.
+- تعداد متدهای تست `tests/test_frame2d.py`: **57**؛ 22 قاب/بار/release، 9 فنر، 12 MPC و 14 خرپا/تعامل خرپا با MPC، فنر و کرنش اولیه.
+- نتیجه نهایی تست میزبان: **57/57 PASS**.
+- GitHub Actions: `T02 Host Regression`، run ID `51648537892`، job ID `159648476143`، commit تست `235cf547ae715f8f35313f3d74023fc1239826b7`، conclusion=success.
 - محیط: Ubuntu runner، CPython 3.13.18.
-- فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 53 tests in 0.018s` و `OK`.
+- فرمان تست: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 57 tests in 0.021s` و `OK`.
 - فرمان compile: `python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py`؛ موفق.
 - اعتبارسنجی تحلیلی محدود: شبکه دوخرپایی با سه گروه صلب؛ دوران Rootها 0.3 و 0.4 rad؛ نیروهای محوری -150 و -50؛ واکنش‌های افقی Rootها +150، -100 و -50؛ لنگر واکنشی Root ثابت -150. تعادل نیروی افقی و لنگر کنترل شده است؛ این مقایسه مستقل با FEM نیست.
-- تغییر سورس اجرایی حل‌گر در این مرحله انجام نشد؛ تست، راهنمای تست، DEC-0008، گزارش و log به‌روزرسانی شدند.
+- سورس اجرایی حل‌گر برای کرنش اولیه خرپا تغییر کرد؛ چهار تست جدید افزوده شد. اجرای نخست run `51648459239` به‌علت assertion نامناسب برای واکنش صفر شکست خورد؛ assertion اصلاح شد و run `51648537892` با 57/57 PASS و py_compile موفق پایان یافت.
 - مقایسه با ETABS/SAP2000/OpenSees، اجرای MicroPython 1.9.4/FX-CG50، سخت‌افزار واقعی، رگرسیون 57 سؤال T02 و benchmark سرعت/حافظه انجام نشده‌اند.
 
 ## فایل‌ها و گزارش‌ها
