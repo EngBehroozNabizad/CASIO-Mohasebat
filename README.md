@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-24
 
 - آخرین Master تأییدشده در Project Sources: REV170؛ کاربر در آغاز این چت جایگزینی آن را صریحاً تأیید کرد.
-- Master جاری GitHub: [MASTER_REFERENCE_CASIO_REV171.md](docs/MASTER_REFERENCE_CASIO_REV171.md)؛ Blob SHA `881b2219c36ccb2708202296ab7530d95f8d03a7`؛ نسخه کامل read-back و حفظ محتوای REV170 تأیید شد؛ REV170 پس از راستی‌آزمایی در commit `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0` حذف شد.
+- Master جاری GitHub: [MASTER_REFERENCE_CASIO_REV171.md](docs/MASTER_REFERENCE_CASIO_REV171.md)؛ Blob SHA `fa60431d425bcfdae72647ca6e312bec9781bbd1`؛ نسخه کامل read-back و حفظ محتوای REV170 تأیید شد؛ REV170 پس از راستی‌آزمایی در commit `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0` حذف شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز نوشتن تأییدشده. RASTA خارج از محدوده و دست‌نخورده است.
 - Project Instructions فعال: REV05 فشرده؛ متن کامل در `docs/PROJECT_INSTRUCTIONS_REV05.md` ثبت و تطابق آن کنترل شده است؛ بند 16 بولد و حفظ شده است.
 - قاعده پیوسته توسعه: هر تغییر معنادار با سورس/تست/گزارش واقعی در همین مخزن commit و از GitHub بازخوانی می‌شود.
