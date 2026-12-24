@@ -42,7 +42,7 @@ Milestone: 0.6 — تکمیل اعتبارسنجی تعامل قابلیت‌ه�
 - Commit افزودن تست‌ها: `81d3f888f296056c62fb1a45f8893690ca76daf7`.
 - Blob تست پس از read-back: `d6cc0026ad7e7438d1f15a0acb2d9f73e925f23c`.
 - Commit به‌روزرسانی قرارداد API: `b8a7294b160cd52603b5daee9efb679f23c9115f`.
-- Blob API پس از read-back باید در همین گزارش تکمیل شود.
+- Blob API پس از read-back: `befc1d988db08377123fd00bf06e9367c88113a1`.
 - تصمیم معماری/اعتبارسنجی در `decisions/DEC-0008-truss-rigid-link-spring-interaction.md` ثبت شد.
 
 ## تفکیک وضعیت
