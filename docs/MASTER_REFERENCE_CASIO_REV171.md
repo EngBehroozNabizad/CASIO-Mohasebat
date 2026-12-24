@@ -11806,9 +11806,9 @@ truss_elements = [
 5. محدودیت‌های قبلی خرپا همچنان برقرارند: فقط محوری، خطی و کوچک‌تغییرشکل؛ بدون بار درون‌عضوی، release خرپا، خمش، برش، کمانش یا کنترل طراحی.
 
 ### 199-8. همگام‌سازی نهایی مستندات پروژه
-- `README.md` با وضعیت REV171، نقطه ادامه و نتیجه 52/52 PASS همگام شد؛ commit: `b913f514f6eedfb23d71d14c4eaf393b5cebc040`.
-- `logs/PROJECT_STATUS.md` با تأیید REV170 در Project Sources، Master REV171 و نتیجه 52/52 PASS همگام شد؛ commit: `12d91d6de2d99c159d7d2cc01ea53e103eb6b45d`.
-- هر دو فایل پس از commit باید مجدداً از GitHub خوانده و markerهای REV171، تعداد 52 تست و گام بعد کنترل شوند.
+- `README.md` با وضعیت REV171، نتیجه 52/52 PASS و نقطه ادامه همگام شد.
+- `logs/PROJECT_STATUS.md` با تأیید REV170 در Project Sources، Master REV171، خروجی واقعی 52 تست و گام بعد همگام شد.
+- هر دو فایل پس از آخرین commit مجدداً از GitHub خوانده شدند؛ ارجاع به Blob نهایی Master، وضعیت 52 تست و نقطه ادامه کنترل شد.
 - حذف Master قبلی REV170 پس از read-back کامل REV171 انجام شد؛ commit حذف: `e8dc71fb4589ad64d92ba57e2b4660f2ca2154b0`. در مسیر جاری docs فقط REV171 به‌عنوان Master نگهداری می‌شود.
 
 **پایان الحاقیه REV171.**
