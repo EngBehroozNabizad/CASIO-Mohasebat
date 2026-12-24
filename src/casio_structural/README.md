@@ -7,7 +7,7 @@ Milestone 0.2 بر پایه snapshot واقعی 0.1 که کاربر بارگذا
 - `src/T02.py`: نقطه ورود مستقل تشخیصی.
 - `src/casio_structural/frame2d.py`: هسته قاب دوبعدی Euler–Bernoulli با روش سختی مستقیم.
 - `src/casio_structural/__init__.py`: exportهای بسته.
-- `tests/test_frame2d.py`: ده آزمون میزبان.
+- `tests/test_frame2d.py`: سیزده آزمون میزبان.
 
 ## دامنه فعلی
 - سه درجه آزادی هر گره: ux, uy, rz.
@@ -35,4 +35,4 @@ release، فنرهای انتقالی/دورانی، MPC دقیق اعضای ص�
 PYTHONPATH=src python -m unittest discover -s tests -v
 python -m py_compile T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
 ```
-نتیجه اجرای مشاهده‌شده در نشست 2026-12-24: 10/10 آزمون میزبان PASS و py_compile موفق. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل مهندسی هنوز انجام نشده‌اند.
+نتیجه اجرای مشاهده‌شده در نشست 2026-12-24: 13/13 آزمون میزبان PASS و py_compile موفق. اجرای MicroPython/FX-CG50 و اعتبارسنجی مستقل مهندسی هنوز انجام نشده‌اند.
