@@ -86,6 +86,38 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(r['reactions'][0][2], -M, places=7)
         self.assertAlmostEqual(r['reactions'][0][1], 0.0, places=7)
 
+    def test_inclined_member_local_axial_load_global_resultant(self):
+        E, A, I, L, q = 200e9, 0.02, 8e-6, 5.0, 100.0
+        r = analyze({0:(0,0),1:(3,4)}, [(0,1,E,A,I)],
+                    {0:(True,True,True),1:(True,True,True)}, {},
+                    [{'element':0,'type':'uniform_local','qx':q}])
+        rx = r['reactions'][0][0] + r['reactions'][1][0]
+        ry = r['reactions'][0][1] + r['reactions'][1][1]
+        self.assertAlmostEqual(rx, -q*L*(3.0/5.0), places=7)
+        self.assertAlmostEqual(ry, -q*L*(4.0/5.0), places=7)
+
+    def test_member_load_superposition(self):
+        E, I, A, L = 200e9, 8e-6, 0.02, 3.0
+        nodes = {0:(0,0),1:(L,0)}
+        elements = [(0,1,E,A,I)]
+        restraints = {0:(True,True,True)}
+        empty = {}
+        load_a = [{'element':0,'type':'uniform_local','qy':-500.0}]
+        load_b = [{'element':0,'type':'point_local','x':1.2,'py':-700.0}]
+        result_a = analyze(nodes,elements,restraints,empty,load_a)
+        result_b = analyze(nodes,elements,restraints,empty,load_b)
+        result_ab = analyze(nodes,elements,restraints,empty,load_a+load_b)
+        for dof in range(3):
+            self.assertAlmostEqual(result_ab['displacements'][1][dof],
+                                   result_a['displacements'][1][dof]+result_b['displacements'][1][dof],
+                                   places=12)
+
+    def test_unsupported_member_load_type_is_rejected(self):
+        with self.assertRaises(StructuralError):
+            analyze({0:(0,0),1:(1,0)}, [(0,1,1,1,1)],
+                    {0:(True,True,True)}, {},
+                    [{'element':0,'type':'triangular_unknown'}])
+
 
 if __name__ == '__main__':
     unittest.main()
