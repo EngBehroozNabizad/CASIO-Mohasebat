@@ -229,5 +229,63 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(f1[1]+f1[4]+(-8.0),0.0,places=7)
         self.assertAlmostEqual(f1[2]+f1[5]+3.0*f1[4]+(-16.5),0.0,places=7)
 
+
+    def test_single_end_release_zero_moment_and_support_reactions(self):
+        E, A, I, L = 200e9, 0.02, 8e-6, 4.0
+        r = analyze({0:(0.0,0.0),1:(L,0.0)},[(0,1,E,A,I)],
+            {0:(True,True,True),1:(True,True,False)},{},
+            [{'element':0,'type':'uniform_local','qy':-10.0}],
+            {0:(True,False)})
+        end = r['element_end_forces_local'][0]
+        self.assertAlmostEqual(end[2],0.0,places=10)
+        self.assertAlmostEqual(end[5],0.0,places=10)
+        self.assertAlmostEqual(r['reactions'][0][1],20.0,places=9)
+        self.assertAlmostEqual(r['reactions'][1][1],20.0,places=9)
+        self.assertAlmostEqual(r['reactions'][0][2],0.0,places=10)
+        self.assertAlmostEqual(r['reactions'][1][2],0.0,places=10)
+
+    def test_double_end_release_with_free_node_rotations(self):
+        E, A, I, L = 200e9, 0.02, 8e-6, 4.0
+        r = analyze({0:(0.0,0.0),1:(L,0.0)},[(0,1,E,A,I)],
+            {0:(True,True,False),1:(True,True,False)},{},
+            [{'element':0,'type':'uniform_local','qy':-10.0}],
+            {0:(True,True)})
+        end = r['element_end_forces_local'][0]
+        self.assertAlmostEqual(end[2],0.0,places=10)
+        self.assertAlmostEqual(end[5],0.0,places=10)
+        self.assertAlmostEqual(r['reactions'][0][1],20.0,places=9)
+        self.assertAlmostEqual(r['reactions'][1][1],20.0,places=9)
+        self.assertAlmostEqual(r['displacements'][0][2],0.0,places=12)
+        self.assertAlmostEqual(r['displacements'][1][2],0.0,places=12)
+
+    def test_released_member_end_in_multi_member_frame(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        nodes = {0:(0.0,0.0),1:(4.0,0.0),2:(4.0,3.0)}
+        elements = [(0,1,E,A,I),(1,2,E,A,I)]
+        r = analyze(nodes,elements,{0:(True,True,True),2:(True,True,True)},
+            {},[{'element':0,'type':'uniform_local','qy':-10.0}],
+            {0:(False,True)})
+        self.assertAlmostEqual(r['element_end_forces_local'][0][5],0.0,places=9)
+        total_fx = sum(v[0] for v in r['reactions'].values())
+        total_fy = sum(v[1] for v in r['reactions'].values())
+        self.assertAlmostEqual(total_fx,0.0,places=8)
+        self.assertAlmostEqual(total_fy-40.0,0.0,places=8)
+
+    def test_moment_on_disconnected_released_rotation_is_rejected(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        with self.assertRaises(StructuralError):
+            analyze({0:(0.0,0.0),1:(4.0,0.0)},[(0,1,E,A,I)],
+                {0:(True,True,False),1:(True,True,False)},{0:(0.0,0.0,1.0)},
+                [],{0:(True,True)})
+
+    def test_invalid_release_definition_is_rejected(self):
+        E, A, I = 200e9, 0.02, 8e-6
+        nodes={0:(0.0,0.0),1:(1.0,0.0)}
+        elements=[(0,1,E,A,I)]
+        with self.assertRaises(StructuralError):
+            analyze(nodes,elements,{0:(True,True,True)}, {}, releases={1:(True,False)})
+        with self.assertRaises(StructuralError):
+            analyze(nodes,elements,{0:(True,True,True)}, {}, releases={0:(1,False)})
+
 if __name__ == '__main__':
     unittest.main()
