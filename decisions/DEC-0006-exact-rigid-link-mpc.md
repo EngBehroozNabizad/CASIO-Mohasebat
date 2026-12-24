@@ -48,6 +48,12 @@ F_r=T^T F
 
 ## اعتبارسنجی و محدودیت
 
-6 تست جدید شامل load/moment transfer، chain با ترتیب وارونه، multiple slaves، اتصال عضو قاب و تعادل، رد support روی slave و گراف‌های نامعتبر اضافه شدند. GitHub Actions نهایی run 51585292109 با CPython 3.13.18، 37/37 PASS و py_compile موفق شد. دو CI پیشین به دلیل انتظار/هندسه نامناسب در تست frame interaction شکست خوردند و در log/report حفظ شدند؛ تست اصلاح شد و اجرای سوم موفق بود.
+8 تست جدید شامل load/moment transfer، chain با ترتیب وارونه، multiple slaves، اتصال عضو قاب و تعادل، رد support روی slave، گراف‌های نامعتبر، spring روی slave و ترکیب rigid-link با release عضو افزوده شدند. GitHub Actions نهایی run 51586002111 با CPython 3.13.18، 39/39 PASS و py_compile موفق شد. دو CI اولیه به دلیل انتظار/هندسه نامناسب در تست frame interaction شکست خوردند و در log/report حفظ شدند؛ اجرای سوم 37/37 و اجرای چهارم/نهایی پس از دو تست مرزی 39/39 موفق بود.
 
 این مرحله اعتبارسنجی جامع مهندسی یا تطبیق با نرم‌افزار مستقل FEM را انجام نداده است. MicroPython/FX-CG50 نیز آزمایش نشده است. امکانات پشتیبانی‌نشده: arbitrary/cyclic MPC، partial DOF constraints، multiple masters per slave، support مستقیم slave، prescribed settlement، semi-rigid links و force recovery جدا برای خود لینک.
+
+
+## تست‌های مرزی پس از اجرای اولیه
+- فنر انتقالی روی گره Slave باید stiffness و restoring force خود را از طریق transformation به DOFهای Root منتقل کند؛ این رفتار با یک مدل تک‌گرهی rigid-link و رابطه بسته دوران/جابه‌جایی تست شد.
+- rigid-link در کنار release دورانی عضو نباید rotation گروه را از طریق inactive-DOF shortcut حذف کند؛ آزمون nonzero root rotation، صفر بودن لنگر release‌شده، نیروی محوری عضو و تعادل کلی را کنترل می‌کند.
+- نتیجه: run 51586002111، 39/39 PASS و py_compile موفق؛ این فقط صحت اجرای میزبان را اثبات می‌کند.
