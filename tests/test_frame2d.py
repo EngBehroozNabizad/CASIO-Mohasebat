@@ -825,5 +825,78 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(100.0 + 50.0 + r['reactions'][0][2],
                                0.0, places=10)
 
+
+    def test_truss_free_member_expands_by_uniform_initial_strain(self):
+        E, A, length, epsilon_0 = 2000.0, 3.0, 4.0, 0.0012
+        r = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)}, [],
+            {0:(True,True,True), 1:(False,True,True)}, {},
+            truss_elements=[(0,1,E,A)],
+            initial_deformations=[{
+                "member_type":"truss", "element":0,
+                "axial_strain":epsilon_0
+            }]
+        )
+        self.assertAlmostEqual(r["displacements"][1][0], epsilon_0*length, places=12)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][0], 0.0, places=10)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][3], 0.0, places=10)
+
+    def test_truss_fully_restrained_initial_strain_causes_compression(self):
+        E, A, length, epsilon_0 = 2000.0, 3.0, 4.0, 0.0012
+        ea_strain = E*A*epsilon_0
+        r = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)}, [],
+            {0:(True,True,True), 1:(True,True,True)}, {},
+            truss_elements=[(0,1,E,A)],
+            initial_deformations=[{
+                "member_type":"truss", "element":0,
+                "axial_strain":epsilon_0
+            }]
+        )
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][0], ea_strain, places=10)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][3], -ea_strain, places=10)
+        self.assertAlmostEqual(r["reactions"][0][0], ea_strain, places=10)
+        self.assertAlmostEqual(r["reactions"][1][0], -ea_strain, places=10)
+
+    def test_inclined_truss_initial_strain_is_transformed_to_global_loads(self):
+        E, A, epsilon_0 = 2000.0, 2.0, 0.001
+        length, c, s = 5.0, 0.6, 0.8
+        r = analyze(
+            {0:(0.0,0.0), 1:(3.0,4.0)}, [],
+            {0:(True,True,True), 1:(False,True,True)}, {},
+            truss_elements=[(0,1,E,A)],
+            initial_deformations=[{
+                "member_type":"truss", "element":0,
+                "axial_strain":epsilon_0
+            }]
+        )
+        self.assertAlmostEqual(r["displacements"][1][0], epsilon_0*length/c, places=12)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][0], 0.0, places=10)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][3], 0.0, places=10)
+        self.assertAlmostEqual(r["reactions"][1][1], 0.0, places=10)
+
+    def test_invalid_truss_initial_deformation_records_are_rejected(self):
+        nodes = {0:(0.0,0.0), 1:(2.0,0.0)}
+        base = (nodes, [], {0:(True,True,True), 1:(True,True,True)}, {})
+        invalid_records = [
+            {"member_type":"truss", "element":1, "axial_strain":0.001},
+            {"member_type":"frame", "element":0, "axial_strain":0.001},
+            {"member_type":"truss", "element":0, "axial_strain":float("inf")},
+            {"member_type":"truss", "element":0, "axial_strain":True},
+            {"member_type":"truss", "element":0, "axial_strain":0.001, "curvature":0.0},
+        ]
+        for record in invalid_records:
+            with self.subTest(record=record):
+                with self.assertRaises(StructuralError):
+                    analyze(*base, truss_elements=[(0,1,1000.0,1.0)],
+                            initial_deformations=[record])
+        with self.assertRaises(StructuralError):
+            analyze(*base, truss_elements=[(0,1,1000.0,1.0)],
+                    initial_deformations=[
+                        {"member_type":"truss","element":0,"axial_strain":0.001},
+                        {"member_type":"truss","element":0,"axial_strain":0.002}
+                    ])
+
+
 if __name__ == '__main__':
     unittest.main()
