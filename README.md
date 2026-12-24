@@ -1,21 +1,29 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV162 (2026-12-24)
+## آخرین وضعیت ثبت‌شده — REV163 در حال آماده‌سازی (2026-12-24)
 
-- Master Reference کامل: [MASTER_REFERENCE_CASIO_REV162.md](docs/MASTER_REFERENCE_CASIO_REV162.md).
-- **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** جزئیات: [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
-- کاربر تأیید کرده REV161 در Project Sources جایگزین شده است. REV162 پس از ثبت باید توسط کاربر جایگزین شود.
-- متن کامل دستورالعمل‌های REV05 (حفظ بندهای 1 تا 15 و افزودن بند 16 حیاتی) در [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md) ثبت و بازخوانی شده است؛ تا تأیید جایگزینی کاربر، REV04 نسخه فعال محسوب می‌شود.
+- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV162.md](docs/MASTER_REFERENCE_CASIO_REV162.md). نسخه بعدی پس از ثبت باید در Project Sources جایگزین شود.
+- **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
+- دستورالعمل کامل REV05: [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md). تا تأیید جایگزینی کاربر، REV04 نسخه فعال محسوب می‌شود.
 - مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
 - بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال.
 
-## موتور T02 — سورس واقعی ثبت‌شده
+## موتور T02 — وضعیت توسعه فعلی
 
-- آرشیو دریافت‌شده: `T02_engine_milestone_0_1(1).zip`; محتوا صریحاً Milestone 0.1 است.
-- سورس ثبت‌شده: `src/T02.py`, `src/casio_structural/frame2d.py`, `src/casio_structural/__init__.py`; تست: `tests/test_frame2d.py`.
-- گزارش اجرای میزبان: 3/3 PASS با `PYTHONPATH=src`; `py_compile` موفق. اجرای fx-CG50/MicroPython و اعتبارسنجی مستقل مهندسی انجام نشده‌اند.
-- اختلاف با گزارش Milestone 0.2 و 9/9 تست در REV160 باز است؛ این آرشیو را بدون شواهد بیشتر 0.2 نمی‌نامیم.
-- گزارش: [T02 host test report](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_1.md) و [گزارش بازیابی](logs/2026-12-24-t02-source-recovery-and-tests.md).
+### Snapshot پایه دریافت‌شده
+- آرشیو کاربر: `T02_engine_milestone_0_1(1).zip`; محتوا صریحاً Milestone 0.1 بود.
+- نسخه پایه و تست‌های اولیه در GitHub ثبت شده‌اند: `src/T02.py`, `src/casio_structural/frame2d.py`, `tests/test_frame2d.py`.
+- گزارش اجرای پایه: [3/3 tests](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_1.md).
+
+### Milestone 0.2 — توسعه جدید بر پایه snapshot 0.1
+- بار گسترده یکنواخت محلی، بار گسترده خطی محلی، نیروی متمرکز محلی و کوپل متمرکز درون‌عضوی اضافه شد.
+- بردارهای بار معادل با انتگرال‌گیری گاوس سه‌نقطه‌ای و توابع شکل محوری خطی/خمشی Hermite تشکیل می‌شوند؛ به دستگاه سراسری تبدیل و مونتاژ می‌شوند.
+- نیروهای انتهایی عضو با کسر بار معادل از (k_{local}u_{local}) بازیابی می‌شوند.
+- قرارداد API: [T02_MEMBER_LOADS_API.md](docs/T02_MEMBER_LOADS_API.md).
+- آزمون میزبان: [10/10 PASS](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2.md); `py_compile` موفق.
+- این 0.2 یک توسعه جدید از روی سورس 0.1 است؛ نباید آن را سورس بازیابی‌شده Milestone 0.2 قبلیِ گزارش‌شده در REV160 معرفی کرد.
+- اجرای MicroPython/fx-CG50، تست عضو مایل، ترکیب بارها، رگرسیون 57 سؤال و اعتبارسنجی مستقل جامع هنوز انجام نشده‌اند.
+- گزارش: [T02 Milestone 0.2 log](logs/2026-12-24-t02-milestone-0_2-member-loads.md).
 
 ## اصول پروژه
 
