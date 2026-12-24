@@ -15,7 +15,7 @@
 
 ## Commitها
 - Solver: 1b28a41768f59a38ebb21962f4f5b477d61729be.
-- Entry point: c5c8dad661fa242e950f4c59f4f5b477d61729be.
+- Entry point: c5c8dad661fa242e950f4c59ea013431f21b7db4.
 - Tests commit نهایی: 0e73e64146d9fe8decce7ce5e48b0cdf7c70c0b3.
 - CI Run 51668374926، Job 159714341075، status success.
 
