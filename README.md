@@ -1,10 +1,10 @@
 # پروژه Casio Mohasebat
 
-## آخرین وضعیت ثبت‌شده — REV165 (2026-12-24)
+## آخرین وضعیت ثبت‌شده — REV166 (2026-12-24)
 
-- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV165.md](docs/MASTER_REFERENCE_CASIO_REV165.md). کاربر REV164 را در Project Sources جایگزین کرده؛ REV165 پس از تحویل، منتظر جایگزینی است.
+- Master Reference ثبت‌شده در GitHub: [MASTER_REFERENCE_CASIO_REV166.md](docs/MASTER_REFERENCE_CASIO_REV166.md). کاربر REV164 را در Project Sources جایگزین کرده؛ REV166 پس از تحویل، منتظر جایگزینی است.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه اجرا، خطا/محدودیت و گام بعدی در همین مخزن ثبت و از GitHub بازخوانی شود. در آغاز هر چت، Master، commitهای اخیر، سورس و تست‌ها خوانده شوند تا کار دقیقاً از نقطه توقف ادامه یابد و دوباره‌کاری نشود.** [DEC-0004](decisions/DEC-0004-continuous-source-tracking-and-t02-recovery.md).
-- دستورالعمل کامل REV05: [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md). کاربر جایگزینی متن فشرده REV05 را در Project Instructions تأیید کرده است؛ REV05 نسخه فعال است.
+- دستورالعمل کامل REV05: [docs/PROJECT_INSTRUCTIONS_REV05.md](docs/PROJECT_INSTRUCTIONS_REV05.md). کاربر جایگزینی متن فشرده REV05 را در Project Instructions تأیید کرده است؛ REV05 نسخه فعال است. فایل GitHub با همان نام هنوز متن بلند قبلی 9821 کاراکتری است؛ متن فشرده 5723 کاراکتری در این نشست قابل بازیابی نبود و تطابق دو محل تأیید نشده است.
 - مخزن مقصد: `EngBehroozNabizad/CASIO-Mohasebat`، مالک `EngBehroozNabizad`، شاخه `main`. مخزن RASTA هرگز مقصد پروژه Casio نیست.
 - بانک سؤال: 780 واحد تاریخی و 760 واحد فعال؛ 61 تیپ فعال.
 
@@ -15,16 +15,18 @@
 - نسخه پایه و تست‌های اولیه در GitHub ثبت شده‌اند: `src/T02.py`, `src/casio_structural/frame2d.py`, `tests/test_frame2d.py`.
 - گزارش اجرای پایه: [3/3 tests](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_1.md).
 
-### Milestone 0.2 — توسعه جدید بر پایه snapshot 0.1
+### Milestone 0.3 — بارهای عضو و release دورانی
 - بار گسترده یکنواخت محلی، بار گسترده خطی محلی، نیروی متمرکز محلی و کوپل متمرکز درون‌عضوی اضافه شد.
 - بردارهای بار معادل با انتگرال‌گیری گاوس سه‌نقطه‌ای و توابع شکل محوری خطی/خمشی Hermite تشکیل می‌شوند؛ به دستگاه سراسری تبدیل و مونتاژ می‌شوند.
 - نیروهای انتهایی عضو با کسر بار معادل از (k_{local}u_{local}) بازیابی می‌شوند.
 - قرارداد API: [T02_MEMBER_LOADS_API.md](docs/T02_MEMBER_LOADS_API.md).
-- آزمون میزبان: [17/17 PASS](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_2_COMBINED_LOADS.md); `py_compile` موفق.
-- چهار تست تازه، ترکیب بارهای عضو مایل، قاب L دو عضوی، اصل برهم‌نهی بین اعضا و تعادل نیروهای انتهایی را پوشش می‌دهند.
-- این 0.2 یک توسعه جدید از روی سورس 0.1 است؛ نباید آن را سورس بازیابی‌شده Milestone 0.2 قبلیِ گزارش‌شده در REV160 معرفی کرد.
-- اجرای MicroPython/fx-CG50، رگرسیون 57 سؤال، benchmark حافظه/سرعت و اعتبارسنجی مستقل جامع هنوز انجام نشده‌اند.
-- گزارش: [T02 Milestone 0.2 log](logs/2026-12-24-t02-combined-loads-multi-member.md).
+- قابلیت‌های 0.2 حفظ شده‌اند: uniform_local، linear_local و point_local؛ بردار بار معادل با انتگرال‌گیری گاوس سه‌نقطه‌ای و توابع شکل خطی/Hermite.
+- در 0.3، release دورانی ابتدا/انتهای عضو با static condensation، بازیابی دوران داخلی و کنترل صفر بودن لنگر release‌شده اضافه شد.
+- API: [T02_MEMBER_LOADS_API.md](docs/T02_MEMBER_LOADS_API.md).
+- آزمون میزبان: [22/22 PASS](test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_3_END_RELEASES.md); `py_compile` موفق.
+- تست‌ها شامل بار ترکیبی عضو مایل، قاب L دو عضوی، تعادل انتهایی، release یک‌سر/دو‌سر و release در قاب چندعضوی‌اند.
+- این 0.3 بر پایه توسعه جدید 0.2 است؛ اجرای MicroPython/fx-CG50، رگرسیون 57 سؤال، benchmark حافظه/سرعت و اعتبارسنجی مستقل جامع هنوز انجام نشده‌اند.
+- گزارش: [T02 Milestone 0.3 log](logs/2026-12-24-t02-end-releases.md).
 
 ## اصول پروژه
 
