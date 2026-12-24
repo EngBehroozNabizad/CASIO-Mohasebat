@@ -268,7 +268,91 @@ def _normalize_springs(springs, node_index):
     return normalized
 
 
-def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None):
+
+def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
+    """Build exact 2D rigid-body MPC transformation.
+
+    Each link is {'master': master_id, 'slave': slave_id}. The slave
+    displacement is the master rigid-body displacement at the slave's
+    actual global coordinate. Links must form a directed forest: each
+    slave has one master, while a master may have multiple children.
+    """
+    if rigid_links is None:
+        return None
+    if not isinstance(rigid_links, (list, tuple)):
+        raise StructuralError("تعریف rigid_links باید فهرست باشد")
+    if len(rigid_links) == 0:
+        return None
+    parents = {}
+    for link in rigid_links:
+        if not isinstance(link, dict) or "master" not in link or "slave" not in link:
+            raise StructuralError("هر rigid_link باید master و slave داشته باشد")
+        master = link["master"]
+        slave = link["slave"]
+        try:
+            valid_nodes = master in node_index and slave in node_index
+        except TypeError:
+            valid_nodes = False
+        if not valid_nodes or master == slave:
+            raise StructuralError("گره master/slave در rigid_link نامعتبر است")
+        if slave in parents:
+            raise StructuralError("هر گره slave فقط می‌تواند یک master مستقیم داشته باشد")
+        xm, ym = nodes[master]
+        xs, ys = nodes[slave]
+        dx = _finite_float(xs, "مختصات X گره slave") - _finite_float(xm, "مختصات X گره master")
+        dy = _finite_float(ys, "مختصات Y گره slave") - _finite_float(ym, "مختصات Y گره master")
+        parents[slave] = (master, dx, dy)
+
+    roots = [nid for nid in ids if nid not in parents]
+    transforms = {}
+    identity = [[1.0, 0.0, 0.0],
+                [0.0, 1.0, 0.0],
+                [0.0, 0.0, 1.0]]
+    for root in roots:
+        transforms[root] = (root, identity)
+
+    pending = list(parents.keys())
+    while pending:
+        remaining = []
+        progress = False
+        for slave in pending:
+            master, dx, dy = parents[slave]
+            if master not in transforms:
+                remaining.append(slave)
+                continue
+            root, master_matrix = transforms[master]
+            arm = [[1.0, 0.0, -dy],
+                   [0.0, 1.0, dx],
+                   [0.0, 0.0, 1.0]]
+            transforms[slave] = (root, _mat_mul(arm, master_matrix))
+            progress = True
+        if not progress:
+            raise StructuralError("rigid_links دارای چرخه یا زنجیره نامعتبر است")
+        pending = remaining
+
+    root_index = {nid: i for i, nid in enumerate(roots)}
+    ndof = 3 * len(ids)
+    reduced_dof = 3 * len(roots)
+    transform = _zeros(ndof, reduced_dof)
+    node_to_root = {}
+    for nid in ids:
+        root, matrix = transforms[nid]
+        node_to_root[nid] = root
+        row_base = 3 * node_index[nid]
+        col_base = 3 * root_index[root]
+        for i in range(3):
+            for j in range(3):
+                transform[row_base+i][col_base+j] = matrix[i][j]
+    return {
+        "roots": roots,
+        "root_index": root_index,
+        "node_to_root": node_to_root,
+        "slave_nodes": set(parents.keys()),
+        "transform": transform,
+    }
+
+
+def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None):
     """Analyze a 2D frame.
 
     nodes={id:(x,y)}; elements=[(ni,nj,E,A,I[,axial_bool])].
@@ -278,11 +362,15 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     releases maps element indices to (release_start_rotation, release_end_rotation).
     springs is a list of grounded nodal translational/rotational spring dicts.
     Released local end rotations are statically condensed.
-    Returns displacements, reactions, local element end forces, K, and spring forces.
+    rigid_links is a forest of exact master/slave rigid-body kinematic links.
+    Supports must be assigned to root/master nodes of each rigid-link group.
+    Returns physical nodal displacements, root support reactions, local member
+    end forces, the full global K, spring forces and (when used) reduced K.
     """
     ids = sorted(nodes)
     index = {nid: i for i, nid in enumerate(ids)}
     ndof = 3 * len(ids)
+    rigid_data = _build_rigid_link_transform(nodes, ids, index, rigid_links)
     K, F = _zeros(ndof), [0.0] * ndof
     if releases is None:
         releases = {}
@@ -352,36 +440,59 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
             global_f = _mat_vec(_transpose(b), f_eff)
             for j, dof in enumerate(dofs):
                 F[dof] += global_f[j]
+    # Retain the physical assembled matrix for compatibility and form the
+    # exact reduced system only when rigid links are present.
+    K_global = K
+    if rigid_data is not None:
+        transform = rigid_data["transform"]
+        K = _mat_mul(_mat_mul(_transpose(transform), K_global), transform)
+        F = _mat_vec(_transpose(transform), F)
+        solve_ids = rigid_data["roots"]
+        solve_index = rigid_data["root_index"]
+    else:
+        solve_ids = ids
+        solve_index = index
+
     fixed = set()
     for nid, flags in restraints.items():
-        if nid not in index or len(flags) != 3:
+        if nid not in index or not isinstance(flags, (tuple, list)) or len(flags) != 3:
             raise StructuralError("قید تکیه‌گاهی نامعتبر است")
-        base = 3 * index[nid]
+        if rigid_data is not None and nid in rigid_data["slave_nodes"] and any(flags):
+            raise StructuralError("تکیه‌گاه مستقیم روی slave مجاز نیست؛ گره تکیه‌گاهی را به‌عنوان master/root تعریف کنید")
+        support_node = rigid_data["node_to_root"][nid] if rigid_data is not None else nid
+        base = 3 * solve_index[support_node]
         for j, flag in enumerate(flags):
             if flag:
                 fixed.add(base+j)
-    # A node rotation released by every incident member is an inactive DOF.
-    # Do not silently suppress unrelated zero-stiffness translations/mechanisms.
-    for dof in released_rotation_candidates:
-        if dof in fixed:
-            continue
-        if all(value == 0.0 for value in K[dof]):
-            if abs(F[dof]) > 1e-12:
-                raise StructuralError("بار روی درجه آزادی دورانی بدون اتصال اعمال شده است")
-            fixed.add(dof)
-    free = [i for i in range(ndof) if i not in fixed]
+    # In a rigid-link model, every linked rz is a physical rigid-body DOF.
+    # Do not classify it as an inactive released member-end rotation; a true
+    # mechanism must remain visible to the reduced-system singularity check.
+    if rigid_data is None:
+        for dof in released_rotation_candidates:
+            if dof in fixed:
+                continue
+            if all(value == 0.0 for value in K[dof]):
+                if abs(F[dof]) > 1e-12:
+                    raise StructuralError("بار روی درجه آزادی دورانی بدون اتصال اعمال شده است")
+                fixed.add(dof)
+    free = [i for i in range(len(F)) if i not in fixed]
     if not free:
-        u = [0.0] * ndof
+        q = [0.0] * len(F)
     else:
         kff = [[K[i][j] for j in free] for i in free]
         ff = [F[i] for i in free]
-        uf = solve_linear(kff, ff)
-        u = [0.0] * ndof
-        for i, val in zip(free, uf):
-            u[i] = val
-    reactions_all = [v - f for v, f in zip(_mat_vec(K, u), F)]
-    reactions = {nid: tuple(reactions_all[3*index[nid]+j] for j in range(3))
-                 for nid in ids if any(abs(reactions_all[3*index[nid]+j]) > 1e-9 for j in range(3))}
+        qf = solve_linear(kff, ff)
+        q = [0.0] * len(F)
+        for i, val in zip(free, qf):
+            q[i] = val
+    if rigid_data is not None:
+        u = _mat_vec(rigid_data["transform"], q)
+    else:
+        u = q
+    reactions_all = [v - f for v, f in zip(_mat_vec(K, q), F)]
+    reactions = {nid: tuple(reactions_all[3*solve_index[nid]+j] for j in range(3))
+                 for nid in solve_ids
+                 if any(abs(reactions_all[3*solve_index[nid]+j]) > 1e-9 for j in range(3))}
     displacements = {nid: tuple(u[3*index[nid]+j] for j in range(3)) for nid in ids}
     end_forces = []
     for eidx, entry in enumerate(edata):
@@ -409,6 +520,9 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                 "node": node, "type": kind, "rotation": rotation,
                 "moment": -stiffness * rotation
             })
-    return {"displacements": displacements, "reactions": reactions,
-            "element_end_forces_local": end_forces, "global_stiffness": K,
-            "spring_forces": spring_forces}
+    result = {"displacements": displacements, "reactions": reactions,
+              "element_end_forces_local": end_forces, "global_stiffness": K_global,
+              "spring_forces": spring_forces}
+    if rigid_data is not None:
+        result["rigid_link_stiffness"] = K
+    return result
