@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-24
 
 - Master Reference تأییدشده در Project Sources: REV167 (جایگزینی آن را کاربر در آغاز این نشست صریحاً تأیید کرد).
-- Master کامل بعدی در GitHub: REV168؛ پس از ثبت و read-back، لینک Blob آن برای جایگزینی دستی در Project Sources ارائه می‌شود. تا تأیید کاربر، Project Sources را REV168 تلقی نکنید.
+- Master جاری GitHub: [MASTER_REFERENCE_CASIO_REV168.md](docs/MASTER_REFERENCE_CASIO_REV168.md)؛ نسخه کامل ثبت و پس از read-back تأیید شد. Project Sources در حال حاضر REV167 است و REV168 تا تأیید جایگزینی دستی کاربر، نسخه Sources محسوب نمی‌شود.
 - Project Instructions فعال: REV05 فشرده. فایل docs/PROJECT_INSTRUCTIONS_REV05.md در GitHub با متن کامل ارسالی کاربر ثبت و تطابق دقیق آن قبلاً کنترل شده است؛ بند 16 دست‌نخورده و بولد است.
 - مقصد انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ مجوز push=true. مخزن EngBehroozNabizad/RASTA خارج از محدوده و دست‌نخورده باقی مانده است.
 - قاعده پیوسته توسعه: هر تغییر معنادار با سورس واقعی، تست، نتیجه واقعی، محدودیت و گام بعد در همین مخزن commit و از GitHub read-back می‌شود.
