@@ -241,7 +241,11 @@ def _normalize_springs(springs, node_index):
         if not isinstance(spring, dict):
             raise StructuralError("هر فنر باید دیکشنری باشد")
         node = spring.get("node")
-        if node not in node_index:
+        try:
+            node_exists = node in node_index
+        except TypeError:
+            node_exists = False
+        if not node_exists:
             raise StructuralError("فنر به گره تعریف‌نشده متصل است")
         kind = spring.get("type")
         stiffness = _finite_float(spring.get("k"), "سختی فنر")
