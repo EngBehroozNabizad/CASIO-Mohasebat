@@ -1,6 +1,6 @@
 import unittest
 import math
-from casio_structural.frame2d import analyze, StructuralError
+from casio_structural.frame2d import analyze, StructuralError, temperature_initial_deformations
 
 
 class Frame2DTests(unittest.TestCase):
@@ -1005,6 +1005,191 @@ class Frame2DTests(unittest.TestCase):
                     "member_type":"frame","element":0,"axial_strain":0.001
                 }]
             )
+
+
+    def test_prescribed_translation_for_fully_restrained_truss(self):
+        r = analyze(
+            {0:(0.0,0.0), 1:(2.0,0.0)}, [],
+            {0:(True,True,True), 1:(True,True,True)}, {},
+            truss_elements=[(0,1,1000.0,1.0)],
+            prescribed_displacements=[{"node":1,"dof":"ux","value":0.01}]
+        )
+        self.assertAlmostEqual(r["displacements"][1][0], 0.01, places=12)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][0], -5.0, places=10)
+        self.assertAlmostEqual(r["truss_end_forces_local"][0][3], 5.0, places=10)
+        self.assertAlmostEqual(r["reactions"][0][0], -5.0, places=10)
+        self.assertAlmostEqual(r["reactions"][1][0], 5.0, places=10)
+
+    def test_prescribed_translation_over_two_frame_members(self):
+        nodes = {0:(0.0,0.0), 1:(2.0,0.0), 2:(4.0,0.0)}
+        elements = [
+            (0,1,1000.0,2.0,0.1),
+            (1,2,1000.0,2.0,0.1)
+        ]
+        r = analyze(
+            nodes, elements,
+            {0:(True,True,True), 1:(False,True,True), 2:(True,True,True)},
+            {},
+            prescribed_displacements=[
+                {"node":0,"dof":"ux","value":0.0},
+                {"node":2,"dof":"ux","value":0.02}
+            ]
+        )
+        self.assertAlmostEqual(r["displacements"][1][0], 0.01, places=12)
+        self.assertAlmostEqual(r["reactions"][0][0], -10.0, places=9)
+        self.assertAlmostEqual(r["reactions"][2][0], 10.0, places=9)
+        for end_forces in r["element_end_forces_local"]:
+            self.assertAlmostEqual(end_forces[0], -10.0, places=9)
+            self.assertAlmostEqual(end_forces[3], 10.0, places=9)
+
+    def test_prescribed_rotation_for_fully_restrained_frame(self):
+        r = analyze(
+            {0:(0.0,0.0), 1:(2.0,0.0)},
+            [(0,1,1000.0,1.0,0.2)],
+            {0:(True,True,True), 1:(True,True,True)}, {},
+            prescribed_displacements=[{"node":1,"dof":"rz","value":0.001}]
+        )
+        self.assertAlmostEqual(r["displacements"][1][2], 0.001, places=12)
+        self.assertAlmostEqual(r["reactions"][0][2], 0.2, places=10)
+        self.assertAlmostEqual(r["reactions"][1][2], 0.4, places=10)
+        self.assertAlmostEqual(r["element_end_forces_local"][0][2], 0.2, places=10)
+        self.assertAlmostEqual(r["element_end_forces_local"][0][5], 0.4, places=10)
+
+    def test_prescribed_root_translation_propagates_through_rigid_link(self):
+        r = analyze(
+            {0:(0.0,0.0), 1:(0.0,1.0)}, [], 
+            {0:(True,True,True)}, {},
+            rigid_links=[{"master":0,"slave":1}],
+            prescribed_displacements=[{"node":0,"dof":"ux","value":0.005}]
+        )
+        self.assertAlmostEqual(r["displacements"][0][0], 0.005, places=12)
+        self.assertAlmostEqual(r["displacements"][1][0], 0.005, places=12)
+        self.assertAlmostEqual(r["displacements"][1][1], 0.0, places=12)
+
+    def test_prescribed_displacement_on_rigid_link_slave_is_rejected(self):
+        with self.assertRaises(StructuralError):
+            analyze(
+                {0:(0.0,0.0), 1:(0.0,1.0)}, [],
+                {0:(True,True,True)}, {},
+                rigid_links=[{"master":0,"slave":1}],
+                prescribed_displacements=[{"node":1,"dof":"ux","value":0.005}]
+            )
+
+    def test_invalid_prescribed_displacements_are_rejected(self):
+        nodes = {0:(0.0,0.0), 1:(2.0,0.0)}
+        elements = [(0,1,1000.0,1.0,0.1)]
+        restraints = {
+            0:(True,True,True),
+            1:(False,True,True)
+        }
+        invalid_records = [
+            {"node":9,"dof":"ux","value":0.1},
+            {"node":0,"dof":"bad","value":0.1},
+            {"node":1,"dof":"ux","value":0.1},
+            {"node":0,"dof":"ux","value":float("nan")},
+            {"node":0,"dof":"ux","value":float("inf")},
+            {"node":0,"dof":"ux","value":True},
+            {"node":0,"dof":"ux"},
+            {"node":0,"dof":"ux","value":0.1},
+        ]
+        for record in invalid_records:
+            with self.subTest(record=record):
+                with self.assertRaises(StructuralError):
+                    analyze(nodes, elements, restraints, {},
+                            prescribed_displacements=[record])
+        with self.assertRaises(StructuralError):
+            analyze(
+                nodes, elements, restraints, {},
+                prescribed_displacements=[
+                    {"node":0,"dof":"ux","value":0.1},
+                    {"node":0,"dof":"ux","value":0.2}
+                ]
+            )
+        with self.assertRaises(StructuralError):
+            analyze(nodes, elements, restraints, {},
+                    prescribed_displacements={"node":0,"dof":"ux","value":0.1})
+
+    def test_frame_initial_strain_transfers_through_rigid_links_and_spring(self):
+        E, A, I, length = 2000.0, 1.0, 0.2, 4.0
+        epsilon_0, spring_k = 0.001, 100.0
+        r = analyze(
+            {
+                0:(0.0,0.0), 1:(0.0,1.0),
+                2:(length,0.0), 3:(length,1.0)
+            },
+            [(1,3,E,A,I)],
+            {0:(True,True,True), 2:(True,True,False)}, {},
+            springs=[{"node":3,"type":"rotational","k":spring_k}],
+            rigid_links=[
+                {"master":0,"slave":1},
+                {"master":2,"slave":3}
+            ],
+            initial_deformations=[{
+                "member_type":"frame","element":0,
+                "axial_strain":epsilon_0
+            }]
+        )
+        theta = -E*A*epsilon_0 / (E*A/length + 4.0*E*I/length + spring_k)
+        self.assertAlmostEqual(r["displacements"][2][2], theta, places=12)
+        self.assertAlmostEqual(r["displacements"][3][0], -theta, places=12)
+        self.assertAlmostEqual(r["spring_forces"][0]["moment"], -spring_k*theta, places=10)
+        self.assertAlmostEqual(r["reactions"][0][0], 1.0, places=9)
+        self.assertAlmostEqual(r["reactions"][0][1], -0.3, places=9)
+        self.assertAlmostEqual(r["reactions"][0][2], -1.4, places=9)
+        self.assertAlmostEqual(r["reactions"][2][0], -1.0, places=9)
+        self.assertAlmostEqual(r["reactions"][2][1], 0.3, places=9)
+        self.assertAlmostEqual(r["reactions"][0][0] + r["reactions"][2][0], 0.0, places=10)
+        self.assertAlmostEqual(r["reactions"][0][1] + r["reactions"][2][1], 0.0, places=10)
+        total_moment = (
+            r["reactions"][0][2] + r["reactions"][2].__getitem__(2)
+            + length*r["reactions"][2][1] + r["spring_forces"][0]["moment"]
+        )
+        self.assertAlmostEqual(total_moment, 0.0, places=9)
+
+    def test_temperature_initial_deformation_adapter_and_solver_integration(self):
+        records = temperature_initial_deformations([
+            {
+                "member_type":"frame","element":0,
+                "alpha":1.2e-5,"delta_T_mean":20.0,"gradient_y":50.0
+            },
+            {
+                "member_type":"truss","element":0,
+                "alpha":1.0e-5,"delta_T_mean":-10.0
+            }
+        ])
+        self.assertAlmostEqual(records[0]["axial_strain"], 2.4e-4, places=15)
+        self.assertAlmostEqual(records[0]["curvature"], -6.0e-4, places=15)
+        self.assertAlmostEqual(records[1]["axial_strain"], -1.0e-4, places=15)
+        self.assertNotIn("curvature", records[1])
+
+        r = analyze(
+            {0:(0.0,0.0), 1:(4.0,0.0)},
+            [(0,1,200000.0,0.01,8e-6)],
+            {0:(True,True,True)}, {}, 
+            initial_deformations=records[:1]
+        )
+        self.assertAlmostEqual(r["displacements"][1][0], 2.4e-4*4.0, places=12)
+        self.assertAlmostEqual(r["displacements"][1][1], -6.0e-4*4.0**2/2.0, places=12)
+        for force in r["element_end_forces_local"][0]:
+            self.assertAlmostEqual(force, 0.0, places=8)
+
+    def test_temperature_adapter_rejects_invalid_records_and_truss_gradient(self):
+        invalid_records = [
+            [{"member_type":"other","element":0,"alpha":1e-5,"delta_T_mean":10.0}],
+            [{"member_type":"frame","element":-1,"alpha":1e-5,"delta_T_mean":10.0}],
+            [{"member_type":"frame","element":0,"alpha":True,"delta_T_mean":10.0}],
+            [{"member_type":"frame","element":0,"alpha":1e-5,"delta_T_mean":float("nan")}],
+            [{"member_type":"truss","element":0,"alpha":1e-5,"delta_T_mean":10.0,"gradient_y":2.0}],
+            [{"member_type":"frame","element":0,"alpha":1e-5}],
+        ]
+        for records in invalid_records:
+            with self.subTest(records=records):
+                with self.assertRaises(StructuralError):
+                    temperature_initial_deformations(records)
+        with self.assertRaises(StructuralError):
+            temperature_initial_deformations(None)
+        with self.assertRaises(StructuralError):
+            temperature_initial_deformations([None])
 
 
 
