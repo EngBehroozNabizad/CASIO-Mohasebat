@@ -11565,8 +11565,8 @@ rigid_links = [
 - test-reports/T02_HOST_TEST_2026-12-24_MILESTONE_0_5_RIGID_LINK_MPC.md: Blob d96fe672203867e20a36038e1870ddc2e0c00d25.
 - logs/2026-12-24-t02-rigid-link-mpc.md: Blob ba83a6fddc577ba17825f67863ee0a9c3ba4c6ad.
 - decisions/DEC-0006-exact-rigid-link-mpc.md: Blob bc74a1e74bd717d78b4c5bb6f7f71919189f45be.
-- README.md پس از همگام‌سازی Milestone 0.5 و 39 تست: Blob e1c272d07322000ea3b8112c60f769b52ea0789a.
-- logs/PROJECT_STATUS.md پس از همگام‌سازی Milestone 0.5 و 39 تست: Blob 942f08ae4ea9acaa4dc94288ca0b3a6acbc43171.
+- README.md پس از اشاره به Master جاری REV169 و همگام‌سازی Milestone 0.5 و 39 تست: Blob b79bfc02fe13774ba2bfc9755379cce06fd8b05b.
+- logs/PROJECT_STATUS.md پس از اشاره به Master جاری REV169 و همگام‌سازی Milestone 0.5 و 39 تست: Blob cf0588f69f7a60b7f4a0dceb01408d0bb179f386.
 - docs/PROJECT_INSTRUCTIONS_REV05.md: Blob e64fc10672ad743619ad542b40da7526f25199cb؛ نسخه فشرده REV05 کاربر، تطابق کامل و بند 16 بولد قبلاً در الحاقیه 195 و 196 ثبت شده‌اند.
 
 ### 197-8. وضعیت تفکیکی و کارهای باز
@@ -11588,5 +11588,8 @@ rigid_links = [
 2. پیاده‌سازی عضو خرپایی/محوری مستقل با سه DOF گره‌ای موجود، بدون سختی خمشی؛ تست عضو محوری، member-force recovery، عضو مایل، اتصال frame-truss، بار و کنترل پایداری.
 3. سپس دما و تغییرشکل تحمیلی و تحلیل مرتبه دوم.
 4. پس از تثبیت هسته: اجرای MicroPython 1.9.4/FX-CG50، ساخت رگرسیون 57 سؤال T02 و benchmark سرعت/حافظه.
+
+- پس از read-back کامل REV169 (Blob SHA پیش از حذف REV168: 6a3346b771debc79d62c039310eb0d9d647398a9)، فایل docs/MASTER_REFERENCE_CASIO_REV168.md حذف شد تا تنها یک Master جاری در docs باقی بماند. commit حذف: c01fb067f0a0cb0cf440cf72465fde568896433c.
+- README و PROJECT_STATUS به REV169 تغییر مسیر دادند؛ Blobهای نهایی آن‌ها در همین الحاقیه ثبت شده‌اند.
 
 **پایان الحاقیه REV169.**
