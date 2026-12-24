@@ -383,10 +383,12 @@ class Frame2DTests(unittest.TestCase):
         restraints = {0:(True,True,True)}
         invalid = [
             [{'node':9,'type':'rotational','k':1.0}],
+            [{'node':[],'type':'rotational','k':1.0}],
             [{'node':0,'type':'translational','k':1.0}],
             [{'node':0,'type':'translational','k':0.0,'angle_rad':0.0}],
             [{'node':0,'type':'translational','k':1.0,'angle_rad':float('inf')}],
             [{'node':0,'type':'rotational','k':float('inf')}],
+            [{'node':0,'type':'rotational','k':True}],
             [{'node':0,'type':'axial','k':1.0}],
             [None],
         ]
