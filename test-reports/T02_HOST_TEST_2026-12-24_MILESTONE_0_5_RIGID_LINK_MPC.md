@@ -41,7 +41,7 @@ All member stiffnesses, nodal loads, member equivalent loads, and grounded nodal
 
 ## New regression coverage
 
-Six test methods were added to the existing 31-test suite; 37 methods total:
+Eight test methods were added to the existing 31-test suite; 39 methods total:
 
 1. Transfers a slave nodal force and applied couple to the root support, including the moment arm.
 2. Verifies a two-link chain with the input links deliberately listed in reverse dependency order; checks root/master/slave displacements, load transformation, and root spring forces against closed-form values.
@@ -49,23 +49,28 @@ Six test methods were added to the existing 31-test suite; 37 methods total:
 4. Couples an exact rigid offset to a flexible frame member; the master rotation, slave motion, member end actions, support reactions, spring moment, and global equilibrium are checked.
 5. Rejects a support restraint directly assigned to a slave node.
 6. Rejects malformed rigid-link graphs: bad container/item, missing keys, self-link, unknown node, duplicate master for a slave, cycle, and unhashable node identifier.
+7. Checks that a grounded translational spring attached at a rigid slave contributes stiffness and restoring force to the root through the MPC transformation.
+8. Checks that a released member-end rotation remains kinematically tied to the rigid root rotation, while the released local member-end moment remains zero and the frame/spring system satisfies global equilibrium.
 
 ## Actual CI execution and test-history transparency
 
-Final successful run:
+Intermediate successful run on the original six-MPC-test set:
+- Run ID: 51585292109; Job ID: 159437096552; commit: d65bd9251045a9433b3a3b7b4be3d0a6b2683d73.
+- Ubuntu 26.04.1, CPython 3.13.18; 37/37 PASS and py_compile success.
 
+Final successful run after adding the two cross-feature tests:
 - Repository: EngBehroozNabizad/CASIO-Mohasebat
 - Branch: main
-- Commit checked out by runner: d65bd9251045a9433b3a3b7b4be3d0a6b2683d73
+- Commit checked out by runner: b671adf194834624725c147564f5ca3861427306
 - Workflow: T02 Host Regression
-- Run ID: 51585292109
-- Job ID: 159437096552
+- Run ID: 51586002111
+- Job ID: 159439432300
 - Runner: Ubuntu 26.04.1
 - Python: CPython 3.13.18
 - Test command: PYTHONPATH=src python -m unittest discover -s tests -v
-- Observed output: Ran 37 tests in 0.009s; 37 individual tests reported ok; no FAIL or ERROR records.
+- Observed output: Ran 39 tests in 0.015s; 39 individual tests reported ok; no FAIL or ERROR records.
 - Compile command: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py
-- Both the test and compile steps, the job, and the workflow run concluded success.
+- The test and compile steps, job and workflow all concluded success.
 
 Earlier failed CI attempts were not hidden:
 
@@ -86,7 +91,7 @@ The explicit rigid-link transformations were checked independently from the solv
 
 - **Written and registered:** exact rigid-link tree transformation, solver integration, tests, entry point, API contract, decision and logs are committed to GitHub.
 - **Read back:** source, tests, API documentation, entry point, module/test guides, report, decision, README and PROJECT_STATUS are retrieved from GitHub after writes and SHA/marker checks are recorded.
-- **Actually executed:** GitHub Actions run 51585292109 executed all 37 tests and py_compile successfully on CPython 3.13.18.
+- **Actually executed:** GitHub Actions final run 51586002111 executed all 39 tests and py_compile successfully on CPython 3.13.18. The 37-test run 51585292109 was an intermediate successful run before the last two cross-feature tests.
 - **Independent analytical validation:** selected rigid-link kinematics and load moment-arm formulas checked separately; limited only.
 - **FX-CG50/MicroPython 1.9.4:** not run.
 - **57-question T02 regression:** not run.
