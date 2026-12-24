@@ -40,3 +40,36 @@
 - CI اصلاح‌شده Run `51648537892`، Job `159648476143`: 57/57 PASS؛ خروجی `Ran 57 tests in 0.021s`, `OK`; py_compile موفق.
 - وضعیت فعلی: کرنش آزاد محوری خرپا واقعاً نوشته، commit، read-back و در CI اجرا شده است. تست‌های خرپای مایل و مقید نیز پاس شده‌اند. هیچ تستی از قاب حرارتی یا نشست تکیه‌گاه در این مرحله اجرا نشده است.
 - گام بعد: کرنش محوری قاب و انحنای آزاد با تست پاسخ آزاد/مقید؛ سپس release و MPC؛ پس از آن نشست تکیه‌گاه.
+
+
+## ادامه نشست 2026-12-24 — پیاده‌سازی کرنش/انحنای آزاد قاب
+
+### کنترل مبنا و مقصد
+- Project Sources در آغاز این چت: REV174؛ کاربر صریحاً تأیید کرد REV174 جایگزین نسخه قبل شده است.
+- مخزن: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز `push=true`.
+- HEAD ابتدای کار: `41b1dc5d8071f12b4f79885887eb7cd7b011d478`؛ README، PROJECT_STATUS، Master REV174، سورس، تست، قرارداد، DEC-0009، گزارش و log بازخوانی شدند.
+
+### تغییرات ثبت‌شده
+- سورس `src/casio_structural/frame2d.py`: commit `87e89ebe837bf90583249ebfb7cfae9abca5ca3a`؛ Blob `06265e08b39c3ac6a8375f4d5389ba5556b02a68`.
+- تست‌ها `tests/test_frame2d.py`: commit `9dfee1a476a49b0d58898619504698a527ec176e` پنج تست جدید داشت؛ اجرای نخست یک assertion نامعتبر در تست ورودی را آشکار کرد.
+- شکست Run `51654359004` / Job `159667932518`: تست نامعتبر، یک رکورد معتبر frame را به‌اشتباه ردشدنی فرض کرده بود. خطا در تست بود؛ تست‌های عددی قاب در همان اجرا قبول شدند.
+- اصلاح تست: commit `942adaeddfee3fb818bdfa225929b1732c647135`؛ Blob نهایی تست `2fea7ff314cdf8ba73e852edd2b48b42afe00f62`؛ مجموع 62 تست.
+
+### نتیجه اجرای واقعی
+- GitHub Actions Run `51654422846`، Job `159668147857`، Workflow `T02 Host Regression`.
+- محیط: Ubuntu runner، CPython 3.13.18.
+- فرمان: `PYTHONPATH=src python -m unittest discover -s tests -v`؛ خروجی واقعی: `Ran 62 tests in 0.022s`, `OK`.
+- فرمان compile: `python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py`؛ موفق؛ Job و Workflow conclusion=success.
+- پنج تست جدید: قاب آزاد با ε₀ و κ₀؛ قاب دو سر مقید؛ قاب مایل؛ release انتهایی با لنگر آزاد صفر؛ ورودی نامعتبر و axial=False.
+
+### وضعیت واقعی و مرز اعتبارسنجی
+- کرنش محوری و انحنای آزاد قاب در کد نوشته، commit، read-back و در CI اجرا شدند.
+- 62/62 تست میزبان PASS؛ py_compile موفق.
+- تست‌های بسته، روابط تحلیلی عضو آزاد/مقید را کنترل می‌کنند؛ FEM مستقل یا مقایسه با ETABS/SAP2000/OpenSees انجام نشده است.
+- تعامل اختصاصی با rigid_links و فنرها، prescribed_displacements، رابط تبدیل دما، MicroPython/FX-CG50 و سخت‌افزار واقعی انجام نشده‌اند.
+- هیچ تغییری در مخزن RASTA انجام نشد.
+
+### گام بعدی
+1. تست اختصاصی تغییرشکل اولیه قاب در حضور rigid_links و فنرها، شامل تعادل Rootها.
+2. سپس `prescribed_displacements` با partitioning برای DOFهای مقید Root پیاده‌سازی شود؛ Slave و DOF آزاد رد شوند.
+3. پس از آن تبدیل ورودی دما/گرادیان در رابط T02 و regressionهای لازم.
