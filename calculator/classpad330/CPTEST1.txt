@@ -1,0 +1,5 @@
+Input A,"Enter A"
+Input B,"Enter B"
+A+B⇒C
+Print C
+Message "CPTEST1 PASS"
