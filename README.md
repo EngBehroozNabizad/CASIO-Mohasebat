@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-25 / REV182 / FX-CG50 تنها مسیر فعال
 
 - کاربر تأیید کرده REV181 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV181 است.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV181.md؛ Blob SHA: f882c29e4c5332bdbdd8f5885d291486176ca495؛ 947,774 کاراکتر و 12,599 خط؛ عنوان، بخش 209، حفظ کامل REV180 و پایان فایل read-back و کنترل شد.ngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV182.md`؛ Blob SHA: `df64744d6e4dca8863d0e266f6be77b8dbf1b6c1`؛ 954,952 کاراکتر و 12,712 خط؛ عنوان، بخش 210، حفظ کامل REV181 و پایان فایل read-back و کنترل شد. مخزن `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
 - T02 host port: 146/146 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق. تست اختصاصی بدون builtin enumerate نیز PASS است.
 - خطای واقعی کاربر در MicroPython: NameError برای enumerate؛ 14 فراخوانی از T02CORE حذف و با helper داخلی _enumerate جایگزین شدند. اجرای مجدد روی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
@@ -19,7 +19,7 @@
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [تصمیم اولیه انتخاب بستر DEC-0011](decisions/DEC-0011-calculator-platform-selection.md)
 - [گزارش CI نسخه FX-CG50](test-reports/T02_FXCG50_HOST_PORT_2026-12-25.md)
-- [GitHub Actions Run 51688214485](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51688214485)
+- [GitHub Actions Run 51688214485](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
 - موتور عمومی تحلیل خطی قاب دوبعدی و خرپای محوری در src/casio_structural/frame2d.py است.
