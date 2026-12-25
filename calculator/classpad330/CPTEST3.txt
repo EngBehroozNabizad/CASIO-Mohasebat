@@ -1,0 +1,12 @@
+Local X
+0⇒X
+For I,1,5,1
+X+I⇒X
+Next
+Print X
+If X=15
+Then
+Message "CPTEST3 PASS"
+Else
+Message "CPTEST3 FAIL"
+IfEnd
