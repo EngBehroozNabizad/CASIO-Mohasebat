@@ -1019,3 +1019,13 @@ T02 در محدوده مصوب به‌عنوان هسته تحلیل خطی مر
 - خروجی‌های مورد انتظار: CPTEST1=19 برای 12+7؛ CPTEST2=19 و PASS؛ CPTEST3=15 و PASS؛ CPBEAM1 برای داده مرجع delta=0.0016666666667 m و theta=0.00125 rad.
 - وضعیت: کد نوشته/ثبت/read-back شده؛ اجرای واقعی و اعتبارسنجی مستقل هنوز انجام نشده.
 - لینک دانلود/سازگاری رسمی: https://support.casio.com/en/support/information.php?cid=004&pid=655 (Windows 10 compatibility, Sep 2015). صفحه Windows 8/8.1: https://support.casio.com/en/support/information.php?cid=004&pid=17.
+
+
+## 2026-12-25 — اصلاح مسیر دانلود ClassPad Manager (REV181)
+- کاربر REV180 را در Project Sources جایگزین کرد؛ Project Sources=REV180.
+- علامت *4 در جدول Windows 10 فقط توصیه DPI (Smaller–100%) است، نه لینک دانلود یا ناسازگاری 64-bit.
+- صفحه Compatibility صرفاً جدول سازگاری است؛ مسیر دریافت رسمی از Casio Education Download Service: https://edu.casio.com/download_service/download/class.php . حساب رایگان و ورود لازم است.
+- FAQ مربوط به دریافت نسخه 64-bit و install key مربوط به نسخه لایسنس‌دار 32-bit و CD اصلی است؛ نباید به Trial تعمیم داده شود.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV181.md؛ Blob SHA f882c29e4c5332bdbdd8f5885d291486176ca495؛ 947774 کاراکتر و 12599 خط؛ read-back عنوان/بخش 209/پایان و حفظ REV180 موفق.
+- Installer هنوز دانلود نشده؛ نصب/فعال‌سازی، اجرای برنامه‌ها و اعتبارسنجی مستقل انجام نشده‌اند.
+- Project Sources تا تأیید صریح بعدی REV180 است؛ REV181 باید توسط کاربر دانلود و جایگزین شود.
