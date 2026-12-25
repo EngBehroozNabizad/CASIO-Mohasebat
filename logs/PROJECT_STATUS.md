@@ -1042,3 +1042,6 @@ T02 در محدوده مصوب به‌عنوان هسته تحلیل خطی مر
 - لینک سورس جدید: https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/calculator/fx_cg50/T02CORE.py ؛ T02CHECK بدون تغییر است.
 - گام بعد: کاربر فقط T02CORE جدید را در همان پوشه جایگزین کند و T02CHECK را مجدداً اجرا کند. ثبت خروجی واقعی پیش‌شرط ادامه audit محیط MicroPython است.
 - گزارش: logs/2026-12-25-fx-cg50-enumerate-fix.md ؛ تست: test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md.
+
+- Master جاری GitHub پس از ثبت: `docs/MASTER_REFERENCE_CASIO_REV182.md`؛ Blob SHA `df64744d6e4dca8863d0e266f6be77b8dbf1b6c1`؛ 954952 کاراکتر و 12712 خط؛ عنوان/بخش 210/حفظ کامل REV181/پایان فایل read-back شدند. Commit ایجاد: `c0bed08f03ab846ccc5e71c9650a565c88070916`.
+- README و PROJECT_STATUS پس از sync دوباره read-back می‌شوند؛ REV181 پس از کنترل نهایی حذف خواهد شد. Project Sources همچنان REV181 است تا کاربر REV182 را شخصاً جایگزین کند.
