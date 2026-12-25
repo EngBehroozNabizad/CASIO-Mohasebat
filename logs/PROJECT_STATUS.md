@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-25 — REV179 / اصلاح مسیر شبیه‌ساز ClassPad 330
+آخرین به‌روزرسانی: 2026-12-25 — REV180 / بسته آزمون اولیه Program برای ClassPad 330
 
 ## مرجع و مخزن
-- کاربر صریحاً تأیید کرده REV177 در Project Sources جایگزین نسخه قبل شده است. Project Sources برابر REV177 است تا کاربر REV178 را از GitHub دریافت و شخصاً جایگزین کند.
+- کاربر صریحاً تأیید کرده REV179 در Project Sources جایگزین نسخه قبل شده است. Project Sources برابر REV179 است.
 - Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV179.md؛ Blob SHA: 2cffad8ebed078719ed8edd3a1287c4d1327a5a8؛ 938,237 کاراکتر و 12,463 خط؛ عنوان، بخش 207، حفظ محتوای قبلی و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ شناسه 1497102981؛ مالک EngBehroozNabizad؛ branch main؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار توسعه باید بلافاصله با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
@@ -48,6 +48,10 @@
 - مشخصات رسمی: ظرفیت برنامه 500KB، RAM کاربر 500KB، فضای Add-in برابر 5.3MB، نمایشگر 160×240 و دقت داخلی 15 رقم.
 - مسیر قدیمی CPSDK/C++ بدون پشتیبانی رسمی Casio و دارای ریسک سازگاری است.
 - تصمیم DEC-0011: ClassPad 330 برای بستر اصلی پروژه انتخاب نشد؛ FX-CG50 همچنان گزینه اصلی آزمایش است.
+- بسته سورس متنی اولیه در calculator/classpad330/ شامل CPTEST1، CPTEST2، CPADD، CPTEST3 و CPBEAM1 به‌همراه README فارسی نوشته و در GitHub ثبت و read-back شده است.
+- CPTEST3 پس از تطبیق For syntax با راهنمای رسمی، اصلاح و read-back شد.
+- کدها هنوز روی ClassPad Manager یا دستگاه واقعی اجرا نشده‌اند؛ PASSها فقط خروجی مورد انتظار هستند.
+- صفحه رسمی سازگاری Windows 10، Trial نسخه ClassPad Manager 3.06 را برای Windows 32/64-bit فهرست می‌کند؛ Windows 11 در این سند احراز نشده است.
 - هیچ برنامه‌ای روی ClassPad اجرا یا benchmark نشده است.
 
 ## فایل‌ها و گزارش‌ها
@@ -58,7 +62,8 @@
 - logs/2026-12-25-t02-platform-review.md
 
 ## نقطه توقف
-فعلاً فقط دو فایل T02CORE.py و T02CHECK.py را به شبیه‌ساز منتقل و T02CHECK را اجرا کن. تا مشاهده نتیجه واقعی، هیچ ادعای قبولی FX-CG50 مطرح نمی‌شود و برنامه‌نویسی T09 شروع نخواهد شد.
+برای ClassPad: ابتدا نسخه دقیق Windows کاربر را مشخص کن؛ سپس ClassPad Manager 3.06 Trial را فقط از صفحه رسمی Casio دریافت و نصب کن. پس از نصب، CPTEST1 را بساز و اجرا کن؛ سپس CPTEST2/CPADD و CPTEST3 و دروازه CPBEAM1.
+برای FX-CG50: دو فایل T02CORE.py و T02CHECK.py را به شبیه‌ساز منتقل و T02CHECK را اجرا کن. تا مشاهده نتیجه واقعی، هیچ ادعای قبولی FX-CG50 مطرح نمی‌شود و برنامه‌نویسی T09 شروع نخواهد شد.
 
 ## Snapshot تاریخی PROJECT_STATUS تا REV176
 
@@ -1006,3 +1011,11 @@ T02 در محدوده مصوب به‌عنوان هسته تحلیل خطی مر
 - پاسخ به سیاست نگهداری کد: سورس‌های واقعی پروژه، ماژول‌ها، تست‌ها، داده‌های آزمون و مستندات باید در مخزن Casio ثبت و در چت بعدی از GitHub بازخوانی شوند. مثال‌ها و قطعه‌کدهای موقت گفتگو تا زمانی که به سورس پروژه منتقل نشده‌اند، کد ثبت‌شده محسوب نمی‌شوند.
 - وضعیت T02 بدون تغییر: Milestone 0.3، 22/22 تست میزبان PASS؛ MicroPython/FX-CG50، رگرسیون 57 سؤال و benchmark سرعت/حافظه هنوز انجام نشده‌اند.
 - گام بعدی: طراحی قرارداد فنرهای انتقالی/دورانی و سپس پیاده‌سازی و تست آن‌ها.
+
+
+## ClassPad 330 — بسته آزمون REV180
+- سورس‌ها: calculator/classpad330/README_FA.txt، CPTEST1.txt، CPTEST2.txt، CPADD.txt، CPTEST3.txt، CPBEAM1.txt.
+- مستند رسمی Syntax: Program Guide ClassPad 330 OS 3.03؛ Input/Print، subroutine و For/Next.
+- خروجی‌های مورد انتظار: CPTEST1=19 برای 12+7؛ CPTEST2=19 و PASS؛ CPTEST3=15 و PASS؛ CPBEAM1 برای داده مرجع delta=0.0016666666667 m و theta=0.00125 rad.
+- وضعیت: کد نوشته/ثبت/read-back شده؛ اجرای واقعی و اعتبارسنجی مستقل هنوز انجام نشده.
+- لینک دانلود/سازگاری رسمی: https://support.casio.com/en/support/information.php?cid=004&pid=655 (Windows 10 compatibility, Sep 2015). صفحه Windows 8/8.1: https://support.casio.com/en/support/information.php?cid=004&pid=17.
