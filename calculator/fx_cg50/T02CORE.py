@@ -10,6 +10,14 @@ class StructuralError(Exception):
     pass
 
 
+def _enumerate(sequence):
+    """Small index iterator for restricted MicroPython environments."""
+    i = 0
+    for item in sequence:
+        yield i, item
+        i += 1
+
+
 def _zeros(n, m=None):
     if m is None:
         m = n
@@ -17,7 +25,7 @@ def _zeros(n, m=None):
 
 
 def _mat_vec(a, x):
-    return [sum(v * x[j] for j, v in enumerate(row)) for row in a]
+    return [sum(v * x[j] for j, v in _enumerate(row)) for row in a]
 
 
 def _transpose(a):
@@ -152,7 +160,7 @@ def _member_load_vector(length, load):
             fac = length*w
             f[0] += axial[0]*qx*fac
             f[3] += axial[1]*qx*fac
-            for j, dof in enumerate((1, 2, 4, 5)):
+            for j, dof in _enumerate((1, 2, 4, 5)):
                 f[dof] += beam[j]*qy*fac
     elif kind == 'point_local':
         x = float(load.get('x', -1.0))
@@ -164,7 +172,7 @@ def _member_load_vector(length, load):
         axial, beam, dbeam = _shape_values(x/length, length)
         f[0] += axial[0]*px
         f[3] += axial[1]*px
-        for j, dof in enumerate((1, 2, 4, 5)):
+        for j, dof in _enumerate((1, 2, 4, 5)):
             f[dof] += beam[j]*py + dbeam[j]*mz
     else:
         raise StructuralError("T02 input error")
@@ -197,7 +205,7 @@ def _condense_member_load(local_load, active, released, kqq, krq):
         return [local_load[i] for i in active]
     q_load = solve_linear(kqq, [local_load[i] for i in released])
     return [local_load[dof] - sum(krq[row][j] * q_load[j] for j in range(len(released)))
-            for row, dof in enumerate(active)]
+            for row, dof in _enumerate(active)]
 
 
 def _recover_released_rotations(local_displacements, local_load, active, released, kqq, kqr):
@@ -205,9 +213,9 @@ def _recover_released_rotations(local_displacements, local_load, active, release
         return local_displacements
     active_values = [local_displacements[i] for i in active]
     rhs = [local_load[dof] - sum(kqr[row][j] * active_values[j] for j in range(len(active)))
-           for row, dof in enumerate(released)]
+           for row, dof in _enumerate(released)]
     released_values = solve_linear(kqq, rhs)
-    for i, dof in enumerate(released):
+    for i, dof in _enumerate(released):
         local_displacements[dof] = released_values[i]
     return local_displacements
 
@@ -406,7 +414,7 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
             raise StructuralError("T02 input error")
         pending = remaining
 
-    root_index = {nid: i for i, nid in enumerate(roots)}
+    root_index = {nid: i for i, nid in _enumerate(roots)}
     ndof = 3 * len(ids)
     reduced_dof = 3 * len(roots)
     transform = _zeros(ndof, reduced_dof)
@@ -449,7 +457,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     end forces, the full global K, spring forces and (when used) reduced K.
     """
     ids = sorted(nodes)
-    index = {nid: i for i, nid in enumerate(ids)}
+    index = {nid: i for i, nid in _enumerate(ids)}
     ndof = 3 * len(ids)
     rigid_data = _build_rigid_link_transform(nodes, ids, index, rigid_links)
     K, F = _zeros(ndof), [0.0] * ndof
@@ -522,7 +530,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
             else:
                 raise StructuralError("T02 input error")
     truss_data = []
-    for truss_index, truss in enumerate(truss_elements):
+    for truss_index, truss in _enumerate(truss_elements):
         n1, n2, c, s, axial_stiffness, length = _truss_element_data(nodes, truss, index)
         dofs = [3*index[n1], 3*index[n1]+1,
                 3*index[n2], 3*index[n2]+1]
@@ -540,7 +548,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         released_rotation_candidates.add(3*index[n1]+2)
         released_rotation_candidates.add(3*index[n2]+2)
         truss_data.append((dofs, c, s, axial_stiffness, length, epsilon_0))
-    for eidx, e in enumerate(elements):
+    for eidx, e in _enumerate(elements):
         n1, n2 = e[:2]
         if n1 not in index or n2 not in index:
             raise StructuralError("T02 input error")
@@ -573,7 +581,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         initial_active = _condense_member_load(
             initial_local, active, released, kqq, krq)
         initial_global = _mat_vec(_transpose(b), initial_active)
-        for j, dof in enumerate(dofs):
+        for j, dof in _enumerate(dofs):
             F[dof] += initial_global[j]
         edata.append((dofs, t, kl, length, active, released, kqq, kqr, krq))
     if member_loads is not None:
@@ -590,7 +598,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
             f_eff = _condense_member_load(local_f, active, released, kqq, krq)
             b = [t[i] for i in active]
             global_f = _mat_vec(_transpose(b), f_eff)
-            for j, dof in enumerate(dofs):
+            for j, dof in _enumerate(dofs):
                 F[dof] += global_f[j]
     # Retain the physical assembled matrix for compatibility and form the
     # exact reduced system only when rigid links are present.
@@ -613,7 +621,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
             raise StructuralError("T02 input error")
         support_node = rigid_data["node_to_root"][nid] if rigid_data is not None else nid
         base = 3 * solve_index[support_node]
-        for j, flag in enumerate(flags):
+        for j, flag in _enumerate(flags):
             if flag:
                 fixed.add(base+j)
     prescribed_values = {}
@@ -682,7 +690,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                  if any(abs(reactions_all[3*solve_index[nid]+j]) > 1e-9 for j in range(3))}
     displacements = {nid: tuple(u[3*index[nid]+j] for j in range(3)) for nid in ids}
     end_forces = []
-    for eidx, entry in enumerate(edata):
+    for eidx, entry in _enumerate(edata):
         dofs, t, kl, length, active, released, kqq, kqr, krq = entry
         ug = [u[d] for d in dofs]
         ul = _mat_vec(t, ug)
