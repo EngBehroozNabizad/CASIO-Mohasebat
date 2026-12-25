@@ -1,22 +1,23 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-25 / REV177
+## وضعیت جاری — 2026-12-25 / REV178 / امکان‌سنجی موازی ClassPad 330
 
-- کاربر تأیید کرده REV176 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV176 است تا کاربر REV177 را دریافت و شخصاً جایگزین کند.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV177.md؛ Blob SHA: 80c69d0a3b31007a10d0f6eb01fc1e59f81e02ce؛ 928,104 کاراکتر؛ عنوان، بخش 205 و پایان فایل read-back و کنترل شد.
+- کاربر تأیید کرده REV177 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV177 است تا کاربر REV178 را دریافت و شخصاً جایگزین کند.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV178.md؛ نسخه کامل REV177 حفظ و الحاقیه 206 افزوده شده است؛ read-back نهایی در حال انجام است.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
 - T02 host port: 145/145 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق.
 - اجرای واقعی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 هنوز برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
-- ClassPad 330 برنامه‌پذیر با زبان Program داخلی شبیه BASIC است اما Python اجرا نمی‌کند؛ برای این پروژه انتخاب نشد. بستر اصلی همچنان FX-CG50 است.
-- خرید FX-CG50 تا عبور از تست شبیه‌ساز، آزمون سؤالات و ارزیابی سرعت/حافظه تأیید نمی‌شود.
+- ClassPad 330 برنامه‌پذیر است اما Python اجرا نمی‌کند؛ با توجه به صرفه‌جویی بالقوه ۵۵ میلیون تومانی، طبق DEC-0012 یک feasibility spike محدود و موازی با مسیر FX-CG50 آغاز می‌شود. هیچ تست واقعی ClassPad هنوز اجرا نشده است.
+- خرید FX-CG50 تا عبور از تست‌های خودش و مقایسه نتیجه امکان‌سنجی ClassPad تأیید نمی‌شود؛ شروع T09 تا تعیین تکلیف T02 و بستر اصلی متوقف است.
 
 ## لینک‌های T02 برای آزمایش FX-CG50
 - [T02CORE.py](calculator/fx_cg50/T02CORE.py)
 - [T02CHECK.py](calculator/fx_cg50/T02CHECK.py)
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
 - [ارزیابی ClassPad 330](docs/CLASSPAD_330_FEASIBILITY.md)
-- [تصمیم انتخاب بستر DEC-0011](decisions/DEC-0011-calculator-platform-selection.md)
+- [تصمیم اولیه انتخاب بستر DEC-0011](decisions/DEC-0011-calculator-platform-selection.md)
+- [تصمیم امکان‌سنجی موازی ClassPad DEC-0012](decisions/DEC-0012-classpad-330-feasibility-spike.md)
 - [گزارش CI نسخه FX-CG50](test-reports/T02_FXCG50_HOST_PORT_2026-12-25.md)
 - [GitHub Actions Run 51688214485](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51688214485)
 
