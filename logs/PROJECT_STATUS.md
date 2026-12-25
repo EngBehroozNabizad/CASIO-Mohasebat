@@ -1029,3 +1029,16 @@ T02 در محدوده مصوب به‌عنوان هسته تحلیل خطی مر
 - Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV181.md؛ Blob SHA f882c29e4c5332bdbdd8f5885d291486176ca495؛ 947774 کاراکتر و 12599 خط؛ read-back عنوان/بخش 209/پایان و حفظ REV180 موفق.
 - Installer هنوز دانلود نشده؛ نصب/فعال‌سازی، اجرای برنامه‌ها و اعتبارسنجی مستقل انجام نشده‌اند.
 - Project Sources تا تأیید صریح بعدی REV180 است؛ REV181 باید توسط کاربر دانلود و جایگزین شود.
+
+
+## 2026-12-25 — خطای MicroPython enumerate و توقف ClassPad (REV182)
+- کاربر صریحاً REV181 را در Project Sources جایگزین کرده است؛ Project Sources=REV181.
+- تصمیم کاربر: ClassPad 330 به‌دلیل نداشتن Python و ریسک CPBasic کنار گذاشته شد. از این تاریخ تنها مسیر فعال ماشین‌حساب fx-CG50 است؛ هیچ نصب، توسعه یا تست ClassPad ادامه نمی‌یابد. سورس‌ها و مستندات قبلی صرفاً سابقه‌اند. DEC-0013 تصمیم جاری و DEC-0012 superseded/suspended است.
+- خطای واقعی گزارش‌شده در اجرای T02CHECK: `NameError: name 'enumerate' is not defined` از T02CORE.py خط 452.
+- 14 فراخوانی enumerate با helper داخلی `_enumerate(sequence)` جایگزین شد؛ T02CORE جدید 30,067 کاراکتر/732 خط و ASCII-only؛ صفر فراخوانی builtin enumerate باقی است. T02CHECK.py بدون تغییر.
+- تست رگرسیون بدون builtin enumerate اضافه شد.
+- GitHub Actions Run 51787010463 / Job 160099370001، Ubuntu 26.04، CPython 3.13.18؛ فرمان unittest: 146 تست در 0.039s، OK؛ T02CHECK میزبان 3/3 PASS؛ py_compile موفق.
+- این نتیجه میزبان است؛ اجرای واقعی MicroPython/FX-CG50 پس از اصلاح هنوز انجام نشده.
+- لینک سورس جدید: https://github.com/EngBehroozNabizad/CASIO-Mohasebat/blob/main/calculator/fx_cg50/T02CORE.py ؛ T02CHECK بدون تغییر است.
+- گام بعد: کاربر فقط T02CORE جدید را در همان پوشه جایگزین کند و T02CHECK را مجدداً اجرا کند. ثبت خروجی واقعی پیش‌شرط ادامه audit محیط MicroPython است.
+- گزارش: logs/2026-12-25-fx-cg50-enumerate-fix.md ؛ تست: test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md.
