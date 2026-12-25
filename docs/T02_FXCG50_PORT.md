@@ -55,3 +55,14 @@ https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51688214485
 6. اجرای همه 56 سؤال فعال T02 و مقایسه با کلید/مرجع مستقل. تا پایان این مرحله T02 برای استفاده آزمونی تأیید نمی‌شود و شروع T09 ممنوع است.
 
 هیچ اجرای واقعی روی شبیه‌ساز یا سخت‌افزار FX-CG50 در این مرحله ادعا نمی‌شود.
+
+
+## اصلاح REV182 — خطای enumerate در MicroPython
+- کاربر اجرای نسخه قبلی را با خطای `NameError: name 'enumerate' is not defined` گزارش کرد.
+- 14 فراخوانی enumerate در T02CORE.py شناسایی و با iterator داخلی `_enumerate(sequence)` جایگزین شد.
+- نسخه جدید T02CORE: 30,067 کاراکتر، 732 خط، ASCII-only؛ صفر فراخوانی builtin enumerate باقی مانده است.
+- T02CHECK.py بدون تغییر باقی مانده است.
+- تست میزبان جدید، اجرای سورس در builtins فاقد enumerate را با مدل طره بررسی می‌کند.
+- GitHub Actions Run 51787010463 / Job 160099370001: 146 تست در 0.039 ثانیه، OK؛ T02CHECK روی CPython برابر 3/3 PASS؛ py_compile موفق.
+- این نتایج، اجرای MicroPython یا دستگاه FX-CG50 را اثبات نمی‌کنند. کاربر باید T02CORE جدید را جایگزین کند و T02CHECK را دوباره روی ماشین‌حساب اجرا کند.
+- مسیر ClassPad طبق تصمیم کاربر متوقف است؛ DEC-0013 تنها مسیر فعال را fx-CG50 تعیین می‌کند.
