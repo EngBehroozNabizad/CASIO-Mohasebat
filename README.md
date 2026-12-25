@@ -2,13 +2,12 @@
 
 ## وضعیت جاری — 2026-12-25 / REV179 / امکان‌سنجی موازی ClassPad 330
 
-- کاربر تأیید کرده REV179 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV179 است.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV180.md؛ Blob SHA: 4b834778fb192d664badd18a667d74f7373fead4؛ 943,026 کاراکتر و 12,535 خط؛ عنوان، بخش 208، حفظ کامل REV179، عنوان و پایان فایل read-back و کنترل شد.
-- مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
+- کاربر تأیید کرده REV180 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV180 است.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV181.md؛ Blob SHA: f882c29e4c5332bdbdd8f5885d291486176ca495؛ 947,774 کاراکتر و 12,599 خط؛ عنوان، بخش 209، حفظ کامل REV180 و پایان فایل read-back و کنترل شد.ngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
 - T02 host port: 145/145 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق.
 - اجرای واقعی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 هنوز برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
-- ClassPad 330 برنامه‌پذیر است اما Python اجرا نمی‌کند؛ با توجه به صرفه‌جویی بالقوه ۵۵ میلیون تومانی، طبق DEC-0012 یک feasibility spike محدود و موازی با مسیر FX-CG50 آغاز می‌شود. سایت رسمی Casio نسخه ClassPad Manager 3.06/Trial را برای سری 300/330 فهرست کرده؛ صفحه سازگاری Windows 10 نیز Trial نسخه 3.06 را برای 32/64-bit فهرست می‌کند. نصب روی Windows کاربر و اجرای تست هنوز انجام نشده است.
+- ClassPad 330 برنامه‌پذیر است اما Python اجرا نمی‌کند؛ با توجه به صرفه‌جویی بالقوه ۵۵ میلیون تومانی، طبق DEC-0012 یک feasibility spike محدود و موازی با مسیر FX-CG50 آغاز می‌شود. سایت رسمی Casio نسخه ClassPad Manager 3.06/Trial را برای سری 300/330 فهرست کرده؛ صفحه سازگاری Windows 10 Trial را برای 32/64-bit فهرست می‌کند؛ *4 فقط توصیه DPI است. دانلود از Casio Education Download Service با حساب رایگان انجام می‌شود؛ installer، نصب و اجرای تست هنوز انجام نشده‌اند.
 - بسته سورس متنی آزمون اولیه CPBasic در calculator/classpad330/ ثبت شده است؛ این کدها نوشته و از GitHub بازخوانی شده‌اند، اما هنوز روی شبیه‌ساز یا دستگاه اجرا نشده‌اند.
 - خرید FX-CG50 تا عبور از تست‌های خودش و مقایسه نتیجه امکان‌سنجی ClassPad تأیید نمی‌شود؛ شروع T09 تا تعیین تکلیف T02 و بستر اصلی متوقف است.
 
