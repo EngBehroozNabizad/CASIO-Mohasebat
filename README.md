@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-25 / REV179 / امکان‌سنجی موازی ClassPad 330
 
 - کاربر تأیید کرده REV179 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV179 است.
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV179.md؛ Blob SHA: 2cffad8ebed078719ed8edd3a1287c4d1327a5a8؛ 938,237 کاراکتر و 12,463 خط؛ عنوان، بخش 207، حفظ محتوای قبلی و پایان فایل read-back و کنترل شد.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV180.md؛ Blob SHA: 4b834778fb192d664badd18a667d74f7373fead4؛ 938,237 کاراکتر و 12,463 خط؛ عنوان، بخش 207، حفظ محتوای قبلی و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
 - T02 host port: 145/145 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق.
