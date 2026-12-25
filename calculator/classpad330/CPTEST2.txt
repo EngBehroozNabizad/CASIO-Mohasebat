@@ -1,0 +1,5 @@
+Input A,"Enter A"
+Input B,"Enter B"
+CPADD()
+Print C
+Message "CPTEST2 PASS"
