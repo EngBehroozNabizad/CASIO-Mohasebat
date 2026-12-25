@@ -1,0 +1,9 @@
+Input P,"P (N)"
+Input L,"L (m)"
+Input E,"E (Pa)"
+Input I,"I (m^4)"
+P*L^3/(3*E*I)⇒D
+P*L^2/(2*E*I)⇒R
+Print D
+Print R
+Message "CPBEAM1 DONE"
