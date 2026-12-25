@@ -44,3 +44,7 @@
 - راهنمای رسمی ClassPad 330 OS 3.03: https://support.casio.com/pdf/004/CP330ver303_Eng.pdf
 - صفحه رسمی مشخصات ClassPad 330: https://www.casio-intl.com/asia/en/calc/products/ClassPad330/
 - سازگاری نرم‌افزارهای ClassPad 300/330: https://support.casio.com/en/support/information.php?cid=004&pid=17
+
+
+## اصلاح REV179 — نرم‌افزار رسمی PC
+صفحه رسمی پشتیبانی Casio، ClassPad Manager Ver. 3.06.2000 و Trial نسخه 3.06 را برای سری ClassPad 300/330 فهرست می‌کند. بنابراین مرحله اول آزمایش، یافتن و بررسی نصب نسخه رسمی روی Windows فعلی است. سازگاری فهرست‌شده مربوط به Windows 8/8.1 در سال 2013 است و اجرای آن روی Windows امروزی هنوز تأیید نشده. پس از تست نرم‌افزار، نتیجه باید روی دستگاه فیزیکی قرضی نیز کنترل شود.
