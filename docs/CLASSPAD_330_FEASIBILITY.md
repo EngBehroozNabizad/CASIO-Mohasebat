@@ -99,3 +99,22 @@ https://wiki.planet-casio.com/fr/CPSDK
 4. تست‌های کلیدی را روی دستگاه ClassPad 330 قرضی نیز تکرار کن.
 
 وضعیت واقعی: فقط منبع رسمی شناسایی شده؛ دانلود، نصب، اجرا و تست هنوز انجام نشده است.
+
+
+## بسته آزمون Program و مسیر نصب PC — REV180
+
+### یافته جدید درباره نسخه PC
+- صفحه رسمی Casio با عنوان Operating System Compatibility: Windows 10 (Sep. 2015) در ردیف ClassPad 300/330، `ClassPad Manager Ver. 3.06 90 Day Trial` و `ClassPad Manager Software Update Ver. 3.06.3000` را فهرست می‌کند؛ ستون‌های 32-bit و 64-bit برای Trial علامت سازگاری دارند. این جدول تاریخی است و Windows 11 را پوشش نمی‌دهد.
+- صفحه قدیمی‌تر Windows 8/8.1 نیز ClassPad Manager Ver. 3.06.2000 و Trial 90 روزه Ver. 3.06 را فهرست می‌کند.
+- لینک رسمی شروع دریافت: https://support.casio.com/en/support/information.php?cid=004&pid=655 . در ردیف ClassPad 300/330 روی مورد `ClassPad Manager Ver. 3.06 90 Day Trial` و ستون متناسب با معماری ویندوز کلیک شود. Update 3.06.3000 جداگانه است و نباید قبل از نصب نسخه پایه اجرا شود.
+- نسخه ClassPad II/fx-CP400 در صفحه جدیدتر جایگزین ClassPad 300/330 نیست.
+
+### بسته آزمون اولیه
+سورس متنی در `calculator/classpad330/` ثبت شده است:
+- CPTEST1: Input، جمع و Print/Message.
+- CPTEST2 به‌همراه CPADD: فراخوانی subroutine و بازگشت.
+- CPTEST3: Local، For/To/Step/Next و If/Then/Else/IfEnd.
+- CPBEAM1: رابطه بسته خیز و دوران طره با نیروی متمرکز انتهایی.
+
+### مرز اجرا
+تمام فایل‌ها نوشته و در GitHub ثبت و read-back شده‌اند. CPTEST3 با نحو رسمی For اصلاح شد. هیچ‌یک هنوز در ClassPad Manager یا دستگاه فیزیکی اجرا نشده‌اند. برای شروع اجرای عملی، نسخه دقیق Windows (10 یا 11، و 64/32-bit) باید معلوم شود. اگر Windows 11 باشد، سازگاری را تضمین نمی‌کنیم و ابتدا نصب آزمایشی بدون تغییر تنظیمات سیستم انجام می‌شود.
