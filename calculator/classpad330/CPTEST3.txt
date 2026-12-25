@@ -1,6 +1,6 @@
 Local X
 0⇒X
-For I,1,5,1
+For 1⇒I To 5 Step 1
 X+I⇒X
 Next
 Print X
