@@ -118,3 +118,14 @@ https://wiki.planet-casio.com/fr/CPSDK
 
 ### مرز اجرا
 تمام فایل‌ها نوشته و در GitHub ثبت و read-back شده‌اند. CPTEST3 با نحو رسمی For اصلاح شد. هیچ‌یک هنوز در ClassPad Manager یا دستگاه فیزیکی اجرا نشده‌اند. برای شروع اجرای عملی، نسخه دقیق Windows (10 یا 11، و 64/32-bit) باید معلوم شود. اگر Windows 11 باشد، سازگاری را تضمین نمی‌کنیم و ابتدا نصب آزمایشی بدون تغییر تنظیمات سیستم انجام می‌شود.
+
+
+## اصلاح مسیر دریافت و توضیح *4 — REV181
+
+- علامت `*4` در جدول سازگاری Windows 10 فقط توصیه DPI است: Smaller تا 100% (default). این علامت نه لینک دانلود است و نه ناسازگاری نسخه 64-bit.
+- صفحه Compatibility صرفاً ماتریس سازگاری است؛ آیکون‌های Image در ستون‌ها نشانگر وضعیت هستند و فایل installer را ارائه نمی‌کنند.
+- مسیر رسمی دانلود از Casio Education است: https://edu.casio.com/download_service/download/class.php . وب‌سایت رسمی ClassPad Manager for ClassPad Series را برای خانواده 300/330 معرفی می‌کند: https://edu.casio.com/products/classroom/ .
+- FAQ رسمی Casio Education می‌گوید دسترسی به دانلود 64-bit نیازمند حساب رایگان و ورود است. توضیح install key در همان FAQ مربوط به تبدیل نسخه لایسنس‌دار 32-bit (OS 3.0+) به 64-bit است و نباید بدون مدرک به Trial 90 روزه تعمیم داده شود.
+- کاربر باید Trial 90 روزه مخصوص ClassPad 300/330 را در Download Service انتخاب کند. اگر فقط installer دارای مجوز و درخواست CD key ارائه شد، نصب متوقف و از پشتیبانی Casio درباره Trial سؤال شود؛ mirror غیررسمی استفاده نشود.
+- منابع: Windows 10 compatibility https://support.casio.com/en/support/information.php?cid=004&pid=655 ؛ Windows 8/8.1 compatibility https://support.casio.com/en/support/information.php?cid=004&pid=17 ؛ FAQ https://casioeducation.shriro.com.au/ufaqs/classpad-manager-for-windows-64-bit/ .
+- وضعیت واقعی: مسیر رسمی و شرط حساب شناسایی شد؛ installer هنوز دریافت نشده، نصب/فعال‌سازی و اجرای برنامه‌ها انجام نشده است. Windows 11 همچنان خارج از محدوده تأیید رسمی این جدول تاریخی است.
