@@ -1,23 +1,23 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-25 / REV179 / امکان‌سنجی موازی ClassPad 330
+## وضعیت جاری — 2026-12-25 / REV182 / FX-CG50 تنها مسیر فعال
 
-- کاربر تأیید کرده REV180 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV180 است.
+- کاربر تأیید کرده REV181 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV181 است.
 - Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV181.md؛ Blob SHA: f882c29e4c5332bdbdd8f5885d291486176ca495؛ 947,774 کاراکتر و 12,599 خط؛ عنوان، بخش 209، حفظ کامل REV180 و پایان فایل read-back و کنترل شد.ngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ branch main؛ RASTA خارج از محدوده است.
 - T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
-- T02 host port: 145/145 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق.
-- اجرای واقعی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 هنوز برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
-- ClassPad 330 برنامه‌پذیر است اما Python اجرا نمی‌کند؛ با توجه به صرفه‌جویی بالقوه ۵۵ میلیون تومانی، طبق DEC-0012 یک feasibility spike محدود و موازی با مسیر FX-CG50 آغاز می‌شود. سایت رسمی Casio نسخه ClassPad Manager 3.06/Trial را برای سری 300/330 فهرست کرده؛ صفحه سازگاری Windows 10 Trial را برای 32/64-bit فهرست می‌کند؛ *4 فقط توصیه DPI است. دانلود از Casio Education Download Service با حساب رایگان انجام می‌شود؛ installer، نصب و اجرای تست هنوز انجام نشده‌اند.
-- بسته سورس متنی آزمون اولیه CPBasic در calculator/classpad330/ ثبت شده است؛ این کدها نوشته و از GitHub بازخوانی شده‌اند، اما هنوز روی شبیه‌ساز یا دستگاه اجرا نشده‌اند.
-- خرید FX-CG50 تا عبور از تست‌های خودش و مقایسه نتیجه امکان‌سنجی ClassPad تأیید نمی‌شود؛ شروع T09 تا تعیین تکلیف T02 و بستر اصلی متوقف است.
+- T02 host port: 146/146 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق. تست اختصاصی بدون builtin enumerate نیز PASS است.
+- خطای واقعی کاربر در MicroPython: NameError برای enumerate؛ 14 فراخوانی از T02CORE حذف و با helper داخلی _enumerate جایگزین شدند. اجرای مجدد روی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
+- طبق تصمیم جدید کاربر و DEC-0013، مسیر ClassPad 330 به دلیل نبود Python و ریسک CPBasic کاملاً متوقف شده است؛ اسناد قبلی صرفاً تاریخچه‌اند و هیچ توسعه/نصب/تستی برای ClassPad ادامه نمی‌یابد.
+- بسته آزمایشی CPBasic قبلی در calculator/classpad330/ صرفاً به‌عنوان سابقه حفظ شده و طبق تصمیم کاربر دیگر اجرا یا توسعه نمی‌شود.
+- خرید FX-CG50 هنوز تأیید نشده و فقط پس از اجرای واقعی MicroPython، تست سرعت/حافظه و اعتبارسنجی T02 قابل تصمیم است؛ شروع T09 تا تعیین تکلیف T02 متوقف است.
 
 ## لینک‌های T02 برای آزمایش FX-CG50
 - [T02CORE.py](calculator/fx_cg50/T02CORE.py)
 - [T02CHECK.py](calculator/fx_cg50/T02CHECK.py)
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
-- [ارزیابی ClassPad 330](docs/CLASSPAD_330_FEASIBILITY.md)
+- [تصمیم جدید مسیر fx-CG50 و توقف ClassPad DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
+- [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [تصمیم اولیه انتخاب بستر DEC-0011](decisions/DEC-0011-calculator-platform-selection.md)
-- [تصمیم امکان‌سنجی موازی ClassPad DEC-0012](decisions/DEC-0012-classpad-330-feasibility-spike.md)
 - [گزارش CI نسخه FX-CG50](test-reports/T02_FXCG50_HOST_PORT_2026-12-25.md)
 - [GitHub Actions Run 51688214485](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51688214485)
 
@@ -25,7 +25,7 @@
 - موتور عمومی تحلیل خطی قاب دوبعدی و خرپای محوری در src/casio_structural/frame2d.py است.
 - نسخه ماشین‌حساب فقط پیام‌های خطا را ASCII کرده و در فایل مستقل T02CORE.py قرار دارد.
 - T02CHECK سه حالت بسته را آزمایش می‌کند: طره، تیر دوسر ساده با بار گسترده و تیر دو دهانه پیوسته.
-- فایل T02CORE دارای 724 خط است؛ در FX-CG50 آن را با OPEN ویرایش نکنید؛ فقط از طریق import توسط T02CHECK اجرا شود.
+- فایل T02CORE دارای 732 خط است؛ در FX-CG50 آن را با OPEN ویرایش نکنید؛ فقط از طریق import توسط T02CHECK اجرا شود.
 - گام بعد: انتقال به شبیه‌ساز و اجرای واقعی. در صورت شکست، T02 اصلاح می‌شود و شروع T09 متوقف می‌ماند.
 
 ## ساختار
