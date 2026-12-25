@@ -1,5 +1,7 @@
 import unittest
 import math
+import builtins
+import os
 from T02CORE import analyze, StructuralError, temperature_initial_deformations
 
 
@@ -1190,6 +1192,33 @@ class Frame2DTests(unittest.TestCase):
         with self.assertRaises(StructuralError):
             temperature_initial_deformations([None])
 
+
+
+
+class RestrictedBuiltinCompatibilityTests(unittest.TestCase):
+    def test_core_runs_without_builtin_enumerate(self):
+        source_path = os.path.join(
+            os.path.dirname(__file__), "..", "calculator", "fx_cg50", "T02CORE.py"
+        )
+        with open(source_path, "r") as source_file:
+            source = source_file.read()
+        restricted_builtins = dict(vars(builtins))
+        restricted_builtins.pop("enumerate", None)
+        namespace = {
+            "__builtins__": restricted_builtins,
+            "__name__": "T02CORE_RESTRICTED_BUILTINS"
+        }
+        exec(compile(source, source_path, "exec"), namespace)
+        analyze_restricted = namespace["analyze"]
+        E, I, A, L, P = 200e9, 8e-6, 0.02, 3.0, -1200.0
+        result = analyze_restricted(
+            {0:(0.0,0.0), 1:(L,0.0)},
+            [(0,1,E,A,I)],
+            {0:(True,True,True)},
+            {1:(0.0,P,0.0)}
+        )
+        self.assertAlmostEqual(result["displacements"][1][1], -0.00675, places=10)
+        self.assertAlmostEqual(result["displacements"][1][2], -0.003375, places=10)
 
 
 
