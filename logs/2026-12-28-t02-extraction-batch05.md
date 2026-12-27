@@ -7,3 +7,6 @@
 - Command python -m unittest discover -s tests -p 'test_t02_batch05_records.py' -v completed: 19/19 PASS on Python 3.13.5.
 - No T02CORE solver regression or emulator/device run was performed for this batch.
 - Next: commit/read-back batch 05 and finalize the Master; then prioritize exact solver mappings and historical model regressions.
+
+- GitHub read-back verified for batch 05 JSON/test/report/log; 16 records parsed and source hashes checked.
+- CI #59 (52172292398), Job 161329986020: success, 215 tests OK; batch 05 data tests and all T02 smoke probes/py_compile pass. Host CI only.
