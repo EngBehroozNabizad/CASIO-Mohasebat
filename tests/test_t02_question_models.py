@@ -150,5 +150,40 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         self.assertAlmostEqual(right_base, 5.0/3.0, places=10)
         self.assertAlmostEqual(left_base / right_base, 4.0/5.0, places=10)
 
+
+    def test_1399_mehr_q4_flat_fx_cg50_core_matches_host(self):
+        # The same two-column/top-spring case must also run in the flat
+        # calculator module, not only in the package implementation.
+        core_path = (Path(__file__).resolve().parents[1] /
+                     "calculator" / "fx_cg50" / "T02CORE.py")
+        spec = importlib.util.spec_from_file_location("T02CORE_flat_q4_test", core_path)
+        self.assertIsNotNone(spec)
+        flat_core = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(flat_core)
+        nodes = {
+            0: (0.0, 0.0),
+            1: (0.0, 1.0),
+            2: (1.0, 0.0),
+            3: (1.0, 1.0),
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0),
+            (2, 3, 1.0, 1.0, 1.0),
+        ]
+        restraints = {
+            0: (True, True, True),
+            2: (True, True, True),
+        }
+        loads = {1: (1.0, 0.0, 0.0), 3: (2.0, 0.0, 0.0)}
+        result = flat_core.analyze(
+            nodes, elements, restraints, loads,
+            truss_elements=[(1, 3, 1.0, 3.0)],
+        )
+        forces = result["element_end_forces_local"]
+        self.assertAlmostEqual(abs(forces[0][2]), 4.0/3.0, places=10)
+        self.assertAlmostEqual(abs(forces[1][2]), 5.0/3.0, places=10)
+
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
