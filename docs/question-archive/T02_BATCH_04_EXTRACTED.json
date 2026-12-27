@@ -215,7 +215,83 @@
         "derivation": "l1=√52m و l2=5m؛ با تصویر نیروها و سختی محوری، نسبت 0.96."
       },
       "t02_fit": "candidate; truss axial stiffness and direction cosines",
-      "ambiguities": []
+      "ambiguities": [],
+      "solver_mapping": {
+        "model_type": "reduced 2D axial-truss compatibility model for the requested brace-force ratio only",
+        "nodes": {
+          "upper_left": [
+            0,
+            4
+          ],
+          "upper_master": [
+            4.5,
+            4
+          ],
+          "upper_right": [
+            9,
+            4
+          ],
+          "lower_centre": [
+            6,
+            0
+          ]
+        },
+        "rigid_links": [
+          {
+            "master": "upper_master",
+            "slave": "upper_left"
+          },
+          {
+            "master": "upper_master",
+            "slave": "upper_right"
+          }
+        ],
+        "restraints": {
+          "upper_master": {
+            "ux": false,
+            "uy": true,
+            "rz": true
+          },
+          "lower_centre": {
+            "ux": true,
+            "uy": true,
+            "rz": false
+          }
+        },
+        "truss_elements": [
+          {
+            "nodes": [
+              "upper_left",
+              "lower_centre"
+            ],
+            "length_m": "sqrt(52)",
+            "E_normalized": 1,
+            "A_normalized": 1,
+            "expected_role": "compression"
+          },
+          {
+            "nodes": [
+              "lower_centre",
+              "upper_right"
+            ],
+            "length_m": 5,
+            "E_normalized": 1,
+            "A_normalized": 1,
+            "expected_role": "tension"
+          }
+        ],
+        "loads": {
+          "upper_left": {
+            "Fx_normalized": 1,
+            "Fy": 0,
+            "Mz": 0
+          }
+        },
+        "normalization": "The question gives equal brace cross-sectional areas but no numerical E, A or F; E=A=F=1 are normalized equal positive values because the requested force ratio is scale-independent.",
+        "_kinematic_reduction": "Negligible axial deformations of the horizontal/vertical frame members are represented by a common horizontal translation of the upper brace joints and zero vertical displacement of these joints. The lower central joint is supported. The reduced model retains the two brace axial stiffnesses and exact 2D rigid-link MPC.",
+        "validity_scope": "This model checks the ratio of the two diagonal brace axial forces only. It does not claim to recover the complete frame's bending moments, column forces, or absolute displacement.",
+        "answer_reconstruction": "For equal EA and common horizontal translation u: |Ncompression|/Ntension = (cos(alpha)/Lleft)/(cos(beta)/Lright) = (6/sqrt(52)/sqrt(52))/((3/5)/5) = 25/26 = 0.961538..., which rounds to 0.96."
+      }
     }
   ],
   "batch_summary": {
