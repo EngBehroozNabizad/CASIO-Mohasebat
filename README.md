@@ -1,16 +1,18 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-28 / REV196 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-28 / REV197 / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV196.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV197.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
 - CI میزبان Run #46 شامل 152 تست OK و T02BENCH=5/5 بوده؛ این نتیجه جای benchmark هدف را نمی‌گیرد.
-- هر 56 ردیف بانک T02 از PDFهای اصلی استخراج و در پنج فایل دسته‌ای ساختاربندی شده‌اند؛ 54 مورد نامزد جریان تحلیل/منطق T02 و دو مورد از حل‌گر قاب دوبعدی فعلی خارج‌اند. این به معنی 54 رگرسیون حل‌گر PASS نیست.
-- تست‌های داده‌ای پنج دسته 61/61 PASS؛ CI میزبان #59 با 215 تست OK، تمام smoke probes و py_compile موفق است. یک رگرسیون سؤال تاریخی 1402 مهر Q1 در میزبان PASS شده، با تقریب EA بزرگ.
-- T02 هنوز برای استفاده آزمونی تأیید نیست؛ نگاشت ورودی دقیق و رگرسیون 54 نامزد، اجرای T02STRESS در شبیه‌ساز Windows، اعتبارسنجی مستقل و سخت‌افزار واقعی باز هستند. خرید FX-CG50 و شروع T09 تأیید نمی‌شود.
+- از 56 رکورد استخراج‌شده، نمایه اختصاصی F01/T02 پس از ممیزی به 55 ردیف اصلاح شد؛ 54 مورد برای حل‌گر دوبعدی قابل بررسی‌اند و یک Grillage سه‌بعدی خارج از پیاده‌سازی فعلی است. سؤال 1405 آبان Q28 یک نمونه cross-family با F02/T02 است و خارج از نمایه 55 ردیفی قرار دارد.
+- چهار خروج تأییدشده: مهر 1398 S38→F06/T31، S45→F06/T32، مهر 1398 Q36→F06/T17 و مرداد 1403 Q28→F03/T09. مهر 1399 Q6 در T02 باقی ماند و نگاشت اشتباه T03 در نمایه پاسخنامه اصلاح شد.
+- تست‌های داده‌ای پنج دسته 61/61 PASS؛ ممیزی بازانتساب در CI #62 با 221 تست موفق؛ CI نهایی #72 با 226 تست OK، همه smoke probes و py_compile موفق است. سه رگرسیون تاریخی T02 در میزبان PASS شده‌اند: 1402 مهر Q1، 1403 مرداد Q3 و 1399 مهر Q4؛ Q3 و Q4 در نسخه تخت T02CORE نیز با میزبان parity دارند.
+- در مسیر Q3 یک ایراد DOF دورانی بدون سختی در ترکیب rigid-link/truss کشف و در موتور میزبان و نسخه تخت T02CORE اصلاح شد؛ CI #66/#67 و #70/#72 موفق‌اند. این‌ها همگی CI میزبان‌اند، نه اجرای شبیه‌ساز یا سخت‌افزار.
+- T02 هنوز برای استفاده آزمونی تأیید نیست؛ نگاشت و رگرسیون باقی سؤال‌ها، اجرای T02STRESS در شبیه‌ساز Windows، اعتبارسنجی مستقل جامع و سخت‌افزار واقعی باز هستند. خرید FX-CG50 و شروع T09 تأیید نمی‌شود.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 
@@ -24,13 +26,13 @@
 - [گزارش CI بسته T02ADV — 150 تست میزبان و 6/6 PASS](test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md)
 - [GitHub Actions Run #40 — T02ADV](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52143652027)
 - داده‌های استخراج‌شده: [Batch 01](docs/question-archive/T02_BATCH_01_EXTRACTED.json)، [Batch 02](docs/question-archive/T02_BATCH_02_EXTRACTED.json)، [Batch 03](docs/question-archive/T02_BATCH_03_EXTRACTED.json)، [Batch 04](docs/question-archive/T02_BATCH_04_EXTRACTED.json)، [Batch 05](docs/question-archive/T02_BATCH_05_EXTRACTED.json). گزارش‌های دسته‌ها: [02](test-reports/T02_BATCH_02_EXTRACTION_2026-12-28.md)، [03](test-reports/T02_BATCH_03_EXTRACTION_2026-12-28.md)، [04](test-reports/T02_BATCH_04_EXTRACTION_2026-12-28.md)، [05](test-reports/T02_BATCH_05_EXTRACTION_2026-12-28.md).
-- CI میزبان #59: 215 تست OK؛ این نتیجه جای اجرای شبیه‌ساز Windows یا سخت‌افزار را نمی‌گیرد.
+- CI میزبان #72: 226 تست OK؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق. این نتایج جای اجرای شبیه‌ساز Windows یا سخت‌افزار را نمی‌گیرند.
 - [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
-- بانک 56 سؤال F01/T02: هر 56 ردیف CSV اکنون به ردیف دقیق ماتریس منبع پیوند خورده است؛ متن/شکل/داده عددی کامل همه سؤال‌ها هنوز استخراج نشده است.
+- نمایه جاری F01/T02: [55 ردیف اصلاح‌شده](docs/question-archive/T02_QUESTION_BANK_55_INDEX.csv). پنج Batch داده‌ای مجموعاً 56 رکورد استخراجی را حفظ می‌کنند؛ Q36 مهر 1398 از نمایه به F06/T17 منتقل شد. Q28 آبان 1405 با خانواده F02/T02 cross-family است و در نمایه F01/T02 نیست.
 - T02STRESS.py: sweep میزبان 8/12/16/20 گره؛ CI Run #48، نتیجه 4/4 PASS. این نتیجه اجرای CPython میزبان است، نه شبیه‌ساز.
 - T02ADV.py با شش سناریوی نماینده برای release، spring، rigid link، truss، initial deformation و prescribed displacement آماده شده است.
 - GitHub Actions Run 52143652027 / #40: 150 تست میزبان OK؛ T02ADV=6/6 PASS؛ T02CHECK و py_compile موفق.
@@ -39,7 +41,7 @@
 - T02CHECK از طریق import، اجرای T02CORE را در محیط Python ماشین‌حساب طبق گزارش کاربر تأیید کرده است.
 - خروجی مشاهده‌شده سه مدل: طره `-0.00675 m` و `-0.003375 rad`؛ تیر دوسر ساده خیز `-0.0020833333333333333333 m` و واکنش‌های `2000 N`؛ تیر دو دهانه واکنش‌های `1500/5000/1500.0000000000001 N`.
 - T02CORE را با OPEN در Script Editor باز نکنید؛ فقط از طریق import در فایل آزمون اجرا شود.
-- گام بعد: تست حالات مرزی/ترکیبی، benchmark سرعت/حافظه؛ آماده‌سازی داده‌های 56 سؤال می‌تواند موازی شروع شود. اجرای end-to-end پس از benchmark و رابط ورود داده انجام می‌شود.
+- گام بعد: نگاشت دقیق ورودی و رگرسیون سؤال‌محور برای نامزدهای باقی‌مانده از نمایه 55 ردیفی؛ اولویت با هندسه/تکیه‌گاه‌های بدون ابهام و تست مرجع قابل استخراج است.
 
 ## ساختار
 - docs/: مرجع پروژه و اسناد فنی/منابع
@@ -205,9 +207,10 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - [T02EDGE.py — هفت آزمون مرزی/ترکیبی](calculator/fx_cg50/T02EDGE.py)
 - [گزارش CI میزبان T02EDGE — Run #44](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52148787063)
 - [گزارش بازیابی 13 PDF و نمایه 56 سؤال](docs/question-archive/T02_QUESTION_BANK_56_EXTRACTION.md)
-- [نمایه CSV تعداد 56 سؤال فعال F01/T02](docs/question-archive/T02_QUESTION_BANK_56_INDEX.csv)
+- [نمایه CSV اصلاح‌شده 55 سؤال F01/T02](docs/question-archive/T02_QUESTION_BANK_55_INDEX.csv)
+- [گزارش ممیزی خروج و بازانتساب T02](docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md)
 - CI #44: 152 تست میزبان OK؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7 و py_compile موفق.
-- دو RAR ارسالی به 13 PDF استخراج شدند. نمایه 56 ردیف F01/T02 از ماتریس‌ها ساخته شده؛ متن/شکل/داده و پاسخ مرجع هر سؤال هنوز باید کنترل شود.
+- دو RAR ارسالی به 13 PDF استخراج شدند. نمایه قبلی 56 ردیفی F01/T02 پس از ممیزی به 55 ردیف اصلاح شد؛ Q36 مهر 1398 به F06/T17 منتقل شد. داده‌های پنج دسته همچنان 56 رکورد تاریخی را حفظ می‌کنند.
 - سؤال 28 آبان 1405 با خانواده F02 و الگوریتم T02 cross-family است و در شمار 56 سؤال F01/T02 قرار نمی‌گیرد؛ برای شاخه حرارتی مرتبط است.
 - گام بعد: اجرای T02EDGE در محیط Python ماشین‌حساب، سپس benchmark و تکمیل بانک سؤال‌ها در دسته‌های 10 تا 12 تایی.
 
@@ -238,3 +241,11 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - Six batch data-integrity/arithmetic tests passed locally. GitHub Actions Run #49 also passed: 159 tests OK; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4 and py_compile success. Host CI is not emulator/device execution.
 - Report: `test-reports/T02_BATCH_01_EXTRACTION_2026-12-28.md`; session log: `logs/2026-12-28-t02-extraction-batch01.md`.
 - Current Master after this batch: REV195.
+
+
+## ممیزی تیپ‌ها و رگرسیون سؤال‌محور — REV197
+- گزارش ممیزی: [خروج/بازانتساب سؤال‌های T02](docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md)؛ دفتر داده‌ای: [JSON](docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.json).
+- نمایه رسمی F01/T02 اکنون 55 ردیف دارد. T02 در کل آرشیو 780 واحد 56 انتساب دارد (55 مورد F01/T02 و یک مورد F02/T02 cross-family). فراوانی جاری: T02=56، T03=10، T17=43 تاریخی؛ T02=56، T03=10، T17=40 فعال.
+- رگرسیون میزبان: 1402 مهر Q1، 1403 مرداد Q3 و 1399 مهر Q4؛ Q3 و Q4 در نسخه تخت T02CORE نیز در CI تست تطبیق با میزبان دارند. CI Run #72: 226 تست OK؛ تمام smoke probes و py_compile موفق.
+- Q4 مهر 1399: مقادیر پاسخنامه اصلاح شدند؛ لنگر پای ستون چپ=4PL/3 و راست=5PL/3. Q3 مرداد 1403: نسبت نیروی فشاری/کششی=25/26≈0.96154، منطبق با 0.96.
+- همه این اجرای تازه در CPython/GitHub Actions میزبان انجام شده‌اند؛ هیچ اجرای جدیدی در شبیه‌ساز Windows یا FX-CG50 فیزیکی انجام نشده است.
