@@ -211,7 +211,7 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - [گزارش ممیزی خروج و بازانتساب T02](docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md)
 - CI #44: 152 تست میزبان OK؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7 و py_compile موفق.
 - دو RAR ارسالی به 13 PDF استخراج شدند. نمایه قبلی 56 ردیفی F01/T02 پس از ممیزی به 55 ردیف اصلاح شد؛ Q36 مهر 1398 به F06/T17 منتقل شد. داده‌های پنج دسته همچنان 56 رکورد تاریخی را حفظ می‌کنند.
-- سؤال 28 آبان 1405 با خانواده F02 و الگوریتم T02 cross-family است و در شمار 56 سؤال F01/T02 قرار نمی‌گیرد؛ برای شاخه حرارتی مرتبط است.
+- سؤال 28 آبان 1405 با خانواده F02 و الگوریتم T02 cross-family است و در نمایه جاری 55 سؤال F01/T02 قرار نمی‌گیرد؛ برای شاخه حرارتی مرتبط است.
 - گام بعد: اجرای T02EDGE در محیط Python ماشین‌حساب، سپس benchmark و تکمیل بانک سؤال‌ها در دسته‌های 10 تا 12 تایی.
 
 
@@ -236,11 +236,11 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 ## T02 question extraction — Batch 01 (2026-12-28)
 - First 10 matrix-linked rows were extracted from the original PDFs and visually checked: 10 records stored in `docs/question-archive/T02_BATCH_01_EXTRACTED.json`.
-- Nine are still T02 candidates requiring exact solver-input mapping; 1398 Mehr Q36 is a clear source/matrix mismatch (the PDF's Q36 is concrete-column design, not T02) and is excluded pending taxonomy correction. The 56-row index was not silently altered.
-- Q17 live-load pattern to upward/downward shear mapping and Q11 answer-key-only service-wind/drift assumptions remain open.
+- Final classification audit (REV197): 1398 Mehr Q36 is F06/T17 and removed from the F01/T02 bank; 1399 Mehr Q6 is retained as F01/T02 after correcting the legacy answer-map label from T03. The final F01/T02 index has 55 rows.
+- Open source questions include 1399 Mehr Q17 shear-direction mapping and 1400 Mordad Q11 answer-key-only service-wind/drift assumptions.
 - Six batch data-integrity/arithmetic tests passed locally. GitHub Actions Run #49 also passed: 159 tests OK; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4 and py_compile success. Host CI is not emulator/device execution.
 - Report: `test-reports/T02_BATCH_01_EXTRACTION_2026-12-28.md`; session log: `logs/2026-12-28-t02-extraction-batch01.md`.
-- Current Master after this batch: REV195.
+- Historical note: current index and classification were superseded by the REV197 audit; consult the 55-row index and reclassification report above.
 
 
 ## ممیزی تیپ‌ها و رگرسیون سؤال‌محور — REV197
