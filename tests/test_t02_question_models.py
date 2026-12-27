@@ -7,9 +7,11 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         # Original source: 1402 Mehr, Q1, PDF page 1.
         # Two equal-EI members AB and BC, A fixed, C vertical roller,
         # end couple M at C. Answer-key magnitude at support A is M/7.
+        # Large A approximates the stem's neglected axial deformations; this is
+        # a convergence approximation, not an exact axial-inextensibility MPC.
         length = 2.0
         modulus = 200000.0
-        area = 1000.0
+        area = 1.0e8
         inertia = 3.0
         applied_moment = 14.0
         nodes = {
