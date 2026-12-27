@@ -1,9 +1,9 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-27 — REV184 / اجرای موفق T02CHECK و T02COMPAT در محیط Python ماشین‌حساب
+آخرین به‌روزرسانی: 2026-12-27 — REV185 / T02COMPAT موفق و بسته T02ADV در انتظار اجرای ماشین‌حساب
 
 ## مرجع و مخزن
 - کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV183؛ REV184 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ Blob SHA: `cb72f72c743455b055d2c6180abf6c58973b931a`؛ 965,627 کاراکتر و 12,865 خط؛ عنوان، الحاقیه 212، حفظ محتوای REV183 و پایان فایل read-back و کنترل شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ read-back و مشخصات Blob پس از ثبت کنترل می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
@@ -13,13 +13,14 @@
 ### نتیجه جدید T02COMPAT (گزارش مستقیم کاربر)
 - هر 17 probe در محیط Python ماشین‌حساب PASS شده‌اند؛ هیچ شکست/خطایی گزارش نشده است.
 - متن کامل خروجی خام و نوع محیط اجرا (شبیه‌ساز یا سخت‌افزار فیزیکی) در پیام کاربر مشخص نشده؛ نتیجه با همین قید ثبت می‌شود.
-- گام بعد: تست مسیرهای پیشرفته solver روی ماشین‌حساب؛ سپس benchmark، رابط ورودی، رگرسیون 56 سؤال و اعتبارسنجی مستقل.
+- T02ADV.py با شش سناریوی نماینده ساخته شده؛ CI میزبان 150 تست OK و T02ADV=6/6 PASS. اجرای واقعی T02ADV روی ماشین‌حساب در انتظار است.
 
 ### سورس میزبان و نسخه ماشین‌حساب
 - هسته میزبان: `src/casio_structural/frame2d.py`؛ 71 تست اصلی.
 - `calculator/fx_cg50/T02CORE.py`: 30,067 کاراکتر، 732 خط، ASCII-only؛ تنها import ماژولی `math`.
 - `calculator/fx_cg50/T02CHECK.py`: 2,171 کاراکتر، 75 خط، سه مدل بسته.
 - `calculator/fx_cg50/T02COMPAT.py`: 1,680 کاراکتر، 46 خط، 17 آزمون builtin/رفتار.
+- `calculator/fx_cg50/T02ADV.py`: 4,151 کاراکتر، 133 خط، شش آزمون نماینده مسیرهای پیشرفته.
 - تست‌های FX-CG50 در GitHub شامل رگرسیون قبلی و تست حذف builtin enumerate هستند؛ تست harness مستقل T02COMPAT نیز در `tests/test_fx_cg50_compat_probe.py` ثبت شده است.
 
 ### نتیجه اجرای واقعی گزارش‌شده در محیط Python ماشین‌حساب
@@ -45,7 +46,7 @@ ALL CHECKS PASSED
 ### ممیزی سازگاری و گام بعد
 - T02CORE علاوه بر _enumerate از all، any، map، sorted، sum، zip، set، max(key=)، isinstance، type، dict.keys/items/get، tuple و range استفاده می‌کند.
 - اجرای T02COMPAT.py در محیط Python ماشین‌حساب با 17/17 PASS و بدون شکست، طبق گزارش مستقیم کاربر انجام شده است؛ نوع محیط دقیق (شبیه‌ساز/فیزیکی) از گزارش مشخص نیست.
-- اقدام بعدی: تست مرحله‌ای مسیرهای پیشرفته solver (release، spring، rigid_links، truss، initial_deformations و prescribed_displacements) با مرجع تحلیلی مستقل و اجرای واقعی روی محیط ماشین‌حساب.
+- اقدام بعدی: انتقال و اجرای فقط `T02ADV.py` در همان پوشه Python ماشین‌حساب؛ انتظار 6/6 PASS. T02CORE و T02CHECK بدون تغییر بمانند.
 - T02CORE با OPEN در Script Editor باز نشود؛ اجرای آن از طریق import در درایور انجام شود.
 
 ### محدودیت‌ها و کارهای باز اجباری
@@ -66,6 +67,7 @@ ALL CHECKS PASSED
 - `calculator/fx_cg50/README_FA.txt`
 - `calculator/fx_cg50/T02COMPAT.py`
 - `tests/test_fx_cg50_compat_probe.py`
+- `tests/test_fx_cg50_advanced_probe.py`
 - `test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_DEVICE_RESULT_2026-12-27.md`
@@ -74,5 +76,5 @@ ALL CHECKS PASSED
 - `decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md`
 
 ## نقطه توقف
-T02COMPAT طبق گزارش کاربر 17/17 PASS شده است. گام بعد، طراحی و اجرای تست‌های مسیرهای پیشرفته T02 با خروجی مورد انتظار مستقل است؛ سپس benchmark سرعت/حافظه ادامه می‌یابد. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
+T02COMPAT طبق گزارش کاربر 17/17 PASS شده است. T02ADV روی میزبان 6/6 PASS در CI شده؛ گام بعد اجرای آن روی محیط Python ماشین‌حساب است. سپس حالات مرزی/ترکیبی و benchmark سرعت/حافظه ادامه می‌یابد. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
 
