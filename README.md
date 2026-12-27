@@ -2,8 +2,8 @@
 
 ## وضعیت جاری — 2026-12-27 / REV187 / بسته تست مرزی T02EDGE در CI میزبان با نتیجه 7/7
 
-- کاربر صریحاً تأیید کرده REV185 در Project Sources جایگزین نسخه قبل شده است؛ REV186 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV186.md`؛ نسخه کامل REV185 حفظ و الحاقیه 214 افزوده شده؛ read-back و کنترل محتوا پس از commit انجام می‌شود.
+- کاربر صریحاً تأیید کرده REV186 در Project Sources جایگزین نسخه قبل شده است؛ REV187 در GitHub ثبت شده و پس از جایگزینی دستی کاربر در Project Sources جاری می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV187.md`؛ نسخه کامل REV186 حفظ و الحاقیه 215 افزوده شده؛ read-back عنوان، وضعیت جاری، بخش 215 و انتهای فایل انجام می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
 - CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
