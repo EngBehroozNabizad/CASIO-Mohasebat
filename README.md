@@ -1,14 +1,16 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-28 / REV195 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-28 / REV196 / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV195.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV196.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
 - CI میزبان Run #46 شامل 152 تست OK و T02BENCH=5/5 بوده؛ این نتیجه جای benchmark هدف را نمی‌گیرد.
-- T02 هنوز برای استفاده آزمونی تأیید نیست؛ تکمیل بانک 56 سؤال، رابط ورودی، رگرسیون end-to-end و اعتبارسنجی مستقل باز هستند. خرید FX-CG50 و شروع T09 تا عبور از دروازه‌ها تأیید نمی‌شود.
+- هر 56 ردیف بانک T02 از PDFهای اصلی استخراج و در پنج فایل دسته‌ای ساختاربندی شده‌اند؛ 54 مورد نامزد جریان تحلیل/منطق T02 و دو مورد از حل‌گر قاب دوبعدی فعلی خارج‌اند. این به معنی 54 رگرسیون حل‌گر PASS نیست.
+- تست‌های داده‌ای پنج دسته 61/61 PASS؛ CI میزبان #59 با 215 تست OK، تمام smoke probes و py_compile موفق است. یک رگرسیون سؤال تاریخی 1402 مهر Q1 در میزبان PASS شده، با تقریب EA بزرگ.
+- T02 هنوز برای استفاده آزمونی تأیید نیست؛ نگاشت ورودی دقیق و رگرسیون 54 نامزد، اجرای T02STRESS در شبیه‌ساز Windows، اعتبارسنجی مستقل و سخت‌افزار واقعی باز هستند. خرید FX-CG50 و شروع T09 تأیید نمی‌شود.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 
@@ -21,6 +23,8 @@
 - [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
 - [گزارش CI بسته T02ADV — 150 تست میزبان و 6/6 PASS](test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md)
 - [GitHub Actions Run #40 — T02ADV](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52143652027)
+- [استخراج دسته‌های 01 تا 05 بانک T02](docs/question-archive/T02_BATCH_01_EXTRACTED.json) — [گزارش دسته 02](test-reports/T02_BATCH_02_EXTRACTION_2026-12-28.md)، [دسته 03](test-reports/T02_BATCH_03_EXTRACTION_2026-12-28.md)، [دسته 04](test-reports/T02_BATCH_04_EXTRACTION_2026-12-28.md)، [دسته 05](test-reports/T02_BATCH_05_EXTRACTION_2026-12-28.md).
+- CI میزبان #59: 215 تست OK؛ این نتیجه جای اجرای شبیه‌ساز Windows یا سخت‌افزار را نمی‌گیرد.
 - [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
