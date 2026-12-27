@@ -115,5 +115,40 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         self.assertAlmostEqual(ratio, 0.96, delta=0.002)
 
 
+    def test_1399_mehr_q4_cantilever_columns_with_top_spring(self):
+        # Original source: 1399 Mehr, Q4, PDF page 4.
+        # Two unit-height cantilever columns, EI=1, joined at their tops
+        # by a horizontal spring k=3EI/L^3=3. Loads P=1 and 2P=2
+        # act to the right. The spring is represented as an axial-only truss.
+        nodes = {
+            0: (0.0, 0.0),  # left base A
+            1: (0.0, 1.0),  # left top
+            2: (1.0, 0.0),  # right base B
+            3: (1.0, 1.0),  # right top
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0),
+            (2, 3, 1.0, 1.0, 1.0),
+        ]
+        restraints = {
+            0: (True, True, True),
+            2: (True, True, True),
+        }
+        loads = {
+            1: (1.0, 0.0, 0.0),
+            3: (2.0, 0.0, 0.0),
+        }
+        result = analyze(
+            nodes, elements, restraints, loads,
+            truss_elements=[(1, 3, 1.0, 3.0)],
+        )
+        forces = result["element_end_forces_local"]
+        self.assertEqual(len(forces), 2)
+        left_base = abs(forces[0][2])
+        right_base = abs(forces[1][2])
+        self.assertAlmostEqual(left_base, 4.0/3.0, places=10)
+        self.assertAlmostEqual(right_base, 5.0/3.0, places=10)
+        self.assertAlmostEqual(left_base / right_base, 4.0/5.0, places=10)
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
