@@ -49,3 +49,15 @@ The current index labels `T02-1398-Mehr-Q36` as F01/T02 and points to PDF page 3
 
 ## Next step
 Continue the next contiguous batch of matrix-linked candidates and prepare exact model-input mappings for fully specified cases. Resolve Q36 taxonomy and Q17 shear-direction mapping before using either as a solver regression oracle. Extraction-only records are not solver-tested questions.
+
+
+## GitHub registration and read-back
+- JSON data commit: `7b0e60947e31f1c7406301a54bf8de9b3c073b59`; read-back blob: `2d573520561105a832ae9917c60850231ff7c185`; 10 records parsed and checked.
+- Test commit: `6cd635eabc5de7f0ca512583536a86ec8fbc385f`; read-back blob: `ff3ffe9b4e2a6c5defb6d30e4f1aaff93858dfa9`.
+- Initial report commit: `e690941270c34d1da26b36097675b7894dbff71a`; initial read-back blob: `0c21c4360f1c2d3fac8da9be70c8b023a157feb2`.
+- Session log commit: `6da91f420ceb66c8860731bde6154eb246795053`; read-back blob: `d3932ede1f59a471e76db311c82e58c38ae88dc8`.
+- Workflow trigger update commit: `f7097aaa3c4feb94571e8282f3f13486dfdc88fb`; read-back blob: `7b59bd1fc322149fb984548721625ef8caec6399`.
+- README current-pointer commit: `74b349054118fb515268ff14c9473fc7440954f9`; read-back blob: `fdef15c703b56d30277b92c6a82caf49ee49ca75`.
+- PROJECT_STATUS commit: `b70de429f82a74c46bc6089c59ecc4596b6b3a51`; read-back blob: `d0cd1eb1702237dec5dcf7704a83a2f06caf318a`.
+- Each file was fetched again from GitHub after writing; paths, expected content markers and JSON record count were confirmed. The workflow run had not yet appeared at the time of this report update; CI result is not claimed here.
+- GitHub registration/read-back: **completed for all listed files**.
