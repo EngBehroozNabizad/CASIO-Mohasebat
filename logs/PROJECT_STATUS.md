@@ -1,14 +1,19 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-27 — REV183 / اجرای موفق T02CHECK در محیط Python ماشین‌حساب
+آخرین به‌روزرسانی: 2026-12-27 — REV184 / اجرای موفق T02CHECK و T02COMPAT در محیط Python ماشین‌حساب
 
 ## مرجع و مخزن
-- کاربر صریحاً تأیید کرده REV182 در Project Sources جایگزین نسخه قبل شده است؛ Project Sources=REV182.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV183.md`؛ Blob SHA `f1b63896ac426a4a5e6334022a5a25dd6ef02286`؛ 961700 کاراکتر و 12810 خط؛ عنوان، بخش 211، حفظ REV182 و پایان فایل read-back و کنترل شد.
+- کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV183؛ REV184 پس از جایگزینی دستی کاربر جاری می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ نسخه کامل REV183 با الحاقیه 212 حفظ شده؛ read-back و مشخصات Blob در گزارش همین بازنگری کنترل می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
 
 ## T02 — وضعیت برنامه و دروازه FX-CG50
+
+### نتیجه جدید T02COMPAT (گزارش مستقیم کاربر)
+- هر 17 probe در محیط Python ماشین‌حساب PASS شده‌اند؛ هیچ شکست/خطایی گزارش نشده است.
+- متن کامل خروجی خام و نوع محیط اجرا (شبیه‌ساز یا سخت‌افزار فیزیکی) در پیام کاربر مشخص نشده؛ نتیجه با همین قید ثبت می‌شود.
+- گام بعد: تست مسیرهای پیشرفته solver روی ماشین‌حساب؛ سپس benchmark، رابط ورودی، رگرسیون 56 سؤال و اعتبارسنجی مستقل.
 
 ### سورس میزبان و نسخه ماشین‌حساب
 - هسته میزبان: `src/casio_structural/frame2d.py`؛ 71 تست اصلی.
@@ -39,12 +44,12 @@ ALL CHECKS PASSED
 
 ### ممیزی سازگاری و گام بعد
 - T02CORE علاوه بر _enumerate از all، any، map، sorted، sum، zip، set، max(key=)، isinstance، type، dict.keys/items/get، tuple و range استفاده می‌کند.
-- T02COMPAT.py برای probe مستقل این رفتارها ساخته شده؛ هنوز روی محیط Python ماشین‌حساب اجرا نشده است.
+- اجرای T02COMPAT.py در محیط Python ماشین‌حساب با 17/17 PASS و بدون شکست، طبق گزارش مستقیم کاربر انجام شده است؛ نوع محیط دقیق (شبیه‌ساز/فیزیکی) از گزارش مشخص نیست.
 - اقدام بعدی: انتقال فقط T02COMPAT.py به همان پوشه Python و اجرای آن از File List؛ انتظار RESULT: 17 / 17 و ALL CHECKS PASSED.
 - T02CORE با OPEN در Script Editor باز نشود؛ اجرای آن از طریق import در درایور انجام شود.
 
 ### محدودیت‌ها و کارهای باز اجباری
-1. اجرای T02COMPAT روی محیط Python ماشین‌حساب.
+1. تست مرحله‌ای مسیرهای پیشرفته solver: release، spring، rigid link، truss، initial deformation و prescribed displacement.
 2. تست مرحله‌ای مسیرهای پیشرفته solver: release، spring، rigid link، truss، initial deformation و prescribed displacement.
 3. طراحی benchmark زمان/حافظه بر اساس APIهایی که واقعاً در محیط وجود دارند؛ هیچ تابع حافظه/زمانی از پیش فرض نشود.
 4. ساخت رابط ورود داده برای زیرتیپ‌های واقعی T02.
