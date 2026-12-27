@@ -1,0 +1,114 @@
+{
+  "audit_id": "T02-RECLASSIFICATION-2026-12-28",
+  "date": "2026-12-28",
+  "source_basis": {
+    "master": "docs/MASTER_REFERENCE_CASIO_REV196.md",
+    "taxonomy": "docs/question-archive/QUESTION_TAXONOMY_DRAFT_0.32.md",
+    "official_matrices": "13 QUESTION_MATRIX files in docs/question-archive/",
+    "archive_pdfs": "two user-provided RAR archives; SHA-256 verified against the existing 13-PDF extraction manifest"
+  },
+  "confirmed_exits": [
+    {
+      "record_id": "1398-Mehr-S38",
+      "record_kind": "answer_key_internal_unit",
+      "pdf_page": 39,
+      "from": "F01/T02",
+      "to": "F06/T31",
+      "subject": "prestress force losses",
+      "status": "previously reclassified; confirmed correct in current solution index"
+    },
+    {
+      "record_id": "1398-Mehr-S45",
+      "record_kind": "answer_key_internal_unit",
+      "pdf_page": 47,
+      "from": "F01/T02",
+      "to": "F06/T32",
+      "subject": "reinforced-concrete beam torsion threshold and moment redistribution",
+      "status": "previously reclassified; confirmed correct in current solution index"
+    },
+    {
+      "record_id": "1403-Mordad-Q28",
+      "record_kind": "official_question",
+      "pdf_page": 37,
+      "from": "F01/T02",
+      "to": "F03/T09",
+      "subject": "storey stability index Q and P-Delta limit",
+      "status": "previously reclassified; confirmed correct in current official matrix"
+    },
+    {
+      "record_id": "1398-Mehr-Q36",
+      "record_kind": "official_question",
+      "pdf_page": 37,
+      "from": "F01/T02",
+      "to": "F06/T17",
+      "subject": "minimum geometry of a reinforced-concrete special-moment-frame column",
+      "status": "corrected in this audit",
+      "reason": "The stem asks which section cannot be used. The answer key checks a minimum dimension of 0.4 times the larger dimension and at least 300 mm. Option 2 is 800x300 mm, so its minimum required dimension is 320 mm and it fails."
+    }
+  ],
+  "corrections_and_retention": [
+    {
+      "record_id": "1399-Mehr-Q6",
+      "kind": "official_question_and_solution_map",
+      "previous_solution_map": "F01/T03",
+      "corrected": "F01/T02",
+      "status": "corrected in this audit",
+      "reason": "The actual PDF page 6 depicts an indeterminate AC-BC-CD frame. The worked solution uses joint equilibrium, slope-deflection and rotational compatibility: PL=(3EI/L)theta+(4EI/(2L))theta, followed by delta_D=theta*L=PL^3/(5EI). The official question matrix already classified it as F01/T02."
+    },
+    {
+      "record_id": "1405-Aban-Q28",
+      "kind": "cross_family_question",
+      "classification": "F02/T02",
+      "status": "retain; intentionally outside F01/T02 bank",
+      "reason": "Thermal action in a frame; algorithm T02 remains applicable but its primary family is F02."
+    },
+    {
+      "record_id": "1401-Shahrivar-Q4",
+      "kind": "three_dimensional_grillage",
+      "classification": "F01/T02",
+      "status": "retain T02; outside current 2D frame2d implementation",
+      "reason": "This is a three-dimensional intersecting-beam/grillage problem. It is not reclassified merely because the current solver is 2D."
+    },
+    {
+      "record_id": "1403-Mordad-Q3",
+      "kind": "braced_frame",
+      "classification": "F01/T02",
+      "status": "retain T02",
+      "reason": "The brace axial-force ratio is governed by elastic axial stiffness and compatibility; this was previously moved into T02 from a seismic-parameter classification."
+    }
+  ],
+  "counts": {
+    "previous_F01_T02_index_rows": 56,
+    "current_F01_T02_index_rows": 55,
+    "removed_index_id": "T02-1398-Mehr-Q36",
+    "retained_index_id": "T02-1399-Mehr-Q6",
+    "current_F01_T02_2D_solver_candidates": 54,
+    "current_F01_T02_3D_out_of_scope": 1,
+    "cross_family_F02_T02_not_in_F01_index": 1,
+    "total_T02_assignments_in_780_archive": 56,
+    "historical_frequency": {
+      "T02": 56,
+      "T03": 10,
+      "T17": 43
+    },
+    "active_frequency": {
+      "T02": 56,
+      "T03": 10,
+      "T17": 40
+    }
+  },
+  "frequency_delta_from_REV196": {
+    "F01_historical": -1,
+    "F06_historical": 1,
+    "F01_active": -1,
+    "F06_active": 1,
+    "T02_historical": 0,
+    "T03_historical": -1,
+    "T17_historical": 1,
+    "T02_active": 0,
+    "T03_active": -1,
+    "T17_active": 1,
+    "total_historical": 0,
+    "total_active": 0
+  }
+}
