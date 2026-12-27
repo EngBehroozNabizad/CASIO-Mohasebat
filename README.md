@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-27 / REV184 / اجرای موفق T02CHECK و T02COMPAT در محیط Python ماشین‌حساب
 
 - کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV183 است و REV184 پس از جایگزینی دستی جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ نسخه کامل REV183 با الحاقیه 212 حفظ شده؛ read-back و مشخصات Blob در گزارش همین بازنگری کنترل می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ Blob SHA: `cb72f72c743455b055d2c6180abf6c58973b931a`؛ 965,627 کاراکتر و 12,865 خط؛ عنوان، الحاقیه 212، حفظ محتوای REV183 و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
 - CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
