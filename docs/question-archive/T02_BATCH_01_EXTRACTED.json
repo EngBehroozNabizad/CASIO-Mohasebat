@@ -1,0 +1,248 @@
+{
+  "batch_id": "T02-BATCH-01",
+  "created_date": "2026-12-28",
+  "source_basis": "Original PDFs extracted from the two user-uploaded RAR archives; cited pages text-extracted and visually reviewed.",
+  "archive_sha256": {
+    "part_1": "52be356b7ce22b9ad54bec7c6670d3c6cd7fbcfcb6d28ecd7a169db2ef4bf9db",
+    "part_2": "816491a8b636978303780d36d94ebc080b51a5a7f012f8bc79d0dd37fba6307f"
+  },
+  "records": [
+    {
+      "question_id": "T02-1398-Mehr-Q2",
+      "exam": "1398 Mehr",
+      "question_no": 2,
+      "source_pdf": "1398 - مهر.pdf",
+      "source_pdf_sha256": "6e7ccb2b1222494324b0e7a8090dfccfaae800f2673e018e4b88597519c7c5b3",
+      "source_page_pdf_1based": 2,
+      "stem_transcription": "در قاب شکل زیر که در آن ستون با ارتفاع بلند در وسط خود دارای یک مفصل است، حداکثر لنگر خمشی در تکیه‌گاه ستون با ارتفاع بلند به کدامیک از مقادیر زیر نزدیکتر است؟ (تیر کاملاً صلب بوده و از تغییرشکل محوری ستون‌ها صرف‌نظر شود.)",
+      "geometry": "دو ستون با EI و تیر بالایی کاملاً صلب؛ ستون بلند راست با ارتفاع 2h و پای گیردار؛ ستون چپ دو قطعه h با مفصل داخلی در تراز میانی؛ نیروی افقی P در مفصل میانی؛ فاصله افقی L.",
+      "material_section": "EI ستون‌ها یکسان؛ مقدار عددی داده نشده.",
+      "supports_releases": "پای هر دو ستون گیردار؛ مفصل داخلی در میانه ستون چپ؛ اتصال تیر بالایی صلب.",
+      "loads": "نیروی افقی P در گره مفصلی میانی ستون چپ.",
+      "units": "نمادی؛ پاسخ لنگر.",
+      "answer_key": {
+        "option": 1,
+        "expression": "M_max = (5/9) P h",
+        "derivation": "P_col=(5/9)P؛ M=P_col*h."
+      },
+      "t02_fit": "candidate; rigid-beam/internal-hinge mapping required",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1398-Mehr-Q6",
+      "exam": "1398 Mehr",
+      "question_no": 6,
+      "source_pdf": "1398 - مهر.pdf",
+      "source_pdf_sha256": "6e7ccb2b1222494324b0e7a8090dfccfaae800f2673e018e4b88597519c7c5b3",
+      "source_page_pdf_1based": 6,
+      "stem_transcription": "در تیر شکل زیر لنگر خمشی در تکیه‌گاه A به کدامیک از مقادیر زیر نزدیکتر است؟",
+      "geometry": "تیر پیوسته ABC با دو دهانه مساوی L؛ عضو قائم EI در B و بار افقی P در انتهای بالایی آن؛ ارتفاع عضو قائم L/2.",
+      "material_section": "EI اعضا مطابق شکل یکسان؛ مقدار عددی E و I داده نشده.",
+      "supports_releases": "A گیردار؛ B و C تکیه‌گاه قائم مطابق نمادهای شکل؛ اتصال عضو قائم در B مطابق شکل.",
+      "loads": "نیروی افقی P در انتهای عضو قائم بالای B.",
+      "units": "نمادی؛ پاسخ لنگر.",
+      "answer_key": {
+        "option": 3,
+        "expression": "M_A = P L / 7",
+        "derivation": "M_A=(2/7)(PL/2)=PL/7."
+      },
+      "t02_fit": "candidate; exact B/C support symbols must be mapped",
+      "ambiguities": [
+        "نوع دقیق تکیه‌گاه B و C باید از نمادهای شکل در مدل کدگذاری شود."
+      ]
+    },
+    {
+      "question_id": "T02-1398-Mehr-Q36",
+      "exam": "1398 Mehr",
+      "question_no": 36,
+      "source_pdf": "1398 - مهر.pdf",
+      "source_pdf_sha256": "6e7ccb2b1222494324b0e7a8090dfccfaae800f2673e018e4b88597519c7c5b3",
+      "source_page_pdf_1based": 37,
+      "stem_transcription": "برای طراحی یک ستون بتنی به طول آزاد 4 متر در قاب خمشی ویژه که بار محوری فشاری در آن در همه گزینه‌ها بیش از 30 درصد از حداکثر نیروی محوری مقاوم مقطع می‌باشد، کدامیک از مقاطع زیر را می‌توان استفاده نمود؟ (در شکل اندازه‌ها به میلی‌متر است.)",
+      "geometry": "چهار مقطع مستطیلی: 700×300، 800×300، 900×400 و 1000×400 mm.",
+      "material_section": "ستون بتن‌آرمه؛ جزئیات کامل مصالح و آرماتور در این صفحه نیست.",
+      "supports_releases": "داده‌های تکیه‌گاهی برای این سؤال در صفحه لازم برای پاسخ نیست.",
+      "loads": "بار محوری فشاری؛ مقادیر عددی در متن این صفحه ذکر نشده‌اند.",
+      "units": "mm و m.",
+      "answer_key": {
+        "option": 2,
+        "expression": "پاسخنامه گزینه 2 را اعلام می‌کند؛ شرط عرض حداقل نسبت به بعد بزرگ‌تر در توضیح آمده است."
+      },
+      "t02_fit": "not_T02; exclude pending taxonomy correction",
+      "ambiguities": [
+        "CSV فعلی این ردیف را F01/T02 معرفی می‌کند، اما PDF صفحه 37 سؤال 36 طراحی ستون بتن‌آرمه است و با تحلیل قاب T02 تطابق ندارد. ردیف بانک بدون ممیزی خانواده/تیپ تغییر نمی‌کند."
+      ]
+    },
+    {
+      "question_id": "T02-1399-Mehr-Q4",
+      "exam": "1399 Mehr",
+      "question_no": 4,
+      "source_pdf": "1399 - مهر.pdf",
+      "source_pdf_sha256": "b1a1f40a398577e7496c4a28b4bf480b5ad785cae88768de06b6d36abb4e7140",
+      "source_page_pdf_1based": 4,
+      "stem_transcription": "در قاب شکل اگر k=3EI/L^3 باشد، مقدار لنگر خمشی در پای ستون سمت چپ قاب (تکیه‌گاه A) به کدامیک از مقادیر زیر نزدیکتر است؟",
+      "geometry": "دو ستون طره‌ای هم‌ارتفاع L با EI یکسان و پای گیردار، فاصله افقی L؛ دو سر بالایی با فنر افقی k متصل‌اند.",
+      "material_section": "EI ستون‌ها یکسان؛ k=3EI/L^3.",
+      "supports_releases": "پای هر دو ستون گیردار؛ فنر افقی بین دو گره بالایی.",
+      "loads": "P در گره بالایی چپ و 2P در گره بالایی راست، در جهت شکل.",
+      "units": "نمادی؛ پاسخ لنگر.",
+      "answer_key": {
+        "option": 2,
+        "left_base_moment": "5PL/3",
+        "right_base_moment": "4PL/3"
+      },
+      "t02_fit": "candidate; model top spring with truss axial element EA/L=k and verify signs",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1399-Mehr-Q5",
+      "exam": "1399 Mehr",
+      "question_no": 5,
+      "source_pdf": "1399 - مهر.pdf",
+      "source_pdf_sha256": "b1a1f40a398577e7496c4a28b4bf480b5ad785cae88768de06b6d36abb4e7140",
+      "source_page_pdf_1based": 5,
+      "stem_transcription": "در قاب شکل زیر از تغییرشکل‌های محوری و برشی تیر صرف‌نظر شود. تغییرمکان جانبی قاب به کدامیک از مقادیر زیر نزدیک‌تر خواهد بود؟",
+      "geometry": "دو ستون با فاصله L؛ ستون چپ L و ستون راست 2L؛ تیر بالایی L با EI؛ دو سر تیر جابه‌جایی افقی یکسان دارند.",
+      "material_section": "سختی خمشی EI مطابق شکل؛ مقدار عددی E و I داده نشده.",
+      "supports_releases": "پای هر دو ستون مفصلی؛ اتصال تیر به ستون‌ها مطابق شکل.",
+      "loads": "نیروی افقی P در گره بالایی چپ.",
+      "units": "نمادی؛ پاسخ جابه‌جایی.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta = P L^3 / (7 E I)"
+      },
+      "t02_fit": "candidate; pinned bases and axial-rigid beam constraint required",
+      "ambiguities": [
+        "محل درجات آزادی مشترک و انتقال دوران rigid link باید از شکل در مدل تثبیت شود."
+      ]
+    },
+    {
+      "question_id": "T02-1399-Mehr-Q6",
+      "exam": "1399 Mehr",
+      "question_no": 6,
+      "source_pdf": "1399 - مهر.pdf",
+      "source_pdf_sha256": "b1a1f40a398577e7496c4a28b4bf480b5ad785cae88768de06b6d36abb4e7140",
+      "source_page_pdf_1based": 6,
+      "stem_transcription": "در سازه شکل زیر از تغییرشکل‌های محوری و برشی اعضای AC و BC صرف‌نظر شود. تغییرمکان افقی نقطه D به کدامیک از مقادیر زیر نزدیک‌تر است؟",
+      "geometry": "عضو قائم AC به طول 2L و عضو افقی BC به طول L، هر دو با EI؛ بازوی CD به طول L؛ نیروی افقی P در D.",
+      "material_section": "اعضای AC و BC دارای EI یکسان؛ تغییرشکل محوری و برشی آن‌ها نادیده گرفته می‌شود.",
+      "supports_releases": "A گیردار؛ B مفصلی؛ اتصال C مشترک بین AC، BC و بازوی CD.",
+      "loads": "نیروی افقی P در D.",
+      "units": "نمادی؛ پاسخ جابه‌جایی.",
+      "answer_key": {
+        "option": 4,
+        "expression": "Delta_D = P L^3 / (5 E I)",
+        "derivation": "PL=(3EI/L)theta+(4EI/(2L))theta؛ Delta_D=theta*L."
+      },
+      "t02_fit": "candidate; rigid offset CD and pin at B required",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1399-Mehr-Q17",
+      "exam": "1399 Mehr",
+      "question_no": 17,
+      "source_pdf": "1399 - مهر.pdf",
+      "source_pdf_sha256": "b1a1f40a398577e7496c4a28b4bf480b5ad785cae88768de06b6d36abb4e7140",
+      "source_page_pdf_1based": 17,
+      "stem_transcription": "در شکل زیر یک تیر پیوسته مربوط به یک کارگاه صنعتی با اسکلت فولادی و مدل ساده‌کننده ریاضی آن نشان داده شده است. چنانچه فقط بار گسترده مرده و زنده مدنظر باشند، با در نظر گرفتن نامناسب‌ترین وضعیت بارگذاری، در طراحی به روش ضرایب بار و مقاومت، مقاومت برشی موردنیاز تیر در ناحیه اتصال B به ستون، وقتی جهت نیروی برشی منتقل‌شده از تیر به ستون به سمت پایین باشد، چند برابر حالتی است که جهت نیروی برشی منتقل‌شده از تیر به ستون به سمت بالا باشد؟ بار مرده گسترده برابر 4 kN/m و بار زنده گسترده برابر 36 kN/m فرض شود.",
+      "geometry": "تیر پیوسته دو دهانه ABC با دو دهانه مساوی 8m و تکیه‌گاه‌های A، B و C؛ بار زنده الگوگذاری می‌شود.",
+      "material_section": "تیر فولادی؛ EI عددی داده نشده.",
+      "supports_releases": "تکیه‌گاه قائم در A، B و C؛ پیوستگی تیر در B حفظ می‌شود.",
+      "loads": "qD=4 kN/m روی هر دو دهانه؛ qL=36 kN/m فقط روی یک دهانه در هر الگو؛ ضرایب 1.2 و 1.6.",
+      "units": "kN، m، kN/m.",
+      "answer_key": {
+        "option": 2,
+        "case_live_right_kN": 14.4,
+        "case_live_left_kN": 216,
+        "ratio_case2_to_case1": 15,
+        "direction_mapping": "unverified; do not label upward/downward yet",
+        "derivation": "V1=(1.6qL)L/16-3(1.2qD)L/8=14.4; V2=7(1.6qL)L/16+3(1.2qD)L/8=216."
+      },
+      "t02_fit": "candidate; patterned distributed loads; reaction sign must be aligned with wording",
+      "ambiguities": [
+        "پاسخنامه V1 را برای بار زنده در دهانه راست و V2 را برای بار زنده در دهانه چپ می‌دهد؛ نگاشت قطعی این دو به جهت بالا/پایین هنوز از شکل/قرارداد برش کنترل نشده است."
+      ]
+    },
+    {
+      "question_id": "T02-1400-Mordad-Q4",
+      "exam": "1400 Mordad",
+      "question_no": 4,
+      "source_pdf": "1400 - مرداد.pdf",
+      "source_pdf_sha256": "d2f3de5d7f04d474b841026850e84dbf2283c33f028467881a19d04a13f71ac6",
+      "source_page_pdf_1based": 4,
+      "stem_transcription": "در قاب شکل زیر تیرها کاملاً صلب بوده و EI کلیه ستون‌ها یکسان است. چنانچه سختی محوری ستون‌ها بسیار زیاد فرض شود، تغییر مکان جانبی قاب در نقطه B چقدر خواهد بود؟",
+      "geometry": "قاب چندستونه پلکانی با دو تراز تیر صلب؛ ستون‌ها EI یکسان و ارتفاع هر طبقه h؛ آرایش مطابق شکل صفحه 4.",
+      "material_section": "EI تمام ستون‌ها یکسان؛ تیرها صلب؛ سختی محوری ستون‌ها بسیار زیاد.",
+      "supports_releases": "پای ستون‌ها گیردار؛ تیرهای افقی در هر تراز rigid.",
+      "loads": "نیروی افقی P در A در تراز بالا و P در B در تراز میانی.",
+      "units": "نمادی؛ P نیرو، h طول، EI سختی خمشی.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta_B = P h^3 / (20 E I)",
+        "derivation": "فنر معادل ستون راست k=24EI/h^3 و نیروی آن 1.2P."
+      },
+      "t02_fit": "candidate; exact multi-level topology and rigid constraints required",
+      "ambiguities": [
+        "تعداد و اتصال دقیق قطعات ستون در هر تراز باید هنگام ساخت مختصات مدل از روی شکل تثبیت شود."
+      ]
+    },
+    {
+      "question_id": "T02-1400-Mordad-Q5",
+      "exam": "1400 Mordad",
+      "question_no": 5,
+      "source_pdf": "1400 - مرداد.pdf",
+      "source_pdf_sha256": "d2f3de5d7f04d474b841026850e84dbf2283c33f028467881a19d04a13f71ac6",
+      "source_page_pdf_1based": 5,
+      "stem_transcription": "تحلیل الاستیک مرتبه اول سازه دوبعدی شکل نشان می‌دهد که بیشترین بار محوری در اعضای سازه برابر 15 kN است. ممان اینرسی اعضای افقی برابر Ib، اعضای قائم برابر Ic بوده و مصالح تمام اعضا یکسان است. در مورد بیشترین لنگر خمشی در بحرانی‌ترین عضو سازه در تحلیل الاستیک مرتبه اول، کدام گزینه صحیح است؟ از وزن اعضا و تغییرشکل‌های محوری و برشی صرف‌نظر شود.",
+      "geometry": "قاب دوطبقه با عرض 6m و ارتفاع طبقات 4m و 3m؛ دو ستون و تیرهای افقی در دو تراز؛ بار جانبی 60kN در هر تراز.",
+      "material_section": "Ib برای اعضای افقی و Ic برای اعضای قائم؛ مصالح یکسان؛ نسبت عددی Ib/Ic داده نشده.",
+      "supports_releases": "پای دو ستون گیردار؛ اتصالات مطابق شکل.",
+      "loads": "بار جانبی 60kN در هر تراز؛ بیشترین نیروی محوری عضو 15kN؛ وزن و تغییرشکل محوری/برشی نادیده گرفته می‌شود.",
+      "units": "kN، m، kN.m.",
+      "answer_key": {
+        "option": 4,
+        "M_max_kNm": 375,
+        "derivation": "M=(120*7-15*6)/2=375 kN.m با تعادل کل سازه و تقارن."
+      },
+      "t02_fit": "candidate_for_equilibrium_postprocessor; direct stiffness route lacks numeric Ib/Ic",
+      "ambiguities": [
+        "برای حل مستقیم قاب نسبت Ib/Ic داده نشده؛ پاسخنامه از تعادل کل سازه استفاده می‌کند."
+      ]
+    },
+    {
+      "question_id": "T02-1400-Mordad-Q11",
+      "exam": "1400 Mordad",
+      "question_no": 11,
+      "source_pdf": "1400 - مرداد.pdf",
+      "source_pdf_sha256": "d2f3de5d7f04d474b841026850e84dbf2283c33f028467881a19d04a13f71ac6",
+      "source_page_pdf_1based": "12-13",
+      "stem_transcription": "در یک سازه یک‌طبقه، نیروی جانبی باد بر اساس فشار مبنای باد محاسبه و با ساده‌سازی به صورت نشان‌داده‌شده در شکل به سازه اعمال شده است. چنانچه سختی محوری تیر و ستون بی‌نهایت فرض شود، تغییرمکان جانبی نسبی ساختمان تحت اثر بار باد سطح بهره‌برداری حدوداً چند درصد مقدار مجاز خواهد بود؟ برای ستون‌ها EI=35×10^3 kN.m² فرض می‌شود. از اثر P-Delta، جابه‌جایی ناشی از بارهای ثقلی، نواقص هندسی اولیه و آثار سختی محوری ستون صرف‌نظر شود.",
+      "geometry": "قاب یک‌طبقه با ارتفاع 6m و دهانه 10m؛ دو ستون طره‌ای و تیر بالایی با سختی محوری بی‌نهایت.",
+      "material_section": "EI هر ستون=35×10^3 kN.m²؛ تیر با سختی محوری بی‌نهایت.",
+      "supports_releases": "پای دو ستون گیردار؛ گره‌های بالا جابه‌جایی افقی برابر دارند.",
+      "loads": "نیروهای جانبی 6.6 و 4.8kN؛ پاسخنامه برای تبدیل باد مبنا به سطح بهره‌برداری ضریب 0.64 اعمال می‌کند.",
+      "units": "kN، m، kN.m²، kN/m.",
+      "answer_key": {
+        "option": 1,
+        "ratio_percent": 50,
+        "service_load_factor": 0.64,
+        "lateral_stiffness_kN_per_m": 972.22,
+        "calculated_drift_m": 0.0075,
+        "allowable_drift_m": 0.015,
+        "allowable_drift_expression": "0.0025×6m",
+        "derivation": "Delta=0.64(6.6+4.8)/972.22≈0.0075m؛ Delta_allow=0.0025×6=0.015m؛ ratio=50%. پاسخنامه به بند 6-10-15 مبحث ششم اشاره می‌کند."
+      },
+      "t02_fit": "candidate; rigid top-beam constraint; drift limit requires separate source verification",
+      "ambiguities": [
+        "ضریب 0.64 و حد دریفت 0.0025h در پاسخنامه‌اند نه داده صریح صورت سؤال؛ ویرایش مقررات و مبنای انتخاب باید بررسی شود."
+      ]
+    }
+  ],
+  "batch_summary": {
+    "records_reviewed": 10,
+    "records_candidate_for_T02": 9,
+    "confirmed_T02_eligible": 0,
+    "not_T02_or_misclassified": 1,
+    "reason_confirmed_eligible_zero": "All nine candidates still require formal model-input mapping and independent solver regression; extraction alone is not solver validation."
+  }
+}
