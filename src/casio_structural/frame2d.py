@@ -647,17 +647,34 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                 raise StructuralError("برای هر DOF فقط یک مقدار تحمیلی مجاز است")
             prescribed_values[reduced_dof] = _finite_float(
                 record.get("value"), "مقدار جابه‌جایی/دوران تحمیلی")
-    # In a rigid-link model, every linked rz is a physical rigid-body DOF.
-    # Do not classify it as an inactive released member-end rotation; a true
-    # mechanism must remain visible to the reduced-system singularity check.
+    # A rotation belonging to a rigid-link group is a physical kinematic DOF.
+    # Keep it in the reduced system so an unrestrained linked-body mechanism
+    # remains visible. An unlinked node attached only to axial-only/released
+    # members may still have a genuinely inactive zero-stiffness rz DOF; that
+    # local null DOF is safely removed even when other rigid links exist.
     if rigid_data is None:
+        released_rotation_dofs = list(released_rotation_candidates)
+    else:
+        linked_roots = set(
+            rigid_data["node_to_root"][slave]
+            for slave in rigid_data["slave_nodes"]
+        )
+        released_rotation_dofs = []
         for dof in released_rotation_candidates:
-            if dof in fixed:
+            node_id = ids[dof // 3]
+            if node_id in rigid_data["slave_nodes"]:
                 continue
-            if all(value == 0.0 for value in K[dof]):
-                if abs(F[dof]) > 1e-12:
-                    raise StructuralError("بار روی درجه آزادی دورانی بدون اتصال اعمال شده است")
-                fixed.add(dof)
+            root = rigid_data["node_to_root"][node_id]
+            if root in linked_roots:
+                continue
+            released_rotation_dofs.append(3 * solve_index[root] + 2)
+    for dof in released_rotation_dofs:
+        if dof in fixed:
+            continue
+        if all(value == 0.0 for value in K[dof]):
+            if abs(F[dof]) > 1e-12:
+                raise StructuralError("بار روی درجه آزادی دورانی بدون اتصال اعمال شده است")
+            fixed.add(dof)
     free = [i for i in range(len(F)) if i not in fixed]
     fixed_ordered = sorted(fixed)
     q = [0.0] * len(F)
