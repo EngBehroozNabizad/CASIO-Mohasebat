@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - کاربر صریحاً تأیید کرده REV185 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV185؛ REV186 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ Blob SHA: `d85075e409bde88e81a6117922143a2fa52dad84`؛ 969,633 کاراکتر و 12,931 خط؛ عنوان، بخش 213، حفظ محتوای REV184 و پایان فایل read-back و کنترل شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV186.md`؛ نسخه کامل REV185 حفظ و الحاقیه 214 افزوده شد؛ read-back عنوان، وضعیت جاری، نتیجه 6/6 و انتهای فایل انجام شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
@@ -13,7 +13,7 @@
 ### نتیجه جدید T02COMPAT (گزارش مستقیم کاربر)
 - هر 17 probe در محیط Python ماشین‌حساب PASS شده‌اند؛ هیچ شکست/خطایی گزارش نشده است.
 - متن کامل خروجی خام و نوع محیط اجرا (شبیه‌ساز یا سخت‌افزار فیزیکی) در پیام کاربر مشخص نشده؛ نتیجه با همین قید ثبت می‌شود.
-- T02ADV.py با شش سناریوی نماینده ساخته شده؛ CI میزبان 150 تست OK و T02ADV=6/6 PASS. اجرای واقعی T02ADV روی ماشین‌حساب در انتظار است.
+- T02ADV.py با شش سناریوی نماینده ساخته شده؛ CI میزبان 150 تست OK و T02ADV=6/6 PASS. کاربر اجرای آن را در محیط Python ماشین‌حساب 6/6 موفق گزارش کرده است.
 
 ### سورس میزبان و نسخه ماشین‌حساب
 - هسته میزبان: `src/casio_structural/frame2d.py`؛ 71 تست اصلی.
@@ -77,6 +77,8 @@ ALL CHECKS PASSED
 - `test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_DEVICE_RESULT_2026-12-27.md`
 - `test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md`
+- `test-reports/T02_FXCG50_ADVANCED_DEVICE_RESULT_2026-12-27.md`
+- `logs/2026-12-27-t02-advanced-device-result.md`
 - `logs/2026-12-27-t02-advanced-probe.md`
 - `calculator/fx_cg50/T02ADV.py`
 - `tests/test_fx_cg50_advanced_probe.py`
@@ -85,5 +87,5 @@ ALL CHECKS PASSED
 - `decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md`
 
 ## نقطه توقف
-T02COMPAT طبق گزارش کاربر 17/17 PASS شده است. T02ADV روی میزبان 6/6 PASS در CI شده؛ گام بعد اجرای آن روی محیط Python ماشین‌حساب است. سپس حالات مرزی/ترکیبی و benchmark سرعت/حافظه ادامه می‌یابد. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
+T02COMPAT طبق گزارش کاربر 17/17 PASS و T02ADV در محیط Python ماشین‌حساب طبق گزارش کاربر 6/6 PASS شده‌اند. گام بعد تست حالات مرزی/ترکیبی و benchmark سرعت/حافظه است. آماده‌سازی داده‌های 56 سؤال می‌تواند موازی شروع شود؛ اجرای end-to-end پس از benchmark و آماده‌شدن رابط ورود داده انجام می‌شود. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
 
