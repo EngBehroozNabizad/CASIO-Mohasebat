@@ -10,6 +10,8 @@ on:
       - 'tests/test_frame2d.py'
       - 'tests/test_fx_cg50_core.py'
       - 'tests/test_t02_batch01_records.py'
+      - 'tests/test_t02_batch02_records.py'
+      - 'docs/question-archive/T02_BATCH_02_EXTRACTED.json'
       - 'docs/question-archive/T02_BATCH_01_EXTRACTED.json'
       - 'calculator/fx_cg50/**'
       - '.github/workflows/t02-host-tests.yml'
