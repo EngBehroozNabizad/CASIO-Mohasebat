@@ -44,7 +44,17 @@ The solution continuation on page 3 derives L/h=4/3. The four options visible on
 - Written locally: 10 records, report and 13-test suite.
 - Actually executed: PDF text extraction and visual page review, plus 13/13 data tests.
 - Independently checked: listed arithmetic relations only; comprehensive engineering validation remains open.
-- GitHub registration/read-back: pending.
+- GitHub registration/read-back: completed after commit and content fetch verification.
 
 ## Next step
 Continue final index rows 41–56. In parallel extend historical solver regression from the first passing 1402 Mehr Q1 case to additional unambiguous 2D frame cases. Keep Q2's option conflict open.
+
+
+## GitHub registration and CI
+- Data commit c039bc68740e5a768aa402280f2b53d88d37ede0; read-back blob e6b093af98ad1134f9b562dbf3590df228d9b6fc.
+- Test commit 0364e4cec9d117bcc4a7d7a2e082f8ddc6f4be1a; read-back blob bb1db422480fbc176104f8b839f8ac1c4b131c60.
+- Report commit 386a6155c7326cfa1ea70a4d036151b1513c14c2; read-back blob aa98c50e1092bcd37c2100714319fbbd0ed76ada.
+- Session log commit 056f1cb60c35f5e90d99f5d5dd566724509d8fe1; read-back blob ad59186a1afc329a97ced6d1b51a7e590e811d91.
+- Workflow trigger commit 9b3ebc7ee7280443e1c7f3ea0221353ada801cde.
+- CI Run #59 (52172292398), Job 161329986020: success; 215 tests OK; batch 04 data tests included; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host CI only.
+- All batch files were fetched back and validated.
