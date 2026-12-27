@@ -1,9 +1,9 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-27 — REV187 / T02EDGE در CI میزبان 7/7؛ بازیابی آرشیو 13 PDF و نمایه 56 سؤال
+آخرین به‌روزرسانی: 2026-12-27 — REV189 / T02BENCH هدف 5/5؛ timer و حافظه unavailable
 
 ## مرجع و مخزن
 - کاربر صریحاً تأیید کرده REV185 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV185؛ REV186 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV187.md`؛ نسخه کامل REV186 حفظ و الحاقیه 215 افزوده شد؛ read-back کامل پس از ثبت انجام می‌شود.
+- Master جاری GitHub پس از راستی‌آزمایی: `docs/MASTER_REFERENCE_CASIO_REV189.md`؛ نسخه کامل REV188 حفظ و الحاقیه 217 افزوده شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
@@ -113,3 +113,13 @@ T02COMPAT طبق گزارش کاربر 17/17 PASS و T02ADV در محیط Python
 - Host timer resolution was inadequate for small timing values and host gc.mem_free was unavailable. This is not a target benchmark.
 - Next: user runs only T02BENCH.py beside T02CORE.py in the calculator Python folder and reports the full output. Then determine actual timer/GC APIs and safely expand mesh sizes.
 - Open: target timing/memory, practical node/member limit, complete 56-question data, T02 input UI, 56-question end-to-end regression, independent engineering validation. T02 exam approval, FX-CG50 purchase, and T09 remain blocked.
+
+
+## T02BENCH — نتیجه محیط Python ماشین‌حساب / REV189
+- کاربر اجرای `calculator/fx_cg50/T02BENCH.py` را با `RESULT: 5/5` و `ALL BENCHMARK CASES PASSED` گزارش کرد.
+- پنج اندازه 2، 3، 4، 5 و 6 گره (1 تا 5 عضو)، هرکدام با دو تکرار، پاسخ تحلیلی tip displacement/rotation را PASS کردند.
+- خروجی دقیق گزارش کرد: `TIMER: UNAVAILABLE`، `TIME: UNAVAILBLE` و `GC_MEMORY_API: UNAVAILBLE`. بنابراین زمان اجرا و حافظه اندازه‌گیری نشده‌اند؛ typo خروجی عیناً حفظ شده و معنی آن unavailable است.
+- نوع دقیق runtime، نسخه و شبیه‌ساز/سخت‌افزار نامشخص است؛ نتیجه فقط گزارش مستقیم کاربر از محیط Python ماشین‌حساب است.
+- گزارش: `test-reports/T02_FXCG50_BENCHMARK_DEVICE_RESULT_2026-12-27.md`؛ لاگ: `logs/2026-12-27-t02-benchmark-device-result.md`.
+- گام بعد: sweep محدود افزایش اندازه با یک اجرای منفرد برای هر اندازه و توقف فوری در اولین خطا/کندی غیرعادی. این آزمون ظرفیت پایداری را بررسی می‌کند، نه زمان دقیق یا مصرف حافظه.
+- T02 برای آزمون تأیید نشده؛ رابط ورودی، بانک و رگرسیون 56 سؤال، اعتبارسنجی مستقل، خرید FX-CG50 و شروع T09 همچنان باز/متوقف‌اند.
