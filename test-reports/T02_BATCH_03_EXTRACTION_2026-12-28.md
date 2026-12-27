@@ -44,7 +44,19 @@ Full structured records: docs/question-archive/T02_BATCH_03_EXTRACTED.json.
 - Written locally: 10 records, report and 13-test suite.
 - Actually executed: PDF text extraction and visual page review, plus 13/13 data tests.
 - Independently checked: listed arithmetic relations only; comprehensive engineering validation remains open.
-- GitHub registration/read-back: pending.
+- GitHub registration/read-back: completed after commit and content fetch verification.
 
 ## Next step
 Continue the next index batch and map exact T02 input models for clear 2D cases. Preserve conceptual BMD questions as a separate postprocessor path where appropriate.
+
+
+## GitHub registration, solver-model regression and CI
+- Corrected Ordibehesht PDF SHA-256 to 4396dfce5403933715e5da348838d6968a39c880ae6037155f3c2983f99aa11c; this value was recalculated from the extracted source PDF. The JSON and report were corrected, and a source-hash assertion was added.
+- Data commit c859a4857f16928b245177ba8ea28af4be5a08b5, corrected-data commit 8fd6c58f227c05c61507ba8a537f71ef6d16c3f0; final read-back blob 50ed53eec64ae02b195195fecd57d76a03010c4f.
+- Test commit 24bdafbe8e8204d056c968df6bee1cca93bb12cf, source-hash test commit 64a1dd56359aa572dfb195da29b9a225d9b2c2dd; final read-back blob c4024157da80b0b3be2e74a47f03e93b1caa6094.
+- Report commit 2fe1e7adff9929906a14e743617cbb84feab1d6f, corrected report commit f4964d8aea5efc08be7d912914169df634b42b3b; read-back blob 7ec17a5295c44b3d13ae5040768720e72f469798.
+- Session log commit 4ef71f192c11e17dac38bc884e74dba885c1e7eb; read-back blob bb7b470845e9a93e47d30e20b19d71570896a35b.
+- Historical solver probe: tests/test_t02_question_models.py. Initial host runs exposed a support/axial-stiffness modelling mismatch; after interpreting C as a pin, using A=1e8 to approximate the stem's neglected axial deformation, and setting tolerance 1e-6, the regression passed. This is a host regression with an axial-rigidity approximation, not an exact inextensibility MPC.
+- Earlier failing CI attempts are retained in history: Run #52 (52170311121), #53 (52170395174) and #56 (52170619113); failures were the first roller/finite-A model and then an over-tight tolerance. They are not represented as passes.
+- CI Run #57: Run ID 52170675611, Job ID 161324861205, success; 183 tests OK; historical 1402 Mehr Q1 solver model passed; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host CI only.
+- All final batch files were fetched back from GitHub and checked.
