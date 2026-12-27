@@ -12,3 +12,8 @@
 - Historical model probe failures were recorded: CI #52/#53 model gave wrong support moment under initial roller interpretation/finite A; CI #56 with pin support produced 1.999999691 versus 2.0 and failed only because tolerance was too tight. Final model uses C pinned, A=1e8 as an axial-rigidity approximation, delta=1e-6.
 - CI #57 Run 52170675611 / Job 161324861205: success, 183 tests OK; historical 1402 Mehr Q1 solver model PASS; T02 smoke probes and py_compile all pass. Host CI only.
 - Final data/test/report/log files fetched back from GitHub; 10 records parsed and source hashes checked.
+
+- Corrected Ordibehesht source PDF hash after recomputation and added a hash assertion.
+- Historical model probe failures were recorded: CI #52/#53 showed wrong support/axial assumptions; CI #56 produced 1.999999691 versus 2.0 and failed only because tolerance was too strict. Final model uses C pinned, A=1e8 as axial-rigidity approximation, delta=1e-6.
+- CI #57 Run 52170675611 / Job 161324861205: success, 183 tests OK; historical 1402 Mehr Q1 solver model PASS; T02 probes and py_compile pass. Host CI only.
+- Final batch data/test/report files fetched back from GitHub; 10 records parsed and hashes checked.
