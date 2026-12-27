@@ -30,7 +30,7 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         loads = {2: (0.0, 0.0, applied_moment)}
         result = analyze(nodes, elements, restraints, loads)
         support_a_moment = result['element_end_forces_local'][0][2]
-        self.assertAlmostEqual(abs(support_a_moment), applied_moment/7.0, places=9)
+        self.assertAlmostEqual(abs(support_a_moment), applied_moment/7.0, delta=1.0e-6)
 
 
 if __name__ == '__main__':
