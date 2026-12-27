@@ -231,6 +231,6 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - First 10 matrix-linked rows were extracted from the original PDFs and visually checked: 10 records stored in `docs/question-archive/T02_BATCH_01_EXTRACTED.json`.
 - Nine are still T02 candidates requiring exact solver-input mapping; 1398 Mehr Q36 is a clear source/matrix mismatch (the PDF's Q36 is concrete-column design, not T02) and is excluded pending taxonomy correction. The 56-row index was not silently altered.
 - Q17 live-load pattern to upward/downward shear mapping and Q11 answer-key-only service-wind/drift assumptions remain open.
-- Six batch data-integrity/arithmetic tests were written and passed locally; no T02CORE regression or new emulator run was performed.
+- Six batch data-integrity/arithmetic tests passed locally. GitHub Actions Run #49 also passed: 159 tests OK; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4 and py_compile success. Host CI is not emulator/device execution.
 - Report: `test-reports/T02_BATCH_01_EXTRACTION_2026-12-28.md`; session log: `logs/2026-12-28-t02-extraction-batch01.md`.
 - Current Master after this batch: REV195.
