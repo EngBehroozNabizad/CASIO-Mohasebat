@@ -13,7 +13,7 @@
 |---|---:|---|---|
 | T02-1398-Mehr-Q2 | 2 | Option 1; `Mmax=5Ph/9` | Candidate; rigid beam and internal hinge mapping required |
 | T02-1398-Mehr-Q6 | 6 | Option 3; `MA=PL/7` | Candidate; confirm B/C support symbols |
-| T02-1398-Mehr-Q36 | 37 | Option 2; column section detail | **Not T02**; index/matrix mismatch |
+| T02-1398-Mehr-Q36 | 37 | Option 2; 800×300 fails minimum width 320 mm | **Reclassified F06/T17**; geometric eligibility of RC column, not T02 |
 | T02-1399-Mehr-Q4 | 4 | Option 2; left base `5PL/3`, right `4PL/3` | Candidate; top spring/truss mapping and sign check |
 | T02-1399-Mehr-Q5 | 5 | Option 3; `Delta=PL^3/(7EI)` | Candidate; pinned bases and axial-rigid beam constraint |
 | T02-1399-Mehr-Q6 | 6 | Option 4; `Delta_D=PL^3/(5EI)` | Candidate; rigid offset CD and pin at B |
@@ -25,7 +25,7 @@
 Full structured records are in `docs/question-archive/T02_BATCH_01_EXTRACTED.json`.
 
 ## Important audit finding: Q36 classification mismatch
-The current index labels `T02-1398-Mehr-Q36` as F01/T02 and points to PDF page 36. Visual inspection shows page 36 is printed question 35 (reinforcement ratio); PDF page 37 is printed question 36, a concrete-column section-design question. This is not a T02 frame-analysis question. It is excluded from T02 implementation pending taxonomy/index correction. No silent edit was made to the 56-row index.
+The source PDF's printed question 36 is on PDF page 37; page 36 is printed question 35. The stem asks which of four reinforced-concrete column sections cannot be used in a special moment frame. This is a geometric eligibility/detail check, assigned to F06/T17 (the T17 geometric/minimum-dimension sub-branch), not frame analysis T02. The answer key selects option 2 (800×300 mm) and computes a minimum short dimension of 0.4×800=320 mm, so the provided 300 mm fails; this is consistent with the negative wording of the question. The erroneous T02 index row is removed from the corrected 55-row F01/T02 index.
 
 ## Source-vs-answer-key separation
 - Question text, dimensions, loads and figure interpretation were transcribed from the cited original PDF pages; answer expressions/options are separately recorded from the solution portions.
@@ -48,7 +48,7 @@ The current index labels `T02-1398-Mehr-Q36` as F01/T02 and points to PDF page 3
 - GitHub registration/read-back: to be completed and documented after commit.
 
 ## Next step
-Continue the next contiguous batch of matrix-linked candidates and prepare exact model-input mappings for fully specified cases. Resolve Q36 taxonomy and Q17 shear-direction mapping before using either as a solver regression oracle. Extraction-only records are not solver-tested questions.
+Continue the next contiguous batch of matrix-linked candidates and prepare exact model-input mappings for fully specified cases. Q36 is now classified F06/T17 and excluded from T02. Resolve Q17 shear-direction mapping before using it as a solver regression oracle. Extraction-only records are not solver-tested questions.
 
 
 ## GitHub registration and read-back
@@ -71,3 +71,9 @@ Continue the next contiguous batch of matrix-linked candidates and prepare exact
 - Actual smoke outputs: T02CHECK 3/3; T02ADV 6/6; T02EDGE 7/7; T02BENCH 5/5; T02STRESS 4/4; all corresponding scripts printed their all-passed markers.
 - `py_compile` step completed successfully.
 - This CI run validates the host regression suite and batch data tests. It is not a Windows emulator or physical FX-CG50 execution.
+
+
+## Final classification correction — 2026-12-28
+- Q36 is retained as a historical extracted record but now classified F06/T17; the original T02 index row is removed. Source page 37 shows the stem asks which section cannot be used. The answer key's option 2 and its 320mm minimum versus 300mm provided dimension are mutually consistent.
+- The active F01/T02 index is now a separate 55-row artifact, including 1399 Mehr Q6 and excluding 1398 Mehr Q36. Q36 remains in the ten-record source extraction archive, not in the active T02 index.
+- Q6 of 1399 Mehr remains F01/T02: the source solution uses slope-deflection and compatibility in an indeterminate frame; the old answer-key map had an incorrect T03 label and was corrected.
