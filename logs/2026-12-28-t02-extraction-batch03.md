@@ -7,3 +7,8 @@
 - Command python -m unittest discover -s tests -p 'test_t02_batch03_records.py' -v completed: 12/12 PASS on Python 3.13.5.
 - No T02CORE regression or emulator/device run was performed.
 - Next: commit/read-back batch 03 files, then continue the next index rows and map exact inputs for clear 2D cases.
+
+- Corrected the Ordibehesht source PDF hash after recomputing it; added a regression assertion for source hashes.
+- Historical model probe failures were recorded: CI #52/#53 model gave wrong support moment under initial roller interpretation/finite A; CI #56 with pin support produced 1.999999691 versus 2.0 and failed only because tolerance was too tight. Final model uses C pinned, A=1e8 as an axial-rigidity approximation, delta=1e-6.
+- CI #57 Run 52170675611 / Job 161324861205: success, 183 tests OK; historical 1402 Mehr Q1 solver model PASS; T02 smoke probes and py_compile all pass. Host CI only.
+- Final data/test/report/log files fetched back from GitHub; 10 records parsed and source hashes checked.
