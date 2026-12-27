@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-27 / REV185 / T02COMPAT موفق و بسته T02ADV در انتظار اجرای ماشین‌حساب
 
 - کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV183 است و REV185 پس از جایگزینی دستی جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ عنوان، بخش‌ها، انتهای فایل و حفظ تاریخچه read-back و کنترل شده‌اند.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ Blob SHA: `d85075e409bde88e81a6117922143a2fa52dad84`؛ 969,633 کاراکتر و 12,931 خط؛ عنوان، بخش 213، حفظ محتوای REV184 و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
 - CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
@@ -19,6 +19,8 @@
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
 - [گزارش اجرای T02CHECK توسط کاربر](test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md)
 - [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
+- [گزارش CI بسته T02ADV — 150 تست میزبان و 6/6 PASS](test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md)
+- [GitHub Actions Run #40 — T02ADV](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52143652027)
 - [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
