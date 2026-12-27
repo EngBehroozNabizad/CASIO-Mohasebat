@@ -1,0 +1,230 @@
+{
+  "batch_id": "T02-BATCH-02",
+  "created_date": "2026-12-28",
+  "source_basis": "Original PDFs extracted from the user RAR archives; cited pages text-extracted and visually reviewed.",
+  "records": [
+    {
+      "question_id": "T02-1401-Dey-Q4",
+      "exam": "1401 Dey",
+      "question_no": 4,
+      "source_pdf": "1401 - دی.pdf",
+      "source_pdf_sha256": "2d97925f2c2ec1aa086dffb590aa4e1e15c6a1c6eac86130206bdcf955580aa9",
+      "source_page_pdf_1based": "6-7",
+      "stem_transcription": "در قاب شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضا صرف‌نظر شود، حداکثر جابه‌جایی افقی در تراز طبقه به کدامیک از مقادیر زیر نزدیک‌تر است؟",
+      "geometry": "قاب دوطبقه با تیر بالایی صلب؛ ستون چپ با EI و ستون راست با 2EI در هر قطعه؛ ارتفاع هر طبقه h؛ ستون چپ در تراز میانی مفصل دارد و ستون راست پیوسته است؛ بار افقی P در تراز میانی ستون چپ.",
+      "material_section": "EI ستون چپ و 2EI ستون راست؛ تیرها صلب و تغییرشکل محوری/برشی حذف شده است.",
+      "supports_releases": "پای ستون‌های A و F گیردار؛ مفصل‌های میانی B و E طبق شکل؛ تیر CD صلب.",
+      "loads": "نیروی افقی P در گره B در تراز طبقه.",
+      "units": "نمادی؛ پاسخ جابه‌جایی.",
+      "answer_key": {
+        "option": 2,
+        "maximum_story_drift": "2 P h^3 / (9 E I)",
+        "other_level_displacement": "P h^3 / (9 E I)",
+        "derivation": "ΔB=2Ph^3/(9EI)، ΔD=Ph^3/(9EI)."
+      },
+      "t02_fit": "candidate; rigid beam, intermediate hinges and exact two-level topology required",
+      "ambiguities": [
+        "پاسخنامه بین جابه‌جایی نقاط B و D تفکیک می‌کند؛ بیشینه در تراز طبقه B و برابر گزینه 2 است."
+      ]
+    },
+    {
+      "question_id": "T02-1401-Dey-Q6",
+      "exam": "1401 Dey",
+      "question_no": 6,
+      "source_pdf": "1401 - دی.pdf",
+      "source_pdf_sha256": "2d97925f2c2ec1aa086dffb590aa4e1e15c6a1c6eac86130206bdcf955580aa9",
+      "source_page_pdf_1based": 10,
+      "stem_transcription": "در سازه شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضا صرف‌نظر شود، مقدار لنگر خمشی در تکیه‌گاه B به کدامیک از مقادیر زیر نزدیک‌تر است؟",
+      "geometry": "عضو افقی AC به طول 3h از A تا C و ادامه طره‌ای 2h تا محل بار P؛ عضو مورب BC از B به C؛ فاصله قائم A تا B برابر 4h؛ اعضای AC و BC دارای EI.",
+      "material_section": "EI اعضای AC و BC یکسان.",
+      "supports_releases": "A و B مطابق نمادهای شکل؛ اتصال C صلب.",
+      "loads": "نیروی قائم P در انتهای طره افقی در فاصله 2h از C.",
+      "units": "نمادی؛ پاسخ لنگر.",
+      "answer_key": {
+        "option": 1,
+        "expression": "M_B = 3 P h / 8",
+        "derivation": "KAC=4EI/(3h)، KCB=4EI/(5h)، MCB=3Ph/4 و لنگر انتهای دور نصف آن است."
+      },
+      "t02_fit": "candidate; inclined frame member and exact support restraints required",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1401-Dey-Q59",
+      "exam": "1401 Dey",
+      "question_no": 59,
+      "source_pdf": "1401 - دی.pdf",
+      "source_pdf_sha256": "2d97925f2c2ec1aa086dffb590aa4e1e15c6a1c6eac86130206bdcf955580aa9",
+      "source_page_pdf_1based": "98-99",
+      "stem_transcription": "در قاب شکل زیر به ازای چه نسبتی از EIc/EIb، لنگر خمشی حداکثر در عضو افقی دارای کمترین مقدار است؟ از تغییر طول محوری و تغییر شکل برشی اعضا و نیز از آثار مرتبه دوم صرف‌نظر شود.",
+      "geometry": "قاب پرتال متقارن با دو ستون به طول L و تیر افقی به طول L؛ بار گسترده یکنواخت q روی تیر.",
+      "material_section": "سختی خمشی تیر EIb و ستون‌ها EIc؛ نسبت مجهول EIc/EIb.",
+      "supports_releases": "پای ستون‌ها گیردار؛ اتصالات تیر به ستون صلب؛ تقارن مانع جابه‌جایی جانبی است.",
+      "loads": "بار گسترده یکنواخت q روی کل تیر افقی.",
+      "units": "نمادی؛ نسبت سختی بدون بعد.",
+      "answer_key": {
+        "option": 2,
+        "ratio_EIc_to_EIb": 2,
+        "derivation": "برای کمینه شدن بیشینه لنگر تیر، لنگر مثبت و منفی بیشینه برابر و لنگر انتهایی qL²/16 می‌شود؛ تقسیم لنگر با سختی دورانی ستون و تیر، نسبت 2 می‌دهد."
+      },
+      "t02_fit": "candidate; symmetric frame stiffness-ratio analysis",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1401-Dey-Q60",
+      "exam": "1401 Dey",
+      "question_no": 60,
+      "source_pdf": "1401 - دی.pdf",
+      "source_pdf_sha256": "2d97925f2c2ec1aa086dffb590aa4e1e15c6a1c6eac86130206bdcf955580aa9",
+      "source_page_pdf_1based": 100,
+      "stem_transcription": "در شکل یک قاب دوبعدی شیب‌دار تحت بارهای وارد بر آن نشان داده شده است. تحلیل الاستیک مرتبه اول نشان می‌دهد صرف‌نظر از علامت، لنگر خمشی ایجادشده در گره E از تیر DE برابر 100 kN.m است. بر این اساس لنگر خمشی در گره C از تیر CD صرف‌نظر از علامت به کدامیک از گزینه‌های زیر نزدیک‌تر است؟ ابعاد روی شکل به متر است.",
+      "geometry": "قاب دوبعدی با اعضای مورب CD و DE، عضو افقی CE و ستون‌های قائم AC و عضو تکیه‌گاهی راست؛ ابعاد افقی 7 و 10m و قائم 2،6،2m.",
+      "material_section": "EI عددی داده نشده؛ لنگر E از عضو DE برابر 100 kN.m داده صریح سؤال است.",
+      "supports_releases": "تکیه‌گاه‌های A و B مطابق شکل؛ اتصالات مطابق شکل.",
+      "loads": "بار گسترده 10 kN/m روی عضو بالایی مورب و نیروی افقی 10 kN در C؛ لنگر معلوم 100 kN.m در E.",
+      "units": "kN، m، kN.m، kN/m.",
+      "answer_key": {
+        "option": 4,
+        "M_C_kNm": 15,
+        "derivation": "Bx×8=100، پس Bx=12.5؛ Ax=2.5؛ MC=2.5×6=15 kN.m."
+      },
+      "t02_fit": "candidate_for_equilibrium_postprocessor; inclined 2D members and joint moment extraction",
+      "ambiguities": [
+        "محل/جهت دقیق بار گسترده روی عضو مورب باید از شکل در ورودی ثبت شود."
+      ]
+    },
+    {
+      "question_id": "T02-1401-Shahrivar-Q3",
+      "exam": "1401 Shahrivar",
+      "question_no": 3,
+      "source_pdf": "1401 - شهریور.pdf",
+      "source_pdf_sha256": "cc3a6eb42978d7ca35ec415c81165161f4d4adc93075c8eb071bc853cafb18aa",
+      "source_page_pdf_1based": 4,
+      "stem_transcription": "در سازه نشان داده شده لنگر در تکیه‌گاه B برابر با کدام یک از گزینه‌های زیر است؟ صلبیت خمشی کلیه اعضا EI فرض شده و از تغییر طول محوری صرف‌نظر شود.",
+      "geometry": "تیر افقی با دو انتهای گیردار A و B و تکیه‌گاه میانی در فاصله 2L از A و L از B؛ بازوی قائم L در تراز میانی با نیروی قائم P در انتها.",
+      "material_section": "EI همه اعضا یکسان؛ دهانه‌ها 2L و L.",
+      "supports_releases": "A و B گیردار؛ تکیه‌گاه میانی غلتکی؛ اتصال بازوی قائم صلب.",
+      "loads": "نیروی قائم P در انتهای بازوی قائم؛ لنگر معادل PL در تکیه‌گاه میانی.",
+      "units": "نمادی؛ پاسخ لنگر.",
+      "answer_key": {
+        "option": 4,
+        "expression": "M_B = P L / 3"
+      },
+      "t02_fit": "candidate; beam with intermediate vertical support and rigid load arm",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1401-Shahrivar-Q4",
+      "exam": "1401 Shahrivar",
+      "question_no": 4,
+      "source_pdf": "1401 - شهریور.pdf",
+      "source_pdf_sha256": "cc3a6eb42978d7ca35ec415c81165161f4d4adc93075c8eb071bc853cafb18aa",
+      "source_page_pdf_1based": "5-6",
+      "stem_transcription": "در سازه شکل زیر کلیه اعضا دارای صلبیت خمشی EI و طول L هستند، در صورت ناچیز بودن سختی پیچشی، مقدار تغییرمکان زیر بارهای P در جهت Z کدام است؟",
+      "geometry": "شبکه تیرهای متقاطع سه‌بعدی؛ تیر میانی و دو تیر کناری با طول L و اتصالات مشترک.",
+      "material_section": "EI همه اعضا یکسان؛ سختی پیچشی ناچیز.",
+      "supports_releases": "تکیه‌گاه‌های انتهایی مطابق شکل؛ اتصال شبکه‌ای در محل تقاطع.",
+      "loads": "بارهای قائم P روی تیر میانی و تیرهای کناری.",
+      "units": "نمادی؛ جابه‌جایی قائم.",
+      "answer_key": {
+        "option": 2,
+        "expression": "Delta_C = 5 P L^3 / (36 E I)",
+        "derivation": "k_total=36EI/(5L³)."
+      },
+      "t02_fit": "out_of_scope_current_2D_frame2d; requires 3D grillage/beam-network DOFs",
+      "ambiguities": [
+        "مدل فضایی چندتیره با تغییرمکان قائم و سختی پیچشی ناچیز است؛ موتور فعلی T02 قاب دوبعدی است و نباید این سؤال را به‌زور وارد آن کرد."
+      ]
+    },
+    {
+      "question_id": "T02-1401-Shahrivar-Q5",
+      "exam": "1401 Shahrivar",
+      "question_no": 5,
+      "source_pdf": "1401 - شهریور.pdf",
+      "source_pdf_sha256": "cc3a6eb42978d7ca35ec415c81165161f4d4adc93075c8eb071bc853cafb18aa",
+      "source_page_pdf_1based": 7,
+      "stem_transcription": "تحلیل الاستیک سازه نشان می‌دهد که بیشینه لنگر خمشی در ستون AB برابر 1800 kN.m است. در گره D، واکنش تکیه‌گاهی در راستای y به کدام یک از گزینه‌های زیر نزدیک‌تر است؟ دو انتهای عضو AE مفصلی و اتصال مابقی اعضا گیردار است. صلبیت خمشی کلیه اعضا EI بوده و سختی محوری و برشی تمامی اعضا بی‌نهایت فرض شود.",
+      "geometry": "قاب دوبعدی؛ ستون AB ارتفاع 10m، ستون CF ارتفاع 6m، تیر BE و عضو افقی CF؛ عضو قطری AE با دو انتهای مفصلی؛ فاصله افقی A-E برابر 5m و E-D برابر 1m.",
+      "material_section": "EI اعضای خمشی یکسان؛ عضو AE مفصلی-مفصلی.",
+      "supports_releases": "A و D مطابق شکل؛ AE دو سر مفصلی؛ سایر اتصالات صلب.",
+      "loads": "نیروی افقی 1200kN در تراز C؛ بیشینه لنگر ستون AB برابر 1800kN.m داده شده.",
+      "units": "kN، m، kN.m.",
+      "answer_key": {
+        "option": 4,
+        "reaction_D_y_kN": 2150,
+        "derivation": "لنگر پای ستون AB=900 kN.m؛ R×6=1200×10+900؛ R=2150 kN."
+      },
+      "t02_fit": "candidate_for_equilibrium_postprocessor; pin-ended truss AE and rigid frame members representable",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1401-Shahrivar-Q6",
+      "exam": "1401 Shahrivar",
+      "question_no": 6,
+      "source_pdf": "1401 - شهریور.pdf",
+      "source_pdf_sha256": "cc3a6eb42978d7ca35ec415c81165161f4d4adc93075c8eb071bc853cafb18aa",
+      "source_page_pdf_1based": 8,
+      "stem_transcription": "حداکثر تغییر مکان جانبی سازه نشان داده شده در شکل زیر به کدام یک از مقادیر زیر نزدیک‌تر است؟ از تغییرشکل محوری کلیه اعضا صرف‌نظر شود.",
+      "geometry": "سه ستون زیر تیر صلب؛ ستون‌های کناری h و ستون میانی 2h با مفصل میانی؛ EI همه ستون‌ها یکسان.",
+      "material_section": "EI ستون‌ها یکسان؛ تیر صلب.",
+      "supports_releases": "پای ستون‌های کناری مفصلی؛ پای ستون میانی گیردار؛ مفصل در میانه ستون میانی.",
+      "loads": "نیروی افقی P در انتهای چپ تیر صلب.",
+      "units": "نمادی؛ جابه‌جایی.",
+      "answer_key": {
+        "option": 1,
+        "expression": "Delta_max = 2 P h^3 / (15 E I)",
+        "derivation": "k=15EI/(2h³)، Δ=P/k."
+      },
+      "t02_fit": "candidate; rigid beam, pinned side columns and central hinge required",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Esfand-Q56",
+      "exam": "1402 Esfand",
+      "question_no": 56,
+      "source_pdf": "1402 - اسفند.pdf",
+      "source_pdf_sha256": "15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a",
+      "source_page_pdf_1based": 37,
+      "stem_transcription": "در تیر شکل زیر اگر از تغییر طول محوری، تغییر شکل برشی و آثار مرتبه دوم تمامی اعضا صرف‌نظر شود و صلبیت خمشی کلیه اعضا یکسان و برابر EI باشد، مقدار لنگر خمشی در تکیه‌گاه A چقدر خواهد بود؟",
+      "geometry": "تیر افقی A-B-C-D با سه قطعه مساوی L؛ بازوهای قائم L در B و C و نیروهای افقی P مخالف در انتهای بازوها.",
+      "material_section": "EI همه اعضا یکسان؛ تغییرشکل محوری/برشی و آثار مرتبه دوم نادیده.",
+      "supports_releases": "A و D گیردار؛ تکیه‌گاه‌های B و C مطابق شکل.",
+      "loads": "دو نیروی افقی P در انتهای بازوهای قائم B و C با جهت مخالف.",
+      "units": "نمادی؛ لنگر.",
+      "answer_key": {
+        "option": 2,
+        "expression": "M_A = P L / 3",
+        "derivation": "M_BA=2PL/3 و carry-over به انتهای دور نصف است؛ MA=PL/3."
+      },
+      "t02_fit": "candidate; symmetry reduction and rigid offsets required",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Esfand-Q57",
+      "exam": "1402 Esfand",
+      "question_no": 57,
+      "source_pdf": "1402 - اسفند.pdf",
+      "source_pdf_sha256": "15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a",
+      "source_page_pdf_1based": 38,
+      "stem_transcription": "در سازه شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضای قائم صرف‌نظر شود، به ازای چه مقدار X بر حسب L مقدار جابه‌جایی افقی در گره A برابر صفر خواهد بود؟",
+      "geometry": "قاب با ستون چپ L و سختی 2EI، تیر بالایی صلب L، عضو قائم راست با سختی EI و طول x؛ نیروی افقی P در انتهای عضو راست.",
+      "material_section": "ستون چپ 2EI؛ عضو قائم راست EI؛ تیر صلب.",
+      "supports_releases": "پای ستون چپ گیردار؛ اتصال بالایی صلب؛ بازوی راست طول x.",
+      "loads": "نیروی افقی P در انتهای عضو قائم راست.",
+      "units": "نمادی؛ طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "x = 2L/3",
+        "derivation": "PL/3=Px/2، پس x=2L/3."
+      },
+      "t02_fit": "candidate; rigid top beam and exact vertical stiffnesses required",
+      "ambiguities": []
+    }
+  ],
+  "batch_summary": {
+    "records_reviewed": 10,
+    "candidate_for_2D_T02": 9,
+    "out_of_scope_current_2D_frame2d": 1,
+    "confirmed_solver_regression": 0,
+    "note": "One record is a 3D grillage. The other nine still need exact input mapping and independent solver regression."
+  }
+}
