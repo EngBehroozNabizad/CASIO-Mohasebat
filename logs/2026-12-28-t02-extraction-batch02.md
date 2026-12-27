@@ -1,0 +1,9 @@
+# Session log — T02 extraction batch 02 — 2026-12-28
+
+- Continued with index rows 11–20.
+- Visually reviewed original pages: 1401 Dey 6–7, 10, 98–99, 100; 1401 Shahrivar 4–8; 1402 Esfand 37–38. Source PDF hashes match the existing manifest.
+- Created 10 structured records: nine candidates for current 2D T02 and one 3D grillage explicitly outside frame2d.
+- Key answer data: Dey Q4 max drift 2Ph^3/(9EI); Q6 MB=3Ph/8; Q59 EIc/EIb=2; Q60 MC=15kN.m; Shahrivar Q3 MB=PL/3; Q4 delta=5PL^3/(36EI) but 3D; Q5 reaction=2150kN; Q6 max drift=2Ph^3/(15EI); Esfand Q56 MA=PL/3; Q57 x=2L/3.
+- One test assertion initially failed because it expected literal 3D while the record used «فضایی»; the assertion was corrected, not source data. Final command python -m unittest discover -s tests -p 'test_t02_batch02_records.py' -v: 10/10 PASS on Python 3.13.5.
+- No T02CORE execution or emulator/device run was performed.
+- Next: commit/read-back batch 02 files and continue with the next contiguous index batch; map clear 2D cases in parallel.
