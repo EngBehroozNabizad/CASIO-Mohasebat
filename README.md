@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-27 / REV184 / اجرای موفق T02CHECK و T02COMPAT در محیط Python ماشین‌حساب
+## وضعیت جاری — 2026-12-27 / REV185 / T02COMPAT موفق و بسته T02ADV در انتظار اجرای ماشین‌حساب
 
 - کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV183 است و REV184 پس از جایگزینی دستی جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ Blob SHA: `cb72f72c743455b055d2c6180abf6c58973b931a`؛ 965,627 کاراکتر و 12,865 خط؛ عنوان، الحاقیه 212، حفظ محتوای REV183 و پایان فایل read-back و کنترل شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ read-back و مشخصات Blob پس از ثبت کنترل می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
 - CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
@@ -15,6 +15,7 @@
 - [T02CORE.py — موتور اصلی](calculator/fx_cg50/T02CORE.py)
 - [T02CHECK.py — سه مدل smoke test](calculator/fx_cg50/T02CHECK.py)
 - [T02COMPAT.py — 17 آزمون builtinهای محیط](calculator/fx_cg50/T02COMPAT.py)
+- [T02ADV.py — شش آزمون مسیرهای پیشرفته T02](calculator/fx_cg50/T02ADV.py)
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
 - [گزارش اجرای T02CHECK توسط کاربر](test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md)
 - [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
@@ -23,11 +24,14 @@
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
+- T02ADV.py با شش سناریوی نماینده برای release، spring، rigid link، truss، initial deformation و prescribed displacement آماده شده است.
+- GitHub Actions Run 52143652027 / #40: 150 تست میزبان OK؛ T02ADV=6/6 PASS؛ T02CHECK و py_compile موفق.
+- اجرای T02ADV روی ماشین‌حساب هنوز انجام نشده است.
 - موتور میزبان: `src/casio_structural/frame2d.py`؛ نسخه flat ماشین‌حساب: `calculator/fx_cg50/T02CORE.py`، 30,067 کاراکتر و 732 خط، ASCII-only.
 - T02CHECK از طریق import، اجرای T02CORE را در محیط Python ماشین‌حساب طبق گزارش کاربر تأیید کرده است.
 - خروجی مشاهده‌شده سه مدل: طره `-0.00675 m` و `-0.003375 rad`؛ تیر دوسر ساده خیز `-0.0020833333333333333333 m` و واکنش‌های `2000 N`؛ تیر دو دهانه واکنش‌های `1500/5000/1500.0000000000001 N`.
 - T02CORE را با OPEN در Script Editor باز نکنید؛ فقط از طریق import در فایل آزمون اجرا شود.
-- گام بعد: تست مسیرهای پیشرفته solver (release، spring، rigid link، truss، initial deformation و prescribed displacement) در محیط ماشین‌حساب.
+- گام بعد: انتقال و اجرای T02ADV.py در محیط Python ماشین‌حساب؛ انتظار 6/6 PASS.
 
 ## ساختار
 - docs/: مرجع پروژه و اسناد فنی/منابع
