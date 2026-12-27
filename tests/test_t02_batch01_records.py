@@ -24,10 +24,13 @@ class TestT02Batch01Records(unittest.TestCase):
                 self.assertIn(field, r, (r['question_id'], field))
                 self.assertIsNotNone(r[field], (r['question_id'], field))
 
-    def test_q36_misclassification_is_flagged(self):
+    def test_q36_is_reclassified_to_f06_t17(self):
         q = next(r for r in self.records if r['question_id']=='T02-1398-Mehr-Q36')
-        self.assertIn('not_T02', q['t02_fit'])
-        self.assertTrue(any('CSV' in note and 'T02' in note for note in q['ambiguities']))
+        self.assertIn('F06_T17', q['t02_fit'])
+        self.assertEqual(q['answer_key']['option'], 2)
+        self.assertIn('نمی‌توان استفاده نمود', q['stem_transcription'])
+        self.assertIn('320 mm', q['answer_key']['check'])
+        self.assertEqual(len(q['ambiguities']), 0)
 
     def test_q17_answer_key_arithmetic(self):
         q = next(r for r in self.records if r['question_id']=='T02-1399-Mehr-Q17')['answer_key']
