@@ -45,7 +45,7 @@ ALL CHECKS PASSED
 ### ممیزی سازگاری و گام بعد
 - T02CORE علاوه بر _enumerate از all، any، map، sorted، sum، zip، set، max(key=)، isinstance، type، dict.keys/items/get، tuple و range استفاده می‌کند.
 - اجرای T02COMPAT.py در محیط Python ماشین‌حساب با 17/17 PASS و بدون شکست، طبق گزارش مستقیم کاربر انجام شده است؛ نوع محیط دقیق (شبیه‌ساز/فیزیکی) از گزارش مشخص نیست.
-- اقدام بعدی: انتقال فقط T02COMPAT.py به همان پوشه Python و اجرای آن از File List؛ انتظار RESULT: 17 / 17 و ALL CHECKS PASSED.
+- اقدام بعدی: تست مرحله‌ای مسیرهای پیشرفته solver (release، spring، rigid_links، truss، initial_deformations و prescribed_displacements) با مرجع تحلیلی مستقل و اجرای واقعی روی محیط ماشین‌حساب.
 - T02CORE با OPEN در Script Editor باز نشود؛ اجرای آن از طریق import در درایور انجام شود.
 
 ### محدودیت‌ها و کارهای باز اجباری
@@ -68,9 +68,11 @@ ALL CHECKS PASSED
 - `tests/test_fx_cg50_compat_probe.py`
 - `test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md`
+- `test-reports/T02_FXCG50_COMPAT_DEVICE_RESULT_2026-12-27.md`
+- `logs/2026-12-27-t02-compat-device-result.md`
 - `logs/2026-12-27-t02-fxcg50-device-smoke.md`
 - `decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md`
 
 ## نقطه توقف
-کاربر باید T02COMPAT.py را در همان پوشه Python قرار دهد و اجرا کند. پس از مشاهده خروجی واقعی، مسیرهای پیشرفته T02 و benchmark ادامه می‌یابد. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
+T02COMPAT طبق گزارش کاربر 17/17 PASS شده است. گام بعد، طراحی و اجرای تست‌های مسیرهای پیشرفته T02 با خروجی مورد انتظار مستقل است؛ سپس benchmark سرعت/حافظه ادامه می‌یابد. ClassPad متوقف؛ T09 و خرید FX-CG50 تا عبور از دروازه‌های T02 متوقف‌اند.
 
