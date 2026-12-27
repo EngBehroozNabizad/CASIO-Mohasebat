@@ -1,4 +1,6 @@
+import importlib.util
 import unittest
+from pathlib import Path
 from casio_structural.frame2d import analyze
 
 
@@ -74,6 +76,43 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         self.assertAlmostEqual(disp[0][0], disp[2][0], places=12)
         self.assertAlmostEqual(disp[0][1], 0.0, places=12)
         self.assertAlmostEqual(disp[2][1], 0.0, places=12)
+
+    def test_1403_mordad_q3_flat_fx_cg50_core_matches_host(self):
+        # The same reduced model must also work in the flat calculator copy.
+        core_path = (Path(__file__).resolve().parents[1] /
+                     "calculator" / "fx_cg50" / "T02CORE.py")
+        spec = importlib.util.spec_from_file_location("T02CORE_flat_test", core_path)
+        self.assertIsNotNone(spec)
+        flat_core = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(flat_core)
+
+        nodes = {
+            0: (0.0, 4.0),
+            1: (4.5, 4.0),
+            2: (9.0, 4.0),
+            3: (6.0, 0.0),
+        }
+        rigid_links = [
+            {"master": 1, "slave": 0},
+            {"master": 1, "slave": 2},
+        ]
+        restraints = {
+            1: (False, True, True),
+            3: (True, True, False),
+        }
+        truss_elements = [
+            (0, 3, 1.0, 1.0),
+            (3, 2, 1.0, 1.0),
+        ]
+        result = flat_core.analyze(
+            nodes, [], restraints, {0: (1.0, 0.0, 0.0)},
+            rigid_links=rigid_links,
+            truss_elements=truss_elements,
+        )
+        forces = result["truss_end_forces_local"]
+        ratio = abs(forces[0][3]) / abs(forces[1][3])
+        self.assertAlmostEqual(ratio, 25.0/26.0, places=10)
+        self.assertAlmostEqual(ratio, 0.96, delta=0.002)
 
 
 if __name__ == '__main__':
