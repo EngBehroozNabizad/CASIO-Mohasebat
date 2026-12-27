@@ -26,6 +26,7 @@
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
+- T02STRESS.py: sweep میزبان 8/12/16/20 گره؛ CI Run #48، نتیجه 4/4 PASS. این نتیجه اجرای CPython میزبان است، نه شبیه‌ساز.
 - T02ADV.py با شش سناریوی نماینده برای release، spring، rigid link، truss، initial deformation و prescribed displacement آماده شده است.
 - GitHub Actions Run 52143652027 / #40: 150 تست میزبان OK؛ T02ADV=6/6 PASS؛ T02CHECK و py_compile موفق.
 - اجرای T02ADV در محیط Python ماشین‌حساب طبق گزارش مستقیم کاربر 6/6 موفق است؛ نوع دقیق محیط و متن خام خروجی مشخص نشده است.
