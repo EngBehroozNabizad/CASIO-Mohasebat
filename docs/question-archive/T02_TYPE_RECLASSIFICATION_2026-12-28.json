@@ -209,5 +209,37 @@
       "conclusion": "success",
       "unit_tests": 226
     }
+  },
+  "registration": {
+    "correct_f01_t02_index": {
+      "path": "docs/question-archive/T02_QUESTION_BANK_55_INDEX.csv",
+      "commit": "1157c4f87f39029b075fcc5e0eade9cdcb9fed7c",
+      "blob": "4d23a46babfef2377855809011c817cf23980cde",
+      "rows": 55,
+      "old_file_delete_commit": "56ff8bcc9f2a346993aa06bc44b03373ffc0ecb7"
+    },
+    "q36_matrix": {
+      "commit": "",
+      "blob": "f6a4ac47e2a1782273d21a2bb62fb9a5dab7f30e"
+    },
+    "q6_matrix": {
+      "blob": "baa2f4b42c572a6e8e879b97be133d836ffc0315"
+    },
+    "legacy_q6_mapping": {
+      "commit": "4771799810a3528189b057f889c68b05ea7ed562",
+      "blob": "e0840251d00be60f6d5be18deafbfa4ba1e8d7f7"
+    },
+    "taxonomy": {
+      "commit": "9a763c141481bdaf1a8ba0ee181b691fb3de22d5",
+      "blob": "f77caf4754b64f7cbff2d227a9918ff02b0f7e1a"
+    },
+    "frequency": {
+      "commit": "3fedf9a9603b9c1fe95f8f1db6aad33b728488a9",
+      "blob": "6c93419a531e6c83024346d4b105659c2c046bb7"
+    },
+    "audit_report": {
+      "commit": "62eccac7d8e9b109b6c7a62e08d0b533bdfda844",
+      "blob": "7243fe4afc7403ff639345a08350f86316a2dbdb"
+    }
   }
 }
