@@ -32,6 +32,13 @@ class TestT02Batch01Records(unittest.TestCase):
         self.assertIn('320 mm', q['answer_key']['check'])
         self.assertEqual(len(q['ambiguities']), 0)
 
+    def test_q4_answer_key_left_right_base_moments(self):
+        q = next(r for r in self.records if r['question_id']=='T02-1399-Mehr-Q4')
+        self.assertEqual(q['answer_key']['option'], 2)
+        self.assertEqual(q['answer_key']['left_base_moment'], '4PL/3')
+        self.assertEqual(q['answer_key']['right_base_moment'], '5PL/3')
+        self.assertIn('swapped', q['answer_key']['source_correction'])
+
     def test_q17_answer_key_arithmetic(self):
         q = next(r for r in self.records if r['question_id']=='T02-1399-Mehr-Q17')['answer_key']
         L, qL, qD = 8.0, 36.0, 4.0
