@@ -61,3 +61,13 @@ Continue the next contiguous batch of matrix-linked candidates and prepare exact
 - PROJECT_STATUS commit: `b70de429f82a74c46bc6089c59ecc4596b6b3a51`; read-back blob: `d0cd1eb1702237dec5dcf7704a83a2f06caf318a`.
 - Each file was fetched again from GitHub after writing; paths, expected content markers and JSON record count were confirmed. The workflow run had not yet appeared at the time of this report update; CI result is not claimed here.
 - GitHub registration/read-back: **completed for all listed files**.
+
+
+## GitHub Actions — CI Run #49
+- Trigger commit: `f7097aaa3c4feb94571e8282f3f13486dfdc88fb`.
+- Run ID: `52168446533`; Job ID: `161317623272`; workflow: T02 Host Regression; conclusion: `success`.
+- Environment: GitHub Actions `ubuntu-latest`, CPython `3.13.18`.
+- Actual unit-test command: `python -m unittest discover -s tests -v`; output: `Ran 159 tests in 0.149s`, `OK`.
+- Actual smoke outputs: T02CHECK 3/3; T02ADV 6/6; T02EDGE 7/7; T02BENCH 5/5; T02STRESS 4/4; all corresponding scripts printed their all-passed markers.
+- `py_compile` step completed successfully.
+- This CI run validates the host regression suite and batch data tests. It is not a Windows emulator or physical FX-CG50 execution.
