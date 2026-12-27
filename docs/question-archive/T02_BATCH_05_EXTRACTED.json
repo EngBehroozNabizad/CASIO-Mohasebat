@@ -1,0 +1,344 @@
+{
+  "batch_id": "T02-BATCH-05",
+  "created_date": "2026-12-28",
+  "source_basis": "Original PDFs extracted from user RAR archives; cited pages text-extracted and visually reviewed.",
+  "records": [
+    {
+      "question_id": "T02-1403-Mordad-Q59",
+      "exam": "1403 Mordad",
+      "question_no": 59,
+      "source_pdf": "1403 - مرداد.pdf",
+      "source_pdf_sha256": "c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba",
+      "source_page_pdf_1based": 97,
+      "stem_transcription": "نسبت بار گسترده q به بار متمرکز P را طوری بیابید که لنگر خمشی در تکیه‌گاه A صفر شود.",
+      "geometry": "تیر طره‌ای با گیردار A، تکیه‌گاه میانی در فاصله L و ادامه طره L؛ q روی نیمه چپ و P در انتهای راست.",
+      "material_section": "EI ثابت.",
+      "supports_releases": "A گیردار؛ تکیه‌گاه میانی غلتکی؛ انتهای راست آزاد.",
+      "loads": "q روی نیمه چپ؛ P در انتهای راست.",
+      "units": "q نیرو/طول، P نیرو.",
+      "answer_key": {
+        "option": 3,
+        "ratio_qL_to_P": 4,
+        "derivation": "qL²/8=PL/2؛ qL/P=4."
+      },
+      "t02_fit": "candidate; beam overhang/support moment cancellation",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1403-Mordad-Q60",
+      "exam": "1403 Mordad",
+      "question_no": 60,
+      "source_pdf": "1403 - مرداد.pdf",
+      "source_pdf_sha256": "c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba",
+      "source_page_pdf_1based": 98,
+      "stem_transcription": "مقدار جابه‌جایی افقی در محل اثر بار P را بیابید؛ EI همه اعضا یکسان.",
+      "geometry": "ستون مرکزی 2L با دو عضو مورب متقارن 30 درجه؛ هندسه 4-3-5؛ P افقی در رأس.",
+      "material_section": "EI یکسان؛ تغییرشکل محوری و برشی نادیده.",
+      "supports_releases": "پای ستون مرکزی گیردار؛ پایه‌های مورب مطابق شکل؛ اتصال میانی مفصلی.",
+      "loads": "P افقی در رأس ستون.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "Delta = 7 P L^3 / (12 E I)",
+        "derivation": "Δ=PL³/(3EI)+PL³/(4EI)."
+      },
+      "t02_fit": "candidate; central column plus diagonal-member equivalent stiffness",
+      "ambiguities": [
+        "هندسه و اتصال مفصلی گره میانی باید دقیقاً از شکل مدل شود."
+      ]
+    },
+    {
+      "question_id": "T02-1404-Dey-Q9",
+      "exam": "1404 Dey",
+      "question_no": 9,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": 12,
+      "stem_transcription": "تغییرشکل قائم تیر شیبدار تحت ترکیب بار مرده و برف D+0.5S حداکثر 50mm است؛ کدام مقدار برای خیز ناشی از بار مرده تنها درست است؟",
+      "geometry": "تیر شیبدار ساده‌تکیه‌گاهی با شیب 1:6 و دهانه افقی 6b.",
+      "material_section": "وزن مرده سطحی 500N/m²؛ برف 1.4kN/m².",
+      "supports_releases": "دو انتهای تیر ساده‌تکیه‌گاهی.",
+      "loads": "qD=0.507b kN/m؛ qS=1.4b kN/m.",
+      "units": "mm، kN/m، m.",
+      "answer_key": {
+        "option": 4,
+        "dead_load_deflection_mm": 20.99,
+        "live_load_deflection_limit_mm": 58,
+        "derivation": "ΔD/ΔS=0.362؛ ΔD+0.5ΔS≤50mm؛ ΔD≤20.99mm."
+      },
+      "t02_fit": "candidate_for_beam_serviceability_and_code_check",
+      "ambiguities": [
+        "پاسخنامه به مبحث ششم 1398، بند 6-1-5-2-1 ارجاع می‌دهد؛ ویرایش مصوب آزمون باید تأیید شود."
+      ]
+    },
+    {
+      "question_id": "T02-1404-Dey-Q56",
+      "exam": "1404 Dey",
+      "question_no": 56,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": 79,
+      "stem_transcription": "جابه‌جایی افقی محل اثر لنگر M0 را بیابید.",
+      "geometry": "تیر افقی دو دهانه L از ستون مرکزی تا تکیه‌گاه‌های کناری؛ ستون مرکزی دو قطعه L با مفصل میانی.",
+      "material_section": "EI همه اعضا یکسان.",
+      "supports_releases": "تکیه‌گاه‌های انتهایی تیر؛ پایه ستون مرکزی گیردار؛ مفصل میانی.",
+      "loads": "لنگر M0 در رأس ستون.",
+      "units": "M0 لنگر، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta_H_A = 2 M0 L^2 / (3 E I)"
+      },
+      "t02_fit": "candidate; central hinge and displacement recovery",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Dey-Q57",
+      "exam": "1404 Dey",
+      "question_no": 57,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": "80-81",
+      "stem_transcription": "مقدار لنگر خمشی در تکیه‌گاه A را بیابید.",
+      "geometry": "قاب پرتال با دو ستون L و تیر بالایی L؛ بار گسترده q روی تیر.",
+      "material_section": "EI همه اعضا یکسان.",
+      "supports_releases": "پای ستون‌ها گیردار؛ اتصالات صلب.",
+      "loads": "q یکنواخت روی تیر.",
+      "units": "q نیرو/طول، L طول.",
+      "answer_key": {
+        "option": 1,
+        "expression": "M_A = q L^2 / 72"
+      },
+      "t02_fit": "candidate; symmetric portal end moment",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Dey-Q58",
+      "exam": "1404 Dey",
+      "question_no": 58,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": 82,
+      "stem_transcription": "جابه‌جایی قائم مفصل A را بیابید؛ تیر افقی کاملاً صلب.",
+      "geometry": "قاب پرتال با دو ستون EI به ارتفاع L و مفصل داخلی A در وسط تیر صلب.",
+      "material_section": "EI ستون‌ها یکسان؛ تیر صلب.",
+      "supports_releases": "پای ستون‌ها گیردار؛ مفصل داخلی A.",
+      "loads": "q یکنواخت روی تیر.",
+      "units": "q نیرو/طول، L طول.",
+      "answer_key": {
+        "option": 2,
+        "expression": "Delta_A = q L^4 / (64 E I)"
+      },
+      "t02_fit": "candidate; rigid beam segments and internal hinge",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Dey-Q59",
+      "exam": "1404 Dey",
+      "question_no": 59,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": 83,
+      "stem_transcription": "دوران میله صلب BC را بیابید.",
+      "geometry": "تیر پیوسته با AB=L/3، BC=L/2 صلب، CD=L/6؛ q گسترده.",
+      "material_section": "AB و CD با EI یکسان؛ BC صلب.",
+      "supports_releases": "A و D گیردار؛ مفصل‌ها B و C.",
+      "loads": "q یکنواخت روی تیر.",
+      "units": "q نیرو/طول، L طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "theta_BC = q L^3 / (120 E I)"
+      },
+      "t02_fit": "candidate; rigid link and hinges",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Dey-Q60",
+      "exam": "1404 Dey",
+      "question_no": 60,
+      "source_pdf": "1404 - دی.pdf",
+      "source_pdf_sha256": "bab5944d319426c166033800776b2deb24f165047f9d6c63b0330b615011cd49",
+      "source_page_pdf_1based": 84,
+      "stem_transcription": "مقدار لنگر خمشی در تکیه‌گاه B را بیابید.",
+      "geometry": "قاب با عضو افقی BC=4L و عضو مورب AE با هندسه 3-4-5؛ EA=125EI/(96L²).",
+      "material_section": "EI عضو خمشی BC؛ EA عضو مورب معادل داده شده.",
+      "supports_releases": "B گیردار؛ A و E مطابق شکل؛ اتصال C مفصلی.",
+      "loads": "P قائم در انتهای عضو افقی.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "M_B = 4 P L / 3"
+      },
+      "t02_fit": "candidate; inclined axial member and frame moment",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Khordad-Q2",
+      "exam": "1404 Khordad",
+      "question_no": 2,
+      "source_pdf": "1404 - خرداد.pdf",
+      "source_pdf_sha256": "0452dd1e8177d055148b7a4597a5087485d5f70734623dd45bef1dbe4683699a",
+      "source_page_pdf_1based": "2-3",
+      "stem_transcription": "لنگر خمشی در محل اثر بار P در تیر سه‌دهانه را بیابید.",
+      "geometry": "تیر چنددهانه متقارن با طول‌های L،L/2،L/2,L و بار P در محل شکل.",
+      "material_section": "EI یکسان.",
+      "supports_releases": "تکیه‌گاه‌ها مطابق شکل؛ تقارن.",
+      "loads": "P متمرکز.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "M_P = 11 P L / 56"
+      },
+      "t02_fit": "candidate; continuous beam symmetry",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Khordad-Q3",
+      "exam": "1404 Khordad",
+      "question_no": 3,
+      "source_pdf": "1404 - خرداد.pdf",
+      "source_pdf_sha256": "0452dd1e8177d055148b7a4597a5087485d5f70734623dd45bef1dbe4683699a",
+      "source_page_pdf_1based": "4-5",
+      "stem_transcription": "لنگر خمشی در وسط طول اعضای قاب مربعی را بیابید.",
+      "geometry": "قاب مربعی با چهار عضو L و بارهای گسترده q متقارن روی چهار ضلع.",
+      "material_section": "EI یکسان.",
+      "supports_releases": "اتصالات گوشه‌ای صلب؛ تقارن.",
+      "loads": "q گسترده روی چهار عضو.",
+      "units": "q نیرو/طول، L طول.",
+      "answer_key": {
+        "option": 1,
+        "expression": "M_mid = q L^2 / 24"
+      },
+      "t02_fit": "candidate; symmetric square frame moment",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Khordad-Q34",
+      "exam": "1404 Khordad",
+      "question_no": 34,
+      "source_pdf": "1404 - خرداد.pdf",
+      "source_pdf_sha256": "0452dd1e8177d055148b7a4597a5087485d5f70734623dd45bef1dbe4683699a",
+      "source_page_pdf_1based": "44-46",
+      "stem_transcription": "جابه‌جایی افقی گره A را بیابید.",
+      "geometry": "قاب دوطبقه با قطعات ستون L و اعضای افقی؛ P در تراز میانی چپ.",
+      "material_section": "EI همه اعضا یکسان.",
+      "supports_releases": "پای چپ گیردار؛ پای راست مفصلی؛ مفصل‌های میانی مطابق شکل.",
+      "loads": "P افقی در تراز میانی.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "Delta_A = P L^3 / (3 E I)"
+      },
+      "t02_fit": "candidate; determinate frame and virtual work",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1404-Khordad-Q60",
+      "exam": "1404 Khordad",
+      "question_no": 60,
+      "source_pdf": "1404 - خرداد.pdf",
+      "source_pdf_sha256": "0452dd1e8177d055148b7a4597a5087485d5f70734623dd45bef1dbe4683699a",
+      "source_page_pdf_1based": "84-85",
+      "stem_transcription": "عکس‌العمل قائم در تکیه‌گاه B را بیابید.",
+      "geometry": "قاب مثلثی با AC=4L و CB مورب با افق 3L و قائم 4L؛ M در C.",
+      "material_section": "EI اعضا یکسان.",
+      "supports_releases": "A گیردار؛ B مفصلی؛ C صلب.",
+      "loads": "لنگر M در C.",
+      "units": "M لنگر، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "B_y = 7 M / (16 L)"
+      },
+      "t02_fit": "candidate; inclined frame and support reaction recovery",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1405-Aban-Q16",
+      "exam": "1405 Aban",
+      "question_no": 16,
+      "source_pdf": "1405 - آبان.pdf",
+      "source_pdf_sha256": "2945ddb67f0b881c317bf0ac43d5692f8460e09809fd9e2ccbf768f55a5e7f27",
+      "source_page_pdf_1based": "25-26",
+      "stem_transcription": "نسبت لنگر خمشی تکیه‌گاه A به C را بیابید.",
+      "geometry": "تیر پیوسته ABC با دو دهانه L؛ A و C گیردار، B غلتکی؛ بار 2P در نیمه AB.",
+      "material_section": "EI یکسان.",
+      "supports_releases": "A و C گیردار؛ B غلتکی.",
+      "loads": "بار 2P در x=L/2.",
+      "units": "نسبت بدون بعد.",
+      "answer_key": {
+        "option": 1,
+        "ratio_MA_to_MC": 5,
+        "derivation": "|MA|=5PL/16 و |MC|=PL/16."
+      },
+      "t02_fit": "candidate; continuous beam end-moment ratio",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1405-Aban-Q18",
+      "exam": "1405 Aban",
+      "question_no": 18,
+      "source_pdf": "1405 - آبان.pdf",
+      "source_pdf_sha256": "2945ddb67f0b881c317bf0ac43d5692f8460e09809fd9e2ccbf768f55a5e7f27",
+      "source_page_pdf_1based": "27-28",
+      "stem_transcription": "جابه‌جایی افقی گره B را بیابید.",
+      "geometry": "قاب دوطبقه با سه ستون و دو تیر افقی صلب؛ P در گره B.",
+      "material_section": "EI ستون‌ها یکسان؛ تیرها صلب.",
+      "supports_releases": "پای ستون‌ها گیردار؛ اتصالات صلب.",
+      "loads": "P افقی در B.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta_B = 19 P L^3 / (2 E I)"
+      },
+      "t02_fit": "candidate; multi-storey rigid-beam frame",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1405-Aban-Q19",
+      "exam": "1405 Aban",
+      "question_no": 19,
+      "source_pdf": "1405 - آبان.pdf",
+      "source_pdf_sha256": "2945ddb67f0b881c317bf0ac43d5692f8460e09809fd9e2ccbf768f55a5e7f27",
+      "source_page_pdf_1based": "28-29",
+      "stem_transcription": "نسبت I2/I1 برای MA=4MC را بیابید.",
+      "geometry": "قاب L شکل با تیر AB به طول L و I1 و ستون BC به طول L و I2.",
+      "material_section": "E یکسان؛ I1 و I2 متغیر.",
+      "supports_releases": "A گیردار؛ C مطابق شکل؛ B صلب.",
+      "loads": "q گسترده روی AB.",
+      "units": "نسبت بدون بعد.",
+      "answer_key": {
+        "option": 1,
+        "ratio_I2_to_I1": 1.5,
+        "derivation": "3I1=2I2."
+      },
+      "t02_fit": "candidate; L-frame stiffness ratio",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1405-Aban-Q20",
+      "exam": "1405 Aban",
+      "question_no": 20,
+      "source_pdf": "1405 - آبان.pdf",
+      "source_pdf_sha256": "2945ddb67f0b881c317bf0ac43d5692f8460e09809fd9e2ccbf768f55a5e7f27",
+      "source_page_pdf_1based": "29-31",
+      "stem_transcription": "عکس‌العمل افقی تکیه‌گاه E را بیابید.",
+      "geometry": "قاب با ستون‌های AB/CD به طول L، تیرهای BD/DE به طول L؛ مفصل داخلی D.",
+      "material_section": "EI همه اعضا یکسان.",
+      "supports_releases": "A و C مطابق شکل؛ D مفصل؛ E مفصلی.",
+      "loads": "M در B.",
+      "units": "M لنگر، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "E_x = 6 M / (7 L)"
+      },
+      "t02_fit": "candidate; frame with internal hinge and reaction recovery",
+      "ambiguities": []
+    }
+  ],
+  "batch_summary": {
+    "records_reviewed": 16,
+    "candidate_for_2D_T02": 16,
+    "source_answer_mismatch": 0,
+    "confirmed_solver_regression": 0,
+    "note": "All 16 are beam/frame analysis, serviceability, reaction, or moment-ratio candidates. Regulatory serviceability item requires code-edition confirmation."
+  }
+}
