@@ -13,6 +13,7 @@
 - تست‌های داده‌ای پنج دسته 61/61 PASS؛ ممیزی بازانتساب در CI #62 با 221 تست موفق؛ CI نهایی #72 با 226 تست OK، همه smoke probes و py_compile موفق است. سه رگرسیون تاریخی T02 در میزبان PASS شده‌اند: 1402 مهر Q1، 1403 مرداد Q3 و 1399 مهر Q4؛ Q3 و Q4 در نسخه تخت T02CORE نیز با میزبان parity دارند.
 - در مسیر Q3 یک ایراد DOF دورانی بدون سختی در ترکیب rigid-link/truss کشف و در موتور میزبان و نسخه تخت T02CORE اصلاح شد؛ CI #66/#67 و #70/#72 موفق‌اند. این‌ها همگی CI میزبان‌اند، نه اجرای شبیه‌ساز یا سخت‌افزار.
 - T02 هنوز برای استفاده آزمونی تأیید نیست؛ نگاشت و رگرسیون باقی سؤال‌ها، اجرای T02STRESS در شبیه‌ساز Windows، اعتبارسنجی مستقل جامع و سخت‌افزار واقعی باز هستند. خرید FX-CG50 و شروع T09 تأیید نمی‌شود.
+- گزارش تفصیلی رگرسیون سه سؤال تاریخی: `test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md`. گزارش نشست REV197: `logs/2026-12-28-rev197-session.md`.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 
@@ -27,6 +28,8 @@
 - [GitHub Actions Run #40 — T02ADV](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52143652027)
 - داده‌های استخراج‌شده: [Batch 01](docs/question-archive/T02_BATCH_01_EXTRACTED.json)، [Batch 02](docs/question-archive/T02_BATCH_02_EXTRACTED.json)، [Batch 03](docs/question-archive/T02_BATCH_03_EXTRACTED.json)، [Batch 04](docs/question-archive/T02_BATCH_04_EXTRACTED.json)، [Batch 05](docs/question-archive/T02_BATCH_05_EXTRACTED.json). گزارش‌های دسته‌ها: [02](test-reports/T02_BATCH_02_EXTRACTION_2026-12-28.md)، [03](test-reports/T02_BATCH_03_EXTRACTION_2026-12-28.md)، [04](test-reports/T02_BATCH_04_EXTRACTION_2026-12-28.md)، [05](test-reports/T02_BATCH_05_EXTRACTION_2026-12-28.md).
 - CI میزبان #72: 226 تست OK؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق. این نتایج جای اجرای شبیه‌ساز Windows یا سخت‌افزار را نمی‌گیرند.
+- [گزارش ممیزی بازانتساب T02](docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md) و [گزارش رگرسیون سؤال‌های تاریخی T02](test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md).
+- [CI Run #72 — 226 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52178284445).
 - [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
