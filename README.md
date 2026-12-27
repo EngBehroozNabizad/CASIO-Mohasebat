@@ -1,17 +1,17 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-27 / REV187 / بسته تست مرزی T02EDGE در CI میزبان با نتیجه 7/7
+## وضعیت جاری — 2026-12-27 / REV189 / T02BENCH هدف 5/5؛ timer و حافظه در دسترس نیستند
 
-- کاربر صریحاً تأیید کرده REV186 در Project Sources جایگزین نسخه قبل شده است؛ REV187 در GitHub ثبت شده و پس از جایگزینی دستی کاربر در Project Sources جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV187.md`؛ نسخه کامل REV186 حفظ و الحاقیه 215 افزوده شده؛ read-back عنوان، وضعیت جاری، بخش 215 و انتهای فایل انجام می‌شود.
+- کاربر صریحاً تأیید کرده REV188 در Project Sources جایگزین نسخه قبل شده است؛ REV189 پس از ثبت و راستی‌آزمایی GitHub برای جایگزینی دستی تحویل می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV189.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
-- T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
-- CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
-- T02COMPAT.py با 17 probe برای builtinهای دیگر ساخته شد؛ روی CPython 3.13.5 برابر 17/17 PASS و دو تست harness برابر 2/2 PASS است؛ کاربر اجرای آن در محیط Python ماشین‌حساب را نیز با 17/17 PASS و بدون شکست گزارش کرده است.
-- ClassPad 330 طبق DEC-0013 کاملاً متوقف است و فایل‌های آن فقط سابقه تاریخی‌اند.
-- T02ADV در CI میزبان و طبق گزارش کاربر در محیط Python ماشین‌حساب 6/6 PASS شده است. بسته T02EDGE شامل 7 حالت مرزی/ترکیبی در CI میزبان 7/7 PASS شده؛ اجرای آن روی محیط Python ماشین‌حساب در انتظار است. T02 هنوز برای استفاده آزمونی تأیید نیست: benchmark، رابط ورودی، رگرسیون 56 سؤال و اعتبارسنجی مستقل باقی است. خرید FX-CG50 و شروع T09 تا تکمیل این دروازه‌ها تأیید نمی‌شود.
+- T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
+- **T02BENCH نیز در محیط Python ماشین‌حساب 5/5 PASS شده است**: مدل‌های 2 تا 6 گره و 1 تا 5 عضو پاسخ تحلیلی را پاس کرده‌اند. اما `TIMER: UNAVAILABLE` و `GC_MEMORY_API: UNAVAILBLE` گزارش شده؛ سرعت، حافظه و سقف عملی دستگاه هنوز اندازه‌گیری نشده‌اند.
+- CI میزبان Run #46 شامل 152 تست OK و T02BENCH=5/5 بوده؛ این نتیجه جای benchmark هدف را نمی‌گیرد.
+- T02 هنوز برای استفاده آزمونی تأیید نیست؛ تکمیل بانک 56 سؤال، رابط ورودی، رگرسیون end-to-end و اعتبارسنجی مستقل باز هستند. خرید FX-CG50 و شروع T09 تا عبور از دروازه‌ها تأیید نمی‌شود.
 
 ## فایل‌های T02 برای آزمایش FX-CG50
+
 - [T02CORE.py — موتور اصلی](calculator/fx_cg50/T02CORE.py)
 - [T02CHECK.py — سه مدل smoke test](calculator/fx_cg50/T02CHECK.py)
 - [T02COMPAT.py — 17 آزمون builtinهای محیط](calculator/fx_cg50/T02COMPAT.py)
@@ -194,6 +194,8 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 
 ## پیشرفت REV187 — T02EDGE و بازیابی بانک سؤال‌ها
+- [T02BENCH.py — benchmark اولیه 5/5؛ زمان‌سنج و API حافظه unavailable](calculator/fx_cg50/T02BENCH.py)
+- [گزارش اجرای T02BENCH در محیط Python ماشین‌حساب](test-reports/T02_FXCG50_BENCHMARK_DEVICE_RESULT_2026-12-27.md)
 - [T02EDGE.py — هفت آزمون مرزی/ترکیبی](calculator/fx_cg50/T02EDGE.py)
 - [گزارش CI میزبان T02EDGE — Run #44](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52148787063)
 - [گزارش بازیابی 13 PDF و نمایه 56 سؤال](docs/question-archive/T02_QUESTION_BANK_56_EXTRACTION.md)
@@ -210,3 +212,9 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - [Host CI Run #46](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52151932706): 152 unit tests OK; T02CHECK=3/3, T02ADV=6/6, T02EDGE=7/7, T02BENCH=5/5, py_compile successful.
 - Host timing/memory APIs were insufficient for target performance conclusions; T02BENCH still needs to be run in the calculator Python environment.
 - Current Master: [MASTER_REFERENCE_CASIO_REV188.md](docs/MASTER_REFERENCE_CASIO_REV188.md).
+
+
+## به‌روزرسانی REV189
+- T02BENCH در محیط Python ماشین‌حساب طبق گزارش مستقیم کاربر 5/5 PASS؛ پاسخ تحلیلی برای 2 تا 6 گره قبول است.
+- timer و GC memory API در محیط هدف unavailable گزارش شده‌اند؛ سرعت، حافظه peak و سقف عملی هنوز نامشخص‌اند.
+- گام بعدی: طراحی sweep افزایش اندازه کنترل‌شده، با توقف فوری در خطا/کندی غیرعادی؛ بدون ادعای زمان یا حافظه دقیق.
