@@ -11,6 +11,9 @@ class TestT02Batch03Records(unittest.TestCase):
   fields=('exam','question_no','source_pdf','source_pdf_sha256','source_page_pdf_1based','stem_transcription','geometry','material_section','supports_releases','loads','units','answer_key','t02_fit','ambiguities')
   for r in self.records:
    for f in fields: self.assertIn(f,r,(r['question_id'],f)); self.assertIsNotNone(r[f],(r['question_id'],f))
+ def test_source_hashes(self):
+  expected={'1402 - اسفند.pdf':'15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a','1402 - مهر.pdf':'c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2','1402 - اردیبهشت.pdf':'4396dfce5403933715e5da348838d6968a39c880ae6037155f3c2983f99aa11c'}
+  for r in self.records: self.assertEqual(r['source_pdf_sha256'],expected[r['source_pdf']])
  def test_esfand_q58_max_moment(self):
   q=next(r for r in self.records if r['question_id']=='T02-1402-Esfand-Q58')['answer_key']; self.assertAlmostEqual(3/16,.1875); self.assertEqual(q['M_max'],'3 P L / 16')
  def test_esfand_q59_reaction(self):
