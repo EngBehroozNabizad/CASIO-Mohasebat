@@ -110,5 +110,104 @@
     "T17_active": 1,
     "total_historical": 0,
     "total_active": 0
+  },
+  "additional_corrections": [
+    {
+      "record_id": "1399-Mehr-Q4",
+      "kind": "answer_key_data_correction",
+      "from": {
+        "left_base_moment": "5PL/3",
+        "right_base_moment": "4PL/3"
+      },
+      "to": {
+        "left_base_moment": "4PL/3",
+        "right_base_moment": "5PL/3"
+      },
+      "status": "corrected after visual review of original answer-key PDF page 4",
+      "reason": "The answer key explicitly derives left base shear 4P/3 and right base shear 5P/3; multiplying by column height L gives the corrected moments. The requested left-column moment is option 2, 4PL/3."
+    }
+  ],
+  "solver_regressions": [
+    {
+      "record_id": "1402-Mehr-Q1",
+      "scope": "L-frame support moment",
+      "expected": "|MA|=M/7",
+      "status": "host CI PASS",
+      "run": 57,
+      "normalization_note": "Neglected axial deformation approximated with large A=1e8, not exact MPC."
+    },
+    {
+      "record_id": "1403-Mordad-Q3",
+      "scope": "brace axial compression/tension ratio only",
+      "expected": "25/26=0.961538...≈0.96",
+      "status": "host and flat T02CORE parity PASS",
+      "runs": [
+        66,
+        67
+      ],
+      "normalization_note": "Reduced rigid-top axial-truss compatibility model; not a full frame response model."
+    },
+    {
+      "record_id": "1399-Mehr-Q4",
+      "scope": "left/right cantilever-column base moments with axial top spring",
+      "expected": {
+        "left": "4PL/3",
+        "right": "5PL/3"
+      },
+      "status": "host and flat T02CORE parity PASS",
+      "runs": [
+        70,
+        72
+      ],
+      "normalization_note": "E=I=L=P=1 normalized; axial truss top spring has EA/L=3 matching k=3EI/L^3."
+    }
+  ],
+  "ci_evidence": {
+    "reclassification_audit": {
+      "run": 62,
+      "run_id": 52177269165,
+      "job_id": 161346170793,
+      "conclusion": "success",
+      "unit_tests": 221
+    },
+    "brace_solver_initial_attempt": {
+      "run": 64,
+      "run_id": 52177471597,
+      "job_id": 161346833889,
+      "conclusion": "failure",
+      "cause": "The rigid-link path retained a zero-stiffness unlinked rotational DOF at the truss-only bottom joint."
+    },
+    "solver_core_fix": {
+      "source_commit": "71383f90ac5388d36beaea9f38d4886a524cfccc",
+      "flat_commit": "2f92553be1ab4db86836700a709da1d610ffce4b"
+    },
+    "brace_solver_after_fix": {
+      "run": 66,
+      "run_id": 52177667479,
+      "job_id": 161347475861,
+      "conclusion": "success",
+      "unit_tests": 222
+    },
+    "brace_flat_parity": {
+      "run": 67,
+      "run_id": 52177749153,
+      "job_id": 161347750760,
+      "conclusion": "success",
+      "unit_tests": 223
+    },
+    "q4_frame_solver": {
+      "run": 70,
+      "run_id": 52178116082,
+      "job_id": 161348900538,
+      "conclusion": "success",
+      "unit_tests": 225
+    },
+    "q4_flat_parity": {
+      "run": 72,
+      "run_id": 52178284445,
+      "job_id": 161349434400,
+      "conclusion": "success",
+      "unit_tests": 226
+    }
   }
 }
