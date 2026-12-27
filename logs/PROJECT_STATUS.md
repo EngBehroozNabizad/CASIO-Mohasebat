@@ -103,3 +103,13 @@ T02COMPAT طبق گزارش کاربر 17/17 PASS و T02ADV در محیط Python
 - `T02_QUESTION_BANK_56_INDEX.csv`: نمایه 56 ردیف فعال F01/T02 بر اساس ماتریس‌های Master.
 - سؤال 28 آبان 1405 با خانواده F02 و الگوریتم T02 cross-family است؛ جزو 56 سؤال F01/T02 نیست، اما شاخه حرارتی T02 را پوشش می‌دهد.
 - استخراج و بازبینی کامل متن/شکل/ابعاد/واحدها و پاسخ مرجع 56 سؤال هنوز انجام نشده است.
+
+
+## Current update — REV188 (2026-12-27)
+- User confirmed REV187 replaced the previous Project Sources Master.
+- T02EDGE: 7/7 PASS in calculator Python environment, according to direct user report; exact runtime/emulator-vs-device details and raw output were not supplied.
+- Added calculator/fx_cg50/T02BENCH.py and integrated it into the host regression workflow.
+- Host CI Run #46 (52151932706), Job 161264636324, commit c56deeb861f8139bdcada9a12349b0151ff032ba: CPython 3.13.18; 152 unit tests OK; T02CHECK=3/3, T02ADV=6/6, T02EDGE=7/7, T02BENCH=5/5; py_compile success.
+- Host timer resolution was inadequate for small timing values and host gc.mem_free was unavailable. This is not a target benchmark.
+- Next: user runs only T02BENCH.py beside T02CORE.py in the calculator Python folder and reports the full output. Then determine actual timer/GC APIs and safely expand mesh sizes.
+- Open: target timing/memory, practical node/member limit, complete 56-question data, T02 input UI, 56-question end-to-end regression, independent engineering validation. T02 exam approval, FX-CG50 purchase, and T09 remain blocked.
