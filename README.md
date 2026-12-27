@@ -225,3 +225,12 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 ## سیاست جاری Master Reference — REV194
 
 **GitHub در مخزن `EngBehroozNabizad/CASIO-Mohasebat` تنها مرجع Master Reference است. Master جاری در آغاز هر چت مستقیماً از GitHub خوانده می‌شود؛ نسخه کامل بعدی در همان مخزن ثبت و read-back می‌شود و سپس نسخه قبلی از `docs/` حذف می‌شود. Masterها نه در Project Sources و نه در Library قرار می‌گیرند و برای کاربر نیز فایل یا لینک ارسال نمی‌شود؛ پس از موفقیت فقط شماره REV گزارش می‌شود. Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی باقی می‌ماند.**
+
+
+## T02 question extraction — Batch 01 (2026-12-28)
+- First 10 matrix-linked rows were extracted from the original PDFs and visually checked: 10 records stored in `docs/question-archive/T02_BATCH_01_EXTRACTED.json`.
+- Nine are still T02 candidates requiring exact solver-input mapping; 1398 Mehr Q36 is a clear source/matrix mismatch (the PDF's Q36 is concrete-column design, not T02) and is excluded pending taxonomy correction. The 56-row index was not silently altered.
+- Q17 live-load pattern to upward/downward shear mapping and Q11 answer-key-only service-wind/drift assumptions remain open.
+- Six batch data-integrity/arithmetic tests were written and passed locally; no T02CORE regression or new emulator run was performed.
+- Report: `test-reports/T02_BATCH_01_EXTRACTION_2026-12-28.md`; session log: `logs/2026-12-28-t02-extraction-batch01.md`.
+- Current Master after this batch: REV195.
