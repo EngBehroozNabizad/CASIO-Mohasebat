@@ -15,3 +15,5 @@
 
 - CI Run #49 / ID `52168446533`, Job `161317623272`, commit `f7097aaa3c4feb94571e8282f3f13486dfdc88fb`: success on GitHub Actions ubuntu-latest / CPython 3.13.18. Actual unit output: 159 tests in 0.149s, OK; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4; py_compile success. This is host CI only, not emulator/device execution.
 - Master REV195 was read back and verified (1,007,445 characters; 13,384 lines; title, top status, section 221, end marker, preserved REV194 body and GitHub-only policy checked). REV194 was then deleted in commit `5b317511ddc6f97f76628296ad52d50f567642f7`; a subsequent fetch of REV194 returned not found.
+
+- After visual review of original 1399 Mehr Q4 PDF page 4, corrected the left/right base moments in the batch record: left=4PL/3, right=5PL/3 (the earlier extracted record had them swapped). Matrix and extraction report updated. Added normalized frame+axial-spring solver regression; expected left/right magnitudes 4/3 and 5/3.
