@@ -5,7 +5,7 @@ from casio_structural.frame2d import analyze
 class HistoricalT02QuestionModelTests(unittest.TestCase):
     def test_1402_mehr_q1_l_frame_support_moment(self):
         # Original source: 1402 Mehr, Q1, PDF page 1.
-        # Two equal-EI members AB and BC, A fixed, C vertical roller,
+        # Two equal-EI members AB and BC, A fixed, C pinned support,
         # end couple M at C. Answer-key magnitude at support A is M/7.
         # Large A approximates the stem's neglected axial deformations; this is
         # a convergence approximation, not an exact axial-inextensibility MPC.
@@ -25,7 +25,7 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         ]
         restraints = {
             0: (True, True, True),
-            2: (False, True, False),
+            2: (True, True, False),
         }
         loads = {2: (0.0, 0.0, applied_moment)}
         result = analyze(nodes, elements, restraints, loads)
