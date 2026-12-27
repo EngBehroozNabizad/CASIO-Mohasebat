@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-27 / REV190 / تمام آزمون‌های T02 تا اینجا روی شبیه‌ساز Windows
 
 - کاربر تأیید کرد REV189 در Project Sources جایگزین نسخه قبل شده است؛ REV190 پس از ثبت و راستی‌آزمایی GitHub برای جایگزینی دستی تحویل می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV191.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV192.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
@@ -26,6 +26,7 @@
 - [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
+- بانک 56 سؤال F01/T02: هر 56 ردیف CSV اکنون به ردیف دقیق ماتریس منبع پیوند خورده است؛ متن/شکل/داده عددی کامل همه سؤال‌ها هنوز استخراج نشده است.
 - T02STRESS.py: sweep میزبان 8/12/16/20 گره؛ CI Run #48، نتیجه 4/4 PASS. این نتیجه اجرای CPython میزبان است، نه شبیه‌ساز.
 - T02ADV.py با شش سناریوی نماینده برای release، spring، rigid link، truss، initial deformation و prescribed displacement آماده شده است.
 - GitHub Actions Run 52143652027 / #40: 150 تست میزبان OK؛ T02ADV=6/6 PASS؛ T02CHECK و py_compile موفق.
