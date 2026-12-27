@@ -1,0 +1,228 @@
+{
+  "batch_id": "T02-BATCH-04",
+  "created_date": "2026-12-28",
+  "source_basis": "Original PDFs extracted from user RAR archives; cited pages text-extracted and visually reviewed.",
+  "records": [
+    {
+      "question_id": "T02-1402-Ordibehesht-Q3",
+      "exam": "1402 Ordibehesht",
+      "question_no": 3,
+      "source_pdf": "1402 - اردیبهشت.pdf",
+      "source_pdf_sha256": "4396dfce5403933715e5da348838d6968a39c880ae6037155f3c2983f99aa11c",
+      "source_page_pdf_1based": 4,
+      "stem_transcription": "در سازه شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضا و نیز از آثار مرتبه دوم صرف‌نظر شود، کدامیک از گزینه‌های زیر صحیح است؟",
+      "geometry": "قاب مثلثی/خرپایی با اعضای مایل 45 درجه، تکیه‌گاه‌های A/B/C و بارهای متمرکز گره‌ای P.",
+      "material_section": "EI اعضا مطابق شکل؛ تغییرشکل محوری و برشی حذف.",
+      "supports_releases": "A/B/C مطابق شکل؛ امکان تشکیل خرپای پایدار فرض شده.",
+      "loads": "بارهای متمرکز فقط در گره‌ها.",
+      "units": "مفهومی.",
+      "answer_key": {
+        "option": 4,
+        "statement": "لنگر خمشی در هر سه تکیه‌گاه A و B و C صفر است."
+      },
+      "t02_fit": "candidate_for_truss_limit_logic",
+      "ambiguities": [
+        "پایداری خرپای معادل و حذف دقیق تغییرشکل محوری باید صریح مدل شود."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Ordibehesht-Q59",
+      "exam": "1402 Ordibehesht",
+      "question_no": 59,
+      "source_pdf": "1402 - اردیبهشت.pdf",
+      "source_pdf_sha256": "4396dfce5403933715e5da348838d6968a39c880ae6037155f3c2983f99aa11c",
+      "source_page_pdf_1based": 91,
+      "stem_transcription": "در قاب شکل زیر جابه‌جایی افقی گره A مطابق کدامیک از گزینه‌های زیر است؟ از تغییر طول محوری و تغییر شکل برشی اعضای قائم و نیز از آثار مرتبه دوم صرف‌نظر شود.",
+      "geometry": "قاب یک‌طبقه با تیر بالایی صلب و دو ستون EI به ارتفاع h؛ دهانه h؛ دو نیروی افقی P در بالا و پایین در جهت مخالف.",
+      "material_section": "EI ستون‌ها یکسان؛ تیر صلب؛ تغییرشکل محوری ستون‌ها و برش نادیده.",
+      "supports_releases": "پای چپ گیردار؛ پای راست مفصلی مطابق شکل؛ اتصالات بالا صلب.",
+      "loads": "دو نیروی افقی P در بالا و پایین قاب در جهت مخالف.",
+      "units": "نمادی؛ جابه‌جایی.",
+      "answer_key": {
+        "option": 2,
+        "expression": "Delta_A = 5 P h^3 / (6 E I)",
+        "derivation": "Δ=Ph³/(3EI)+Ph³/(2EI)."
+      },
+      "t02_fit": "candidate; frame virtual-work displacement",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Ordibehesht-Q60",
+      "exam": "1402 Ordibehesht",
+      "question_no": 60,
+      "source_pdf": "1402 - اردیبهشت.pdf",
+      "source_pdf_sha256": "4396dfce5403933715e5da348838d6968a39c880ae6037155f3c2983f99aa11c",
+      "source_page_pdf_1based": 92,
+      "stem_transcription": "نیروی F با زاویه ثابت 45 درجه به عضو CD وارد می‌شود؛ محل اثر x را طوری تعیین کنید که دوران گره B صفر شود.",
+      "geometry": "قاب L شکل؛ CD افقی با EI و طول L؛ AB قائم با EI و طول L؛ BD قائم با 2EI و طول L/4.",
+      "material_section": "AB/CD با EI و BD با 2EI.",
+      "supports_releases": "A گیردار؛ B و D اتصالات صلب.",
+      "loads": "نیروی مایل 45 درجه F در فاصله x از C روی CD.",
+      "units": "x و L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "x = 3L/4"
+      },
+      "t02_fit": "candidate; inclined point load and zero-rotation constraint",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1403-Aban-Q1",
+      "exam": "1403 Aban",
+      "question_no": 1,
+      "source_pdf": "1403 - آبان.pdf",
+      "source_pdf_sha256": "0d3a2767d33ffb94dfa0b6740ed171dff1e6036218cae9caa3f183b311d87c20",
+      "source_page_pdf_1based": 1,
+      "stem_transcription": "در سازه شکل زیر در محل تکیه‌گاه غلتکی مقدار جابه‌جایی افقی کدام است؟ EI اعضا یکسان؛ تغییر طول محوری اعضا نادیده.",
+      "geometry": "قاب L شکل با AB قائم به طول L و BC افقی به طول L؛ بار افقی P در B؛ تکیه‌گاه غلتکی C.",
+      "material_section": "EI یکسان؛ تغییرطول محوری نادیده.",
+      "supports_releases": "A گیردار؛ C غلتکی؛ B صلب.",
+      "loads": "نیروی افقی P در B.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta_C = 7 P L^3 / (48 E I)",
+        "derivation": "سازگاری دوران در B؛ MB=3PL/8."
+      },
+      "t02_fit": "candidate; axial-rigid beam behavior may require large EA approximation",
+      "ambiguities": [
+        "EA بزرگ تقریب است، نه قید محوری دقیق."
+      ]
+    },
+    {
+      "question_id": "T02-1403-Aban-Q2",
+      "exam": "1403 Aban",
+      "question_no": 2,
+      "source_pdf": "1403 - آبان.pdf",
+      "source_pdf_sha256": "0d3a2767d33ffb94dfa0b6740ed171dff1e6036218cae9caa3f183b311d87c20",
+      "source_page_pdf_1based": "1-2",
+      "stem_transcription": "مقدار جابه‌جایی قائم در محل اثر لنگر متمرکز M کدام است؟ EI اعضا یکسان؛ تغییر طول محوری نادیده.",
+      "geometry": "قاب با عضو قائم دوطرفه به طول‌های L در بالا و پایین گره B؛ عضو افقی از B به تکیه‌گاه چپ و انتهای راست C؛ لنگر M در C.",
+      "material_section": "EI تمام اعضا یکسان.",
+      "supports_releases": "تکیه‌گاه‌های قائم و چپ مطابق شکل صفحه 1.",
+      "loads": "لنگر M در C.",
+      "units": "M لنگر، L طول.",
+      "answer_key": {
+        "option": 4,
+        "expression": "Delta_C = 13 M L^2 / (22 E I)"
+      },
+      "t02_fit": "candidate; frame compatibility",
+      "ambiguities": [
+        "توپولوژی دقیق عضو قائم و تکیه‌گاه A باید از شکل ثبت شود."
+      ]
+    },
+    {
+      "question_id": "T02-1403-Aban-Q3",
+      "exam": "1403 Aban",
+      "question_no": 3,
+      "source_pdf": "1403 - آبان.pdf",
+      "source_pdf_sha256": "0d3a2767d33ffb94dfa0b6740ed171dff1e6036218cae9caa3f183b311d87c20",
+      "source_page_pdf_1based": 2,
+      "stem_transcription": "به ازای چه مقدار h1/h2 مقدار حداکثر لنگر خمشی در ستون‌های کوتاه به یکدیگر خواهد رسید؟",
+      "geometry": "قاب با تیر بالایی صلب؛ ستون چپ EI با ارتفاع h1 و ستون راست 2EI با ارتفاع h2؛ بار افقی P بالا.",
+      "material_section": "ستون چپ EI؛ راست 2EI.",
+      "supports_releases": "پای چپ گیردار و راست مفصلی مطابق شکل؛ اتصال بالا صلب.",
+      "loads": "نیروی افقی P در بالا.",
+      "units": "نسبت بدون بعد.",
+      "answer_key": {
+        "option": 2,
+        "ratio_h1_to_h2": 1
+      },
+      "t02_fit": "candidate; stiffness ratio and column moment comparison",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1403-Aban-Q60",
+      "exam": "1403 Aban",
+      "question_no": 60,
+      "source_pdf": "1403 - آبان.pdf",
+      "source_pdf_sha256": "0d3a2767d33ffb94dfa0b6740ed171dff1e6036218cae9caa3f183b311d87c20",
+      "source_page_pdf_1based": "68-69",
+      "stem_transcription": "به ازای چه مقدار L/h لنگر خمشی وسط دهانه تیر برابر لنگر خمشی دو انتهای آن می‌شود؟",
+      "geometry": "قاب پرتال متقارن با دهانه L و ارتفاع ستون h؛ بار گسترده یکنواخت q روی تیر؛ بدون حرکت جانبی.",
+      "material_section": "EI تمام اعضا یکسان.",
+      "supports_releases": "پای ستون‌ها گیردار؛ اتصالات صلب.",
+      "loads": "بار گسترده q روی تیر.",
+      "units": "نسبت بدون بعد.",
+      "answer_key": {
+        "option": 1,
+        "ratio_L_to_h": 1.5,
+        "expression": "L/h = 3/2"
+      },
+      "t02_fit": "candidate; symmetric frame moment comparison",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1403-Mordad-Q1",
+      "exam": "1403 Mordad",
+      "question_no": 1,
+      "source_pdf": "1403 - مرداد.pdf",
+      "source_pdf_sha256": "c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba",
+      "source_page_pdf_1based": 1,
+      "stem_transcription": "حداکثر جابه‌جایی افقی تکیه‌گاه B کدام است؟",
+      "geometry": "قاب L شکل با ستون AB و تیر BC هر دو طول L؛ بار افقی P در B؛ تکیه‌گاه غلتکی C.",
+      "material_section": "EI اعضا یکسان؛ تغییرطول محوری و برش نادیده.",
+      "supports_releases": "A گیردار؛ C غلتکی؛ B صلب.",
+      "loads": "نیروی افقی P در B.",
+      "units": "P نیرو، L طول.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta_B = 3 P L^3 / (2 E I)"
+      },
+      "t02_fit": "candidate; axial-rigid horizontal member",
+      "ambiguities": [
+        "فرض حذف تغییرطول محوری تیر ممکن است با EA بزرگ تقریب زده شود."
+      ]
+    },
+    {
+      "question_id": "T02-1403-Mordad-Q2",
+      "exam": "1403 Mordad",
+      "question_no": 2,
+      "source_pdf": "1403 - مرداد.pdf",
+      "source_pdf_sha256": "c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba",
+      "source_page_pdf_1based": "2-3",
+      "stem_transcription": "به ازای چه مقدار L/h لنگر خمشی مثبت حداکثر تیر برابر دو برابر لنگر خمشی منفی حداکثر خواهد بود؟",
+      "geometry": "قاب پرتال با دو ستون ارتفاع h و تیر طول L؛ بار قائم P در وسط تیر؛ پایه‌های مفصلی.",
+      "material_section": "EI همه اعضا یکسان؛ تغییرشکل محوری/برشی و آثار مرتبه دوم نادیده.",
+      "supports_releases": "پای ستون‌ها مفصلی؛ اتصالات تیر به ستون صلب.",
+      "loads": "بار قائم P در وسط تیر.",
+      "units": "نسبت بدون بعد.",
+      "answer_key": {
+        "option": null,
+        "expression": "L/h = 4/3"
+      },
+      "t02_fit": "candidate; answer-key/options conflict must be resolved",
+      "ambiguities": [
+        "گزینه‌های چاپ‌شده صفحه 2 برابر 6،4،3،2 دیده می‌شوند؛ مقدار 4/3 در بین گزینه‌های قابل مشاهده نیست."
+      ]
+    },
+    {
+      "question_id": "T02-1403-Mordad-Q3",
+      "exam": "1403 Mordad",
+      "question_no": 3,
+      "source_pdf": "1403 - مرداد.pdf",
+      "source_pdf_sha256": "c9c2ed61b7edc3a642d0299f70b01b7dddbc5d46fa42571f2f9e5221b0e2a0ba",
+      "source_page_pdf_1based": 4,
+      "stem_transcription": "نسبت نیروی محوری مهاربند فشاری به نیروی محوری مهاربند کششی در سازه چقدر است؟",
+      "geometry": "قاب مهاربندی؛ ارتفاع 4m، دهانه چپ 6m و راست 3m؛ دو مهاربند مورب به گره پایینی میانی.",
+      "material_section": "مساحت دو مهاربند برابر؛ تغییرشکل محوری اعضای افقی/قائم نادیده.",
+      "supports_releases": "پایه‌های ستون‌ها مطابق شکل؛ مهاربندها دو سر مفصلی.",
+      "loads": "نیروی افقی F در گره بالایی چپ.",
+      "units": "نسبت بدون بعد؛ ابعاد m.",
+      "answer_key": {
+        "option": 4,
+        "ratio_compression_to_tension": 0.96,
+        "derivation": "l1=√52m و l2=5m؛ با تصویر نیروها و سختی محوری، نسبت 0.96."
+      },
+      "t02_fit": "candidate; truss axial stiffness and direction cosines",
+      "ambiguities": []
+    }
+  ],
+  "batch_summary": {
+    "records_reviewed": 10,
+    "candidate_for_2D_T02": 10,
+    "source_answer_option_mismatch": 1,
+    "confirmed_solver_regression": 0,
+    "note": "All ten are 2D frame/truss or BMD logic candidates. One item (1403 Mordad Q2) has a conflict between the answer-key ratio and printed options."
+  }
+}
