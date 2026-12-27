@@ -165,7 +165,7 @@ run("FREE THERMAL TRUSS", check_free_thermal_truss_expansion)
 run("RESTRAINED THERMAL TRUSS", check_fully_restrained_thermal_truss)
 run("RELEASE + TWO-SPAN COMBINED LOADS", check_released_two_span_combined_load_equilibrium)
 run("INCLINED TRUSS ORIENTATION", check_truss_orientation_invariance)
-run("DEGENERATE / NONPOSITIVE INPUTS", check_degenerate_and_nonpositive_frame_inputs)
+run("DEGENERATE / NONPOSITIVE INPUTS", check_degenerate_and_nonpositive_frame_inputs_rejected)
 print("RESULT:", passed, "/", total)
 if passed == total:
     print("ALL CHECKS PASSED")
