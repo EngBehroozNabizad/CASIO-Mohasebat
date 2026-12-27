@@ -13492,7 +13492,7 @@ ALL CHECKS PASSED
 
 
 ### 222-8. همگام‌سازی نهایی README، PROJECT_STATUS و گزارش نشست
-- گزارش نشست کامل این بازنگری: `logs/2026-12-28-rev196-session.md`؛ commit `a95fcb0e906db5d030576be2e9dcff6a4c54414a`؛ Blob read-back `c2384294b8690024cc49560c5de24fecb399336f`.
+- گزارش نشست کامل این بازنگری: `logs/2026-12-28-rev196-session.md`؛ commit اولیه `a95fcb0e906db5d030576be2e9dcff6a4c54414a` و commit نهایی ثبت read-back `ea03acfa7f942a218b8e256561b26ff948fe54e4`؛ Blob نهایی `694a910abb4ae63c06d3f899c6d03160b254557f`.
 - README به REV196، پنج فایل JSON دسته‌ای و گزارش‌های دسته‌ها همگام شد؛ commit نهایی لینک‌ها `d3ccab53ac5129ff71aff27fe21ee61551a4d5ef`؛ Blob `85b1a4f74dab2f57c5e930cc4cd6c797f9947a16`.
 - `logs/PROJECT_STATUS.md` با وضعیت REV196 و نقطه توقف جدید همگام شد؛ commit `c0a91f93777f2f88cc0ab84ccf41b4e9355af950`؛ Blob `e3dcdf40f26391630094aa8261434abc0c1110f9`.
 - REV196 پس از اصلاح عنوان و سربرگ read-back شد؛ Blob نهایی پیش از این همگام‌سازی `9fcd5c046b44886562c9cfc46e0126f5cd99fcc7`. این الحاقیه فقط سوابق همگام‌سازی نهایی را اضافه می‌کند و هیچ نتیجه آزمون یا ادعای فنی جدیدی ایجاد نمی‌کند.
