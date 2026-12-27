@@ -84,3 +84,11 @@ Continue the next contiguous batch of matrix-linked candidates and prepare exact
 - The first extraction record had those two values swapped. The JSON, this report and the matrix entry have been corrected; option 2 remains the answer for the requested left base moment.
 - A solver regression was added: two cantilever columns with EI=1 and unit height, an axial-only top link with EA/L=3 (matching k=3EI/L³), and top horizontal loads P=1 and 2P=2. Expected magnitudes: 4/3 and 5/3.
 - These normalized values preserve the requested proportional answer; no numerical E/I/P values were attributed to the actual question.
+
+
+## Solver regressions and CI for Q4 correction
+- New host model test: `test_1399_mehr_q4_cantilever_columns_with_top_spring` in `tests/test_t02_question_models.py`. Normalized units E=I=L=P=1; two fixed-base columns and axial-only top link EA/L=3. Expected base moments: left=4/3 and right=5/3.
+- Flat-target parity test: `test_1399_mehr_q4_flat_fx_cg50_core_matches_host` runs the same data against `calculator/fx_cg50/T02CORE.py`.
+- CI Run #70: Run ID `52178116082`, Job ID `161348900538`, success; 225 unit tests OK; Q4 host model PASS; T02CHECK=3/3, T02ADV=6/6, T02EDGE=7/7, T02BENCH=5/5, T02STRESS=4/4; py_compile success.
+- CI Run #72: Run ID `52178284445`, Job ID `161349434400`, success; 226 unit tests OK; both Q4 host and flat-core tests PASS; all five T02 smoke probes and py_compile successful.
+- Both runs were CPython/GitHub Actions host executions, not a Windows fx-CG Manager PLUS emulator run or physical FX-CG50 run.
