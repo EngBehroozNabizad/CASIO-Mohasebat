@@ -44,7 +44,17 @@ Full structured records: docs/question-archive/T02_BATCH_02_EXTRACTED.json.
 - Written locally: 10 structured records, report and 10-test suite.
 - Actually executed: PDF text extraction and visual page review, plus final 10/10 tests.
 - Independently checked: listed arithmetic relations only; comprehensive engineering validation remains open.
-- GitHub registration/read-back: pending.
+- GitHub registration/read-back: completed after commit and content fetch verification.
 
 ## Next step
 Continue the next index batch and map exact inputs for clear 2D cases. Keep the 3D grillage item outside current T02.
+
+
+## GitHub registration and CI
+- Data commit f0080ba1a755d21824aa6705955c23436ca303bf; read-back blob 556d93224fb1de35d12dfee649100baefed66e3b.
+- Test commit 66292ca8f7ee42711c5ffa80a40bb28059ed6376; read-back blob 02f489b1006653b0855e092126fab0d0581a190a.
+- Report initial commit ced1b8414070c2a61bb16a59a8e7913b95a24740; read-back blob 770333942f90203cf9cfeb5fb07a6165d2a8bba0.
+- Session log commit 2151e9e2d70b280761b223beeeb473fb484f77b9; read-back blob cfbf2d85564da0d54b6ca24f12c04503d054f2ed.
+- Workflow trigger commit 5bc7454adea195d83eaff4dd1c9693d0b302e981; read-back blob 1db3632ffd634d58547c0583c05fe6fac0eef8d6.
+- CI Run #50: Run ID 52169581860, Job ID 161321298926, success; 169 tests OK; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4; py_compile success. Host CI only.
+- All listed files were fetched from GitHub after writes and content markers/JSON count verified.
