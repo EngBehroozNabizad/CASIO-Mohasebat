@@ -3,7 +3,7 @@
 
 ## مرجع و مخزن
 - کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV183؛ REV185 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ عنوان، بخش‌ها، انتهای فایل و حفظ تاریخچه read-back و کنترل شده‌اند.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ Blob SHA: `d85075e409bde88e81a6117922143a2fa52dad84`؛ 969,633 کاراکتر و 12,931 خط؛ عنوان، بخش 213، حفظ محتوای REV184 و پایان فایل read-back و کنترل شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
@@ -71,6 +71,10 @@ ALL CHECKS PASSED
 - `test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md`
 - `test-reports/T02_FXCG50_COMPAT_DEVICE_RESULT_2026-12-27.md`
+- `test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md`
+- `logs/2026-12-27-t02-advanced-probe.md`
+- `calculator/fx_cg50/T02ADV.py`
+- `tests/test_fx_cg50_advanced_probe.py`
 - `logs/2026-12-27-t02-compat-device-result.md`
 - `logs/2026-12-27-t02-fxcg50-device-smoke.md`
 - `decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md`
