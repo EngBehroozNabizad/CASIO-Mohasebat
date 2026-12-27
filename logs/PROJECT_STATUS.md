@@ -2,8 +2,8 @@
 آخرین به‌روزرسانی: 2026-12-27 — REV185 / T02COMPAT موفق و بسته T02ADV در انتظار اجرای ماشین‌حساب
 
 ## مرجع و مخزن
-- کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV183؛ REV184 پس از جایگزینی دستی کاربر جاری می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ read-back و مشخصات Blob پس از ثبت کنترل می‌شود.
+- کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ مبنای این بازنگری Project Sources=REV183؛ REV185 پس از جایگزینی دستی کاربر جاری می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV185.md`؛ نسخه کامل REV184 با الحاقیه 213 حفظ شده؛ عنوان، بخش‌ها، انتهای فایل و حفظ تاریخچه read-back و کنترل شده‌اند.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ branch `main`؛ push=true.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
