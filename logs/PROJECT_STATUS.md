@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-27 — REV193 / روش تحویل GitHub + Library تثبیت شد؛ Project Sources خالی
+آخرین به‌روزرسانی: 2026-12-27 — REV194 / GitHub تنها مرجع Master Reference
 
 ## تصحیح محیط اجرا
 - کاربر تأیید کرد تمام برنامه‌ها و بسته‌های T02 را روی شبیه‌ساز رسمی Casio fx-CG Manager PLUS در Windows آزمایش می‌کند.
@@ -11,8 +11,8 @@
 - هیچ سورس یا تستی در این اصلاح تغییر نکرد و تست تازه‌ای اجرا نشد.
 
 ## مرجع و مخزن
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV193.md`.
-- کاربر اعلام کرده Master قبلی را حذف کرده و در حال حاضر Project Sources فاقد Master Reference است؛ REV193 باید توسط کاربر از Library یا GitHub اضافه و سپس تأیید شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV194.md`.
+- **Project Sources عمداً فاقد Master Reference است و فقط برای PDF آزمون‌های گذشته و منابع مقرراتی استفاده می‌شود؛ Master فقط در GitHub نگهداری می‌شود.**
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
 - هیچ تغییری در مخزن `EngBehroozNabizad/RASTA` انجام نشده است.
@@ -47,3 +47,11 @@
 - قاعده دائمی: پس از read-back موفق GitHub، همان نسخه کامل در Library شخصی ChatGPT بارگذاری شود؛ وضعیت GitHub، Library و Project Sources جدا گزارش شود.
 - کاربر اعلام کرده Project Sources فعلاً فاقد Master است؛ جایگزینی REV193 هنوز انجام نشده و منتظر اقدام/تأیید کاربر است.
 - این تغییر مستنداتی است؛ تست نرم‌افزاری یا اجرای مهندسی تازه‌ای انجام نشد.
+
+
+## REV194 — GitHub تنها مرجع Master Reference
+- کاربر تصمیم گرفت GitHub مخزن `EngBehroozNabizad/CASIO-Mohasebat` تنها مرجع Master Reference باشد.
+- Master جاری در آغاز هر چت توسعه‌ای مستقیماً از GitHub خوانده می‌شود؛ پس از هر بازنگری نسخه کامل جدید ثبت و read-back می‌شود و نسخه قبلی پس از راستی‌آزمایی حذف می‌شود.
+- **Masterها در Project Sources یا Library بارگذاری نمی‌شوند و برای کاربر نیز فایل یا لینک ارسال نمی‌شود؛ فقط شماره REV و گزارش کوتاه ثبت موفق اعلام می‌شود.**
+- Project Sources برای PDF آزمون‌های گذشته، منابع مقرراتی و فایل‌های ورودی مهم باقی می‌ماند. خالی بودن Sources از Master عمدی است.
+- هیچ تست نرم‌افزاری یا اعتبارسنجی مهندسی تازه‌ای در این تغییر مستنداتی اجرا نشده است.
