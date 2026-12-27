@@ -61,3 +61,13 @@ Commit/read-back the final 16 records and reports, then update the Master. Prior
 - Workflow trigger commit 426bc17aea01cec8ea0dcd9f44e39625f038d8ea; read-back blob 1db3632ffd634d58547c0583c05fe6fac0eef8d6.
 - CI Run #59 (52172292398), Job 161329986020: success; 215 tests OK; batch 05 data tests included; all T02 smoke probes and py_compile success. Host CI only.
 - All files fetched back from GitHub; 16 JSON records parsed and checked.
+
+
+## GitHub registration and CI
+- Data commit aa4ac7c4070a19cb55edce23cde1968e8c3826f2; read-back blob e9c718d2d0b3a66e8fa9bbda40578ecdce423331.
+- Test commit 0ac367ad0b18245445d0bce4b0a96af25672e2c9; read-back blob 60082b24d13272d84c31a512153f775acbca6f83.
+- Report commit 229d8904d90560d0b98044ee9805607de55f5cbd; read-back blob 82cb73013626fb8145baff73df648ff51a08d80a.
+- Session log commit 227b0faa8154b09fdc2edd49d3458955a8210f3e; read-back blob c10fa1a4118355f8ed09a117b034662ee622893d.
+- Workflow trigger commit 426bc17aea01cec8ea0dcd9f44e39625f038d8ea; read-back blob 1db3632ffd634d58547c0583c05fe6fac0eef8d6.
+- CI Run #59: Run 52172292398, Job 161329986020, success; 215 tests OK; batch 05 tests included; all T02 smoke probes and py_compile success. Host CI only.
+- All files fetched back; 16 JSON records parsed and checked.
