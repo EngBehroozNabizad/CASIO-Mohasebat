@@ -13622,6 +13622,6 @@ ALL CHECKS PASSED
 - گزارش ممیزی نهایی T02: docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md؛ Blob 635c851381e2126c970ed30ded1b18016d25156c.
 - گزارش رگرسیون مدل‌ها: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ Blob 8898af81c3ddcb599e99d71f6a012a9672375aa8.
 - log نشست: logs/2026-12-28-rev197-session.md؛ Blob 0f9e45db9b7642bf607d5239148eb6e8b79f4fbf.
-- Master REV197 پس از read-back تأیید می‌شود و REV196 تنها پس از این تأیید از docs حذف خواهد شد. هیچ Master در Project Sources یا Library بارگذاری نمی‌شود.
+- Master REV197 از GitHub read-back و راستی‌آزمایی شد: Blob SHA اولیه read-back `75e477f71d701beea53816b7c806efd015fe9864`، 1,030,628 کاراکتر و 13,628 خط؛ عنوان، بخش‌های 223–225، حفظ بدنه REV196 و نشانگر انتهایی کنترل شدند. پس از تأیید، REV196 با commit `fe90fa2487d8efdcc4110ba2c14eda369069e55d` حذف و fetch مجدد آن NOT_FOUND شد. Master فقط در GitHub است.
 
 **پایان الحاقیه REV197.**
