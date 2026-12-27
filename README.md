@@ -1,13 +1,13 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-27 / REV183 / اجرای موفق T02CHECK در محیط FX-CG50
+## وضعیت جاری — 2026-12-27 / REV184 / اجرای موفق T02CHECK و T02COMPAT در محیط Python ماشین‌حساب
 
-- کاربر صریحاً تأیید کرده REV182 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV182 است.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV183.md`؛ Blob SHA: `f1b63896ac426a4a5e6334022a5a25dd6ef02286`؛ 961,700 کاراکتر و 12,810 خط؛ عنوان، بخش 211، حفظ کامل REV182 و پایان فایل read-back و کنترل شد.
+- کاربر صریحاً تأیید کرده REV183 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV183 است و REV184 پس از جایگزینی دستی جاری می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV184.md`؛ نسخه کامل REV183 با الحاقیه 212 حفظ شده؛ read-back و مشخصات Blob در گزارش همین بازنگری کنترل می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
 - CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
-- T02COMPAT.py با 17 probe برای builtinهای دیگر ساخته شد؛ روی CPython 3.13.5 برابر 17/17 PASS و دو تست harness برابر 2/2 PASS است؛ هنوز روی محیط Python ماشین‌حساب اجرا نشده است.
+- T02COMPAT.py با 17 probe برای builtinهای دیگر ساخته شد؛ روی CPython 3.13.5 برابر 17/17 PASS و دو تست harness برابر 2/2 PASS است؛ کاربر اجرای آن در محیط Python ماشین‌حساب را نیز با 17/17 PASS و بدون شکست گزارش کرده است.
 - ClassPad 330 طبق DEC-0013 کاملاً متوقف است و فایل‌های آن فقط سابقه تاریخی‌اند.
 - T02 هنوز برای استفاده آزمونی تأیید نیست: مسیرهای پیشرفته، benchmark، تطبیق 56 سؤال فعال و اعتبارسنجی مستقل باقی است. خرید FX-CG50 و شروع T09 تا تکمیل این دروازه‌ها تأیید نمی‌شود.
 
@@ -27,7 +27,7 @@
 - T02CHECK از طریق import، اجرای T02CORE را در محیط Python ماشین‌حساب طبق گزارش کاربر تأیید کرده است.
 - خروجی مشاهده‌شده سه مدل: طره `-0.00675 m` و `-0.003375 rad`؛ تیر دوسر ساده خیز `-0.0020833333333333333333 m` و واکنش‌های `2000 N`؛ تیر دو دهانه واکنش‌های `1500/5000/1500.0000000000001 N`.
 - T02CORE را با OPEN در Script Editor باز نکنید؛ فقط از طریق import در فایل آزمون اجرا شود.
-- گام بعد: انتقال و اجرای T02COMPAT.py؛ انتظار `RESULT: 17 / 17` و `ALL CHECKS PASSED`.
+- گام بعد: تست مسیرهای پیشرفته solver (release، spring، rigid link، truss، initial deformation و prescribed displacement) در محیط ماشین‌حساب.
 
 ## ساختار
 - docs/: مرجع پروژه و اسناد فنی/منابع
