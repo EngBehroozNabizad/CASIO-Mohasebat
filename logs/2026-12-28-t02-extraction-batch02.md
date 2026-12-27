@@ -10,3 +10,6 @@
 
 - GitHub read-back: batch JSON/test/report/log commits f0080ba1a755d21824aa6705955c23436ca303bf, 66292ca8f7ee42711c5ffa80a40bb28059ed6376, ced1b8414070c2a61bb16a59a8e7913b95a24740, 2151e9e2d70b280761b223beeeb473fb484f77b9. All paths fetched back; 10 JSON records parsed.
 - CI Run #50 (52169581860), Job 161321298926: success; 169 tests OK; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host only.
+
+- GitHub read-back verified for batch 02 JSON/test/report/log; 10 JSON records parsed.
+- CI Run #50 (52169581860), Job 161321298926: success; 169 tests OK; all T02 smoke probes and py_compile pass. Host only.
