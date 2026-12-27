@@ -1,0 +1,235 @@
+{
+  "batch_id": "T02-BATCH-03",
+  "created_date": "2026-12-28",
+  "source_basis": "Original PDFs extracted from user RAR archives; cited pages text-extracted and visually reviewed.",
+  "records": [
+    {
+      "question_id": "T02-1402-Esfand-Q58",
+      "exam": "1402 Esfand",
+      "question_no": 58,
+      "source_pdf": "1402 - اسفند.pdf",
+      "source_pdf_sha256": "15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a",
+      "source_page_pdf_1based": "38-39",
+      "stem_transcription": "در سازه شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضا و نیز آثار مرتبه دوم صرف‌نظر شود، مقدار لنگر خمشی حداکثر تیر ABC به کدامیک از مقادیر زیر نزدیک‌تر است؟",
+      "geometry": "تیر افقی ABC با دو دهانه L؛ عضو قائم BD به طول L در B؛ بار قائم P در وسط AB؛ تکیه‌گاه‌های A، C و D مطابق شکل.",
+      "material_section": "EI همه اعضا یکسان؛ تغییرشکل محوری/برشی و آثار مرتبه دوم نادیده.",
+      "supports_releases": "A، C و پای BD در D مطابق شکل؛ اتصال B صلب.",
+      "loads": "بار قائم P در وسط AB.",
+      "units": "نمادی؛ لنگر.",
+      "answer_key": {
+        "option": 1,
+        "M_max": "3 P L / 16",
+        "derivation": "MBA=PL/8، MBC=MBD=-PL/16؛ با کنترل مقطع زیر بار، بیشینه 3PL/16."
+      },
+      "t02_fit": "candidate; joint equilibrium and beam moment envelope",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Esfand-Q59",
+      "exam": "1402 Esfand",
+      "question_no": 59,
+      "source_pdf": "1402 - اسفند.pdf",
+      "source_pdf_sha256": "15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a",
+      "source_page_pdf_1based": "39-40",
+      "stem_transcription": "در قاب شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی اعضا صرف‌نظر شود و صلبیت خمشی کلیه اعضا یکسان و برابر EI باشد و نیز عکس‌العمل قائم تکیه‌گاه B برابر αP باشد، مقدار عکس‌العمل افقی تکیه‌گاه C چقدر خواهد بود؟",
+      "geometry": "قاب دوطبقه با ارتفاع هر طبقه L و دهانه L؛ ستون چپ از A تا تراز بالا، ستون راست با تکیه‌گاه B پایین و مهار افقی C در تراز میانی.",
+      "material_section": "EI همه اعضا یکسان؛ تغییرشکل محوری/برشی نادیده.",
+      "supports_releases": "A گیردار؛ B واکنش قائم αP؛ C واکنش افقی RC.",
+      "loads": "نیروی افقی P در تراز بالا.",
+      "units": "نمادی؛ نیرو.",
+      "answer_key": {
+        "option": 4,
+        "expression": "R_C = (1/2)(5 - 3α) P"
+      },
+      "t02_fit": "candidate; multi-storey frame and reaction recovery",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Esfand-Q60",
+      "exam": "1402 Esfand",
+      "question_no": 60,
+      "source_pdf": "1402 - اسفند.pdf",
+      "source_pdf_sha256": "15c15ec78dac9cda4f11d31aad14836f87827a3d4a4318a9e342a3e8279bac6a",
+      "source_page_pdf_1based": 41,
+      "stem_transcription": "در شکل نمودار لنگر یک قاب خمشی کاملاً متقارن (از نظر بارگذاری و هندسه و ...) که فقط قاب هرگونه مفصل داخلی در نظر گرفته شده است نشان داده شده است. تحلیل از مرتبه اول الاستیک بوده و از تغییر شکل محوری و برشی اعضا صرف‌نظر شده است. فقط با این اطلاعات کدامیک از گزاره‌های زیر قطعاً صحیح است؟",
+      "geometry": "قاب خمشی متقارن با نمودار لنگر ترسیم‌شده و نسبت‌های ابعادی مطابق شکل.",
+      "material_section": "مقاطع اعضا در صورت سؤال به‌طور قطعی مشخص نشده‌اند.",
+      "supports_releases": "قاب متقارن؛ وجود/نبود مفصل داخلی طبق فرض سؤال.",
+      "loads": "بارگذاری متقارن؛ نمودار لنگر داده شده است.",
+      "units": "مفهومی؛ ابعاد متر.",
+      "answer_key": {
+        "option": 2,
+        "statement": "تمام یا برخی از اعضای سازه دارای مقاطع متغیر هستند.",
+        "derivation": "پاسخنامه می‌گوید متغیر بودن مقطع در این مسئله بر نمودار برش و لنگر تأثیری ندارد."
+      },
+      "t02_fit": "candidate_for_BMD_interpretation; conceptual postprocessor",
+      "ambiguities": [
+        "این مورد از روی نمودار و گزاره‌ها تفسیر می‌شود، نه مدل عددی مستقل."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Mehr-Q1",
+      "exam": "1402 Mehr",
+      "question_no": 1,
+      "source_pdf": "1402 - مهر.pdf",
+      "source_pdf_sha256": "c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2",
+      "source_page_pdf_1based": 1,
+      "stem_transcription": "در سازه شکل زیر اگر از تغییر طول محوری اعضا صرف‌نظر شود و صلبیت خمشی و طول اعضا یکسان باشد، مقدار لنگر خمشی در تکیه‌گاه A چقدر خواهد بود؟",
+      "geometry": "قاب L شکل با ستون AB و تیر BC، هر دو به طول L و سختی EI؛ لنگر M در انتهای C.",
+      "material_section": "EI و طول هر دو عضو یکسان.",
+      "supports_releases": "A گیردار؛ B صلب؛ C مطابق نماد شکل.",
+      "loads": "لنگر خارجی M در C.",
+      "units": "نمادی؛ لنگر.",
+      "answer_key": {
+        "option": 4,
+        "expression": "M_A = -M/7",
+        "derivation": "روابط شیب-افت و تعادل در B؛ θB=ML/(14EI)."
+      },
+      "t02_fit": "candidate; two-member L-frame slope-deflection",
+      "ambiguities": [
+        "علامت پاسخ باید با قرارداد خروجی موتور تطبیق داده شود."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Mehr-Q2",
+      "exam": "1402 Mehr",
+      "question_no": 2,
+      "source_pdf": "1402 - مهر.pdf",
+      "source_pdf_sha256": "c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2",
+      "source_page_pdf_1based": "1-2",
+      "stem_transcription": "در شکل زیر در دو سازه (الف) و (ب) تیرها کاملاً صلب و صلبیت خمشی ستون‌ها یکسان و برابر EI است. اگر از تغییر طول محوری و تغییر شکل برشی ستون‌ها و نیز از آثار مرتبه دوم صرف‌نظر شود، کدامیک از عبارت‌های زیر صحیح است؟",
+      "geometry": "دو قاب دوطبقه با تیرهای صلب و ستون‌های EI؛ ارتفاع طبقات و محل مفصل‌ها/تکیه‌گاه‌ها در قاب‌های الف و ب متفاوت؛ نیروهای افقی P در ترازهای شکل.",
+      "material_section": "EI ستون‌ها یکسان؛ تیرها صلب؛ تغییرشکل محوری/برشی و آثار مرتبه دوم حذف.",
+      "supports_releases": "قیود پایه و مفصل‌های میانی مطابق دو شکل.",
+      "loads": "نیروهای افقی P در تراز بالا و میانی هر قاب.",
+      "units": "نمادی؛ جابه‌جایی.",
+      "answer_key": {
+        "option": 1,
+        "frame_b_max_drift": "2 P h^3/(3 E I)",
+        "frame_a_max_drift": "5 P h^3/(6 E I)",
+        "statement": "حداکثر تغییرمکان جانبی قاب ب بیش از قاب الف است."
+      },
+      "t02_fit": "candidate; compare two frames and story drift envelopes",
+      "ambiguities": [
+        "برچسب‌های الف/ب باید در مدل حفظ شوند."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Mehr-Q58",
+      "exam": "1402 Mehr",
+      "question_no": 58,
+      "source_pdf": "1402 - مهر.pdf",
+      "source_pdf_sha256": "c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2",
+      "source_page_pdf_1based": 31,
+      "stem_transcription": "در تیر شکل زیر اگر از تغییر طول محوری اعضا صرف‌نظر شود و صلبیت خمشی تمام اعضا یکسان و برابر EI باشد، به ازای چه مقدار P1 جابه‌جایی قائم نقطه D برابر صفر خواهد بود؟",
+      "geometry": "تیر AB و ادامه تا D با تکیه‌گاه/مفصل B و تکیه‌گاه C؛ بارهای P و P1 در نقاط شکل.",
+      "material_section": "EI همه اعضا یکسان.",
+      "supports_releases": "A گیردار؛ B و C مطابق نماد شکل؛ D انتهای آزاد.",
+      "loads": "بارهای قائم P و P1.",
+      "units": "نمادی؛ نیرو.",
+      "answer_key": {
+        "option": 1,
+        "expression": "P1 = 5P/4",
+        "derivation": "ΔD(P)=5PL³/(12EI)، ΔD(P1)=-P1L³/(3EI)، مجموع صفر."
+      },
+      "t02_fit": "candidate; beam deflection superposition",
+      "ambiguities": [
+        "نمادهای تکیه‌گاهی B و C باید مستقیماً از شکل وارد شوند."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Mehr-Q59",
+      "exam": "1402 Mehr",
+      "question_no": 59,
+      "source_pdf": "1402 - مهر.pdf",
+      "source_pdf_sha256": "c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2",
+      "source_page_pdf_1based": 32,
+      "stem_transcription": "برای اینکه خیز وسط عضو AB برابر صفر شود، مقدار x باید بزرگتر از کدام مقدار باشد؟",
+      "geometry": "عضو قائم AB به طول L و بازوی افقی متصل به A به طول L/2؛ نیروی P در انتهای عضو قائم راست با فاصله x از تراز مرجع.",
+      "material_section": "EI مطابق شکل؛ تغییرشکل محوری نادیده.",
+      "supports_releases": "تکیه‌گاه B و اتصال بازوی افقی به A مطابق شکل.",
+      "loads": "نیروی P در انتهای بازوی قائم راست.",
+      "units": "نمادی؛ طول.",
+      "answer_key": {
+        "option": 2,
+        "expression": "x = 5L/6",
+        "derivation": "شرط خیز وسط AB صفر و MC=P(x-L/2)، مقدار مرزی x=5L/6."
+      },
+      "t02_fit": "candidate; zero midpoint deflection compatibility",
+      "ambiguities": [
+        "صورت سؤال حد آستانه را می‌پرسد؛ پاسخنامه مقدار مرزی را می‌دهد."
+      ]
+    },
+    {
+      "question_id": "T02-1402-Mehr-Q60",
+      "exam": "1402 Mehr",
+      "question_no": 60,
+      "source_pdf": "1402 - مهر.pdf",
+      "source_pdf_sha256": "c7d731dce4937482207ded9994259233dea5700f52d143c217a8f6d4da0573d2",
+      "source_page_pdf_1based": "32-33",
+      "stem_transcription": "در شکل زیر، اگر از تغییر طول محوری اعضای قائم صرف‌نظر شود، جابه‌جایی افقی نقطه A در سازه (1) چند برابر جابه‌جایی افقی نقطه A در سازه (2) است؟",
+      "geometry": "سازه 1 ستون طره‌ای ارتفاع L؛ سازه 2 قاب با ستون قائم، تیر افقی میانی و تکیه‌گاه جانبی مطابق شکل؛ بار P در رأس هر دو.",
+      "material_section": "EI اعضا مطابق شکل یکسان؛ تغییرطول محوری ستون‌ها نادیده.",
+      "supports_releases": "سازه 1 پای گیردار؛ سازه 2 قید/تکیه‌گاه میانی متصل به عضو افقی.",
+      "loads": "نیروی افقی P در رأس هر دو سازه.",
+      "units": "نمادی؛ نسبت.",
+      "answer_key": {
+        "option": 2,
+        "ratio_delta1_to_delta2": 4,
+        "delta1": "PL^3/(3EI)",
+        "delta2": "PL^3/(12EI)"
+      },
+      "t02_fit": "candidate; compare two configurations with rigid intermediate constraint",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Ordibehesht-Q1",
+      "exam": "1402 Ordibehesht",
+      "question_no": 1,
+      "source_pdf": "1402 - اردیبهشت.pdf",
+      "source_pdf_sha256": "4396dfce5403933715d5da348838d6968a39c880ae6037155f3c2983f99aa11c",
+      "source_page_pdf_1based": "1-2",
+      "stem_transcription": "در قاب شکل زیر اگر از تغییر طول محوری و تغییر شکل برشی ستون‌ها صرف‌نظر شود و تیر کاملاً صلب باشد، جابه‌جایی افقی در تراز طبقه به کدامیک از مقادیر زیر نزدیک‌تر است؟ صلبیت خمشی ستون‌ها یکسان و برابر EI است.",
+      "geometry": "قاب با تیر سقف صلب؛ ستون چپ ارتفاع 2h و ستون راست ارتفاع h؛ نیروی افقی P در تراز میانی ستون چپ.",
+      "material_section": "EI ستون‌ها یکسان؛ تیر صلب؛ تغییرشکل محوری/برشی ستون‌ها نادیده.",
+      "supports_releases": "پای ستون‌ها مطابق شکل؛ انتهای فوقانی به تیر صلب.",
+      "loads": "نیروی افقی P در تراز میانی ستون چپ.",
+      "units": "نمادی؛ جابه‌جایی.",
+      "answer_key": {
+        "option": 3,
+        "expression": "Delta = 2 P h^3 / (27 E I)",
+        "derivation": "سختی جانبی ستون راست 8 برابر چپ؛ 8P/9 به راست می‌رسد و Kright=12EI/h³."
+      },
+      "t02_fit": "candidate; rigid roof and unequal column heights",
+      "ambiguities": []
+    },
+    {
+      "question_id": "T02-1402-Ordibehesht-Q2",
+      "exam": "1402 Ordibehesht",
+      "question_no": 2,
+      "source_pdf": "1402 - اردیبهشت.pdf",
+      "source_pdf_sha256": "4396dfce5403933715d5da348838d6968a39c880ae6037155f3c2983f99aa11c",
+      "source_page_pdf_1based": 3,
+      "stem_transcription": "در قاب شکل زیر اگر از تغییر شکل‌های محوری و برشی عضو افقی صرف‌نظر شود، حداکثر جابه‌جایی افقی در نقطه C به کدامیک از مقادیر زیر نزدیک‌تر است؟",
+      "geometry": "قاب L شکل با ستون AB و عضو افقی BC هر دو به طول L؛ نیروی افقی P در B؛ تکیه‌گاه‌های A و C مطابق شکل.",
+      "material_section": "EI عضو خمشی مطابق شکل؛ تغییرشکل محوری/برشی عضو افقی نادیده.",
+      "supports_releases": "A و C مطابق نمادهای شکل؛ اتصال B صلب.",
+      "loads": "نیروی افقی P در گره B.",
+      "units": "نمادی؛ جابه‌جایی.",
+      "answer_key": {
+        "option": 1,
+        "expression": "Delta_C = P L^3 / (3 E I)",
+        "derivation": "سازه معین؛ کار مجازی و دیاگرام لنگر."
+      },
+      "t02_fit": "candidate; determinate frame and virtual-work displacement",
+      "ambiguities": []
+    }
+  ],
+  "batch_summary": {
+    "records_reviewed": 10,
+    "candidate_for_2D_T02": 10,
+    "out_of_scope_current_2D_frame2d": 0,
+    "confirmed_solver_regression": 0,
+    "note": "All ten are 2D frame/beam analysis or BMD interpretation candidates; exact model mapping and solver regression remain outstanding."
+  }
+}
