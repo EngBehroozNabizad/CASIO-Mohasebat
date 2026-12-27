@@ -32,6 +32,49 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         support_a_moment = result['element_end_forces_local'][0][2]
         self.assertAlmostEqual(abs(support_a_moment), applied_moment/7.0, delta=1.0e-6)
 
+    def test_1403_mordad_q3_brace_force_ratio(self):
+        # Original source: 1403 Mordad, Q3, PDF page 4.
+        # Reduced model: axial-only braces; top rigid-link group has common
+        # horizontal translation and zero vertical displacement; lower
+        # central joint is supported. E=A=F=1 are normalized equal values.
+        nodes = {
+            0: (0.0, 4.0),   # upper left brace joint
+            1: (4.5, 4.0),   # master point on the inextensible top line
+            2: (9.0, 4.0),   # upper right brace joint
+            3: (6.0, 0.0),   # lower central support
+        }
+        rigid_links = [
+            {"master": 1, "slave": 0},
+            {"master": 1, "slave": 2},
+        ]
+        restraints = {
+            1: (False, True, True),
+            3: (True, True, False),
+        }
+        truss_elements = [
+            (0, 3, 1.0, 1.0),  # length sqrt(52), compression
+            (3, 2, 1.0, 1.0),  # length 5, tension
+        ]
+        loads = {0: (1.0, 0.0, 0.0)}
+        result = analyze(
+            nodes, [], restraints, loads,
+            rigid_links=rigid_links,
+            truss_elements=truss_elements,
+        )
+        forces = result["truss_end_forces_local"]
+        self.assertEqual(len(forces), 2)
+        n_compression = forces[0][3]
+        n_tension = forces[1][3]
+        self.assertLess(n_compression, 0.0)
+        self.assertGreater(n_tension, 0.0)
+        ratio = abs(n_compression) / abs(n_tension)
+        self.assertAlmostEqual(ratio, 25.0/26.0, places=10)
+        self.assertAlmostEqual(ratio, 0.96, delta=0.002)
+        disp = result["displacements"]
+        self.assertAlmostEqual(disp[0][0], disp[2][0], places=12)
+        self.assertAlmostEqual(disp[0][1], 0.0, places=12)
+        self.assertAlmostEqual(disp[2][1], 0.0, places=12)
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
