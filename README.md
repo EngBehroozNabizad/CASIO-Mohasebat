@@ -202,3 +202,11 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - دو RAR ارسالی به 13 PDF استخراج شدند. نمایه 56 ردیف F01/T02 از ماتریس‌ها ساخته شده؛ متن/شکل/داده و پاسخ مرجع هر سؤال هنوز باید کنترل شود.
 - سؤال 28 آبان 1405 با خانواده F02 و الگوریتم T02 cross-family است و در شمار 56 سؤال F01/T02 قرار نمی‌گیرد؛ برای شاخه حرارتی مرتبط است.
 - گام بعد: اجرای T02EDGE در محیط Python ماشین‌حساب، سپس benchmark و تکمیل بانک سؤال‌ها در دسته‌های 10 تا 12 تایی.
+
+
+## REV188 — T02EDGE target pass and benchmark probe
+- User-reported T02EDGE execution in the calculator Python environment: 7/7 PASS.
+- [T02BENCH.py](calculator/fx_cg50/T02BENCH.py) adds a conservative 2-6 node cantilever benchmark sweep with runtime detection for timer and GC memory APIs.
+- [Host CI Run #46](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52151932706): 152 unit tests OK; T02CHECK=3/3, T02ADV=6/6, T02EDGE=7/7, T02BENCH=5/5, py_compile successful.
+- Host timing/memory APIs were insufficient for target performance conclusions; T02BENCH still needs to be run in the calculator Python environment.
+- Current Master: [MASTER_REFERENCE_CASIO_REV188.md](docs/MASTER_REFERENCE_CASIO_REV188.md).
