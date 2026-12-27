@@ -58,7 +58,7 @@
       "source_pdf": "1398 - مهر.pdf",
       "source_pdf_sha256": "6e7ccb2b1222494324b0e7a8090dfccfaae800f2673e018e4b88597519c7c5b3",
       "source_page_pdf_1based": 37,
-      "stem_transcription": "برای طراحی یک ستون بتنی به طول آزاد 4 متر در قاب خمشی ویژه که بار محوری فشاری در آن در همه گزینه‌ها بیش از 30 درصد از حداکثر نیروی محوری مقاوم مقطع می‌باشد، کدامیک از مقاطع زیر را می‌توان استفاده نمود؟ (در شکل اندازه‌ها به میلی‌متر است.)",
+      "stem_transcription": "برای طراحی یک ستون بتنی به طول آزاد 4 متر در قاب خمشی ویژه که بار محوری فشاری در آن در همه گزینه‌ها بیش از 30 درصد از حداکثر نیروی محوری مقاوم مقطع می‌باشد، کدامیک از مقاطع زیر را نمی‌توان استفاده نمود؟ (در شکل اندازه‌ها به میلی‌متر است.)",
       "geometry": "چهار مقطع مستطیلی: 700×300، 800×300، 900×400 و 1000×400 mm.",
       "material_section": "ستون بتن‌آرمه؛ جزئیات کامل مصالح و آرماتور در این صفحه نیست.",
       "supports_releases": "داده‌های تکیه‌گاهی برای این سؤال در صفحه لازم برای پاسخ نیست.",
@@ -66,12 +66,13 @@
       "units": "mm و m.",
       "answer_key": {
         "option": 2,
-        "expression": "پاسخنامه گزینه 2 را اعلام می‌کند؛ شرط عرض حداقل نسبت به بعد بزرگ‌تر در توضیح آمده است."
+        "criterion": "حداقل بعد مقطع نباید کمتر از 0.4 برابر بعد بزرگ‌تر و نیز کمتر از 300 mm باشد.",
+        "check": "برای گزینه 2 با ابعاد 800×300 mm، حداقل بعد لازم 0.4×800=320 mm است؛ بعد ارائه‌شده 300 mm و کمتر از 320 mm است.",
+        "result": "گزینه 2 قابل استفاده نیست و با صورت سؤال «کدام مقطع را نمی‌توان استفاده نمود؟» سازگار است.",
+        "source_clause_reference": "مبحث نهم، بند 9-23-1-2 (طبق نقل پاسخنامه در همان صفحه)."
       },
-      "t02_fit": "not_T02; exclude pending taxonomy correction",
-      "ambiguities": [
-        "CSV فعلی این ردیف را F01/T02 معرفی می‌کند، اما PDF صفحه 37 سؤال 36 طراحی ستون بتن‌آرمه است و با تحلیل قاب T02 تطابق ندارد. ردیف بانک بدون ممیزی خانواده/تیپ تغییر نمی‌کند."
-      ]
+      "t02_fit": "reclassified_F06_T17; reinforced-concrete special-moment-frame column geometric eligibility; not T02",
+      "ambiguities": []
     },
     {
       "question_id": "T02-1399-Mehr-Q4",
@@ -243,6 +244,7 @@
     "records_candidate_for_T02": 9,
     "confirmed_T02_eligible": 0,
     "not_T02_or_misclassified": 1,
-    "reason_confirmed_eligible_zero": "All nine candidates still require formal model-input mapping and independent solver regression; extraction alone is not solver validation."
+    "reason_confirmed_eligible_zero": "All nine candidates still require formal model-input mapping and independent solver regression; extraction alone is not solver validation.",
+    "reclassification": "T02-1398-Mehr-Q36 moved from F01/T02 to F06/T17 after visual review of original PDF page 37; answer-key option 2 is consistent with the stem asking which section cannot be used."
   }
 }
