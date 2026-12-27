@@ -1,0 +1,51 @@
+# T02 question extraction — Batch 01 — 2026-12-28
+
+## Scope and source identity
+- Repository target: `EngBehroozNabizad/CASIO-Mohasebat`, branch `main`.
+- Batch: first 10 rows of `docs/question-archive/T02_QUESTION_BANK_56_INDEX.csv`.
+- Original inputs: the two user-uploaded RAR archives.
+- Extraction runtime: Linux container, libarchive 3.7.4; PDF inspection with PyMuPDF and Poppler `pdftotext` 25.06.0.
+- RAR SHA-256 values match the previous archive extraction report: part 1 `52be356b7ce22b9ad54bec7c6670d3c6cd7fbcfcb6d28ecd7a169db2ef4bf9db`; part 2 `816491a8b636978303780d36d94ebc080b51a5a7f012f8bc79d0dd37fba6307f`.
+- All 13 extracted PDFs were hashed; their SHA-256 values match the existing `T02_QUESTION_BANK_56_EXTRACTION.md` manifest. The PDFs used in this batch were visually reviewed at the cited page(s).
+
+## Records extracted
+| Question ID | PDF page(s) | Source answer | Initial T02 disposition |
+|---|---:|---|---|
+| T02-1398-Mehr-Q2 | 2 | Option 1; `Mmax=5Ph/9` | Candidate; rigid beam and internal hinge mapping required |
+| T02-1398-Mehr-Q6 | 6 | Option 3; `MA=PL/7` | Candidate; confirm B/C support symbols |
+| T02-1398-Mehr-Q36 | 37 | Option 2; column section detail | **Not T02**; index/matrix mismatch |
+| T02-1399-Mehr-Q4 | 4 | Option 2; left base `5PL/3`, right `4PL/3` | Candidate; top spring/truss mapping and sign check |
+| T02-1399-Mehr-Q5 | 5 | Option 3; `Delta=PL^3/(7EI)` | Candidate; pinned bases and axial-rigid beam constraint |
+| T02-1399-Mehr-Q6 | 6 | Option 4; `Delta_D=PL^3/(5EI)` | Candidate; rigid offset CD and pin at B |
+| T02-1399-Mehr-Q17 | 17 | Option 2; ratio 15 from 14.4 and 216 kN | Candidate; direction-to-load-pattern mapping open |
+| T02-1400-Mordad-Q4 | 4 | Option 3; `Delta_B=Ph^3/(20EI)` | Candidate; exact multi-level topology required |
+| T02-1400-Mordad-Q5 | 5 | Option 4; `Mmax=375 kN.m` | Candidate for equilibrium postprocessor; numeric Ib/Ic absent |
+| T02-1400-Mordad-Q11 | 12–13 | Option 1; 50% allowable drift | Candidate; answer-key service factor/drift rule needs source verification |
+
+Full structured records are in `docs/question-archive/T02_BATCH_01_EXTRACTED.json`.
+
+## Important audit finding: Q36 classification mismatch
+The current index labels `T02-1398-Mehr-Q36` as F01/T02 and points to PDF page 36. Visual inspection shows page 36 is printed question 35 (reinforcement ratio); PDF page 37 is printed question 36, a concrete-column section-design question. This is not a T02 frame-analysis question. It is excluded from T02 implementation pending taxonomy/index correction. No silent edit was made to the 56-row index.
+
+## Source-vs-answer-key separation
+- Question text, dimensions, loads and figure interpretation were transcribed from the cited original PDF pages; answer expressions/options are separately recorded from the solution portions.
+- For 1400 Mordad Q11, factor 0.64 and allowable drift expression `0.0025h` are answer-key assumptions, not explicit stem data. The answer key cites clause 6-10-15 of مبحث ششم; applicable edition/source remains to be verified.
+- For 1399 Mehr Q17, the answer key gives 14.4 kN for live load on the right span and 216 kN for live load on the left span. Their mapping to upward/downward shear wording remains unverified; no direction labels are assigned in the data.
+- No missing numerical value or dimension was guessed.
+
+## Executed validation
+- Test: `tests/test_t02_batch01_records.py`.
+- Command: `python -m unittest discover -s tests -p 'test_t02_batch01_records.py' -v`.
+- Environment: Linux container, Python 3.13.5.
+- Actual output: `Ran 6 tests in 0.001s`, `OK`.
+- Checks: 10 unique records; required fields; explicit Q36 mismatch flag; arithmetic reconstruction of Q17 values/ratio and Q11 stiffness/drift/50% ratio; symbolic answers preserved.
+- These are data-integrity and arithmetic consistency tests only. They do **not** execute T02CORE and are not solver regression or comprehensive independent engineering validation.
+
+## Status distinction
+- Written locally: JSON records, report and six-test suite.
+- Actually executed: RAR extraction, SHA-256 checks, PDF text extraction and visual page review, plus 6/6 batch data tests.
+- Independent validation: only listed arithmetic identities recalculated; no comprehensive engineering validation.
+- GitHub registration/read-back: to be completed and documented after commit.
+
+## Next step
+Continue the next contiguous batch of matrix-linked candidates and prepare exact model-input mappings for fully specified cases. Resolve Q36 taxonomy and Q17 shear-direction mapping before using either as a solver regression oracle. Extraction-only records are not solver-tested questions.
