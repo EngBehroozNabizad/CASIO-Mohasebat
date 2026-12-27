@@ -23,7 +23,7 @@
 - [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
 - [گزارش CI بسته T02ADV — 150 تست میزبان و 6/6 PASS](test-reports/T02_FXCG50_ADVANCED_HOST_2026-12-27.md)
 - [GitHub Actions Run #40 — T02ADV](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/52143652027)
-- [استخراج دسته‌های 01 تا 05 بانک T02](docs/question-archive/T02_BATCH_01_EXTRACTED.json) — [گزارش دسته 02](test-reports/T02_BATCH_02_EXTRACTION_2026-12-28.md)، [دسته 03](test-reports/T02_BATCH_03_EXTRACTION_2026-12-28.md)، [دسته 04](test-reports/T02_BATCH_04_EXTRACTION_2026-12-28.md)، [دسته 05](test-reports/T02_BATCH_05_EXTRACTION_2026-12-28.md).
+- داده‌های استخراج‌شده: [Batch 01](docs/question-archive/T02_BATCH_01_EXTRACTED.json)، [Batch 02](docs/question-archive/T02_BATCH_02_EXTRACTED.json)، [Batch 03](docs/question-archive/T02_BATCH_03_EXTRACTED.json)، [Batch 04](docs/question-archive/T02_BATCH_04_EXTRACTED.json)، [Batch 05](docs/question-archive/T02_BATCH_05_EXTRACTED.json). گزارش‌های دسته‌ها: [02](test-reports/T02_BATCH_02_EXTRACTION_2026-12-28.md)، [03](test-reports/T02_BATCH_03_EXTRACTION_2026-12-28.md)، [04](test-reports/T02_BATCH_04_EXTRACTION_2026-12-28.md)، [05](test-reports/T02_BATCH_05_EXTRACTION_2026-12-28.md).
 - CI میزبان #59: 215 تست OK؛ این نتیجه جای اجرای شبیه‌ساز Windows یا سخت‌افزار را نمی‌گیرد.
 - [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
