@@ -17,3 +17,7 @@
 - Master REV195 was read back and verified (1,007,445 characters; 13,384 lines; title, top status, section 221, end marker, preserved REV194 body and GitHub-only policy checked). REV194 was then deleted in commit `5b317511ddc6f97f76628296ad52d50f567642f7`; a subsequent fetch of REV194 returned not found.
 
 - After visual review of original 1399 Mehr Q4 PDF page 4, corrected the left/right base moments in the batch record: left=4PL/3, right=5PL/3 (the earlier extracted record had them swapped). Matrix and extraction report updated. Added normalized frame+axial-spring solver regression; expected left/right magnitudes 4/3 and 5/3.
+
+- Q4 solver regression was executed: host and flat-core parity. CI #70 Run 52178116082 / Job 161348900538: 225 unit tests OK; Q4 host test passed. CI #72 Run 52178284445 / Job 161349434400: 226 unit tests OK; host and flat-core parity tests passed; all T02 probes and py_compile passed.
+- Q4 source answer was visually corrected: left base moment 4PL/3; right 5PL/3; option 2 is left value.
+- These are host CI runs, not Windows emulator or physical calculator runs.
