@@ -9,6 +9,8 @@ on:
       - 'src/T02.py'
       - 'tests/test_frame2d.py'
       - 'tests/test_fx_cg50_core.py'
+      - 'tests/test_t02_batch01_records.py'
+      - 'docs/question-archive/T02_BATCH_01_EXTRACTED.json'
       - 'calculator/fx_cg50/**'
       - '.github/workflows/t02-host-tests.yml'
   workflow_dispatch:
