@@ -12,6 +12,8 @@ on:
       - 'tests/test_t02_batch01_records.py'
       - 'tests/test_t02_batch02_records.py'
       - 'tests/test_t02_batch03_records.py'
+      - 'tests/test_t02_batch04_records.py'
+      - 'docs/question-archive/T02_BATCH_04_EXTRACTED.json'
       - 'tests/test_t02_question_models.py'
       - 'docs/question-archive/T02_BATCH_03_EXTRACTED.json'
       - 'docs/question-archive/T02_BATCH_02_EXTRACTED.json'
