@@ -1,32 +1,33 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-25 / REV182 / FX-CG50 تنها مسیر فعال
+## وضعیت جاری — 2026-12-27 / REV183 / اجرای موفق T02CHECK در محیط FX-CG50
 
-- کاربر تأیید کرده REV181 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV181 است.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV182.md`؛ Blob SHA: `df64744d6e4dca8863d0e266f6be77b8dbf1b6c1`؛ 954,952 کاراکتر و 12,712 خط؛ عنوان، بخش 210، حفظ کامل REV181 و پایان فایل read-back و کنترل شد. مخزن `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
-- T02 در سورس میزبان تکمیل شده بود؛ نسخه flat و ASCII برای fx-CG50 اکنون در calculator/fx_cg50/T02CORE.py و T02CHECK.py ثبت شده است.
-- T02 host port: 146/146 تست موفق در CPython 3.13.18؛ سه مدل مرجع در T02CHECK روی میزبان 3/3 PASS؛ py_compile موفق. تست اختصاصی بدون builtin enumerate نیز PASS است.
-- خطای واقعی کاربر در MicroPython: NameError برای enumerate؛ 14 فراخوانی از T02CORE حذف و با helper داخلی _enumerate جایگزین شدند. اجرای مجدد روی MicroPython/FX-CG50 هنوز انجام نشده؛ T02 برای استفاده آزمونی تأیید نیست. رابط ورودی سؤالات و حل 56 سؤال فعال T02 باقی است.
-- طبق تصمیم جدید کاربر و DEC-0013، مسیر ClassPad 330 به دلیل نبود Python و ریسک CPBasic کاملاً متوقف شده است؛ اسناد قبلی صرفاً تاریخچه‌اند و هیچ توسعه/نصب/تستی برای ClassPad ادامه نمی‌یابد.
-- بسته آزمایشی CPBasic قبلی در calculator/classpad330/ صرفاً به‌عنوان سابقه حفظ شده و طبق تصمیم کاربر دیگر اجرا یا توسعه نمی‌شود.
-- خرید FX-CG50 هنوز تأیید نشده و فقط پس از اجرای واقعی MicroPython، تست سرعت/حافظه و اعتبارسنجی T02 قابل تصمیم است؛ شروع T09 تا تعیین تکلیف T02 متوقف است.
+- کاربر صریحاً تأیید کرده REV182 در Project Sources جایگزین نسخه قبل شده است؛ بنابراین Project Sources برابر REV182 است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV183.md`؛ Blob SHA: `f1b63896ac426a4a5e6334022a5a25dd6ef02286`؛ 961,700 کاراکتر و 12,810 خط؛ عنوان، بخش 211، حفظ کامل REV182 و پایان فایل read-back و کنترل شد.
+- مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
+- T02CORE اصلاح‌شده از طریق T02CHECK در محیط Python ماشین‌حساب طبق گزارش کاربر import و اجرا شد؛ سه مدل PASS، خروجی `RESULT: 3 / 3` و `ALL CHECKS PASSED`. خطای `enumerate` تکرار نشد.
+- CI میزبان قبلی: 146/146 تست در CPython 3.13.18، T02CHECK=3/3 و py_compile موفق.
+- T02COMPAT.py با 17 probe برای builtinهای دیگر ساخته شد؛ روی CPython 3.13.5 برابر 17/17 PASS و دو تست harness برابر 2/2 PASS است؛ هنوز روی محیط Python ماشین‌حساب اجرا نشده است.
+- ClassPad 330 طبق DEC-0013 کاملاً متوقف است و فایل‌های آن فقط سابقه تاریخی‌اند.
+- T02 هنوز برای استفاده آزمونی تأیید نیست: مسیرهای پیشرفته، benchmark، تطبیق 56 سؤال فعال و اعتبارسنجی مستقل باقی است. خرید FX-CG50 و شروع T09 تا تکمیل این دروازه‌ها تأیید نمی‌شود.
 
-## لینک‌های T02 برای آزمایش FX-CG50
-- [T02CORE.py](calculator/fx_cg50/T02CORE.py)
-- [T02CHECK.py](calculator/fx_cg50/T02CHECK.py)
+## فایل‌های T02 برای آزمایش FX-CG50
+- [T02CORE.py — موتور اصلی](calculator/fx_cg50/T02CORE.py)
+- [T02CHECK.py — سه مدل smoke test](calculator/fx_cg50/T02CHECK.py)
+- [T02COMPAT.py — 17 آزمون builtinهای محیط](calculator/fx_cg50/T02COMPAT.py)
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
-- [تصمیم جدید مسیر fx-CG50 و توقف ClassPad DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
+- [گزارش اجرای T02CHECK توسط کاربر](test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md)
+- [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
+- [تصمیم توقف ClassPad و انتخاب انحصاری FX-CG50 — DEC-0013](decisions/DEC-0013-fx-cg50-primary-classpad-suspended.md)
 - [گزارش رفع خطای enumerate](test-reports/T02_FXCG50_ENUMERATE_COMPATIBILITY_FIX_2026-12-25.md)
-- [تصمیم اولیه انتخاب بستر DEC-0011](decisions/DEC-0011-calculator-platform-selection.md)
-- [گزارش CI نسخه FX-CG50](test-reports/T02_FXCG50_HOST_PORT_2026-12-25.md)
-- [GitHub Actions Run 51688214485](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
+- [GitHub Actions Run 51787010463 — 146 تست میزبان](https://github.com/EngBehroozNabizad/CASIO-Mohasebat/actions/runs/51787010463)
 
 ## وضعیت T02
-- موتور عمومی تحلیل خطی قاب دوبعدی و خرپای محوری در src/casio_structural/frame2d.py است.
-- نسخه ماشین‌حساب فقط پیام‌های خطا را ASCII کرده و در فایل مستقل T02CORE.py قرار دارد.
-- T02CHECK سه حالت بسته را آزمایش می‌کند: طره، تیر دوسر ساده با بار گسترده و تیر دو دهانه پیوسته.
-- فایل T02CORE دارای 732 خط است؛ در FX-CG50 آن را با OPEN ویرایش نکنید؛ فقط از طریق import توسط T02CHECK اجرا شود.
-- گام بعد: انتقال به شبیه‌ساز و اجرای واقعی. در صورت شکست، T02 اصلاح می‌شود و شروع T09 متوقف می‌ماند.
+- موتور میزبان: `src/casio_structural/frame2d.py`؛ نسخه flat ماشین‌حساب: `calculator/fx_cg50/T02CORE.py`، 30,067 کاراکتر و 732 خط، ASCII-only.
+- T02CHECK از طریق import، اجرای T02CORE را در محیط Python ماشین‌حساب طبق گزارش کاربر تأیید کرده است.
+- خروجی مشاهده‌شده سه مدل: طره `-0.00675 m` و `-0.003375 rad`؛ تیر دوسر ساده خیز `-0.0020833333333333333333 m` و واکنش‌های `2000 N`؛ تیر دو دهانه واکنش‌های `1500/5000/1500.0000000000001 N`.
+- T02CORE را با OPEN در Script Editor باز نکنید؛ فقط از طریق import در فایل آزمون اجرا شود.
+- گام بعد: انتقال و اجرای T02COMPAT.py؛ انتظار `RESULT: 17 / 17` و `ALL CHECKS PASSED`.
 
 ## ساختار
 - docs/: مرجع پروژه و اسناد فنی/منابع
