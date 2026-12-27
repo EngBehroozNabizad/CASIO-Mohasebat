@@ -7,3 +7,6 @@
 - Command python -m unittest discover -s tests -p 'test_t02_batch04_records.py' -v completed: 13/13 PASS on Python 3.13.5.
 - No T02CORE solver regression or emulator/device run was performed for this batch.
 - Next: commit/read-back batch 04 files; continue final index rows 41–56 and expand historical solver model regression.
+
+- GitHub read-back verified for batch 04 JSON/test/report/log; 10 records parsed, including the 1403 Mordad Q2 answer-option mismatch.
+- CI Run #59 (52172292398), Job 161329986020: success, 215 tests OK; all T02 smoke probes and py_compile pass. Host CI only.
