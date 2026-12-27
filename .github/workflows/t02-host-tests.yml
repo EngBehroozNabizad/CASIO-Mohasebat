@@ -46,5 +46,9 @@ jobs:
         env:
           PYTHONPATH: src:calculator/fx_cg50
         run: python calculator/fx_cg50/T02BENCH.py
+      - name: Run controlled larger-model stress probe
+        env:
+          PYTHONPATH: src:calculator/fx_cg50
+        run: python calculator/fx_cg50/T02STRESS.py
       - name: Compile T02 sources and tests
-        run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py calculator/fx_cg50/T02CORE.py calculator/fx_cg50/T02CHECK.py calculator/fx_cg50/T02ADV.py calculator/fx_cg50/T02EDGE.py calculator/fx_cg50/T02BENCH.py tests/test_fx_cg50_core.py tests/test_fx_cg50_advanced_probe.py tests/test_fx_cg50_edge_probe.py
+        run: python -m py_compile src/T02.py src/casio_structural/__init__.py src/casio_structural/frame2d.py tests/test_frame2d.py calculator/fx_cg50/T02CORE.py calculator/fx_cg50/T02CHECK.py calculator/fx_cg50/T02ADV.py calculator/fx_cg50/T02EDGE.py calculator/fx_cg50/T02BENCH.py calculator/fx_cg50/T02STRESS.py tests/test_fx_cg50_stress_probe.py tests/test_fx_cg50_core.py tests/test_fx_cg50_advanced_probe.py tests/test_fx_cg50_edge_probe.py
