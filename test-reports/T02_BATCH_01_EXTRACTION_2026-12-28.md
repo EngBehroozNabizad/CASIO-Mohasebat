@@ -14,7 +14,7 @@
 | T02-1398-Mehr-Q2 | 2 | Option 1; `Mmax=5Ph/9` | Candidate; rigid beam and internal hinge mapping required |
 | T02-1398-Mehr-Q6 | 6 | Option 3; `MA=PL/7` | Candidate; confirm B/C support symbols |
 | T02-1398-Mehr-Q36 | 37 | Option 2; 800×300 fails minimum width 320 mm | **Reclassified F06/T17**; geometric eligibility of RC column, not T02 |
-| T02-1399-Mehr-Q4 | 4 | Option 2; left base `5PL/3`, right `4PL/3` | Candidate; top spring/truss mapping and sign check |
+| T02-1399-Mehr-Q4 | 4 | Option 2; left base `4PL/3`, right `5PL/3` | Candidate; top spring/truss regression added |
 | T02-1399-Mehr-Q5 | 5 | Option 3; `Delta=PL^3/(7EI)` | Candidate; pinned bases and axial-rigid beam constraint |
 | T02-1399-Mehr-Q6 | 6 | Option 4; `Delta_D=PL^3/(5EI)` | Candidate; rigid offset CD and pin at B |
 | T02-1399-Mehr-Q17 | 17 | Option 2; ratio 15 from 14.4 and 216 kN | Candidate; direction-to-load-pattern mapping open |
@@ -77,3 +77,10 @@ Continue the next contiguous batch of matrix-linked candidates and prepare exact
 - Q36 is retained as a historical extracted record but now classified F06/T17; the original T02 index row is removed. Source page 37 shows the stem asks which section cannot be used. The answer key's option 2 and its 320mm minimum versus 300mm provided dimension are mutually consistent.
 - The active F01/T02 index is now a separate 55-row artifact, including 1399 Mehr Q6 and excluding 1398 Mehr Q36. Q36 remains in the ten-record source extraction archive, not in the active T02 index.
 - Q6 of 1399 Mehr remains F01/T02: the source solution uses slope-deflection and compatibility in an indeterminate frame; the old answer-key map had an incorrect T03 label and was corrected.
+
+
+## Correction after visual review of 1399 Mehr Q4 — 2026-12-28
+- Reopened the original answer-key PDF page 4. The solution explicitly gives the left-column base shear as 4P/3 and the right-column base shear as 5P/3; multiplying by column height L gives left base moment 4PL/3 and right base moment 5PL/3.
+- The first extraction record had those two values swapped. The JSON, this report and the matrix entry have been corrected; option 2 remains the answer for the requested left base moment.
+- A solver regression was added: two cantilever columns with EI=1 and unit height, an axial-only top link with EA/L=3 (matching k=3EI/L³), and top horizontal loads P=1 and 2P=2. Expected magnitudes: 4/3 and 5/3.
+- These normalized values preserve the requested proportional answer; no numerical E/I/P values were attributed to the actual question.
