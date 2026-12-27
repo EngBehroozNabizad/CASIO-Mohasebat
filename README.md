@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-27 / REV190 / تمام آزمون‌های T02 تا اینجا روی شبیه‌ساز Windows
+## وضعیت جاری — 2026-12-27 / REV194 / GitHub تنها مرجع Master Reference
 
-- کاربر تأیید کرد REV189 در Project Sources جایگزین نسخه قبل شده است؛ REV190 پس از ثبت و راستی‌آزمایی GitHub برای جایگزینی دستی تحویل می‌شود.
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV193.md`.
+- **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV194.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
@@ -220,3 +220,8 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - T02BENCH در محیط Python ماشین‌حساب طبق گزارش مستقیم کاربر 5/5 PASS؛ پاسخ تحلیلی برای 2 تا 6 گره قبول است.
 - timer و GC memory API در محیط هدف unavailable گزارش شده‌اند؛ سرعت، حافظه peak و سقف عملی هنوز نامشخص‌اند.
 - گام بعدی: طراحی sweep افزایش اندازه کنترل‌شده، با توقف فوری در خطا/کندی غیرعادی؛ بدون ادعای زمان یا حافظه دقیق.
+
+
+## سیاست جاری Master Reference — REV194
+
+**GitHub در مخزن `EngBehroozNabizad/CASIO-Mohasebat` تنها مرجع Master Reference است. Master جاری در آغاز هر چت مستقیماً از GitHub خوانده می‌شود؛ نسخه کامل بعدی در همان مخزن ثبت و read-back می‌شود و سپس نسخه قبلی از `docs/` حذف می‌شود. Masterها نه در Project Sources و نه در Library قرار می‌گیرند و برای کاربر نیز فایل یا لینک ارسال نمی‌شود؛ پس از موفقیت فقط شماره REV گزارش می‌شود. Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی باقی می‌ماند.**
