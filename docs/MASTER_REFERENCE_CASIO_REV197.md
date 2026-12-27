@@ -13604,6 +13604,11 @@ ALL CHECKS PASSED
 - گزارش Batch 01 پس از Q4 correction و CI: Blob 212688ffa91d8f4099215754629846971e104856.
 - ماتریس مهر 1399 پس از تصحیح Q4: Blob 4c556f94de0e57c02bc1e11b8620032e52fdeef6.
 - تست مدل‌محور Q1/Q3/Q4 و parity دو مدل: tests/test_t02_question_models.py، commit 71573568ff6bcbd20dddb36bad6a0c9624abcb35، Blob 79148f65c011e8b8ada2cfe9dbec350777f27962.
+- مدل داده‌ای Q3 در docs/question-archive/T02_BATCH_04_EXTRACTED.json: commit 83a40c82080c3c8454ede93c9ebc471aa6a62ff9؛ Blob cd9334856f94961f67e29bbff1ee2f0700f2667e.
+- اصلاح پاسخ Q4 در docs/question-archive/T02_BATCH_01_EXTRACTED.json: commit 87cb932c7fe7741a0e4e51813fb1df1f238e8fb1؛ Blob c00d19043b091fead1907e736f0cb1f94354c040.
+- تست داده‌ای Q4 در tests/test_t02_batch01_records.py: commit a5b581791f53a0fbeb314e0d8094e6703132ffa0؛ Blob a81c5ee7df72c0ef19c71d6af72ba37a99232378.
+- ماتریس 1399 مهر Q4 پس از تصحیح چپ/راست: commit e6e26d57f2e64cea86cb791b6fdc118b1650582d؛ Blob 4c556f94de0e57c02bc1e11b8620032e52fdeef6.
+- گزارش و log Batch 01 پس از اصلاح Q4 و CI: report commit 423eadc992f64b0b70ba4481a93177beeed810f6 / Blob 212688ffa91d8f4099215754629846971e104856؛ session log commit 32a66bf701fd23a614b25b91fa6c0da10b2b3a96 / Blob 8ac5d07a65b28a8256ebbd0c46ca6421604664e5.
 - گزارش مدل‌ها: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ commit 34b896a4b764f73174e6368048fe4a92145fd492؛ Blob 8898af81c3ddcb599e99d71f6a012a9672375aa8.
 
 ### 224-7. محدودیت و وضعیت اعتبارسنجی
@@ -13617,11 +13622,11 @@ ALL CHECKS PASSED
 ادامه نگاشت مدل‌های قابل حل از 55 ردیف F01/T02؛ ابتدا سؤالاتی با هندسه/تکیه‌گاه/بار روشن و یک پاسخ مستقل قابل بازسازی. ابهام Q17 مهر 1399، ضریب/حد دریفت Q11 مرداد 1400، اختلاف گزینه/پاسخ Q2 مرداد 1403 و ویرایش آیین‌نامه‌ای Q9 دی 1404 باید جدا باقی بمانند. Grillage سه‌بعدی و کنترل‌های مقرراتی نباید به زور وارد حل‌گر فعلی شوند.
 
 ## 225. همگام‌سازی اسناد وضعیت — REV197
-- README: commit d32576cf4bfce29d32dee908696e4883b4d32e43؛ Blob read-back fa1c96c018839ae28b2aec2e40976ac41ac80a48.
-- logs/PROJECT_STATUS.md: commit dcda2b2a37c0e651d6b69cd30ac56d11d4387320؛ Blob read-back a7a13df1efa41b2b5c4d702f5f9acc3e629068bb.
+- README: آخرین commit 9437ddd9eedca8eba2013eadeb391608e6fd10d0؛ Blob read-back b9dcd05ed6d199b2f4374036e2e5a610f361c64a.
+- logs/PROJECT_STATUS.md: آخرین commit 6e971ac9ad720f9d18a07ddd9dba533463fef404؛ Blob read-back 41f7fa47bf0c9c13783452d36590a019475f8e56.
 - گزارش ممیزی نهایی T02: docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md؛ Blob 635c851381e2126c970ed30ded1b18016d25156c.
 - گزارش رگرسیون مدل‌ها: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ Blob 8898af81c3ddcb599e99d71f6a012a9672375aa8.
-- log نشست: logs/2026-12-28-rev197-session.md؛ Blob 0f9e45db9b7642bf607d5239148eb6e8b79f4fbf.
-- Master REV197 از GitHub read-back و راستی‌آزمایی شد: Blob SHA اولیه read-back `75e477f71d701beea53816b7c806efd015fe9864`، 1,030,628 کاراکتر و 13,628 خط؛ عنوان، بخش‌های 223–225، حفظ بدنه REV196 و نشانگر انتهایی کنترل شدند. پس از تأیید، REV196 با commit `fe90fa2487d8efdcc4110ba2c14eda369069e55d` حذف و fetch مجدد آن NOT_FOUND شد. Master فقط در GitHub است.
+- log نشست: logs/2026-12-28-rev197-session.md؛ commit نهایی 60b96ff50bede53be9ba8104b96e2c9463c050cc؛ Blob ed3782198c34e7f552727e9802aa7bc29cb4e6d3.
+- Master REV197 با create commit اولیه `7b5cf0a00dd85cdbf50954cc2269eb0b4938285c` ساخته شد. read-back اولیه Blob `75e477f71d701beea53816b7c806efd015fe9864` (1,030,628 کاراکتر/13,628 خط) بود؛ پس از ثبت سوابق نهایی در commit `0ce8020e3c4edaf50261fecc9358277e92cbe3c9` و این اصلاحات نهایی، فایل دوباره read-back شد. REV196 پس از تأیید REV197 با commit `fe90fa2487d8efdcc4110ba2c14eda369069e55d` حذف و fetch مجدد آن NOT_FOUND شد. Master فقط در GitHub نگهداری می‌شود.
 
 **پایان الحاقیه REV197.**
