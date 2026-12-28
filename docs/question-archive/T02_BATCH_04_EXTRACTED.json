@@ -172,9 +172,11 @@
         ],
         "supports": {
           "left_base": "fixed ux,uy,rz",
-          "right_base": "pinned ux,uy; free rz"
+          "right_base": "pinned ux,uy; free rz",
+          "left_top_master": "uy=0 and rz=0; ux free",
+          "right_top_slave": "no direct restraints; rigid-link dependent"
         },
-        "top_beam": "rigid link master=left_top, slave=right_top; both top vertical translations restrained to zero to enforce the stem's neglected column axial deformation; common horizontal translation and beam rotation are represented by the rigid-link kinematics, with rotation forced to zero by the two vertical restraints.",
+        "top_beam": "Rigid link master=left_top, slave=right_top. To respect the engine contract (no direct support on a slave), top vertical and rotational restraints are applied only at the master/root. This fixes the rigid beam's vertical translation and rotation; the slave inherits the same rigid-body kinematics, implementing zero column axial deformation at both ends.",
         "loads": {
           "left_top": {
             "Fx": "P=1 normalized",
