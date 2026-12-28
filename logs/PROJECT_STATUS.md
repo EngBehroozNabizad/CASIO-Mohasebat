@@ -103,3 +103,7 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - رگرسیون سؤال‌های تاریخی و محدودیت هر مدل: `test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md`.
 - گزارش کامل نشست و commitها/read-backها: `logs/2026-12-28-rev197-session.md`.
 - تکمیل checkpoint REV197: گزارش رگرسیون با Blob نهایی a9e26877a1aa02366994bb90796848b497bc942f؛ گزارش نشست با Blob نهایی e1fc8af633261679537523404e0baea495402bfe؛ Master جاری REV197 در GitHub read-back شده و تنها Master جاری است.
+## REV197 follow-on — 1403 Aban Q3
+- New exact rigid-top-beam model for equal maximum column moments; answer h1/h2=1 (option 2).
+- Host and flat T02CORE tests added. CI #76 failure (rigid-link slave restraint contract) retained; master-only restraint correction passed in CI #77.
+- CI #77 Run 52228768563 / Job 161511496292: 228 tests OK; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host CI only.
