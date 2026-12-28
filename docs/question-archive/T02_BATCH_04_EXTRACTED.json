@@ -128,8 +128,69 @@
         "option": 2,
         "ratio_h1_to_h2": 1
       },
-      "t02_fit": "candidate; stiffness ratio and column moment comparison",
-      "ambiguities": []
+      "t02_fit": "candidate; exact rigid-top-beam model mapped; host/flat regression added, CI execution pending",
+      "ambiguities": [],
+      "solver_mapping": {
+        "model_type": "2D frame with exact rigid top-beam kinematics",
+        "nodes": {
+          "left_base": [
+            0,
+            0
+          ],
+          "left_top": [
+            0,
+            "h1"
+          ],
+          "right_base": [
+            1,
+            0
+          ],
+          "right_top": [
+            1,
+            "h2"
+          ]
+        },
+        "frame_elements": [
+          {
+            "nodes": [
+              "left_base",
+              "left_top"
+            ],
+            "E_normalized": 1,
+            "A_normalized": 1,
+            "I_normalized": 1
+          },
+          {
+            "nodes": [
+              "right_base",
+              "right_top"
+            ],
+            "E_normalized": 1,
+            "A_normalized": 1,
+            "I_normalized": 2
+          }
+        ],
+        "supports": {
+          "left_base": "fixed ux,uy,rz",
+          "right_base": "pinned ux,uy; free rz"
+        },
+        "top_beam": "rigid link master=left_top, slave=right_top; both top vertical translations restrained to zero to enforce the stem's neglected column axial deformation; common horizontal translation and beam rotation are represented by the rigid-link kinematics, with rotation forced to zero by the two vertical restraints.",
+        "loads": {
+          "left_top": {
+            "Fx": "P=1 normalized",
+            "Fy": 0,
+            "Mz": 0
+          }
+        },
+        "normalization": "Set h2=1, h1=1 for the answer check; E=1, I_left=1, I_right=2, P=1. These are normalized values preserving the stated EI ratio, not unstated physical section data.",
+        "expected_results": {
+          "ratio_h1_to_h2": 1,
+          "left_column_max_abs_moment": "1/3 normalized",
+          "right_column_max_abs_moment": "1/3 normalized",
+          "option": 2
+        },
+        "validity_scope": "Checks the ratio h1/h2 for equal maximum absolute bending moments in the two columns under the stated rigid-top-beam and no-axial-deformation assumptions. Does not claim an absolute physical moment without the question's EI, P and length scales."
+      }
     },
     {
       "question_id": "T02-1403-Aban-Q60",
@@ -299,6 +360,7 @@
     "candidate_for_2D_T02": 10,
     "source_answer_option_mismatch": 1,
     "confirmed_solver_regression": 0,
-    "note": "All ten are 2D frame/truss or BMD logic candidates. One item (1403 Mordad Q2) has a conflict between the answer-key ratio and printed options."
+    "note": "1403 Aban Q3 now has an explicit exact rigid-beam model and host/flat regression tests; status remains pending until CI execution is observed.",
+    "confirmed_T02_eligible": 1
   }
 }
