@@ -102,4 +102,4 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - ممیزی خروج و بازانتساب تیپ‌ها: `docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md` و JSON ممیزی همراه آن.
 - رگرسیون سؤال‌های تاریخی و محدودیت هر مدل: `test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md`.
 - گزارش کامل نشست و commitها/read-backها: `logs/2026-12-28-rev197-session.md`.
-- تکمیل checkpoint REV197: گزارش رگرسیون با Blob نهایی a9e26877a1aa02366994bb90796848b497bc942f؛ گزارش نشست با Blob cc7d38f1c61450140821b4400bb685bfa714038b؛ Master با Blob نهایی 06dfef52c62045162934b266f7b87992d547e772.
+- تکمیل checkpoint REV197: گزارش رگرسیون با Blob نهایی a9e26877a1aa02366994bb90796848b497bc942f؛ گزارش نشست با Blob نهایی e1fc8af633261679537523404e0baea495402bfe؛ Master جاری REV197 در GitHub read-back شده و تنها Master جاری است.
