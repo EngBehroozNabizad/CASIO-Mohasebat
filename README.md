@@ -252,3 +252,4 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - رگرسیون میزبان: 1402 مهر Q1، 1403 مرداد Q3 و 1399 مهر Q4؛ Q3 و Q4 در نسخه تخت T02CORE نیز در CI تست تطبیق با میزبان دارند. CI Run #72: 226 تست OK؛ تمام smoke probes و py_compile موفق.
 - Q4 مهر 1399: مقادیر پاسخنامه اصلاح شدند؛ لنگر پای ستون چپ=4PL/3 و راست=5PL/3. Q3 مرداد 1403: نسبت نیروی فشاری/کششی=25/26≈0.96154، منطبق با 0.96.
 - همه این اجرای تازه در CPython/GitHub Actions میزبان انجام شده‌اند؛ هیچ اجرای جدیدی در شبیه‌ساز Windows یا FX-CG50 فیزیکی انجام نشده است.
+- REV197 checkpoint read-back (2026-12-28): regression report Blob `a9e26877a1aa02366994bb90796848b497bc942f`; session log Blob `cc7d38f1c61450140821b4400bb685bfa714038b`; `logs/PROJECT_STATUS.md` now marks REV197 as the verified current Master. CI #72 remains host-only (226 unit tests OK); Windows emulator and physical FX-CG50 execution remain open.
