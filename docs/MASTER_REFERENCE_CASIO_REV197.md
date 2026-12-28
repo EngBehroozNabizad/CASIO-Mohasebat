@@ -13623,10 +13623,10 @@ ALL CHECKS PASSED
 
 ## 225. همگام‌سازی اسناد وضعیت — REV197
 - README: آخرین commit 132d668e5e16becd1a0e3e1843186d0c11f1735c؛ Blob read-back 772db04c6612c0125c881e17243eb32e4c9b3fa6.
-- logs/PROJECT_STATUS.md: آخرین commit 933d74af54a21782435523d5bcd6046e300ec110؛ Blob read-back df2aa4392097a9deb07864c379587ac01f876df0.
+- logs/PROJECT_STATUS.md: آخرین commit 36d80faab3b76dfbf00a84646c52dd567a798b31؛ Blob read-back 13a12741d58718d66afb3ac6ebc635f291ad870e.
 - گزارش ممیزی نهایی T02: docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md؛ Blob 635c851381e2126c970ed30ded1b18016d25156c.
 - گزارش رگرسیون مدل‌ها پس از اصلاح ارجاع Blob نسخه تخت T02CORE: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ commit a4d044e362387c0e23e6033a9e18779da1aeaebd؛ Blob read-back a9e26877a1aa02366994bb90796848b497bc942f.
-- log نشست پس از تکمیل checkpoint: logs/2026-12-28-rev197-session.md؛ commit 2784b3f9778cb81e06434190b8157ab1308f8569؛ Blob read-back cc7d38f1c61450140821b4400bb685bfa714038b.
+- log نشست نهایی: logs/2026-12-28-rev197-session.md؛ commit 7461ea23a5abfaa0271895f1f5c5ed9f8ae7c7cd؛ Blob read-back e1fc8af633261679537523404e0baea495402bfe.
 - Master REV197 با create commit اولیه `7b5cf0a00dd85cdbf50954cc2269eb0b4938285c` ساخته شد. read-back اولیه Blob `75e477f71d701beea53816b7c806efd015fe9864` (1,030,628 کاراکتر/13,628 خط) بود؛ پس از ثبت سوابق نهایی در commit `0ce8020e3c4edaf50261fecc9358277e92cbe3c9` و این اصلاحات نهایی، فایل دوباره read-back شد. REV196 پس از تأیید REV197 با commit `fe90fa2487d8efdcc4110ba2c14eda369069e55d` حذف و fetch مجدد آن NOT_FOUND شد. Master فقط در GitHub نگهداری می‌شود.
 
 
