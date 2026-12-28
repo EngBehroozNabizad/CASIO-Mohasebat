@@ -184,6 +184,76 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         self.assertAlmostEqual(abs(forces[1][2]), 5.0/3.0, places=10)
 
 
+    def test_1403_aban_q3_equal_max_column_moments_at_unit_height_ratio(self):
+        # Original source: 1403 Aban, Q3, PDF page 2.
+        # Rigid top beam; left column EI with fixed base; right column 2EI
+        # with pinned base. Axial deformation is neglected exactly by fixing
+        # both top vertical translations; rigid_link enforces common rigid-beam
+        # motion. The question asks h1/h2 for equal maximum column moments.
+        nodes = {
+            0: (0.0, 0.0),  # left fixed base
+            1: (0.0, 1.0),  # left top
+            2: (1.0, 0.0),  # right pinned base
+            3: (1.0, 1.0),  # right top
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0),  # left EI
+            (2, 3, 1.0, 1.0, 2.0),  # right 2EI
+        ]
+        restraints = {
+            0: (True, True, True),
+            2: (True, True, False),
+            1: (False, True, False),
+            3: (False, True, False),
+        }
+        rigid_links = [{"master": 1, "slave": 3}]
+        result = analyze(
+            nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
+            rigid_links=rigid_links,
+        )
+        forces = result["element_end_forces_local"]
+        self.assertEqual(len(forces), 2)
+        left_max = max(abs(forces[0][2]), abs(forces[0][5]))
+        right_max = max(abs(forces[1][2]), abs(forces[1][5]))
+        self.assertAlmostEqual(left_max, right_max, places=8)
+        self.assertAlmostEqual(left_max, 1.0/3.0, places=8)
+        self.assertAlmostEqual(right_max, 1.0/3.0, places=8)
+
+    def test_1403_aban_q3_flat_fx_cg50_core_matches_host(self):
+        # The same exact reduced rigid-beam model must run in flat T02CORE.
+        core_path = (Path(__file__).resolve().parents[1] /
+                     "calculator" / "fx_cg50" / "T02CORE.py")
+        spec = importlib.util.spec_from_file_location("T02CORE_flat_1403_aban_q3", core_path)
+        self.assertIsNotNone(spec)
+        flat_core = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(flat_core)
+        nodes = {
+            0: (0.0, 0.0),
+            1: (0.0, 1.0),
+            2: (1.0, 0.0),
+            3: (1.0, 1.0),
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0),
+            (2, 3, 1.0, 1.0, 2.0),
+        ]
+        restraints = {
+            0: (True, True, True),
+            2: (True, True, False),
+            1: (False, True, False),
+            3: (False, True, False),
+        }
+        result = flat_core.analyze(
+            nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
+            rigid_links=[{"master": 1, "slave": 3}],
+        )
+        forces = result["element_end_forces_local"]
+        left_max = max(abs(forces[0][2]), abs(forces[0][5]))
+        right_max = max(abs(forces[1][2]), abs(forces[1][5]))
+        self.assertAlmostEqual(left_max, right_max, places=8)
+        self.assertAlmostEqual(left_max, 1.0/3.0, places=8)
+
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
