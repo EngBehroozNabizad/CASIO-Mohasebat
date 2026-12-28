@@ -13622,8 +13622,8 @@ ALL CHECKS PASSED
 ادامه نگاشت مدل‌های قابل حل از 55 ردیف F01/T02؛ ابتدا سؤالاتی با هندسه/تکیه‌گاه/بار روشن و یک پاسخ مستقل قابل بازسازی. ابهام Q17 مهر 1399، ضریب/حد دریفت Q11 مرداد 1400، اختلاف گزینه/پاسخ Q2 مرداد 1403 و ویرایش آیین‌نامه‌ای Q9 دی 1404 باید جدا باقی بمانند. Grillage سه‌بعدی و کنترل‌های مقرراتی نباید به زور وارد حل‌گر فعلی شوند.
 
 ## 225. همگام‌سازی اسناد وضعیت — REV197
-- README: آخرین commit 9437ddd9eedca8eba2013eadeb391608e6fd10d0؛ Blob read-back b9dcd05ed6d199b2f4374036e2e5a610f361c64a.
-- logs/PROJECT_STATUS.md: آخرین commit 6e971ac9ad720f9d18a07ddd9dba533463fef404؛ Blob read-back 41f7fa47bf0c9c13783452d36590a019475f8e56.
+- README: آخرین commit 132d668e5e16becd1a0e3e1843186d0c11f1735c؛ Blob read-back 772db04c6612c0125c881e17243eb32e4c9b3fa6.
+- logs/PROJECT_STATUS.md: آخرین commit 933d74af54a21782435523d5bcd6046e300ec110؛ Blob read-back df2aa4392097a9deb07864c379587ac01f876df0.
 - گزارش ممیزی نهایی T02: docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md؛ Blob 635c851381e2126c970ed30ded1b18016d25156c.
 - گزارش رگرسیون مدل‌ها پس از اصلاح ارجاع Blob نسخه تخت T02CORE: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ commit a4d044e362387c0e23e6033a9e18779da1aeaebd؛ Blob read-back a9e26877a1aa02366994bb90796848b497bc942f.
 - log نشست پس از تکمیل checkpoint: logs/2026-12-28-rev197-session.md؛ commit 2784b3f9778cb81e06434190b8157ab1308f8569؛ Blob read-back cc7d38f1c61450140821b4400bb685bfa714038b.
