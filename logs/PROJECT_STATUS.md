@@ -95,7 +95,7 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - 1403 مرداد Q3: نسبت نیروی فشاری/کششی مهاربندها 25/26≈0.96154؛ تست میزبان و parity نسخه تخت T02CORE اضافه شد.
 - خطای DOF دوران null در ترکیب rigid-link/truss در موتور میزبان و T02CORE تخت اصلاح شد. شکست اولیه CI #64 ثبت شده و پس از اصلاح CIهای #66/#67 موفق شدند.
 - CI #62 ممیزی طبقه‌بندی: 221 تست OK. CI #70 مدل Q4: 225 تست OK. CI #72 با parity Q4: 226 تست OK؛ T02CHECK=3/3، ADV=6/6، EDGE=7/7، BENCH=5/5، STRESS=4/4 و py_compile موفق. همه نتایج CI میزبان‌اند.
-- Master جاری REV197 در GitHub ثبت و read-back شده است؛ REV196 پس از تأیید REV197 حذف و fetch آن NOT_FOUND شد. Masterها در Project Sources/Library بارگذاری نمی‌شوند.
+- Master جاری REV198 در GitHub ثبت و read-back شده است؛ REV197 پس از تأیید REV198 با commit 5661deae160329160b9aed43a0ecb4c0a1ad3c55 حذف و fetch آن NOT_FOUND شد. Masterها در Project Sources/Library بارگذاری نمی‌شوند.
 
 
 ## مستندات REV197
@@ -107,3 +107,4 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - New exact rigid-top-beam model for equal maximum column moments; answer h1/h2=1 (option 2).
 - Host and flat T02CORE tests added. CI #76 failure (rigid-link slave restraint contract) retained; master-only restraint correction passed in CI #77.
 - CI #77 Run 52228768563 / Job 161511496292: 228 tests OK; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host CI only.
+- REV198: مدل و تست سؤال 1403 آبان Q3 در CI #77 موفق شد؛ 228 تست واحد OK. گزارش مدل‌ها: Blob 4da707db51cbce563b843d84f86ad137c71179dc؛ گزارش نشست: Blob bd73499dba2d1f5e57f554f3c39cce0a3692b442.
