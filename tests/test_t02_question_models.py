@@ -203,8 +203,9 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         restraints = {
             0: (True, True, True),
             2: (True, True, False),
-            1: (False, True, False),
-            3: (False, True, False),
+            # Root/master carries the top vertical and rotational restraints.
+            # The slave receives these kinematics through the rigid link.
+            1: (False, True, True),
         }
         rigid_links = [{"master": 1, "slave": 3}]
         result = analyze(
@@ -240,8 +241,7 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         restraints = {
             0: (True, True, True),
             2: (True, True, False),
-            1: (False, True, False),
-            3: (False, True, False),
+            1: (False, True, True),
         }
         result = flat_core.analyze(
             nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
