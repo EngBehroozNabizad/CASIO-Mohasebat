@@ -13625,8 +13625,15 @@ ALL CHECKS PASSED
 - README: آخرین commit 9437ddd9eedca8eba2013eadeb391608e6fd10d0؛ Blob read-back b9dcd05ed6d199b2f4374036e2e5a610f361c64a.
 - logs/PROJECT_STATUS.md: آخرین commit 6e971ac9ad720f9d18a07ddd9dba533463fef404؛ Blob read-back 41f7fa47bf0c9c13783452d36590a019475f8e56.
 - گزارش ممیزی نهایی T02: docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md؛ Blob 635c851381e2126c970ed30ded1b18016d25156c.
-- گزارش رگرسیون مدل‌ها: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ Blob 8898af81c3ddcb599e99d71f6a012a9672375aa8.
-- log نشست: logs/2026-12-28-rev197-session.md؛ commit نهایی 60b96ff50bede53be9ba8104b96e2c9463c050cc؛ Blob ed3782198c34e7f552727e9802aa7bc29cb4e6d3.
+- گزارش رگرسیون مدل‌ها پس از اصلاح ارجاع Blob نسخه تخت T02CORE: test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md؛ commit a4d044e362387c0e23e6033a9e18779da1aeaebd؛ Blob read-back a9e26877a1aa02366994bb90796848b497bc942f.
+- log نشست پس از تکمیل checkpoint: logs/2026-12-28-rev197-session.md؛ commit 2784b3f9778cb81e06434190b8157ab1308f8569؛ Blob read-back cc7d38f1c61450140821b4400bb685bfa714038b.
 - Master REV197 با create commit اولیه `7b5cf0a00dd85cdbf50954cc2269eb0b4938285c` ساخته شد. read-back اولیه Blob `75e477f71d701beea53816b7c806efd015fe9864` (1,030,628 کاراکتر/13,628 خط) بود؛ پس از ثبت سوابق نهایی در commit `0ce8020e3c4edaf50261fecc9358277e92cbe3c9` و این اصلاحات نهایی، فایل دوباره read-back شد. REV196 پس از تأیید REV197 با commit `fe90fa2487d8efdcc4110ba2c14eda369069e55d` حذف و fetch مجدد آن NOT_FOUND شد. Master فقط در GitHub نگهداری می‌شود.
+
+
+### 225-1. تکمیل checkpoint پس از بازیابی نشست
+- بازخوانی مستقل Master REV197 پیش از اصلاح: Blob 5d6ee53137096646ac0474155133c21a69bbfdd5؛ 1,031,881 کاراکتر و 13,633 خط؛ عنوان و نشانگر پایانی صحیح.
+- گزارش رگرسیون پس از اصلاح SHA ناقص/اشتباه T02CORE: commit a4d044e362387c0e23e6033a9e18779da1aeaebd؛ Blob a9e26877a1aa02366994bb90796848b497bc942f. SHA صحیح نسخه تخت T02CORE برابر 392e44a5557595f686722541337ccb2e28596163 است.
+- log نشست checkpoint: commit 2784b3f9778cb81e06434190b8157ab1308f8569؛ Blob cc7d38f1c61450140821b4400bb685bfa714038b.
+- CI #72 همچنان آخرین نتیجه اجرایی مشاهده‌شده است: 226 تست واحد OK و تمام smoke probes/py_compile موفق در GitHub Actions، CPython 3.13.18؛ اجرای جدید در شبیه‌ساز یا FX-CG50 فیزیکی انجام نشده است.
 
 **پایان الحاقیه REV197.**
