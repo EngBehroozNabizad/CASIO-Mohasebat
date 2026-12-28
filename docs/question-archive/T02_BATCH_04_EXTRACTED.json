@@ -361,8 +361,8 @@
     "records_reviewed": 10,
     "candidate_for_2D_T02": 10,
     "source_answer_option_mismatch": 1,
-    "confirmed_solver_regression": 0,
-    "note": "1403 Aban Q3 now has an explicit exact rigid-beam model and host/flat regression tests; status remains pending until CI execution is observed.",
+    "confirmed_solver_regression": 1,
+    "note": "1403 Aban Q3 exact rigid-beam model passed host and flat T02CORE regression in GitHub Actions Run #77; see test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md.",
     "confirmed_T02_eligible": 1
   }
 }
