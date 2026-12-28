@@ -95,10 +95,11 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - 1403 مرداد Q3: نسبت نیروی فشاری/کششی مهاربندها 25/26≈0.96154؛ تست میزبان و parity نسخه تخت T02CORE اضافه شد.
 - خطای DOF دوران null در ترکیب rigid-link/truss در موتور میزبان و T02CORE تخت اصلاح شد. شکست اولیه CI #64 ثبت شده و پس از اصلاح CIهای #66/#67 موفق شدند.
 - CI #62 ممیزی طبقه‌بندی: 221 تست OK. CI #70 مدل Q4: 225 تست OK. CI #72 با parity Q4: 226 تست OK؛ T02CHECK=3/3، ADV=6/6، EDGE=7/7، BENCH=5/5، STRESS=4/4 و py_compile موفق. همه نتایج CI میزبان‌اند.
-- آخرین Master جاری در GitHub در مرحله به‌روزرسانی به REV197 است؛ Masterها در Project Sources/Library بارگذاری نمی‌شوند.
+- Master جاری REV197 در GitHub ثبت و read-back شده است؛ REV196 پس از تأیید REV197 حذف و fetch آن NOT_FOUND شد. Masterها در Project Sources/Library بارگذاری نمی‌شوند.
 
 
 ## مستندات REV197
 - ممیزی خروج و بازانتساب تیپ‌ها: `docs/question-archive/T02_TYPE_RECLASSIFICATION_2026-12-28.md` و JSON ممیزی همراه آن.
 - رگرسیون سؤال‌های تاریخی و محدودیت هر مدل: `test-reports/T02_HISTORICAL_SOLVER_REGRESSIONS_2026-12-28.md`.
 - گزارش کامل نشست و commitها/read-backها: `logs/2026-12-28-rev197-session.md`.
+- تکمیل checkpoint REV197: گزارش رگرسیون با Blob نهایی a9e26877a1aa02366994bb90796848b497bc942f؛ گزارش نشست با Blob cc7d38f1c61450140821b4400bb685bfa714038b؛ Master با Blob نهایی 06dfef52c62045162934b266f7b87992d547e772.
