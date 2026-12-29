@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-28 — REV197 / ممیزی خروج‌های T02 و سه رگرسیون سؤال‌محور
+آخرین به‌روزرسانی: 2026-12-29 — REV199 / نمونه ده‌سؤالی T02 و تفکیک وضعیت اجرای تست‌ها
 
 ## تصحیح محیط اجرا
 - کاربر تأیید کرد تمام برنامه‌ها و بسته‌های T02 را روی شبیه‌ساز رسمی Casio fx-CG Manager PLUS در Windows آزمایش می‌کند.
@@ -11,7 +11,7 @@
 - هیچ سورس یا تستی در این اصلاح تغییر نکرد و تست تازه‌ای اجرا نشد.
 
 ## مرجع و مخزن
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV197.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV199.md`.
 - **Project Sources عمداً فاقد Master Reference است و فقط برای PDF آزمون‌های گذشته و منابع مقرراتی استفاده می‌شود؛ Master فقط در GitHub نگهداری می‌شود.**
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
@@ -108,3 +108,16 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - Host and flat T02CORE tests added. CI #76 failure (rigid-link slave restraint contract) retained; master-only restraint correction passed in CI #77.
 - CI #77 Run 52228768563 / Job 161511496292: 228 tests OK; T02CHECK 3/3, ADV 6/6, EDGE 7/7, BENCH 5/5, STRESS 4/4; py_compile success. Host CI only.
 - REV198: مدل و تست سؤال 1403 آبان Q3 در CI #77 موفق شد؛ 228 تست واحد OK. گزارش مدل‌ها: Blob 4da707db51cbce563b843d84f86ad137c71179dc؛ گزارش نشست: Blob bd73499dba2d1f5e57f554f3c39cce0a3692b442.
+
+
+## REV199 — نمونه ده‌سؤالی T02 و وضعیت واقعی اجرا (2026-12-29)
+- آرشیوهای RAR دوباره استخراج شدند؛ هر 13 PDF با SHA-256 ثبت‌شده در manifest برابرند.
+- نمونه 10 سؤال تشکیل شد. چهار مورد قبلاً در CI میزبان PASS شده‌اند: 1402 مهر Q1 (#57)، 1403 مرداد Q3 (#66/#67)، 1399 مهر Q4 (#70/#72)، 1403 آبان Q3 (#77).
+- شش تست جدید برای 1405 آبان Q16، 1405 آبان Q19، 1403 مرداد Q59، 1404 دی Q57، 1404 خرداد Q60 و 1401 دی Q59 در tests/test_t02_question_models.py نوشته و از GitHub بازخوانی شدند.
+- آخرین commit تست‌ها 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back 494e0a6234aacc82e926d91501ced6aa351dade0.
+- گزارش نمونه: test-reports/T02_TEN_QUESTION_SAMPLE_2026-12-29.md؛ گزارش نشست: logs/2026-12-29-t02-ten-question-sample.md.
+- Workflow دستی .github/workflows/t02-ten-question-regression.yml با workflow_dispatch آماده است. برای commitهای تست جدید Workflow Run قابل بازیابی مشاهده نشد؛ بنابراین شش تست جدید PASS نیستند و اجرای فایل کامل T02CORE.py در CI/شبیه‌ساز هنوز انجام‌شده تلقی نمی‌شود.
+- شش پیش‌محاسبه در CPython 3.13.5 با بازسازی محلی توابع هسته ماتریسی/سختی عضو/بار معادل/rigid-link/بازیابی واکنش‌ها انجام شد؛ این خروجی‌ها فقط precheck هستند، نه اجرای کامل T02CORE.
+- ماشین‌حساب فیزیکی FX-CG50 هنوز خریداری نشده؛ هیچ تست سخت‌افزاری انجام نشده است. اجرای شبیه‌ساز Windows برای همین ده سؤال نیز باز است.
+- نقطه توقف: اجرای دستی Workflow ده‌سؤالی و ثبت خروجی واقعی؛ پس از PASS، انتقال بسته آزمون به شبیه‌ساز Windows.
+
