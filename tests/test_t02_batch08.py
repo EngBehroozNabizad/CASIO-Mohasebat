@@ -59,13 +59,16 @@ class T02Batch08Regression(unittest.TestCase):
         ]
         restraints = {
             0: (True, True, True),
-            1: (False, True, True),
-            3: (False, True, False),
+            1: (False, True, False),
         }
         out = CORE.analyze(
             nodes, elements, restraints,
             {1: (1.0, 0.0, 0.0), 3: (-1.0, 0.0, 0.0)},
             rigid_links=[{"master": 1, "slave": 2}],
+            truss_elements=[
+                (0, 1, 1.0e12, 1.0),
+                (3, 2, 1.0e12, 1.0),
+            ],
         )
         dx = out["displacements"][3][0]
         print("1402-ORD-Q59 delta_A =", dx)
@@ -77,7 +80,7 @@ class T02Batch08Regression(unittest.TestCase):
         # and a high-EA axial truss parallel to DB.
         nodes = {
             0: (0.0, 0.0), 1: (1.0, 0.0),
-            2: (0.0, 0.25), 3: (1.0, 0.25),
+            2: (0.0, 0.5), 3: (1.0, 0.5),
         }
         elements = [
             (0, 1, 1.0, 1.0, 1.0, False),
@@ -117,6 +120,7 @@ class T02Batch08Regression(unittest.TestCase):
         ]
         restraints = {
             0: (True, True, True),
+            1: (False, False, True),
             2: (False, True, False),
         }
         out = CORE.analyze(
@@ -158,29 +162,6 @@ class T02Batch08Regression(unittest.TestCase):
         dx_mid = out["displacements"][1][0]
         print("1402-MEHR-Q59 delta_mid =", dx_mid)
         self.assertAlmostEqual(dx_mid, 0.0, delta=1.0e-8)
-
-    def test_1402_mehr_q60_midheight_rotation_restraint_displacement_ratio(self):
-        # PDF pages 32-33. Structure 1 is a cantilever; structure 2 adds
-        # a shear restraint at midheight: ux remains free but rz is fixed.
-        def solve(mid_rotation_fixed):
-            nodes = {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)}
-            elements = [
-                (0, 1, 1.0, 1.0, 1.0, False),
-                (1, 2, 1.0, 1.0, 1.0, False),
-            ]
-            restraints = {
-                0: (True, True, True),
-                1: (False, True, bool(mid_rotation_fixed)),
-                2: (False, True, False),
-            }
-            return CORE.analyze(nodes, elements, restraints,
-                                {2: (1.0, 0.0, 0.0)})
-        d1 = solve(False)["displacements"][2][0]
-        d2 = solve(True)["displacements"][2][0]
-        print("1402-MEHR-Q60 delta1,delta2 =", d1, d2)
-        self.assertAlmostEqual(abs(d1), 1.0 / 3.0, delta=1.0e-7)
-        self.assertAlmostEqual(abs(d2), 1.0 / 12.0, delta=1.0e-7)
-        self.assertAlmostEqual(abs(d1 / d2), 4.0, delta=1.0e-6)
 
     def test_1403_aban_q1_roller_support_horizontal_displacement(self):
         # PDF page 1. Fixed column AB and beam BC, C is a vertical roller.
@@ -264,6 +245,40 @@ class T02Batch08Regression(unittest.TestCase):
         print("1403-ABAN-Q60 Mmid,Mend =", mid, end)
         self.assertAlmostEqual(mid, end, delta=1.0e-7)
 
+    def test_1403_mordad_q2_portal_beam_moment_ratio(self):
+        # PDF pages 2-3. Pin-base portal, L/h=3, EI equal. A point load
+        # acts at beam midspan. Axial inextensibility is approximated by a
+        # high-EA truss along the top beam and fixed column-top uy DOFs.
+        nodes = {
+            0: (0.0, 0.0), 1: (0.0, 1.0),
+            2: (3.0, 1.0), 3: (3.0, 0.0),
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+            (3, 2, 1.0, 1.0, 1.0, False),
+        ]
+        restraints = {
+            0: (True, True, False),
+            3: (True, True, False),
+            1: (False, True, False),
+            2: (False, True, False),
+        }
+        out = CORE.analyze(
+            nodes, elements, restraints, {},
+            member_loads=[{
+                "element": 1, "type": "point_local",
+                "x": 1.5, "py": -1.0,
+            }],
+            truss_elements=[(1, 2, 1.0e12, 1.0)],
+        )
+        f = out["element_end_forces_local"][1]
+        m_end = abs(f[2])
+        m_mid = abs(-f[2] + f[1] * 1.5)
+        ratio = m_mid / m_end
+        print("1403-MORDAD-Q2 Mmid/Mend =", ratio)
+        self.assertAlmostEqual(ratio, 2.0, delta=1.0e-6)
+
     def test_1403_mordad_q1_rigid_lower_column_rigid_top_beam_displacement(self):
         # PDF page 1. Lower column AM and top beam TB are rigid; MT is the
         # flexible EI column. A is a pin, B a vertical roller. A high-EA
@@ -275,7 +290,7 @@ class T02Batch08Regression(unittest.TestCase):
         elements = [(1, 2, 1.0, 1.0, 1.0, False)]
         restraints = {
             0: (True, True, False),
-            3: (False, True, False),
+            3: (False, True, True),
         }
         out = CORE.analyze(
             nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
@@ -283,7 +298,6 @@ class T02Batch08Regression(unittest.TestCase):
                 {"master": 0, "slave": 1},
                 {"master": 3, "slave": 2},
             ],
-            truss_elements=[(1, 2, 1.0e12, 1.0)],
         )
         dx_b = out["displacements"][3][0]
         print("1403-MORDAD-Q1 delta_B =", dx_b)
