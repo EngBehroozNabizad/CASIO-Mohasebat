@@ -29,8 +29,8 @@ class T02Batch08(unittest.TestCase):
             (2,3,1,1,2,False), (3,4,1,1,1,False),
         ]
         restraints = {
-            0:(True,True,False), 1:(False,True,False),
-            3:(False,True,False), 4:(False,True,False),
+            0:(True,True,False), 1:(True,True,False),
+            2:(True,False,False), 3:(True,True,False), 4:(True,True,False),
         }
         result = CORE.analyze(nodes,elements,restraints,{},
             member_loads=[{"element":1,"type":"point_local","x":0.5,"py":-1.0}])
@@ -46,7 +46,7 @@ class T02Batch08(unittest.TestCase):
             (0,1,1,1,1,False),
             (2,3,1,1,1,False),
         ]
-        restraints = {0:(True,True,True),1:(True,False,False),2:(True,False,False),3:(True,True,True)}
+        restraints = {0:(True,True,True),1:(True,False,False),3:(True,True,True)}
         result = CORE.analyze(nodes,elements,restraints,{},
             member_loads=[
                 {"element":0,"type":"uniform_local","qy":-1.0},
@@ -88,7 +88,7 @@ class T02Batch08(unittest.TestCase):
         ]
         restraints = {
             0:(True,True,True),3:(True,True,False),
-            2:(False,True,True),
+            2:(False,True,False),
         }
         result = CORE.analyze(nodes,elements,restraints,{1:(1,0,0)},
             rigid_links=[{"master":2,"slave":5}],
