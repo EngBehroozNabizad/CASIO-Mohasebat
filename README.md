@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-30 — Master REV218 / Batch10 بسته؛ Runner شبیه‌ساز آماده؛ آزمون بسته‌بندی محلی 3/3، اجرای Windows در انتظار است
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV218.md`؛ پس از read-back کامل REV217، فایل REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV218.md`؛ پس از read-back کامل REV218، فایل REV217 حذف و fetch آن NOT_FOUND شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
 - Batch09 بسته شد: CI #72، ID `52608699304`، 273/273 تست و py_compile موفق.
 - Batch10 بسته شد: CI #83، ID `52621135454`، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
