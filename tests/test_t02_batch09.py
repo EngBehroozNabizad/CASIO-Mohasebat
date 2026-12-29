@@ -37,7 +37,7 @@ class T02Batch09Regression(unittest.TestCase):
                 (2, 3, 1.0, 1.0e6, 1.0e6, True),
                 (4, 5, 1.0, 1.0e6, 1.0e6, True),
             ]
-            base_rz = not frame_b
+            base_rz = frame_b
             restraints = {0: (True, True, base_rz), 1: (True, True, base_rz)}
             out = CORE.analyze(nodes, elements, restraints,
                                {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)})
@@ -113,9 +113,9 @@ class T02Batch09Regression(unittest.TestCase):
             3: (1.0, 1.0), 4: (1.0, 2.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e6, 1.0, True),
-            (1, 2, 1.0, 1.0e6, 1.0, True),
-            (3, 4, 1.0, 1.0e6, 1.0, True),
+            (0, 1, 1.0, 1.0e6, 1.0, False),
+            (1, 2, 1.0, 1.0e6, 1.0, False),
+            (3, 4, 1.0, 1.0e6, 1.0, False),
             (2, 4, 1.0, 1.0e6, 1.0e6, True),
         ]
         restraints = {
@@ -185,7 +185,7 @@ class T02Batch09Regression(unittest.TestCase):
             loads = {4: (-1.0/math.sqrt(2.0), -1.0/math.sqrt(2.0), 0.0)}
             out = CORE.analyze(nodes, elements, {0: (True, True, True)}, loads)
             return out["displacements"][1][2]
-        lo, hi = 0.01, 0.99
+        lo, hi = 0.10, 0.90
         flo, fhi = theta_at(lo), theta_at(hi)
         self.assertLess(flo*fhi, 0.0)
         for _ in range(45):
