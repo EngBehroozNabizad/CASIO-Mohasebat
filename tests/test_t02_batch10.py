@@ -79,7 +79,6 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             0: (-1.0, 1.0),  # left pin A
             1: (0.0, 1.0),   # beam-column joint B
             2: (1.0, 1.0),   # right pin C
-            3: (0.0, 0.0),   # fixed column base
             4: (0.0, 2.0),   # applied couple
         }
         elements = [
