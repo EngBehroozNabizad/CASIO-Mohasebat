@@ -131,3 +131,14 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - README همگام‌شده: commit ed41e59d1bff11e14f769ca739630e5e4b1c1293؛ Blob 3941bfaed1f39120c1d61b18bfc6a3e9925cb4dc.
 - گزارش ده‌سؤالی آخرین commit e9f83bf9ee615d2f43b700b61dbaa03cbb17a07c؛ Blob 6014d40391cdd641bbadb75b286f5aaca856472a.
 - گزارش نشست نهایی آخرین commit 2a8378a530809f10221fc4c6f41dcc33c01f824b؛ Blob 2e547c19a04267489f9a0f11a32a4c1c435e7d19.
+
+
+## 2026-12-29 — T02 Batch 06
+- ده سؤال بعدیِ بررسی‌نشده از بانک 55 ردیفی استخراج و از PDF اصلی بازبینی شدند.
+- گزارش: `test-reports/T02_BATCH_06_EXTRACTION_2026-12-29.md`؛ Blob `e0aeea9e4a90e8fd564de1343861535a72b22d11`.
+- داده: `docs/question-archive/T02_BATCH_06_EXTRACTED.json`؛ Blob `38e34559316cccf4b0f67d9ce40241904db32591`.
+- گزارش نشست: `logs/2026-12-29-t02-batch-06.md`؛ Blob `1684fa67dc04e107b4fca2603dfcf46ff45804ae`.
+- Master REV201 ساخته و read-back اولیه شد: Blob `0f7850db223c33ed4d33a2b914cfd8d76ed2108f`؛ عنوان، بخش 229، ارجاع فایل‌ها و پایان الحاقیه کنترل شد.
+- دو بازحساب مستقل: 1400 مرداد Q5=375kN.m و Q11=50%. تست T02CORE/CI برای دسته دوم اجرا نشده است.
+- Q1401-Dey-Q4: پاسخنامه محاسبه 2Ph^3/(9EI) دارد ولی در خط نتیجه گزینه 1 درج شده؛ تعارض باز.
+- گام بعد: مدل‌سازی و اجرای تست‌های T02CORE برای ده مورد، سپس CI.
