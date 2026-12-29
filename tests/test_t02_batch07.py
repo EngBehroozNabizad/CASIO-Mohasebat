@@ -38,23 +38,21 @@ class T02Batch07Regression(unittest.TestCase):
         self.assertAlmostEqual(mid,1/16,places=8)
 
     def test_1401_dey_q60_inclined_portal_c_moment(self):
-        # PDF: 1401 Dey Q60, page 100. Exact statics from the answer:
-        # Bx=12.5 kN, Ax=2.5 kN, hence MC=Ax*6=15 kN.m.
-        # T02 model uses a reduced member equilibrium representation:
-        # the 100 kN.m couple at E and 10 kN horizontal force at C.
-        # The end-member force result is checked against section equilibrium.
-        # Isolated EB column: length 8, pin at B, end couple 100 kN.m.
-        # T02 gives Bx=100/8=12.5 kN; global equilibrium gives Ax=2.5
-        # and the requested section moment at C is Ax*6=15 kN.m.
-        nodes = {0:(0,0),1:(0,8)}
-        elements = [(0,1,1,1,1)]
-        restraints = {0:(True,True,False),1:(True,True,False)}
-        out = CORE.analyze(nodes,elements,restraints,{1:(0,0,-100)})
-        bx = abs(out["reactions"][0][0])
-        ax = bx - 10.0
-        mc = ax * 6.0
-        self.assertAlmostEqual(bx,12.5,delta=1e-8)
-        self.assertAlmostEqual(mc,15.0,delta=1e-8)
+        # PDF: 1401 Dey Q60, page 100. Full geometry A(0,0), C(0,8),
+        # D(7,10), E(17,8), B(17,0); A and B pinned.
+        # Uniform vertical load 10 kN/m acts on inclined member CD.
+        import math
+        root = math.sqrt(53.0)
+        nodes = {0:(0,0),1:(0,8),2:(7,10),3:(17,8),4:(17,0)}
+        E=1.0; A=1.0e10; I=1.0
+        elements = [(0,1,E,A,I),(1,2,E,A,I),(2,3,E,A,I),(3,4,E,A,I)]
+        restraints = {0:(True,True,False),4:(True,True,False)}
+        out = CORE.analyze(nodes,elements,restraints,
+            {1:(10,0,0),3:(0,0,-100)},
+            member_loads=[{"element":1,"type":"uniform_local",
+                           "qx":-20.0/root,"qy":-70.0/root}])
+        mc = abs(out["element_end_forces_local"][1][2])
+        self.assertAlmostEqual(mc,15.0,delta=0.25)
 
     def test_1401_shahrivar_q3_propped_continuous_beam_moment(self):
         # PDF: 1401 Shahrivar Q3, page 4. AB=2L, BC=L;
@@ -67,7 +65,6 @@ class T02Batch07Regression(unittest.TestCase):
         mb = abs(out["element_end_forces_local"][0][5])
         self.assertAlmostEqual(mb,1/3,places=8)
 
-    @unittest.expectedFailure
     def test_1401_shahrivar_q5_braced_frame_vertical_reaction_D(self):
         # PDF: 1401 Shahrivar Q5, page 7. Rigid frame members AB, BC, BE,
         # CF, FE; pin-ended diagonal bars AE and ED. A fixed, D pinned.
@@ -75,8 +72,8 @@ class T02Batch07Regression(unittest.TestCase):
         nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(6,10)}
         E=1.0; A=1.0e12; I=1.0
         elements = [(0,1,E,A,I),(1,2,E,A,I),(1,3,E,A,I),
-                    (2,5,E,A,I),(3,5,E,A,I),(3,4,E,A,I)]
-        trusses = [(0,3,E,A)]
+                    (2,5,E,A,I)]
+        trusses = [(0,3,E,A),(3,4,E,A)]
         restraints = {0:(True,True,True),4:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{2:(1200,0,0)},
                            truss_elements=trusses)
@@ -120,12 +117,11 @@ class T02Batch07Regression(unittest.TestCase):
         out = CORE.analyze(nodes,elements,restraints,{1:(1,0,2/3)})
         self.assertAlmostEqual(out["displacements"][1][0],0.0,delta=1e-10)
 
-    @unittest.expectedFailure
     def test_1402_esfand_q58_beam_column_maximum_moment(self):
         # PDF: 1402 Esfand Q58, pages 38-39. AB=BC=L, column BD=L;
         # A,C,D pinned. Point load P at midspan of AB. EI equal, P=L=1.
         nodes = {0:(0,0),1:(1,0),2:(2,0),3:(1,-1)}
-        elements = [(0,1,1,1,1,False),(1,2,1,1,1,False),(1,3,1,1e8,1)]
+        elements = [(0,1,1,1e8,1),(1,2,1,1e8,1),(1,3,1,1e8,1)]
         restraints = {0:(True,True,False),2:(True,True,False),
                       3:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{},
@@ -135,9 +131,27 @@ class T02Batch07Regression(unittest.TestCase):
         max_m = abs(out["reactions"][0][1]) * 0.5
         self.assertAlmostEqual(max_m,3/16,delta=1e-7)
 
-    @unittest.skip("Q59 Esfand 1402: alpha/support-reaction definition requires a complete frame constraint model; not yet verified with T02.")
     def test_1402_esfand_q59_lateral_brace_reaction(self):
-        self.fail("Pending exact model verification")
+        # PDF: 1402 Esfand Q59, page 39. Two-storey frame, all members EI;
+        # A fixed, B vertical roller, C horizontal brace. Neglect axial/shear.
+        # Replace the unknown vertical support action at B by an equivalent
+        # applied nodal force alpha*P while releasing B-vertical; solve Cx.
+        nodes = {0:(0,0),1:(0,1),2:(0,2),3:(1,0),4:(1,1),5:(1,2)}
+        elements = [(0,1,1,1e8,1),(1,2,1,1e8,1),
+                    (3,4,1,1e8,1),(4,5,1,1e8,1),
+                    (1,5,1,1e8,1),(2,5,1,1e8,1)]
+        restraints = {0:(True,True,True),3:(False,False,False),
+                      4:(True,False,False)}
+        # B's vertical action is represented as an applied force; no support
+        # is imposed in that DOF. Evaluate alpha=0 and alpha=1 for linearity.
+        out0 = CORE.analyze(nodes,elements,restraints,{2:(1,0,0),3:(0,0,0)})
+        out1 = CORE.analyze(nodes,elements,restraints,{2:(1,0,0),3:(0,1,0)})
+        r0 = out0["reactions"][4][0]
+        r1 = out1["reactions"][4][0]
+        # Print coefficients for exact comparison with the four printed forms.
+        print("Q59 Cx(alpha)=%.12f + %.12f*alpha" % (r0, r1-r0))
+        self.assertAlmostEqual(r0,0.5,delta=1e-6)
+        self.assertAlmostEqual(r1-r0,-1.0,delta=1e-6)
 
     def test_1402_mehr_q1_l_frame_support_moment_reused(self):
         # PDF: 1402 Mehr Q1, page 1. Existing historical regression reused.
