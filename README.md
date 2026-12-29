@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-30 — Master REV217 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV217.md`؛ REV216 فقط پس از read-back موفق REV217 حذف و عدم وجود آن کنترل خواهد شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV217.md`؛ پس از read-back کامل REV217، فایل REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
 - Batch09 بسته شد: CI #72، ID `52608699304`، 273/273 تست و py_compile موفق.
 - Batch10 بسته شد: CI #83، ID `52621135454`، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
