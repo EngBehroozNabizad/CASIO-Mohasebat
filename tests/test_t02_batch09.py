@@ -156,13 +156,13 @@ class T02Batch09Regression(unittest.TestCase):
             2: (1.0, 1.0), 3: (1.0, 0.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e12, 1.0, True),
             (3, 2, 1.0, 1.0e12, 1.0, True),
+            (1, 2, 1.0, 1.0e12, 1.0e12, True),
         ]
         out = CORE.analyze(
             nodes, elements, {0: (True, True, True)},
             {1: (1.0, 0.0, 0.0), 3: (-1.0, 0.0, 0.0)},
-            elements.append((1, 2, 1.0, 1.0e12, 1.0e12, True)),
         )
         dx = out["displacements"][3][0]
         print("1402-ORD-Q59 delta_A =", dx)
@@ -176,8 +176,8 @@ class T02Batch09Regression(unittest.TestCase):
         # The structural core is used for the column flexibility coefficient.
         out = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0, 1.0, False),
-             (1, 2, 1.0, 1.0, 1.0, False)],
+            [(0, 1, 1.0, 1.0e12, 1.0, True),
+             (1, 2, 1.0, 1.0e12, 1.0, True)],
             {0: (True, True, True), 1: (False, False, True)},
             {2: (0.0, 0.0, 1.0)},
         )
@@ -221,9 +221,9 @@ class T02Batch09Regression(unittest.TestCase):
             2: (1.0, 1.0), 3: (0.0, 1.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
-            (2, 3, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e12, 1.0, True),
+            (1, 2, 1.0, 1.0e12, 1.0, True),
+            (2, 3, 1.0, 1.0e12, 1.0, True),
             (3, 0, 1.0, 1.0e12, 1.0, True),
         ]
         restraints = {0: (True, True, True)}
