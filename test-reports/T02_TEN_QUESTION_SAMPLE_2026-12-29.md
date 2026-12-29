@@ -26,7 +26,7 @@
 ### نوشته و ثبت‌شده
 - شش مدل/تست جدید در tests/test_t02_question_models.py اضافه شده‌اند.
 - تست‌ها مستقیماً نسخه تخت T02CORE.py را با importlib بارگذاری می‌کنند؛ در صورت اجرای unittest، خود فایل کامل T02CORE فراخوانی می‌شود.
-- آخرین commit تست‌ها: 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back: 494e0a6234aacc82e926d91501ced6aa351dade0.
+- آخرین commit تست‌ها: 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back: 7a0e59330f0b74e207414d4fa037f807d1192137.
 - Workflow مستقل .github/workflows/t02-ten-question-regression.yml با push و manual workflow_dispatch آماده شده است؛ commit آن 309a858dc7142e1e707dafa4e3c1b78c862a2812.
 
 ### واقعاً اجراشده و دارای خروجی مشاهده‌شده
