@@ -203,7 +203,8 @@ class T02Batch06Regression(unittest.TestCase):
         service_force = 0.64 * (6.6 + 4.8)
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, True), 2: (True, True, True)},
+            {0: (True, True, True), 1: (False, True, False),
+             2: (True, True, True)},
             {1: (6.6*0.64, 0.0, 0.0), 3: (4.8*0.64, 0.0, 0.0)},
             rigid_links=[{"master": 1, "slave": 3}],
         )
@@ -218,10 +219,10 @@ class T02Batch06Regression(unittest.TestCase):
             3: (1.0, 0.0), 4: (1.0, 1.0), 5: (1.0, 2.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
-            (3, 4, 1.0, 1.0, 2.0, False),
-            (4, 5, 1.0, 1.0, 2.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0),
+            (1, 2, 1.0, 1.0e8, 1.0),
+            (3, 4, 1.0, 1.0e8, 2.0),
+            (4, 5, 1.0, 1.0e8, 2.0),
         ]
         result = CORE.analyze(
             nodes, elements,
