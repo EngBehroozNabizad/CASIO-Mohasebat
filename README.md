@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-30 — Master REV217 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
+آخرین به‌روزرسانی: 2026-12-30 — Master REV217 / Batch10 بسته؛ Runner شبیه‌ساز آماده‌سازی شده و اجرای Windows در انتظار است
 
 ## وضعیت جاری
 - Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV217.md`؛ پس از read-back کامل REV217، فایل REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
@@ -12,7 +12,8 @@
 - گزارش انتخاب: `test-reports/T02_BATCH_10_FINAL_SELECTION_2026-12-29.md`؛ گزارش نهایی: `test-reports/T02_BATCH_10_REGRESSION_STATUS_2026-12-30.md`؛ log: `logs/2026-12-30-t02-batch-10.md`.
 - Q9 با مبحث ششم ویرایش چهارم 1398، بند 6-2-5-1، صفحه چاپی 15 کنترل شد. در مدل‌های دارای صرف‌نظر از تغییر طول محوری، A بزرگ به‌عنوان تقریب عددی مستند شده و در Q58 عضو صلب با EI بزرگ تقریب زده شده است.
 - محدودیت‌ها: اجرای Batch10 در شبیه‌ساز رسمی Windows و سخت‌افزار فیزیکی FX-CG50 انجام نشده است؛ CI میزبان سازگاری MicroPython یا دستگاه فیزیکی را ثابت نمی‌کند. ماشین‌حساب فیزیکی خریداری نشده و T02 برای استفاده آزمونی تأیید نیست.
-- گام بعد: ممیزی کیفیت مدل‌های 54 سؤال دوبعدی، تفکیک مدل‌های reduced/idealized از مدل‌های مستقیم، سپس ساخت runner مستقل MicroPython و اجرای واقعی روی شبیه‌ساز رسمی Windows. Grillage سه‌بعدی جداگانه بررسی شود.
+- Runner اولیه شبیه‌ساز: `calculator/fx_cg50/T02RUN.py`؛ اجرای ترتیبی T02CHECK (3)، T02COMPAT (17) و T02ADV (6)، مجموع 26 probe. راهنما: `docs/T02_FXCG50_PORT.md` و گزارش: `test-reports/T02_EMULATOR_RUNNER_2026-12-30.md`. این runner هنوز 54 مدل تاریخی را اجرا نمی‌کند.
+- گام بعد: اجرای واقعی T02RUN در شبیه‌ساز رسمی Windows؛ سپس ساخت رابط عمومی ورود دستی مدل T02 برای داده‌های دلخواه کاربر، نه پاسخ‌های hard-code شده. Grillage سه‌بعدی جداگانه بررسی شود.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 
@@ -20,6 +21,7 @@
 - [T02CHECK.py — سه مدل smoke test](calculator/fx_cg50/T02CHECK.py)
 - [T02COMPAT.py — 17 آزمون builtinهای محیط](calculator/fx_cg50/T02COMPAT.py)
 - [T02ADV.py — شش آزمون مسیرهای پیشرفته T02](calculator/fx_cg50/T02ADV.py)
+- [T02RUN.py — Runner اولیه شبیه‌ساز](calculator/fx_cg50/T02RUN.py)
 - [راهنمای انتقال و آزمون](docs/T02_FXCG50_PORT.md)
 - [گزارش اجرای T02CHECK توسط کاربر](test-reports/T02_FXCG50_DEVICE_SMOKE_2026-12-27.md)
 - [گزارش ساخت و آزمون میزبان T02COMPAT](test-reports/T02_FXCG50_COMPAT_PROBE_2026-12-27.md)
