@@ -37,8 +37,8 @@ class T02Batch10FinalQuestions(unittest.TestCase):
         # deflection serviceability combination. The problem gives 50 mm.
         nodes = {0: (0.0, 0.0), 1: (0.5, 0.0), 2: (1.0, 0.0)}
         elements = [
-            (0, 1, 1.0, 1.0e6, 1.0, False),
-            (1, 2, 1.0, 1.0e6, 1.0, False),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
         ]
         supports = {
             0: (True, True, False),
@@ -83,10 +83,10 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             4: (0.0, 2.0),   # applied couple
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
-            (3, 1, 1.0, 1.0, 1.0, False),
-            (1, 4, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0, True),
+            (1, 2, 1.0, 1.0e8, 1.0, True),
+            (3, 1, 1.0, 1.0e8, 1.0, True),
+            (1, 4, 1.0, 1.0e8, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
@@ -111,10 +111,10 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             4: (1.0, 0.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e8, 1.0, False),
-            (1, 2, 1.0, 1.0e8, 1.0e8, False),
-            (2, 3, 1.0, 1.0e8, 1.0e8, False),
-            (4, 3, 1.0, 1.0e8, 1.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0, True),
+            (1, 2, 1.0, 1.0e8, 1.0e8, True),
+            (2, 3, 1.0, 1.0e8, 1.0e8, True),
+            (4, 3, 1.0, 1.0e8, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
@@ -135,8 +135,8 @@ class T02Batch10FinalQuestions(unittest.TestCase):
         # The diagonal EA is 125/96 * EI/L^2; normalize E=I=L=1.
         nodes = {0: (0.0, 0.0), 1: (0.0, 3.0), 2: (4.0, 0.0)}
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (0, 2, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0, True),
+            (0, 2, 1.0, 1.0e8, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
