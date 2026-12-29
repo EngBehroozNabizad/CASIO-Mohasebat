@@ -216,7 +216,7 @@ class T02Batch08Regression(unittest.TestCase):
         restraints = {
             0: (True, True, False),
             1: (True, True, False),
-            2: (True, True, True),
+            2: (True, False, True),
         }
         out = CORE.analyze(
             nodes, elements, restraints,
@@ -237,14 +237,14 @@ class T02Batch08Regression(unittest.TestCase):
         left = CORE.analyze(
             {0: (0.0, 0.0), 1: (1.0 / 3.0, 0.0)},
             [(0, 1, 1.0, 1.0, 1.0, False)],
-            {0: (True, True, True)},
+            {0: (True, True, True), 1: (True, False, False)},
             {1: (0.0, -0.25, 0.0)},
             member_loads=[{"element": 0, "type": "uniform_local", "qy": -1.0}],
         )
         right = CORE.analyze(
             {0: (0.0, 0.0), 1: (1.0 / 6.0, 0.0)},
             [(0, 1, 1.0, 1.0, 1.0, False)],
-            {1: (True, True, True)},
+            {0: (True, False, False), 1: (True, True, True)},
             {0: (0.0, -0.25, 0.0)},
             member_loads=[{"element": 0, "type": "uniform_local", "qy": -1.0}],
         )
