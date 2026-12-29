@@ -64,6 +64,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
         self.assertAlmostEqual(ratio_solver, ratio_load, places=8)
 
         max_dead_deflection = 50.0 * ratio_solver / (ratio_solver + 0.5)
+        print("1404-DEY-Q9 qD,qS,ratio,deltaDmax =", q_dead, q_snow, ratio_solver, max_dead_deflection)
         self.assertGreater(max_dead_deflection, 20.0)
         self.assertLess(max_dead_deflection, 22.0)
         # Nearest listed option is 20 mm (option 4).
@@ -126,6 +127,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             releases={1: (False, True), 2: (True, False)},
         )
         delta_a = abs(out["displacements"][2][1])
+        print("1404-DEY-Q58 delta_A =", delta_a)
         self.assertAlmostEqual(delta_a, 1.0 / 64.0, delta=2.0e-5)
 
     def test_1404_dey_q60_support_b_moment_with_axial_diagonal(self):
@@ -145,6 +147,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             truss_elements=[(1, 2, 1.0, 125.0 / 96.0)],
         )
         moment_b = abs(out["element_end_forces_local"][1][2])
+        print("1404-DEY-Q60 MB =", moment_b, "truss_forces =", out["truss_end_forces_local"])
         self.assertAlmostEqual(moment_b, 4.0 / 3.0, delta=2.0e-5)
 
     def test_1404_khordad_q34_horizontal_displacement_at_node_a(self):
@@ -201,6 +204,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             releases={1: (False, True)},
         )
         rx_e = abs(out["reactions"][4][0])
+        print("1405-ABAN-Q20 Rx_E =", rx_e)
         self.assertAlmostEqual(rx_e, 6.0 / 7.0, delta=2.0e-5)
 
 
