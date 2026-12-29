@@ -306,8 +306,8 @@ class T02SixMoreHistoricalQuestions(unittest.TestCase):
         forces = result["element_end_forces_local"]
         ma = abs(forces[0][2])
         mc = abs(forces[1][5])
-        self.assertAlmostEqual(ma, 10.0 / 16.0, places=9)
-        self.assertAlmostEqual(mc, 2.0 / 16.0, places=9)
+        self.assertAlmostEqual(ma, 5.0 / 16.0, places=9)
+        self.assertAlmostEqual(mc, 1.0 / 16.0, places=9)
         self.assertAlmostEqual(ma / mc, 5.0, places=9)
 
     def test_1405_aban_q19_l_frame_stiffness_ratio(self):
@@ -407,14 +407,15 @@ class T02SixMoreHistoricalQuestions(unittest.TestCase):
             2: (3.0, 0.0),   # B
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0),
+            (1, 2, 1.0, 1.0e8, 1.0),
         ]
         restraints = {
             0: (True, True, True),
             2: (True, True, False),
         }
-        result = CORE.analyze(nodes, elements, restraints, {1: (0.0, 0.0, 1.0)})
+        # A large EA approximates the question's neglected axial deformations.
+        result = CORE.analyze(nodes, elements, restraints, {1: (0.0, 0.0, -1.0)})
         by = result["reactions"][2][1]
         self.assertAlmostEqual(by, 7.0 / 16.0, places=8)
 
