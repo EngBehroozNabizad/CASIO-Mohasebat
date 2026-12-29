@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV213 + Batch09 باز؛ اصلاح pivot ثبت‌شده اما اجرا نشده
+## وضعیت جاری — 2026-12-29 / REV214 + Batch09 باز؛ CI #71 با یک failure
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV213.md.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV214.md.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ RASTA خارج از محدوده است.
 - Master REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف و fetch آن NOT_FOUND شد؛ REV209 پس از read-back REV210 نیز حذف و کنترل خواهد شد.
 - دسته هفتم: CI Run #40، 254 تست OK و 10/10 PASS.
@@ -295,3 +295,6 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 
 
 Batch09 remains open: scaled partial pivoting was committed to T02CORE, but no CI run for the current HEAD has been observed. The last observed run (#61) remains 273 tests with 7 errors and compilation skipped. See the Batch09 report and logs/PROJECT_STATUS.md.
+
+
+Batch09 latest CI #71: 273 tests, 272 pass, one remaining failure (1402 Mehr Q2); py_compile skipped. Eight unique new cases pass. Do not close the batch until the Q2 model matches the documented source solution and the full workflow passes.
