@@ -60,9 +60,9 @@ class T02Batch09Regression(unittest.TestCase):
         nodes = {0: (0.0, 0.0), 1: (1.0, 0.0),
                  2: (1.5, 0.0), 3: (2.0, 0.0)}
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
-            (2, 3, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e12, 1.0, True),
+            (1, 2, 1.0, 1.0e12, 1.0, True),
+            (2, 3, 1.0, 1.0e12, 1.0, True),
         ]
         restraints = {
             0: (True, True, True),
@@ -120,7 +120,7 @@ class T02Batch09Regression(unittest.TestCase):
         elements = [
             (0, 1, 1.0, 1.0, 1.0, False),
             (1, 2, 1.0, 1.0, 1.0, False),
-            (3, 4, 1.0, 1.0, 1.0, False),
+            (3, 4, 1.0, 1.0e12, 1.0, True),
         ]
         restraints = {
             0: (True, True, True),
@@ -128,7 +128,7 @@ class T02Batch09Regression(unittest.TestCase):
         }
         out = CORE.analyze(
             nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
-            rigid_links=[{"master": 2, "slave": 4}],
+            elements.append((2, 4, 1.0, 1.0e12, 1.0e12, True)),
         )
         delta = out["displacements"][2][0]
         print("1402-ORD-Q1 delta_top =", delta)
@@ -159,12 +159,12 @@ class T02Batch09Regression(unittest.TestCase):
         }
         elements = [
             (0, 1, 1.0, 1.0, 1.0, False),
-            (3, 2, 1.0, 1.0, 1.0, False),
+            (3, 2, 1.0, 1.0e12, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements, {0: (True, True, True)},
             {1: (1.0, 0.0, 0.0), 3: (-1.0, 0.0, 0.0)},
-            rigid_links=[{"master": 1, "slave": 2}],
+            elements.append((1, 2, 1.0, 1.0e12, 1.0e12, True)),
         )
         dx = out["displacements"][3][0]
         print("1402-ORD-Q59 delta_A =", dx)
@@ -226,7 +226,7 @@ class T02Batch09Regression(unittest.TestCase):
             (0, 1, 1.0, 1.0, 1.0, False),
             (1, 2, 1.0, 1.0, 1.0, False),
             (2, 3, 1.0, 1.0, 1.0, False),
-            (3, 0, 1.0, 1.0, 1.0, False),
+            (3, 0, 1.0, 1.0e12, 1.0, True),
         ]
         restraints = {0: (True, True, True)}
         loads = {}
