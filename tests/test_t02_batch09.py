@@ -20,27 +20,28 @@ SPEC.loader.exec_module(CORE)
 
 class T02Batch09Regression(unittest.TestCase):
     def test_1402_mehr_q2_two_story_frame_drift_comparison(self):
-        # PDF pp.1-2. Frame A: lower story 2h, upper h, pinned bases.
-        # Frame B: lower story h, upper 2h, fixed bases. Floors are rigid.
+        # PDF pp.1-2. Rigid floors are exact rigid-body links, not high-EI
+        # beam surrogates. Frame A has pinned bases and story heights 2h,h;
+        # frame B has fixed bases and story heights h,2h.
         def solve(frame_b):
             mid_y, top_y = (1.0, 3.0) if frame_b else (2.0, 3.0)
-            nodes = {
-                0: (0.0, 0.0), 1: (1.0, 0.0),
-                2: (0.0, mid_y), 3: (1.0, mid_y),
-                4: (0.0, top_y), 5: (1.0, top_y),
-            }
+            nodes = {0: (0.0, 0.0), 1: (1.0, 0.0),
+                     2: (0.0, mid_y), 3: (1.0, mid_y),
+                     4: (0.0, top_y), 5: (1.0, top_y)}
             elements = [
-                (0, 2, 1.0, 1.0e6, 1.0, True),
-                (2, 4, 1.0, 1.0e6, 1.0, True),
-                (1, 3, 1.0, 1.0e6, 1.0, True),
-                (3, 5, 1.0, 1.0e6, 1.0, True),
-                (2, 3, 1.0, 1.0e6, 1.0e6, True),
-                (4, 5, 1.0, 1.0e6, 1.0e6, True),
+                (0, 2, 1.0, 1.0, 1.0, False),
+                (2, 4, 1.0, 1.0, 1.0, False),
+                (1, 3, 1.0, 1.0, 1.0, False),
+                (3, 5, 1.0, 1.0, 1.0, False),
             ]
             base_rz = frame_b
-            restraints = {0: (True, True, base_rz), 1: (True, True, base_rz)}
+            restraints = {0: (True, True, base_rz),
+                          1: (True, True, base_rz)}
+            links = [{"master": 2, "slave": 3},
+                     {"master": 4, "slave": 5}]
             out = CORE.analyze(nodes, elements, restraints,
-                               {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)})
+                               {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)},
+                               rigid_links=links)
             return abs(out["displacements"][4][0])
         da, db = solve(False), solve(True)
         print("1402-MEHR-Q2 drift_A,drift_B =", da, db)
@@ -80,50 +81,39 @@ class T02Batch09Regression(unittest.TestCase):
         self.assertAlmostEqual(tip(ratio), 0.0, delta=1.0e-7)
 
     def test_1402_mehr_q60_frame_displacement_ratio(self):
-        # PDF p.32. Case 1: fixed cantilever of height L.
+        # PDF p.32. The rigid side connection prevents rotation at midheight
+        # but permits horizontal translation; compare top displacement.
         a = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e6, 1.0, True)],
+            [(0, 1, 1.0, 1.0, 1.0, False)],
             {0: (True, True, True)}, {1: (1.0, 0.0, 0.0)},
         )
-        # Case 2: same fixed column; a half-height beam of length L/2
-        # connects rigidly to the column and is pinned at its far end.
-        nodes = {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0),
-                 3: (-0.5, 0.5)}
-        elements = [
-            (0, 1, 1.0, 1.0e6, 1.0, True),
-            (1, 2, 1.0, 1.0e6, 1.0, True),
-            (3, 1, 1.0, 1.0e6, 1.0, True),
-        ]
-        b = CORE.analyze(nodes, elements,
-                         {0: (True, True, True), 3: (True, True, False)},
-                         {2: (1.0, 0.0, 0.0)})
+        b = CORE.analyze(
+            {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
+            [(0, 1, 1.0, 1.0, 1.0, False),
+             (1, 2, 1.0, 1.0, 1.0, False)],
+            {0: (True, True, True), 1: (False, False, True)},
+            {2: (1.0, 0.0, 0.0)},
+        )
         da = abs(a["displacements"][1][0])
         db = abs(b["displacements"][2][0])
         ratio = da/db
         print("1402-MEHR-Q60 delta1,delta2,ratio =", da, db, ratio)
-        self.assertAlmostEqual(ratio, 4.0, delta=1.0e-5)
+        self.assertAlmostEqual(ratio, 8.0, delta=1.0e-6)
 
     def test_1402_ordibehesht_q1_rigid_floor_two_column_frame(self):
-        # PDF p.1. Left column is 2h tall, right column h tall; rigid top
-        # floor ties the column tops. A horizontal P acts at mid-height of
-        # the left column. Both bases fixed; axial deformation neglected.
-        nodes = {
-            0: (0.0, 0.0), 1: (0.0, 1.0), 2: (0.0, 2.0),
-            3: (1.0, 1.0), 4: (1.0, 2.0),
-        }
+        # PDF p.1. Unequal column heights; top slab is an exact rigid link.
+        nodes = {0: (0.0, 0.0), 1: (0.0, 1.0), 2: (0.0, 2.0),
+                 3: (1.0, 1.0), 4: (1.0, 2.0)}
         elements = [
-            (0, 1, 1.0, 1.0e6, 1.0, False),
-            (1, 2, 1.0, 1.0e6, 1.0, False),
-            (3, 4, 1.0, 1.0e6, 1.0, False),
-            (2, 4, 1.0, 1.0e6, 1.0e6, True),
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+            (3, 4, 1.0, 1.0, 1.0, False),
         ]
-        restraints = {
-            0: (True, True, True),
-            3: (True, True, True),
-        }
+        restraints = {0: (True, True, True), 3: (True, True, True)}
         out = CORE.analyze(
             nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
+            rigid_links=[{"master": 2, "slave": 4}],
         )
         delta = out["displacements"][2][0]
         print("1402-ORD-Q1 delta_top =", delta)
@@ -166,21 +156,18 @@ class T02Batch09Regression(unittest.TestCase):
         self.assertAlmostEqual(abs(dx), 5.0/6.0, delta=1.0e-5)
 
     def test_1402_ordibehesht_q60_zero_rotation_load_position(self):
-        # PDF p.92. U-frame: fixed A; AB and CD have EI, BD has 2EI.
-        # A 45-degree force is applied at variable x on the top member CD.
-        # Solve the full frame and find x for which rotation at B is zero.
+        # PDF p.92. Full U-frame with EI,2EI,EI members; load at 45 degrees
+        # on a split top member. Find the load position giving theta_B=0.
         import math
         def theta_at(x):
-            nodes = {
-                0: (0.0, 0.0), 1: (1.0, 0.0),
-                2: (1.0, 0.25), 3: (0.0, 0.25),
-                4: (x, 0.25),
-            }
+            nodes = {0: (0.0, 0.0), 1: (1.0, 0.0),
+                     2: (1.0, 0.25), 3: (0.0, 0.25),
+                     4: (x, 0.25)}
             elements = [
-                (0, 1, 1.0, 1.0e6, 1.0, False),
-                (1, 2, 1.0, 1.0e6, 2.0, False),
-                (3, 4, 1.0, 1.0e6, 1.0, False),
-                (4, 2, 1.0, 1.0e6, 1.0, False),
+                (0, 1, 1.0, 1.0e6, 1.0, True),
+                (1, 2, 1.0, 1.0e6, 2.0, True),
+                (3, 4, 1.0, 1.0e6, 1.0, True),
+                (4, 2, 1.0, 1.0e6, 1.0, True),
             ]
             loads = {4: (-1.0/math.sqrt(2.0), -1.0/math.sqrt(2.0), 0.0)}
             out = CORE.analyze(nodes, elements, {0: (True, True, True)}, loads)
