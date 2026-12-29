@@ -38,15 +38,26 @@ def _mat_mul(a, b):
 
 
 def solve_linear(a, b, tol=1e-12):
-    """Gaussian elimination with partial pivoting; raises on singular systems."""
+    """Gaussian elimination with scaled partial pivoting.
+
+    Pivot acceptance is relative to the active row scale, not the largest
+    coefficient in the entire matrix. This avoids falsely rejecting valid
+    systems that mix axial, bending, and rigid-link stiffness scales.
+    """
     n = len(b)
     if len(a) != n or any(len(row) != n for row in a):
         raise StructuralError("T02 input error")
     m = [list(map(float, a[i])) + [float(b[i])] for i in range(n)]
-    scale = max([abs(v) for row in a for v in row] + [1.0])
     for k in range(n):
-        p = max(range(k, n), key=lambda i: abs(m[i][k]))
-        if abs(m[p][k]) <= tol * scale:
+        p = k
+        best = -1.0
+        for i in range(k, n):
+            row_scale = max([abs(m[i][j]) for j in range(k, n)] + [0.0])
+            ratio = abs(m[i][k]) / row_scale if row_scale > 0.0 else 0.0
+            if ratio > best:
+                best = ratio
+                p = i
+        if best <= tol:
             raise StructuralError("T02 input error")
         if p != k:
             m[k], m[p] = m[p], m[k]
