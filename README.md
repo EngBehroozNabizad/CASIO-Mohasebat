@@ -1,6 +1,6 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV210 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-29 / REV210 + Batch09 در حال اصلاح / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
 - Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV210.md.
@@ -47,7 +47,7 @@
 - T02CHECK از طریق import، اجرای T02CORE را در محیط Python ماشین‌حساب طبق گزارش کاربر تأیید کرده است.
 - خروجی مشاهده‌شده سه مدل: طره `-0.00675 m` و `-0.003375 rad`؛ تیر دوسر ساده خیز `-0.0020833333333333333333 m` و واکنش‌های `2000 N`؛ تیر دو دهانه واکنش‌های `1500/5000/1500.0000000000001 N`.
 - T02CORE را با OPEN در Script Editor باز نکنید؛ فقط از طریق import در فایل آزمون اجرا شود.
-- گام بعد: اجرای بسته ده‌سؤالی دسته هشتم در شبیه‌ساز رسمی Windows؛ سپس انتخاب از 16 مورد 2D باقی‌مانده. گزارش اصلاح ممیزی: `docs/question-archive/T02_NEW_CANDIDATES_AUDIT_CORRECTION_2026-12-29.md`.
+- دسته هشتم هنوز runner شبیه‌ساز مستقل ندارد. Batch09 با 7 خطای حل‌نشده متوقف است؛ پس از اصلاح مدل‌ها و بستن CI، runner شبیه‌ساز ساخته شود. گزارش اصلاح ممیزی: `docs/question-archive/T02_NEW_CANDIDATES_AUDIT_CORRECTION_2026-12-29.md`.
 
 ## ساختار
 - docs/: مرجع پروژه و اسناد فنی/منابع
