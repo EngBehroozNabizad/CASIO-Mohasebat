@@ -27,10 +27,10 @@ class T02Batch09Regression(unittest.TestCase):
                 4: (0.0, 3.0), 5: (1.0, 3.0),
             }
             elements = [
-                (0, 2, 1.0, 1.0, 1.0, False),
-                (2, 4, 1.0, 1.0, 1.0, False),
-                (1, 3, 1.0, 1.0, 1.0, False),
-                (3, 5, 1.0, 1.0, 1.0, False),
+                (0, 2, 1.0, 1.0e12, 1.0, True),
+                (2, 4, 1.0, 1.0e12, 1.0, True),
+                (1, 3, 1.0, 1.0e12, 1.0, True),
+                (3, 5, 1.0, 1.0e12, 1.0, True),
             ]
             base_rz = not pinned
             restraints = {
