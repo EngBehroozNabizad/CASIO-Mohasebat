@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-30 — Master REV217 / Batch10 بسته؛ Runner شبیه‌ساز آماده‌سازی شده و اجرای Windows در انتظار است
+آخرین به‌روزرسانی: 2026-12-30 — Master REV218 / Batch10 بسته؛ Runner شبیه‌ساز آماده؛ آزمون بسته‌بندی محلی 3/3، اجرای Windows در انتظار است
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV217.md`؛ پس از read-back کامل REV217، فایل REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV218.md`؛ پس از read-back کامل REV217، فایل REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
 - Batch09 بسته شد: CI #72، ID `52608699304`، 273/273 تست و py_compile موفق.
 - Batch10 بسته شد: CI #83، ID `52621135454`، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
@@ -292,6 +292,13 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - گزارش: `test-reports/T02_BATCH_08_REGRESSION_STATUS_2026-12-29.md`؛ نشست: `logs/2026-12-29-t02-batch-08-regression.md`.
 - پوشش تست مستقیم: 38/55؛ 16 سؤال 2D و یک Grillage سه‌بعدی بدون تست مستقیم باقی‌اند. JSON استخراج: docs/question-archive/T02_BATCH_08_EXTRACTED.json. نتیجه PASS میزبان جای اجرای شبیه‌ساز یا اعتبارسنجی جامع را نمی‌گیرد.
 
+
+## وضعیت Runner شبیه‌ساز — 2026-12-30
+- REV218 تنها Master جاری است؛ REV217 پس از ثبت/بازخوانی REV218 از docs حذف و fetch آن NOT_FOUND شد.
+- Runner T02RUN.py در GitHub ثبت و بازخوانی شد؛ 29 خط و ASCII-only.
+- تست بسته‌بندی محلی 3/3 و py_compile موفق روی CPython با فایل‌های probe placeholder؛ اجرای واقعی T02 در این تست انجام نشده است.
+- GitHub Actions تازه برای Runner در دسترس نبود؛ Windows FX-CG50 emulator هنوز اجرا نشده است.
+- دامنه Runner فعلی 26 probe است، نه 54 سؤال تاریخی.
 
 ## وضعیت نهایی رگرسیون T02 — 2026-12-30
 - Batch09 در CI #72 بسته شد؛ Batch10 نیز در CI #83 با 280/280 تست و py_compile موفق بسته شد.
