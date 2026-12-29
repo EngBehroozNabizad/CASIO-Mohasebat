@@ -54,20 +54,18 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(ma, 1.0/7.0, places=8)
 
     def test_1399_mehr_q5_two_columns_rigid_top_beam_drift(self):
-        # The two columns are rigid links pinned at their bases; only the
-        # horizontal beam has flexural EI. This matches the answer's slope
-        # compatibility model (top rotations 2*theta and theta).
+        # Two elastic columns of heights L and 2L joined by a rigid top beam.
         nodes = {0: (0.0, 0.0), 1: (0.0, 1.0),
                  2: (1.0, -1.0), 3: (1.0, 1.0)}
-        elements = [(1, 3, 1.0, 1.0, 1.0, False)]
+        elements = [
+            (0, 1, 1.0, 1.0e8, 1.0),
+            (2, 3, 1.0, 1.0e8, 1.0),
+        ]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, False), 2: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
-            rigid_links=[
-                {"master": 0, "slave": 1},
-                {"master": 2, "slave": 3},
-            ],
+            rigid_links=[{"master": 1, "slave": 3}],
         )
         self.assertAlmostEqual(result["displacements"][1][0], 1.0/7.0, places=7)
 
