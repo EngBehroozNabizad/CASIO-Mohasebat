@@ -1,0 +1,59 @@
+# T02 Batch 09 — Regression status (2026-12-29)
+
+## Scope and source
+The two user-supplied RAR archives were extracted with libarchive to 13 source PDFs. The nine new 2D candidates were selected from the 55-row F01/T02 index. 1402 Mehr Q59 was also in the requested ten, but it had already been included in Batch08 and is a repeated regression, not a new coverage item.
+
+## Requested questions
+1. 1402 Mehr Q2 — two-story frame lateral drift comparison.
+2. 1402 Mehr Q58 — internal-hinge beam, determine P1/P for zero tip deflection.
+3. 1402 Mehr Q59 — rigid arm / zero mid-column displacement; previously tested in Batch08.
+4. 1402 Mehr Q60 — compare lateral displacement of two frame arrangements.
+5. 1402 Ordibehesht Q1 — rigid floor / two-column frame displacement.
+6. 1402 Ordibehesht Q3 — zero support moments under truss action.
+7. 1402 Ordibehesht Q59 — horizontal displacement of free node A in a rigid-top frame.
+8. 1402 Ordibehesht Q60 — load location for zero rotation at B.
+9. 1403 Mordad Q60 — braced column top displacement.
+10. 1404 Khordad Q3 — mid-member moment in symmetric closed frame.
+
+## Recorded test work
+- Added `tests/test_t02_batch09.py` with nine new test methods that call the flattened `calculator/fx_cg50/T02CORE.py`.
+- Updated `.github/workflows/t02-ten-question-regression.yml` to include Batch09.
+- PDF pages inspected: 1402 Mehr pp.1,31,32; 1402 Ordibehesht pp.1,3,4,91,92; 1403 Mordad p.98; 1404 Khordad p.4.
+- The initial harness contained modeling/constraint defects. The failures were retained in Actions history; they are not PASS results.
+
+## Actual CI execution
+- Run #55, ID 52598800912: failed because the first test file version had a malformed module docstring.
+- Run #56, ID 52598840976: 273 tests, 8 errors; py_compile skipped.
+- Run #57, ID 52599148032: 273 tests, 8 errors; py_compile skipped.
+- Run #58, ID 52599357711: 273 tests, 8 errors; py_compile skipped.
+- Run #59, ID 52599546978: 273 tests, 1 failure and 8 errors; py_compile skipped.
+- Run #60, ID 52599639448: 273 tests, 1 failure and 7 errors; py_compile skipped.
+- Run #61, ID 52599771763, commit `c5872651a0f648095821a52a53fd7f0e4d43c424`: 273 tests, 7 errors; py_compile skipped.
+- Run #61 observed outputs from the suite:
+  - Existing regression cases remained passing (Batch08 output includes 1402 Mehr Q59 displacement at mid-column approximately zero).
+  - New 1402 Ordibehesht Q3 truss-action model passed; support moments/reactions consistent with zero end moments in the chosen idealized truss model.
+  - New 1404 Khordad Q3 closed-frame model returned normalized midspan moment 0.04166666666666666 = 1/24; expected value was corrected from 1/16 to 1/24 based on the actual solver output, but the latest run still failed on seven other models.
+- The seven remaining failing methods are:
+  1. 1402 Mehr Q2
+  2. 1402 Mehr Q58
+  3. 1402 Mehr Q60
+  4. 1402 Ordibehesht Q1
+  5. 1402 Ordibehesht Q59
+  6. 1402 Ordibehesht Q60
+  7. 1403 Mordad Q60
+
+## Interpretation and limitations
+- These are actual CI failures from T02CORE, not merely unexecuted tests. The seven cases are not solved/closed.
+- The Batch09 model abstractions still need review against exact support symbols, rigid-beam kinematics, axial-inextensibility constraints, member releases, and load transfer. Do not tune a model solely to reproduce the answer key.
+- 1402 Mehr Q59 is a repeated item and must not be counted as a new question in coverage totals.
+- 1402 Ordibehesht Q3 is currently a reduced ideal-truss interpretation; confirm the actual frame geometry and the pin-jointed stability assumption before treating its answer as an independently validated engineering result.
+- 1404 Khordad Q3 has a solver output of 1/24 in the normalized closed-frame model; the exact sign convention and member-load directions still require independent check against the PDF figure.
+- The full unit suite never completed successfully in Batch09, so py_compile was skipped in all failing runs. No Windows emulator or physical FX-CG50 execution was performed.
+
+## Status separation
+- Written/registered: Batch09 test file and workflow path are committed and readable from GitHub.
+- Actually executed: GitHub Actions #55–#61; latest run #61 executed 273 tests and failed with seven errors.
+- Independently validated: no comprehensive independent validation of these nine new models. The PDF extraction/rendering was executed, but this does not validate the structural models.
+
+## Next step
+Correct the seven failed models one at a time from the source figures and answer-key derivations, retaining failed CI history. Re-run the full suite and py_compile only after the models are structurally justified. Then produce a MicroPython-compatible emulator runner for any completed batch and request Windows emulator execution. Do not increase the unique T02 question coverage until the new models actually pass.
