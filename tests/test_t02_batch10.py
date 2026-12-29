@@ -73,8 +73,8 @@ class T02Batch10FinalQuestions(unittest.TestCase):
 
     def test_1404_dey_q56_horizontal_displacement_at_applied_moment(self):
         # PDF p.79. Two simply-supported beam arms of length L meet at B.
-        # A column continues from fixed base to B and another length L above B;
-        # a unit couple is applied at its upper end. EA is omitted as stated.
+        # The lower column restrains translations at B while the joint rotates;
+        # an upper cantilever of length L carries the unit end couple.
         nodes = {
             0: (-1.0, 1.0),  # left pin A
             1: (0.0, 1.0),   # beam-column joint B
@@ -97,6 +97,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             {4: (0.0, 0.0, -1.0)},
         )
         dx = abs(out["displacements"][4][0])
+        print("1404-DEY-Q56 dx_top =", dx)
         self.assertAlmostEqual(dx, 2.0 / 3.0, delta=2.0e-5)
 
     def test_1404_dey_q58_vertical_displacement_at_internal_hinge(self):
@@ -166,10 +167,12 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             nodes, elements,
             {0: (True, True, True), 3: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
-            releases={0: (False, True), 1: (True, False),\n                      2: (False, True), 3: (True, False)},
+            releases={0: (False, True), 1: (True, False),
+                      2: (False, True), 3: (True, False)},
             rigid_links=[{"master": 2, "slave": 5}],
         )
         dx_a = abs(out["displacements"][4][0])
+        print("1404-KHORDAD-Q34 dx_A =", dx_a)
         self.assertAlmostEqual(dx_a, 1.0 / 3.0, delta=2.0e-5)
 
     def test_1405_aban_q20_horizontal_reaction_at_support_e(self):
