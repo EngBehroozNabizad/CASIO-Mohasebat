@@ -66,3 +66,11 @@
 - هنوز هیچ اجرای جدیدی از Batch10 در شبیه‌ساز رسمی Windows یا سخت‌افزار فیزیکی FX-CG50 انجام نشده است. ماشین‌حساب فیزیکی خریداری نشده است.
 - یک سؤال Grillage سه‌بعدی خارج از T02 باقی است و باید در مسیر تیپ/حل‌گر سه‌بعدی بررسی شود.
 - گام بعد: ممیزی نهایی کیفیت 54 سؤال دوبعدی و تفکیک مدل‌های reduced/idealized از مدل‌های مستقیم؛ سپس آماده‌سازی runner مستقل MicroPython برای اجرای مجموعه روی شبیه‌ساز Windows. تا تکمیل آزمون‌های محیط هدف و اعتبارسنجی مهندسی، T02 برای استفاده آزمونی تأیید نیست.
+
+
+## راستی‌آزمایی نهایی چرخه GitHub
+- Master REV217: commit ثبت `1284cdc6b1a33d140c80364865ba5fad467924b0`؛ blob بازخوانی‌شده `3a9f8b82151ccccbdb9e0a62ac0214ff7573283c`؛ مقایسه کامل متن read-back با متن ارسالی برابر بود.
+- حذف Master قبلی REV216: commit `a7d0cd99b349ad4eacc5c695fe49219d61bff2cf`؛ fetch مجدد REV216 برابر NOT_FOUND؛ REV215 نیز NOT_FOUND.
+- README: blob نهایی `afba32ed24c1cafe1a2e837afa1f2522e76fe7ce`؛ PROJECT_STATUS: blob نهایی `88553ddbc73231f2ceb8518e80426b55f8527385`.
+- گزارش حاضر: blob `c2741a2585c654617eb5ea64e2994deba1a0bc74`؛ log نشست: blob `8566b350244c4e63d0fc05b5f8e440cd7720e751`؛ تست Batch10: blob `1490e0fed98e9bfb775d17858560491f7a57081e`.
+- Workflow regression: blob `1bb08aa60f7b27cc991577a16f41ec5636ffb4bb`؛ فایل تست در py_compile و trigger پوشش داده شده است.
