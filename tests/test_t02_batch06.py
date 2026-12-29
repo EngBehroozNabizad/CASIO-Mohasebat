@@ -159,15 +159,13 @@ class T02Batch06Regression(unittest.TestCase):
         elements = [
             (0, 1, 1.0, 1.0e8, 1.0), (1, 2, 1.0, 1.0e8, 1.0),
             (3, 4, 1.0, 1.0e8, 1.0), (4, 5, 1.0, 1.0e8, 1.0),
-            (1, 4, 1.0, 1.0e8, 1.0), (2, 5, 1.0, 1.0e8, 1.0),
+            (1, 4, 1.0, 1.0e8, 0.2), (2, 5, 1.0, 1.0e8, 0.2),
         ]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, True), 3: (True, True, True)},
             {2: (60.0, 0.0, 0.0), 5: (60.0, 0.0, 0.0)},
         )
-        print("Q5_DEBUG_REACTIONS", result["reactions"])
-        print("Q5_DEBUG_END_FORCES", result["element_end_forces_local"])
         base_moments = [abs(result["reactions"][0][2]),
                         abs(result["reactions"][3][2])]
         self.assertAlmostEqual(max(base_moments), 375.0, places=5)
