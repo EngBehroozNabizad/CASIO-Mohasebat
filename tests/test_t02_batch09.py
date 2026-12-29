@@ -20,28 +20,38 @@ SPEC.loader.exec_module(CORE)
 
 class T02Batch09Regression(unittest.TestCase):
     def test_1402_mehr_q2_two_story_frame_drift_comparison(self):
-        # PDF pp.1-2. Rigid floors are exact rigid-body links, not high-EI
-        # beam surrogates. Frame A has pinned bases and story heights 2h,h;
-        # frame B has fixed bases and story heights h,2h.
+        # PDF pp.1-2. Both frames have rigid floors and negligible column
+        # axial deformation (EA/EI represented by A=1e8, E=I=1).
+        # Frame A: lower story h, upper story 2h, pinned bases; both floors
+        # are rigidly connected to the columns.
+        # Frame B: lower story 2h, upper story h, fixed bases. The middle
+        # diaphragm is rigid with the lower-story columns; upper-story column
+        # ends are hinged there (released start rotations).
         def solve(frame_b):
-            mid_y, top_y = (1.0, 3.0) if frame_b else (2.0, 3.0)
+            if frame_b:
+                mid_y, top_y = 2.0, 3.0
+                base = (True, True, True)
+            else:
+                mid_y, top_y = 1.0, 3.0
+                base = (True, True, False)
             nodes = {0: (0.0, 0.0), 1: (1.0, 0.0),
                      2: (0.0, mid_y), 3: (1.0, mid_y),
                      4: (0.0, top_y), 5: (1.0, top_y)}
             elements = [
-                (0, 2, 1.0, 1.0, 1.0, True),
-                (2, 4, 1.0, 1.0, 1.0, True),
-                (1, 3, 1.0, 1.0, 1.0, True),
-                (3, 5, 1.0, 1.0, 1.0, True),
+                (0, 2, 1.0, 1.0e8, 1.0, True),
+                (1, 3, 1.0, 1.0e8, 1.0, True),
+                (2, 4, 1.0, 1.0e8, 1.0, True),
+                (3, 5, 1.0, 1.0e8, 1.0, True),
             ]
-            base_rz = frame_b
-            restraints = {0: (True, True, base_rz),
-                          1: (True, True, base_rz)}
+            restraints = {0: base, 1: base}
             links = [{"master": 2, "slave": 3},
                      {"master": 4, "slave": 5}]
-            out = CORE.analyze(nodes, elements, restraints,
-                               {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)},
-                               rigid_links=links)
+            releases = {2: (True, False), 3: (True, False)} if frame_b else None
+            out = CORE.analyze(
+                nodes, elements, restraints,
+                {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)},
+                releases=releases, rigid_links=links,
+            )
             return abs(out["displacements"][4][0])
         da, db = solve(False), solve(True)
         print("1402-MEHR-Q2 drift_A,drift_B =", da, db)
