@@ -48,7 +48,7 @@ class T02Batch07Regression(unittest.TestCase):
         # and the requested section moment at C is Ax*6=15 kN.m.
         nodes = {0:(0,0),1:(0,8)}
         elements = [(0,1,1,1,1)]
-        restraints = {0:(True,True,False)}
+        restraints = {0:(True,True,False),1:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{1:(0,0,-100)})
         bx = abs(out["reactions"][0][0])
         ax = bx - 10.0
