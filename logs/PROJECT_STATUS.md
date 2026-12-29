@@ -285,3 +285,12 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - هشت سؤال یکتای جدید در Batch09 PASS هستند؛ 1402 مهر Q59 تکراری Batch08 است.
 - مهر Q2 هنوز مدل معتبر ندارد: خروجی مدل فعلی A=62.8083333 و B=4.2166667 در برابر پاسخنامه A=2/3 و B=5/6 نرمال‌شده. بازبینی قیود/تکیه‌گاه/ارتفاع طبقات/بارگذاری ضروری است.
 - پوشش یکتا 38/55؛ Batch09 باز؛ شبیه‌ساز و سخت‌افزار اجرا نشده‌اند.
+
+
+## 2026-12-30 — T02 emulator runner prepared (emulator execution pending)
+- Added `calculator/fx_cg50/T02RUN.py`: sequentially imports T02CHECK (3 checks), T02COMPAT (17 checks), and T02ADV (6 checks); total initial probe scope 26.
+- Added `tests/test_t02_emulator_runner.py`; updated the T02 workflow to include runner packaging/compile checks.
+- Runner files must be in the same calculator Python folder as T02CORE. Run T02RUN from the Python file list. Inspect all three module RESULT lines.
+- This is not yet a 54-question emulator suite. The 54 historical question cases remain a separate conversion task because current cases are desktop unittest methods.
+- GitHub Actions and read-back verification pending; Windows emulator has not yet been run. No runtime pass is claimed.
+- Next: verify host CI, run T02RUN in Windows emulator, then implement the general manual-input T02 UI (nodes, elements, restraints, loads, releases and result selection) without hard-coded question answers.
