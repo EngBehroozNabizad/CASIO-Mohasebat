@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-30 — Master REV217 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
+آخرین به‌روزرسانی: 2026-12-30 — Master REV218 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
 
 ## وضعیت جاری
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV217.md؛ پس از read-back کامل REV217، REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV218.md؛ پس از read-back کامل REV217، REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
 - Batch09: CI #72، ID 52608699304، 273/273 تست و py_compile موفق.
 - Batch10: CI #83، ID 52621135454، Job 162835672109، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
@@ -15,7 +15,7 @@
 - گام بعد: ممیزی کیفیت 54 سؤال دوبعدی و تفکیک مدل‌های reduced/idealized از مدل‌های مستقیم؛ سپس آماده‌سازی runner مستقل MicroPython برای اجرای مجموعه در شبیه‌ساز رسمی Windows. Grillage سه‌بعدی جداگانه بررسی شود.
 
 ## تفکیک وضعیت
-1. نوشته و ثبت‌شده: تست Batch10، گزارش، log، README، PROJECT_STATUS و Master REV217 در GitHub ثبت و read-back شدند.
+1. نوشته و ثبت‌شده: تست Batch10، گزارش، log، README، PROJECT_STATUS و Master REV218 در GitHub ثبت و read-back شدند.
 2. واقعاً اجراشده: CI #83 با 280/280 تست و py_compile موفق روی CPython 3.13.18.
 3. مستقلاً کنترل‌شده: شش خروجی عددی با روابط و مقادیر پاسخ تشریحی مقایسه شدند؛ این تطبیق در چارچوب فرض‌های مدل است و اعتبارسنجی مستقل جامع یا آزمون سخت‌افزار نیست.
 
