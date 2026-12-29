@@ -27,12 +27,12 @@ class T02Batch09Regression(unittest.TestCase):
                 4: (0.0, 3.0), 5: (1.0, 3.0),
             }
             elements = [
-                (0, 2, 1.0, 1.0e12, 1.0, True),
-                (2, 4, 1.0, 1.0e12, 1.0, True),
-                (1, 3, 1.0, 1.0e12, 1.0, True),
-                (3, 5, 1.0, 1.0e12, 1.0, True),
-                (2, 3, 1.0, 1.0e12, 1.0e12, True),
-                (4, 5, 1.0, 1.0e12, 1.0e12, True),
+                (0, 2, 1.0, 1.0e6, 1.0, True),
+                (2, 4, 1.0, 1.0e6, 1.0, True),
+                (1, 3, 1.0, 1.0e6, 1.0, True),
+                (3, 5, 1.0, 1.0e6, 1.0, True),
+                (2, 3, 1.0, 1.0e6, 1.0e6, True),
+                (4, 5, 1.0, 1.0e6, 1.0e6, True),
             ]
             base_rz = not pinned
             restraints = {
@@ -58,9 +58,9 @@ class T02Batch09Regression(unittest.TestCase):
         nodes = {0: (0.0, 0.0), 1: (1.0, 0.0),
                  2: (1.5, 0.0), 3: (2.0, 0.0)}
         elements = [
-            (0, 1, 1.0, 1.0e12, 1.0, True),
-            (1, 2, 1.0, 1.0e12, 1.0, True),
-            (2, 3, 1.0, 1.0e12, 1.0, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
+            (2, 3, 1.0, 1.0e6, 1.0, True),
         ]
         restraints = {
             0: (True, True, True),
@@ -89,15 +89,15 @@ class T02Batch09Regression(unittest.TestCase):
         # solved separately; compare the source's stated displacement ratio.
         a = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e12, 1.0, True)],
+            [(0, 1, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True)}, {1: (1.0, 0.0, 0.0)},
         )
         # For frame (2), the rigid half-height connection is represented by
         # a shear restraint at mid-height; rotational DOF remains free.
         b = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e12, 1.0, True),
-             (1, 2, 1.0, 1.0e12, 1.0, True)],
+            [(0, 1, 1.0, 1.0e6, 1.0, True),
+             (1, 2, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True), 1: (True, False, False)},
             {2: (1.0, 0.0, 0.0)},
         )
@@ -116,10 +116,10 @@ class T02Batch09Regression(unittest.TestCase):
             3: (1.0, 1.0), 4: (1.0, 2.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e12, 1.0, True),
-            (1, 2, 1.0, 1.0e12, 1.0, True),
-            (3, 4, 1.0, 1.0e12, 1.0, True),
-            (2, 4, 1.0, 1.0e12, 1.0e12, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
+            (3, 4, 1.0, 1.0e6, 1.0, True),
+            (2, 4, 1.0, 1.0e6, 1.0e6, True),
         ]
         restraints = {
             0: (True, True, True),
@@ -156,9 +156,9 @@ class T02Batch09Regression(unittest.TestCase):
             2: (1.0, 1.0), 3: (1.0, 0.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e12, 1.0, True),
-            (3, 2, 1.0, 1.0e12, 1.0, True),
-            (1, 2, 1.0, 1.0e12, 1.0e12, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (3, 2, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0e6, True),
         ]
         out = CORE.analyze(
             nodes, elements, {0: (True, True, True)},
@@ -176,8 +176,8 @@ class T02Batch09Regression(unittest.TestCase):
         # The structural core is used for the column flexibility coefficient.
         out = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e12, 1.0, True),
-             (1, 2, 1.0, 1.0e12, 1.0, True)],
+            [(0, 1, 1.0, 1.0e6, 1.0, True),
+             (1, 2, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True), 1: (False, False, True)},
             {2: (0.0, 0.0, 1.0)},
         )
@@ -196,8 +196,8 @@ class T02Batch09Regression(unittest.TestCase):
             3: (-math.sqrt(3.0), 0.0), 4: (math.sqrt(3.0), 0.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e12, 1.0, True),
-            (1, 2, 1.0, 1.0e12, 1.0, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
@@ -205,7 +205,7 @@ class T02Batch09Regression(unittest.TestCase):
              4: (True, True, False)},
             {2: (1.0, 0.0, 0.0)},
             truss_elements=[
-                (1, 3, 1.0e12, 1.0), (1, 4, 1.0e12, 1.0),
+                (1, 3, 1.0e6, 1.0), (1, 4, 1.0e6, 1.0),
             ],
         )
         dx = out["displacements"][2][0]
@@ -221,10 +221,10 @@ class T02Batch09Regression(unittest.TestCase):
             2: (1.0, 1.0), 3: (0.0, 1.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e12, 1.0, True),
-            (1, 2, 1.0, 1.0e12, 1.0, True),
-            (2, 3, 1.0, 1.0e12, 1.0, True),
-            (3, 0, 1.0, 1.0e12, 1.0, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
+            (2, 3, 1.0, 1.0e6, 1.0, True),
+            (3, 0, 1.0, 1.0e6, 1.0, True),
         ]
         restraints = {0: (True, True, True)}
         loads = {}
