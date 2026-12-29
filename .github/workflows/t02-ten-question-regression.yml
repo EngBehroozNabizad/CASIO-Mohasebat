@@ -10,7 +10,8 @@ on:
       - "tests/test_t02_batch06.py"
       - "tests/test_t02_batch07.py"
       - "tests/test_t02_batch08.py"
-      - "tests/test_t02_batch09.py"\n      - "tests/test_t02_batch10.py"
+      - "tests/test_t02_batch09.py"
+      - "tests/test_t02_batch10.py"
       - ".github/workflows/t02-ten-question-regression.yml"
 jobs:
   t02-ten-question-regression:
