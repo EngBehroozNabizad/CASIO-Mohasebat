@@ -1,4 +1,4 @@
-name: T02 Ten-Question Regression
+name: T02 Ten-Question Regression - Batch 08
 on:
   workflow_dispatch:
   push:
