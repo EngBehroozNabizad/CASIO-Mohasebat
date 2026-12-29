@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-29 — REV199 / نمونه ده‌سؤالی T02 و تفکیک وضعیت اجرای تست‌ها
+آخرین به‌روزرسانی: 2026-12-29 — REV200 / نمونه ده‌سؤالی T02 و اصلاح Blob تست‌ها
 
 ## تصحیح محیط اجرا
 - کاربر تأیید کرد تمام برنامه‌ها و بسته‌های T02 را روی شبیه‌ساز رسمی Casio fx-CG Manager PLUS در Windows آزمایش می‌کند.
@@ -11,7 +11,7 @@
 - هیچ سورس یا تستی در این اصلاح تغییر نکرد و تست تازه‌ای اجرا نشد.
 
 ## مرجع و مخزن
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV199.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV200.md`.
 - **Project Sources عمداً فاقد Master Reference است و فقط برای PDF آزمون‌های گذشته و منابع مقرراتی استفاده می‌شود؛ Master فقط در GitHub نگهداری می‌شود.**
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`.
 - **الزام دائمی: هر پیشرفت معنادار باید با سورس واقعی، تست، نتیجه واقعی، خطا/محدودیت و گام بعدی در همین مخزن commit و از GitHub بازخوانی شود. RASTA هرگز جایگزین مخزن Casio نیست.**
@@ -114,7 +114,7 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - آرشیوهای RAR دوباره استخراج شدند؛ هر 13 PDF با SHA-256 ثبت‌شده در manifest برابرند.
 - نمونه 10 سؤال تشکیل شد. چهار مورد قبلاً در CI میزبان PASS شده‌اند: 1402 مهر Q1 (#57)، 1403 مرداد Q3 (#66/#67)، 1399 مهر Q4 (#70/#72)، 1403 آبان Q3 (#77).
 - شش تست جدید برای 1405 آبان Q16، 1405 آبان Q19، 1403 مرداد Q59، 1404 دی Q57، 1404 خرداد Q60 و 1401 دی Q59 در tests/test_t02_question_models.py نوشته و از GitHub بازخوانی شدند.
-- آخرین commit تست‌ها 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back 494e0a6234aacc82e926d91501ced6aa351dade0.
+- آخرین commit تست‌ها 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back 7a0e59330f0b74e207414d4fa037f807d1192137.
 - گزارش نمونه: test-reports/T02_TEN_QUESTION_SAMPLE_2026-12-29.md؛ گزارش نشست: logs/2026-12-29-t02-ten-question-sample.md.
 - Workflow دستی .github/workflows/t02-ten-question-regression.yml با workflow_dispatch آماده است. برای commitهای تست جدید Workflow Run قابل بازیابی مشاهده نشد؛ بنابراین شش تست جدید PASS نیستند و اجرای فایل کامل T02CORE.py در CI/شبیه‌ساز هنوز انجام‌شده تلقی نمی‌شود.
 - شش پیش‌محاسبه در CPython 3.13.5 با بازسازی محلی توابع هسته ماتریسی/سختی عضو/بار معادل/rigid-link/بازیابی واکنش‌ها انجام شد؛ این خروجی‌ها فقط precheck هستند، نه اجرای کامل T02CORE.
@@ -125,3 +125,9 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - چرخه Master REV199: commit ساخت 7033ffe4d09aee1046791674853b7878988dce55؛ Blob read-back fd03d56ce91f210dd2a934161619320df44cf3fd؛ 1,041,715 کاراکتر/13,736 خط. عنوان، بخش 227، حفظ بخش 226 و انتهای فایل کنترل شدند.
 - Master REV198 پس از راستی‌آزمایی REV199 با commit fd0491569f18181c978613c438efddd3f12eed2f حذف و fetch مجدد آن NOT_FOUND شد؛ فقط REV199 جاری است.
 - گزارش نشست به‌روزشده: logs/2026-12-29-t02-ten-question-sample.md؛ commit d91775e53bd656802d4004e1f6b0a8365fbda9e8؛ Blob cb554ac288bb25b90b295d433d22478fcc787b19.
+
+- REV200 پس از اصلاح ارجاع Blob تست‌ها ساخته و read-back شد: commit 1c27d5562ea506f5deeddaf630d6338eb79a4228؛ Blob ba62be61cbb893d611432a369e27e2fbfff82aa5؛ 1,042,929 کاراکتر/13,747 خط. بخش‌های 226 تا 228، عنوان، وضعیت جاری، Blob صحیح تست و انتهای فایل بررسی شدند.
+- Master REV199 پس از تأیید REV200 با commit b422f134d9d5b0f1026fd89b42bac4b90186bc19 حذف و fetch مجدد آن NOT_FOUND شد؛ فقط REV200 جاری است.
+- README همگام‌شده: commit ed41e59d1bff11e14f769ca739630e5e4b1c1293؛ Blob 3941bfaed1f39120c1d61b18bfc6a3e9925cb4dc.
+- گزارش ده‌سؤالی آخرین commit e9f83bf9ee615d2f43b700b61dbaa03cbb17a07c؛ Blob 6014d40391cdd641bbadb75b286f5aaca856472a.
+- گزارش نشست آخرین commit ccb7796ee9f89f9166e15e94a3a2e8cde0b9f102؛ Blob c2994c2b04469a2b8d45c7efcf44b17bf2b2f2c8.
