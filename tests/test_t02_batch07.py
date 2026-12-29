@@ -72,7 +72,7 @@ class T02Batch07Regression(unittest.TestCase):
         nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(6,10)}
         E=1.0; A=1.0e12; I=1.0
         elements = [(0,1,E,A,I),(1,2,E,A,I),(1,3,E,A,I),
-                    (2,5,E,A,I)]
+                    (2,5,E,A,I),(3,5,E,A,I)]
         trusses = [(0,3,E,A),(3,4,E,A)]
         restraints = {0:(True,True,True),4:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{2:(1200,0,0)},
@@ -139,7 +139,7 @@ class T02Batch07Regression(unittest.TestCase):
         nodes = {0:(0,0),1:(0,1),2:(0,2),3:(1,0),4:(1,1),5:(1,2)}
         elements = [(0,1,1,1e8,1),(1,2,1,1e8,1),
                     (3,4,1,1e8,1),(4,5,1,1e8,1),
-                    (1,5,1,1e8,1),(2,5,1,1e8,1)]
+                    (1,4,1,1e8,1),(2,5,1,1e8,1)]
         restraints = {0:(True,True,True),3:(False,False,False),
                       4:(True,False,False)}
         # B's vertical action is represented as an applied force; no support
