@@ -85,7 +85,6 @@ class T02Batch10FinalQuestions(unittest.TestCase):
         elements = [
             (0, 1, 1.0, 1.0e8, 1.0, True),
             (1, 2, 1.0, 1.0e8, 1.0, True),
-            (3, 1, 1.0, 1.0e8, 1.0, True),
             (1, 4, 1.0, 1.0e8, 1.0, True),
         ]
         out = CORE.analyze(
@@ -93,7 +92,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             {
                 0: (True, True, False),
                 2: (True, True, False),
-                3: (True, True, True),
+                1: (True, True, False),
             },
             {4: (0.0, 0.0, -1.0)},
         )
@@ -167,7 +166,7 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             nodes, elements,
             {0: (True, True, True), 3: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
-            releases={2: (False, True), 3: (True, False)},
+            releases={0: (False, True), 1: (True, False),\n                      2: (False, True), 3: (True, False)},
             rigid_links=[{"master": 2, "slave": 5}],
         )
         dx_a = abs(out["displacements"][4][0])
