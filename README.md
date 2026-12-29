@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV210 + Batch09 در حال اصلاح / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-29 / REV213 + Batch09 باز؛ اصلاح pivot ثبت‌شده اما اجرا نشده
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV212.md.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV213.md.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ RASTA خارج از محدوده است.
 - Master REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف و fetch آن NOT_FOUND شد؛ REV209 پس از read-back REV210 نیز حذف و کنترل خواهد شد.
 - دسته هفتم: CI Run #40، 254 تست OK و 10/10 PASS.
@@ -292,3 +292,6 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - دو اصلاح نهایی: قید DOF محوری در دو طره 1404 دی Q59 و آزادسازی جابه‌جایی قائم در مرز تقارن 1404 خرداد Q2. خروجی‌ها با پاسخنامه منطبق شدند.
 - گزارش: `test-reports/T02_BATCH_08_REGRESSION_STATUS_2026-12-29.md`؛ نشست: `logs/2026-12-29-t02-batch-08-regression.md`.
 - پوشش تست مستقیم: 38/55؛ 16 سؤال 2D و یک Grillage سه‌بعدی بدون تست مستقیم باقی‌اند. JSON استخراج: docs/question-archive/T02_BATCH_08_EXTRACTED.json. نتیجه PASS میزبان جای اجرای شبیه‌ساز یا اعتبارسنجی جامع را نمی‌گیرد.
+
+
+Batch09 remains open: scaled partial pivoting was committed to T02CORE, but no CI run for the current HEAD has been observed. The last observed run (#61) remains 273 tests with 7 errors and compilation skipped. See the Batch09 report and logs/PROJECT_STATUS.md.
