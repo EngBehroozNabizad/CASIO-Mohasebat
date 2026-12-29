@@ -1,9 +1,9 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV200 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-29 / REV203 / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV200.md`.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV203.md`.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
@@ -263,3 +263,13 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - گزارش نشست: `logs/2026-12-29-t02-batch-06.md`.
 - ده سؤال بررسی‌شده: 1398 مهر Q2/Q6؛ 1399 مهر Q5/Q6/Q17؛ 1400 مرداد Q4/Q5/Q11؛ 1401 دی Q4/Q6.
 - دو بازحساب مستقل Q5 و Q11 آزمون مرداد 1400 انجام شد. تست کامل T02CORE و CI این دسته هنوز اجرا نشده‌اند؛ تعارض پاسخنامه 1401 دی Q4 باز است.
+
+
+## T02 — دسته دوم ده‌سؤالی حل‌شده (2026-12-29)
+- هر 10 سؤال با فایل کامل `calculator/fx_cg50/T02CORE.py` اجرا و در CI Run #27 (ID `52569001032`) PASS شدند.
+- CI: CPython 3.13.18 / Ubuntu 26.04؛ 244 تست واحد OK؛ `py_compile` موفق.
+- گزارش: `test-reports/T02_BATCH_06_EXTRACTION_2026-12-29.md`؛ داده: `docs/question-archive/T02_BATCH_06_EXTRACTED.json`؛ نشست: `logs/2026-12-29-t02-batch-06.md`.
+- Q1401-Dey-Q4: خروجی T02 مقدار `2Ph^3/(9EI)` و گزینه2 را تأیید کرد؛ گزینه نهایی 1 پاسخنامه متناقض تشخیص داده شد.
+- Q1400-Mordad-Q5: نسبت `Ib/Ic=0.020120` فقط پارامتر کالیبراسیون برای بازتولید نیروی محوری 15kN داده‌شده است و در صورت سؤال صریح نیست؛ لنگر پایه≈375kN.m.
+- Q1400-Mordad-Q11: دریفت `0.007504457m` و نسبت `50.0297%`، مشروط به فرض `Vser=0.8V` پاسخنامه.
+- شبیه‌ساز Windows و ماشین‌حساب فیزیکی برای این دسته هنوز اجرا نشده‌اند.
