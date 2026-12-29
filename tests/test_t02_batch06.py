@@ -35,7 +35,8 @@ class T02Batch06Regression(unittest.TestCase):
         ]
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, True), 1: (False, True, False),\n             2: (False, True, False), 4: (True, True, True)},
+            {0: (True, True, True), 1: (False, True, False),
+             2: (False, True, False), 4: (True, True, True)},
             {1: (1.0, 0.0, 0.0)},
             rigid_links=[{"master": 2, "slave": 3}],
         )
@@ -73,7 +74,8 @@ class T02Batch06Regression(unittest.TestCase):
         ]
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, False), 1: (False, True, False),\n             2: (True, True, False)},
+            {0: (True, True, False), 1: (False, True, False),
+             2: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
             rigid_links=[{"master": 1, "slave": 3}],
         )
