@@ -1,10 +1,10 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-29 — REV210 / دسته هشتم: 10/10 PASS در CI میزبان
+آخرین به‌روزرسانی: 2026-12-29 — REV211 / دسته هشتم: 10/10 PASS در CI میزبان
 
 
-## وضعیت جاری پس از ثبت دسته هشتم و Master REV210 — 2026-12-29
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV210.md.
-- REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف شد؛ fetch آن NOT_FOUND و فهرست docs فقط REV209 را نشان داد. REV209 پس از read-back موفق REV210 حذف و عدم وجود آن بررسی خواهد شد.
+## وضعیت جاری پس از ثبت دسته هشتم و Master REV211 — 2026-12-29
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV211.md.
+- REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف شد؛ fetch آن NOT_FOUND و فهرست docs فقط REV209 را نشان داد. REV209 پس از read-back موفق REV211 حذف و عدم وجود آن بررسی خواهد شد.
 - مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat / EngBehroozNabizad / main / push=true؛ HEAD پیش از این commit: a65b4b78592ffe6659d38b8316bb13c9cec5d211.
 - تطبیق 13 ماتریس: 55/55 شناسه F01/T02 با نمایه منطبق؛ یک مورد F02/T02 (1405 آبان Q28) cross-family بیرون نمایه باقی می‌ماند.
 - پنج نامزد اولیه ممیزی REV207 به T01/T03 تعلق دارند و به T02 افزوده نشدند؛ سؤال جدیدی خارج از نمایه ساخته نشد.
