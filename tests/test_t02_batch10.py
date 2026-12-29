@@ -158,10 +158,10 @@ class T02Batch10FinalQuestions(unittest.TestCase):
             3: (1.0, 0.0), 4: (1.0, 1.0), 5: (1.0, 2.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
-            (3, 4, 1.0, 1.0, 1.0, False),
-            (4, 5, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e8, 1.0, True),
+            (1, 2, 1.0, 1.0e8, 1.0, True),
+            (3, 4, 1.0, 1.0e8, 1.0, True),
+            (4, 5, 1.0, 1.0e8, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
