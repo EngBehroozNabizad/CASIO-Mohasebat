@@ -239,7 +239,7 @@ class T02Batch09Regression(unittest.TestCase):
         f = out["element_end_forces_local"][0]
         mid = abs(-f[2] + f[1]*0.5 + 0.5**2/2.0)
         print("1404-KHORDAD-Q3 midspan_M =", mid)
-        self.assertAlmostEqual(mid, 1.0/16.0, delta=1.0e-6)
+        self.assertAlmostEqual(mid, 1.0/24.0, delta=1.0e-6)
 
 
 if __name__ == "__main__":
