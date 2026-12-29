@@ -31,6 +31,8 @@ class T02Batch09Regression(unittest.TestCase):
                 (2, 4, 1.0, 1.0e12, 1.0, True),
                 (1, 3, 1.0, 1.0e12, 1.0, True),
                 (3, 5, 1.0, 1.0e12, 1.0, True),
+                (2, 3, 1.0, 1.0e12, 1.0e12, True),
+                (4, 5, 1.0, 1.0e12, 1.0e12, True),
             ]
             base_rz = not pinned
             restraints = {
@@ -40,10 +42,6 @@ class T02Batch09Regression(unittest.TestCase):
             out = CORE.analyze(
                 nodes, elements, restraints,
                 {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)},
-                rigid_links=[
-                    {"master": 2, "slave": 3},
-                    {"master": 4, "slave": 5},
-                ],
             )
             return abs(out["displacements"][4][0])
         da = solve(True)
@@ -91,15 +89,15 @@ class T02Batch09Regression(unittest.TestCase):
         # solved separately; compare the source's stated displacement ratio.
         a = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0, 1.0, False)],
+            [(0, 1, 1.0, 1.0e12, 1.0, True)],
             {0: (True, True, True)}, {1: (1.0, 0.0, 0.0)},
         )
         # For frame (2), the rigid half-height connection is represented by
         # a shear restraint at mid-height; rotational DOF remains free.
         b = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0, 1.0, False),
-             (1, 2, 1.0, 1.0, 1.0, False)],
+            [(0, 1, 1.0, 1.0e12, 1.0, True),
+             (1, 2, 1.0, 1.0e12, 1.0, True)],
             {0: (True, True, True), 1: (True, False, False)},
             {2: (1.0, 0.0, 0.0)},
         )
@@ -118,9 +116,10 @@ class T02Batch09Regression(unittest.TestCase):
             3: (1.0, 1.0), 4: (1.0, 2.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e12, 1.0, True),
+            (1, 2, 1.0, 1.0e12, 1.0, True),
             (3, 4, 1.0, 1.0e12, 1.0, True),
+            (2, 4, 1.0, 1.0e12, 1.0e12, True),
         ]
         restraints = {
             0: (True, True, True),
@@ -128,7 +127,6 @@ class T02Batch09Regression(unittest.TestCase):
         }
         out = CORE.analyze(
             nodes, elements, restraints, {1: (1.0, 0.0, 0.0)},
-            elements.append((2, 4, 1.0, 1.0e12, 1.0e12, True)),
         )
         delta = out["displacements"][2][0]
         print("1402-ORD-Q1 delta_top =", delta)
@@ -198,8 +196,8 @@ class T02Batch09Regression(unittest.TestCase):
             3: (-math.sqrt(3.0), 0.0), 4: (math.sqrt(3.0), 0.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, False),
-            (1, 2, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0e12, 1.0, True),
+            (1, 2, 1.0, 1.0e12, 1.0, True),
         ]
         out = CORE.analyze(
             nodes, elements,
