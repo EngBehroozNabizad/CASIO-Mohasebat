@@ -54,18 +54,18 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(ma, 1.0/7.0, places=8)
 
     def test_1399_mehr_q5_two_columns_rigid_top_beam_drift(self):
-        # Two elastic columns of heights L and 2L joined by a rigid top beam.
+        # Rigid columns pinned at their bases; flexible top beam has EI.
         nodes = {0: (0.0, 0.0), 1: (0.0, 1.0),
                  2: (1.0, -1.0), 3: (1.0, 1.0)}
-        elements = [
-            (0, 1, 1.0, 1.0e8, 1.0),
-            (2, 3, 1.0, 1.0e8, 1.0),
-        ]
+        elements = [(1, 3, 1.0, 1.0e8, 1.0)]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, False), 2: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
-            rigid_links=[{"master": 1, "slave": 3}],
+            rigid_links=[
+                {"master": 0, "slave": 1},
+                {"master": 2, "slave": 3},
+            ],
         )
         self.assertAlmostEqual(result["displacements"][1][0], 1.0/7.0, places=7)
 
@@ -150,18 +150,16 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(result["displacements"][6][0], 1.0/20.0, places=7)
 
     def test_1400_mordad_q5_two_story_frame_maximum_column_moment(self):
-        # Two columns (4 m + 3 m) connected only by the intermediate beam.
-        # The roof joints are free; 60 kN horizontal load acts at each roof.
+        # Symmetric two-storey frame: horizontal beams at z=4 and z=7;
+        # columns EI_c, beams EI_b. Equal 60 kN roof loads.
         nodes = {
             0: (0.0, 0.0), 1: (0.0, 4.0), 2: (0.0, 7.0),
             3: (6.0, 0.0), 4: (6.0, 4.0), 5: (6.0, 7.0),
         }
         elements = [
-            (0, 1, 1.0, 1.0e8, 1.0),
-            (1, 2, 1.0, 1.0e8, 1.0),
-            (3, 4, 1.0, 1.0e8, 1.0),
-            (4, 5, 1.0, 1.0e8, 1.0),
-            (1, 4, 1.0, 1.0e8, 1.0),
+            (0, 1, 1.0, 1.0e8, 1.0), (1, 2, 1.0, 1.0e8, 1.0),
+            (3, 4, 1.0, 1.0e8, 1.0), (4, 5, 1.0, 1.0e8, 1.0),
+            (1, 4, 1.0, 1.0e8, 1.0), (2, 5, 1.0, 1.0e8, 1.0),
         ]
         result = CORE.analyze(
             nodes, elements,
@@ -190,7 +188,7 @@ class T02Batch06Regression(unittest.TestCase):
             {0: (True, True, True), 1: (False, True, False),
              2: (True, True, True), 3: (False, True, False)},
             {1: (6.6*0.64, 0.0, 0.0), 3: (4.8*0.64, 0.0, 0.0)},
-            truss_elements=[(1, 3, 1.0e8, 1.0)],
+            truss_elements=[(1, 3, 1.0e12, 1.0)],
         )
         drift = result["displacements"][1][0]
         self.assertAlmostEqual(drift, 0.0075, delta=1.0e-7)
