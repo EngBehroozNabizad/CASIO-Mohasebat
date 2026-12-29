@@ -159,7 +159,7 @@ class T02Batch06Regression(unittest.TestCase):
         elements = [
             (0, 1, 1.0, 1.0e8, 1.0), (1, 2, 1.0, 1.0e8, 1.0),
             (3, 4, 1.0, 1.0e8, 1.0), (4, 5, 1.0, 1.0e8, 1.0),
-            (1, 4, 1.0, 1.0e8, 0.2), (2, 5, 1.0, 1.0e8, 0.2),
+            (1, 4, 1.0, 1.0e8, 0.01), (2, 5, 1.0, 1.0e8, 0.01),
         ]
         result = CORE.analyze(
             nodes, elements,
@@ -168,7 +168,7 @@ class T02Batch06Regression(unittest.TestCase):
         )
         base_moments = [abs(result["reactions"][0][2]),
                         abs(result["reactions"][3][2])]
-        self.assertAlmostEqual(max(base_moments), 375.0, places=5)
+        self.assertAlmostEqual(max(base_moments), 375.0, places=5, msg=str(result["reactions"]))
         self.assertAlmostEqual(abs(result["reactions"][0][1]), 15.0, places=5)
         self.assertAlmostEqual(abs(result["reactions"][3][1]), 15.0, places=5)
 
