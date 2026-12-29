@@ -1,0 +1,24 @@
+name: T02 Ten-Question Regression
+on:
+  push:
+    branches: [main]
+    paths:
+      - "calculator/fx_cg50/T02CORE.py"
+      - "tests/test_t02_question_models.py"
+      - ".github/workflows/t02-ten-question-regression.yml"
+jobs:
+  t02-ten-question-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run full unit test suite
+        env:
+          PYTHONPATH: src:calculator/fx_cg50
+        run: python -m unittest discover -s tests -v
+      - name: Compile T02 sources and tests
+        run: python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py
