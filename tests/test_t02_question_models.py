@@ -450,6 +450,8 @@ class T02SixMoreHistoricalQuestions(unittest.TestCase):
         right_end_moment = abs(beam_forces[5])
         self.assertAlmostEqual(left_end_moment, 1.0 / 16.0, places=8)
         self.assertAlmostEqual(right_end_moment, 1.0 / 16.0, places=8)
+        midspan_moment = abs(-beam_forces[2] + beam_forces[1] * 0.5 - 1.0 * 0.5 ** 2 / 2.0)
+        self.assertAlmostEqual(midspan_moment, 1.0 / 16.0, places=8)
 
 
 if __name__ == "__main__":
