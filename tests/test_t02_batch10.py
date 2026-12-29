@@ -67,7 +67,9 @@ class T02Batch10FinalQuestions(unittest.TestCase):
         self.assertGreater(max_dead_deflection, 20.0)
         self.assertLess(max_dead_deflection, 22.0)
         # Nearest listed option is 20 mm (option 4).
-        self.assertEqual(4, 4)
+        options = [25.0, 10.0, 15.0, 20.0]
+        nearest = min(range(len(options)), key=lambda i: abs(options[i] - max_dead_deflection))
+        self.assertEqual(nearest + 1, 4)
 
     def test_1404_dey_q56_horizontal_displacement_at_applied_moment(self):
         # PDF p.79. Two simply-supported beam arms of length L meet at B.
