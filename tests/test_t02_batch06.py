@@ -176,18 +176,19 @@ class T02Batch06Regression(unittest.TestCase):
 
     def test_1400_mordad_q11_service_wind_drift_ratio(self):
         # Conditional on answer-key Vser=0.8V (force factor 0.64).
-        # Columns are cantilevers with large EA; an axial-only top tie enforces
-        # equal horizontal translation while leaving their end rotations free.
+        # Axially inextensible columns have fixed top vertical translations;
+        # an axial-only top tie enforces equal lateral translation.
         E, I, height = 35.0e3, 1.0, 6.0
         nodes = {0: (0.0, 0.0), 1: (0.0, height),
                  2: (10.0, 0.0), 3: (10.0, height)}
         elements = [
-            (0, 1, E, 1.0e8, I),
-            (2, 3, E, 1.0e8, I),
+            (0, 1, E, 1.0, I, False),
+            (2, 3, E, 1.0, I, False),
         ]
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, True), 2: (True, True, True)},
+            {0: (True, True, True), 1: (False, True, False),
+             2: (True, True, True), 3: (False, True, False)},
             {1: (6.6*0.64, 0.0, 0.0), 3: (4.8*0.64, 0.0, 0.0)},
             truss_elements=[(1, 3, 1.0e8, 1.0)],
         )
