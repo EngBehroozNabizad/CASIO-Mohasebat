@@ -77,6 +77,8 @@ class T02Batch07Regression(unittest.TestCase):
         restraints = {0:(True,True,True),4:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{2:(1200,0,0)},
                            truss_elements=trusses)
+        print("Q5 RD",out["reactions"][4][1],"AB local",out["element_end_forces_local"][0])
+        print("Q5 moments AB",out["element_end_forces_local"][0][2],out["element_end_forces_local"][0][5])
         self.assertAlmostEqual(out["reactions"][4][1],2150.0,delta=2.0)
 
     def test_1401_shahrivar_q6_rigid_top_beam_with_middle_hinge(self):
