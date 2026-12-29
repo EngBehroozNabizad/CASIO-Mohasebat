@@ -28,4 +28,4 @@ jobs:
           PYTHONPATH: src:calculator/fx_cg50
         run: python -m unittest discover -s tests -v
       - name: Compile T02 sources and tests
-        run: python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py tests/test_t02_batch06.py tests/test_t02_batch07.py tests/test_t02_batch08.py tests/test_t02_batch09.py
+        run: python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py tests/test_t02_batch06.py tests/test_t02_batch07.py tests/test_t02_batch08.py tests/test_t02_batch09.py tests/test_t02_batch10.py
