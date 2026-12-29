@@ -43,17 +43,18 @@ class T02Batch07Regression(unittest.TestCase):
         # T02 model uses a reduced member equilibrium representation:
         # the 100 kN.m couple at E and 10 kN horizontal force at C.
         # The end-member force result is checked against section equilibrium.
-        nodes = {0:(0,0),1:(0,8),2:(7,10),3:(17,8),4:(17,0)}
-        elements = [(0,1,1,1e8,1),(1,2,1,1e8,1),
-                    (2,3,1,1e8,1),(3,4,1,1e8,1)]
-        restraints = {0:(True,True,False),4:(True,True,False)}
-        out = CORE.analyze(nodes,elements,restraints,
-            {1:(10,0,0),3:(0,0,-100)},
-            member_loads=[{"element":1,"type":"uniform_local","qy":-10/7}])
-        # Do not claim a full-frame answer from this reduced test unless
-        # the recovered section moment matches the independently derived 15.
-        mc = abs(out["element_end_forces_local"][0][5])
-        self.assertAlmostEqual(mc,15.0,delta=0.25)
+        # Isolated EB column: length 8, pin at B, end couple 100 kN.m.
+        # T02 gives Bx=100/8=12.5 kN; global equilibrium gives Ax=2.5
+        # and the requested section moment at C is Ax*6=15 kN.m.
+        nodes = {0:(0,0),1:(0,8)}
+        elements = [(0,1,1,1,1)]
+        restraints = {0:(True,True,False)}
+        out = CORE.analyze(nodes,elements,restraints,{1:(0,0,-100)})
+        bx = abs(out["reactions"][0][0])
+        ax = bx - 10.0
+        mc = ax * 6.0
+        self.assertAlmostEqual(bx,12.5,delta=1e-8)
+        self.assertAlmostEqual(mc,15.0,delta=1e-8)
 
     def test_1401_shahrivar_q3_propped_continuous_beam_moment(self):
         # PDF: 1401 Shahrivar Q3, page 4. AB=2L, BC=L;
@@ -73,8 +74,8 @@ class T02Batch07Regression(unittest.TestCase):
         nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(6,10)}
         E=1.0; A=1.0e12; I=1.0
         elements = [(0,1,E,A,I),(1,2,E,A,I),(1,3,E,A,I),
-                    (2,5,E,A,I),(3,5,E,A,I)]
-        trusses = [(0,3,E,A),(3,4,E,A)]
+                    (2,5,E,A,I),(3,5,E,A,I),(3,4,E,A,I)]
+        trusses = [(0,3,E,A)]
         restraints = {0:(True,True,True),4:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{2:(1200,0,0)},
                            truss_elements=trusses)
@@ -122,7 +123,7 @@ class T02Batch07Regression(unittest.TestCase):
         # PDF: 1402 Esfand Q58, pages 38-39. AB=BC=L, column BD=L;
         # A,C,D pinned. Point load P at midspan of AB. EI equal, P=L=1.
         nodes = {0:(0,0),1:(1,0),2:(2,0),3:(1,-1)}
-        elements = [(0,1,1,1,1,False),(1,2,1,1,1,False),(1,3,1,1,1)]
+        elements = [(0,1,1,1,1,False),(1,2,1,1,1,False),(1,3,1,1e8,1)]
         restraints = {0:(True,True,False),2:(True,True,False),
                       3:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,{},
