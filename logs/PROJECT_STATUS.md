@@ -235,3 +235,11 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - 33 مقدار 1e12 در tests/test_t02_batch09.py به 1e6 کاهش داده شد؛ commit ec2174e2a6d49d6332432f01a0f7dd6d05172668، read-back blob 4859fcfca21830d1d300f3547ba2adea759eddb4.
 - workflow برای اجرای مجدد به‌روزرسانی شد؛ commit 98a167ab661a2dcde7f510965132ad310d38b3d8. هنوز هیچ run یا status تازه‌ای از GitHub قابل مشاهده نیست؛ اصلاح اجرا نشده تلقی می‌شود.
 - مدل‌سازی هندسی مهر Q60، اردیبهشت Q1 و Q60 همچنان نیازمند اصلاح است. پوشش یکتا 38/55؛ Batch09 باز؛ شبیه‌ساز و سخت‌افزار اجرا نشده‌اند.
+
+
+## Batch09 — scaled pivot correction (2026-12-29)
+- T02CORE.solve_linear از آستانه تکینگی مبتنی بر بیشینه سراسری ماتریس به scaled partial pivoting با نسبت pivot به مقیاس سطر فعال تغییر کرد.
+- Commit: 71d281703fe29dda04c37bbcc0b4e2a92cb4344f؛ blob بازخوانی‌شده: 1875478b154495bd6c33607914e0c817c5253ce6.
+- تست برای trigger به‌روزرسانی شد: commit 7542f7db83763f91aae6a6c949b86d4b540773b0؛ read-back blob f2c6a581d64f6c4fb8b6329ce93da42147dbc7f8.
+- برای دو commit فوق run تازه‌ای از Actions مشاهده نشد؛ clone محلی نیز به علت عدم resolve github.com ممکن نبود. اصلاح نوشته و بازخوانی شده، اما اجرا نشده است.
+- هفت مدل هنوز نیازمند بررسی هندسی/سینماتیکی هستند. آخرین اجرای واقعی: CI #61، 273 تست، 7 errors، compile skipped. Batch09 باز؛ پوشش یکتا 38/55؛ شبیه‌ساز و سخت‌افزار اجرا نشده‌اند.
