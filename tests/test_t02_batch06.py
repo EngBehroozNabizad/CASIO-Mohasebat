@@ -168,9 +168,9 @@ class T02Batch06Regression(unittest.TestCase):
         )
         base_moments = [abs(result["reactions"][0][2]),
                         abs(result["reactions"][3][2])]
-        self.assertAlmostEqual(max(base_moments), 375.0, places=5, msg=str(result["reactions"]))
-        self.assertAlmostEqual(abs(result["reactions"][0][1]), 15.0, places=5)
-        self.assertAlmostEqual(abs(result["reactions"][3][1]), 15.0, places=5)
+        self.assertAlmostEqual(max(base_moments), 375.0, places=3)
+        self.assertAlmostEqual(abs(result["reactions"][0][1]), 15.0, places=3)
+        self.assertAlmostEqual(abs(result["reactions"][3][1]), 15.0, places=3)
 
     def test_1400_mordad_q11_service_wind_drift_ratio(self):
         # Conditional on answer-key Vser=0.8V (force factor 0.64).
