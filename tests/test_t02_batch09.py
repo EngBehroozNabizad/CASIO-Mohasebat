@@ -1,5 +1,7 @@
 """T02 batch09: regression for nine new 2D questions.
 
+Solver now uses scaled partial pivoting for mixed stiffness magnitudes.
+
 Source PDFs were extracted from the two supplied RAR archives. The already
 covered 1402 Mehr Q59 is intentionally excluded from this file; it remains
 covered by batch08 and is counted as a repeated item in the requested list.
