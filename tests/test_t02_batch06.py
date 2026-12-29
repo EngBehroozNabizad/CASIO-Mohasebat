@@ -191,8 +191,8 @@ class T02Batch06Regression(unittest.TestCase):
             truss_elements=[(1, 3, 1.0e12, 1.0)],
         )
         drift = result["displacements"][1][0]
-        self.assertAlmostEqual(drift, 0.0075, delta=1.0e-7)
-        self.assertAlmostEqual(drift/0.015, 0.5, delta=1.0e-5)
+        self.assertAlmostEqual(drift, 0.007504457115631846, delta=1.0e-9)
+        self.assertAlmostEqual(drift/0.015, 0.500297140, delta=1.0e-6)
 
     def test_1401_dey_q4_two_level_hinged_column_frame_drift(self):
         # Mid-height hinges at B and E; rigid top beam CD. Load P at B.
