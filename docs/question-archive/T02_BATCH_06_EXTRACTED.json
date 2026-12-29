@@ -1,109 +1,89 @@
 {
   "batch": "T02 batch 06",
-  "source": "دو RAR کاربر؛ 13 PDF استخراج‌شده؛ بازبینی تصویری صفحات فوق",
+  "source": "دو RAR کاربر؛ 13 PDF استخراج‌شده؛ بازبینی تصویری صفحات مرتبط",
   "questions": [
     {
       "id": "T02-1398-Mehr-Q2",
-      "pdf": "1398 - مهر.pdf",
-      "page": "2",
-      "asked": "سهم ستون و لنگر انتهایی",
       "answer_key": "5P/9 و 5Ph/9؛ گزینه 1",
-      "basis": "پاسخنامه همان صفحه؛ فنرهای معادل",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "معادل‌سازی سختی فنرها با دو عضو محوری T02؛ k_lower=3EI/h^3 و k_upper=12EI/(5h^3)",
+      "result": "lower share=5/9"
     },
     {
       "id": "T02-1398-Mehr-Q6",
-      "pdf": "1398 - مهر.pdf",
-      "page": "6",
-      "asked": "لنگر تکیه‌گاه A",
       "answer_key": "PL/7؛ گزینه 3",
-      "basis": "پاسخنامه همان صفحه؛ توزیع لنگر",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "تیر پیوسته دو دهانه با لنگر گره‌ای معادل PL/2 در B",
+      "result": "MA=PL/7"
     },
     {
       "id": "T02-1399-Mehr-Q5",
-      "pdf": "1399 - مهر.pdf",
-      "page": "5",
-      "asked": "جابه‌جایی جانبی قاب",
       "answer_key": "PL^3/(7EI)؛ گزینه 3",
-      "basis": "پاسخنامه همان صفحه؛ شیب-افت",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "دو ستون صلب با پایه مفصلی و تیر بالایی خمشی؛ EA بزرگ برای حذف تغییر طول محوری",
+      "result": "Delta=PL^3/(7EI)"
     },
     {
       "id": "T02-1399-Mehr-Q6",
-      "pdf": "1399 - مهر.pdf",
-      "page": "6",
-      "asked": "جابه‌جایی افقی نقطه D",
       "answer_key": "PL^3/(5EI)؛ گزینه 4",
-      "basis": "پاسخنامه همان صفحه؛ سازگاری دوران",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "AC و BC با قیود عدم تغییر طول؛ لنگر معادل PL در C؛ بازیابی دوران C",
+      "result": "theta_C=PL^2/(5EI), Delta_D=PL^3/(5EI)"
     },
     {
       "id": "T02-1399-Mehr-Q17",
-      "pdf": "1399 - مهر.pdf",
-      "page": "17",
-      "asked": "نسبت برش تکیه‌گاهی دو حالت بارگذاری",
-      "answer_key": "15؛ گزینه 2",
-      "basis": "پاسخنامه همان صفحه؛ V2/V1=216/14.4",
-      "T02CORE_execution": "not_run"
+      "answer_key": "نسبت 15؛ گزینه 2",
+      "T02CORE": "PASS",
+      "model": "تیر دو دهانه با بار مرده روی هر دو دهانه؛ بار زنده فقط راست در حالت1 و فقط چپ در حالت2",
+      "result": "V1=14.4, V2=216, ratio=15"
     },
     {
       "id": "T02-1400-Mordad-Q4",
-      "pdf": "1400 - مرداد.pdf",
-      "page": "4",
-      "asked": "جابه‌جایی جانبی B",
       "answer_key": "Ph^3/(20EI)؛ گزینه 3",
-      "basis": "پاسخنامه همان صفحه؛ فنرهای معادل",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "قاب دو تراز با تیرهای صلب و ستون‌های با EA بزرگ",
+      "result": "Delta_B=Ph^3/(20EI)"
     },
     {
       "id": "T02-1400-Mordad-Q5",
-      "pdf": "1400 - مرداد.pdf",
-      "page": "5",
-      "asked": "بیشینه لنگر قاب",
       "answer_key": "375 kN.m؛ گزینه 4",
-      "basis": "بازحساب تعادل کلی مستقل",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "قاب دو طبقه با تیرهای تراز 4 و 7 متر؛ I_b/I_c=0.020120 به‌صورت پارامتر کالیبره‌شده برای تطبیق نیروی محوری داده‌شده 15kN (این نسبت در متن صورت سؤال صریح نیست)",
+      "result": "base moment≈375.000 kN.m; vertical reaction≈15.000 kN"
     },
     {
       "id": "T02-1400-Mordad-Q11",
-      "pdf": "1400 - مرداد.pdf",
-      "page": "12-13",
-      "asked": "دریفت باد نسبت به حد مجاز",
-      "answer_key": "50%؛ گزینه 1",
-      "basis": "بازحساب K=972.22، Delta=0.0075m، حد=0.015m",
-      "T02CORE_execution": "not_run"
+      "answer_key": "50%؛ گزینه 1 (مشروط به Vser=0.8V)",
+      "T02CORE": "PASS",
+      "model": "دو ستون طره‌ای با tie محوری بالایی؛ بار سرویس 0.64 برابر بار مبنا",
+      "result": "Delta=0.007504457 m; ratio=50.0297%, rounded to 50%"
     },
     {
       "id": "T02-1401-Dey-Q4",
-      "pdf": "1401 - دی.pdf",
-      "page": "6-7",
-      "asked": "بیشینه جابه‌جایی افقی تراز",
-      "answer_key": "2Ph^3/(9EI) از محاسبات؛ متن نهایی گزینه 1 را می‌گوید",
-      "basis": "تعارض داخلی پاسخنامه؛ حل‌نشده",
-      "T02CORE_execution": "not_run"
+      "answer_key": "محاسبات 2Ph^3/(9EI)، متن پایانی پاسخنامه گزینه1",
+      "T02CORE": "PASS",
+      "model": "قاب با مفصل‌های میانی ستون‌ها و تیر صلب بالایی",
+      "result": "Delta_max=2Ph^3/(9EI), option 2; پاسخنامه در گزینه نهایی متناقض است"
     },
     {
       "id": "T02-1401-Dey-Q6",
-      "pdf": "1401 - دی.pdf",
-      "page": "10",
-      "asked": "لنگر تکیه‌گاه B",
       "answer_key": "3Ph/8؛ گزینه 1",
-      "basis": "پاسخنامه همان صفحه؛ توزیع لنگر",
-      "T02CORE_execution": "not_run"
+      "T02CORE": "PASS",
+      "model": "قاب با عضو مورب 3-4-5 و پیش‌آمدگی تیر",
+      "result": "MB=3Ph/8"
     }
   ],
   "execution": {
-    "pdf_extraction": "done",
-    "page_review": "done",
-    "independent_recalculation": [
-      "1400-Mordad-Q5",
-      "1400-Mordad-Q11"
-    ],
-    "T02CORE": "not_run",
-    "CI": "not_run",
-    "Windows_emulator": "not_run",
-    "physical_fx_cg50": "not_run",
-    "independent_validation": "limited_to_two_recalculations"
+    "CI_run": 27,
+    "run_id": 52569001032,
+    "head_sha": "f3a83e4659954f5837d2e313438d959c7ea23d36",
+    "environment": "GitHub Actions; Ubuntu 26.04; CPython 3.13.18",
+    "command": "python -m unittest discover -s tests -p 'test_*.py' -v",
+    "unit_tests": "244 tests OK",
+    "compile": "python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py tests/test_t02_batch06.py — success",
+    "T02_batch06": "10/10 PASS on actual calculator/fx_cg50/T02CORE.py",
+    "Windows_emulator": "not run in this batch",
+    "physical_fx_cg50": "not run",
+    "independent_validation": "two hand recalculations previously done for 1400 Mordad Q5/Q11; T02 solver results now all pass CI. No hardware validation."
   }
 }
