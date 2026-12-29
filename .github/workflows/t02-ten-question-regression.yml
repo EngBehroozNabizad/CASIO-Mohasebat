@@ -1,5 +1,5 @@
 name: T02 Ten-Question Regression
-# Re-run Batch09 after numerical stiffness scaling in the regression models.
+# Full host regression for the T02 question bank, including final Batch10.
 on:
   workflow_dispatch:
   push:
