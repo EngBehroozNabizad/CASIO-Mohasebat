@@ -87,3 +87,31 @@ Correct the seven failed models one at a time from the source figures and answer
 - The solver's scaled partial pivoting is present and the previous seven singular-pivot errors no longer appear in this run. However, the overall workflow is still FAIL due to Q2, and no compile step was run.
 - Direct unique coverage remains 38/55; do not increase it yet. Batch09 remains OPEN. No Windows emulator or physical FX-CG50 execution has occurred.
 - Next: resolve the physical model for 1402 Mehr Q2, then rerun the full suite and py_compile. Close Batch09 only after all nine unique cases have meaningful models and the full CI passes.
+
+
+## Q2 correction and Batch09 closure — CI #72 (2026-12-29)
+
+### Source interpretation and corrected structural model
+- Re-inspected the original 1402 Mehr PDF figures (pp.1-2) and the official answer-key derivation. Frame A has story heights lower=h and upper=2h, pinned bases, and rigid floor connections. Frame B has lower=2h and upper=h, fixed bases, a rigid middle diaphragm connected rigidly to the lower-story columns, and released rotational connections at the starts of the upper-story columns; the top floor is rigid.
+- The previous Q2 test had reversed the story heights and incorrectly modeled the middle-level connection of frame B as a full rigid rotational link. The mismatch was a model-definition error, not a solver defect.
+- Corrected only the Q2 test model in `tests/test_t02_batch09.py`; no answer-key target was changed and no T02CORE source change was needed. Both frames use `E=I=1`, `A=1e8` as a documented high-EA approximation for the stated neglect of column axial deformation. Frame B uses member releases `{2: (True, False), 3: (True, False)}` at the upper-column lower ends, while the middle diaphragm rigid link remains connected to the lower-story column nodes.
+- Test commit: `9bdfac3147f891d950fb3dd203af4d0250e744f8`; test blob read-back: `e75a3e70dc1f4d37d78d6ebcd2175b3a4bc4bc98`.
+
+### Actual CI result
+- GitHub Actions Run #72, ID `52608699304`, head commit `9bdfac3147f891d950fb3dd203af4d0250e744f8`: completed with conclusion `success`.
+- Full suite: 273 tests ran in 0.240 s; result `OK` (273/273).
+- The `py_compile` step also completed successfully for T02CORE and all listed regression modules. Runtime: Ubuntu GitHub-hosted runner, CPython 3.13.18. Job conclusion success.
+- Actual T02CORE outputs for 1402 Mehr Q2: frame A `0.666666946666665`; frame B `0.8333335933333237`. Targets from the official solution are `2/3=0.6666666666666666` and `5/6=0.8333333333333334`; both are within the test tolerance 1e-5. The comparison confirms frame B has the larger total lateral displacement, matching option 1.
+- Independent stiffness-matrix implementation using the same explicitly documented geometric/support idealization returned frame A `0.6666669457256288` and frame B `0.8333335811455691` for EA/EI=1e8, independently reproducing the expected fractions within the same approximation error. This is an independent numerical cross-check, not a hardware test or a code-proof of every physical idealization.
+
+### Batch09 status and remaining coverage
+- The nine unique new 2D questions in Batch09 now have passing direct tests; 1402 Mehr Q59 remains a repeated Batch08 question and is not counted twice.
+- Batch09 is CLOSED for host regression: CI #72 passed the full 273-test suite and py_compile.
+- Direct unique T02 question coverage increases from 38/55 to 47/55. Eight 2D questions remain without direct question-level tests; one Grillage question remains outside the current 2D solver scope.
+- No Windows FX-CG50 emulator run or physical calculator run occurred for Batch09. GitHub-hosted CPython results do not establish MicroPython/device compatibility. Some other Batch09 cases retain documented reduced/idealized modeling assumptions and still need independent engineering review before exam-use approval.
+- T02 remains not approved for exam use; physical FX-CG50 has not been purchased.
+
+### Status separation
+- Written and registered: corrected Q2 test, report, session log, project status, README and complete Master revision.
+- Actually executed: CI #72 ran 273/273 tests and py_compile successfully; the Q2 numerical outputs above are from the actual job log.
+- Independently cross-checked: a separate stiffness-matrix implementation reproduced both normalized drift values for the same stated model assumptions. Hardware/emulator and broad engineering validation remain unperformed.
