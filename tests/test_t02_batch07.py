@@ -75,7 +75,7 @@ class T02Batch07Regression(unittest.TestCase):
         restraints = {0:(True,True,False),1:(True,True,False)}
         out = CORE.analyze(nodes,elements,restraints,
                            {0:(0,0,900),1:(0,0,-1800)})
-        shear = abs(out["reactions"][0][1])
+        shear = abs(out["reactions"][0][0])
         self.assertAlmostEqual(shear,225.0,delta=1e-6)
         rd = (1200.0*10.0 + 900.0)/6.0
         self.assertAlmostEqual(rd,2150.0,delta=1e-8)
