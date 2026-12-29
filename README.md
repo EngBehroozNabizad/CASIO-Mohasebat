@@ -1,10 +1,10 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV205 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-29 / REV206 / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV205.md` (پس از راستی‌آزمایی نهایی).
-- دسته هفتم ده‌سؤالی T02: CI Run #33 با 254 تست OK، یک skipped و دو expected failures؛ 7 تست دسته هفتم PASS، Q5 شهریور 1401 و Q58 اسفند 1402 اختلاف حل‌نشده دارند و Q59 اسفند 1402 هنوز مدل نشده است. Q60 دی 1401 فقط به‌صورت مدل کاهش‌یافته ستون EB + تعادل قطعه کنترل شده است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV206.md` (پس از راستی‌آزمایی نهایی).
+- دسته هفتم ده‌سؤالی T02 بسته شد: CI Run #40 با 254 تست OK، 10/10 PASS و py_compile موفق. Q5 شهریور 1401 و Q60 دی 1401 با مدل‌های کاهش‌یافته پاسخنامه‌ای حل شدند؛ محدودیت مدل کامل آن‌ها در گزارش ثبت شده است. Q58 و Q59 اسفند 1402 نیز اصلاح و PASS شدند.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ RASTA خارج از محدوده است.
 - T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6 و T02EDGE=7/7 طبق گزارش مستقیم کاربر در محیط Python ماشین‌حساب قبول شده‌اند.
 - کاربر تصریح کرد تمام اجراهای T02 تا REV189، شامل T02CHECK=3/3، T02COMPAT=17/17، T02ADV=6/6، T02EDGE=7/7 و T02BENCH=5/5، روی شبیه‌ساز رسمی fx-CG Manager PLUS در Windows بوده‌اند؛ FX-CG50 فیزیکی هنوز خریداری نشده و هیچ تست سخت‌افزاری انجام نشده است. در T02BENCH، timer و GC memory API unavailable بوده‌اند؛ زمان و حافظه اندازه‌گیری نشده‌اند.
