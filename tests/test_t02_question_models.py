@@ -259,7 +259,7 @@ if __name__ == '__main__':
     unittest.main(verbosity=2)
 
 
-# Additional historical T02 question regressions (REV199 work).
+# Additional historical T02 question regressions (REV199 work).\n# These models are executed against the flat FX-CG50 T02CORE copy in CI.
 """Six additional historical T02 regressions using the flat FX-CG50 solver.
 
 The four previously registered models (1399 Mehr Q4, 1402 Mehr Q1,
