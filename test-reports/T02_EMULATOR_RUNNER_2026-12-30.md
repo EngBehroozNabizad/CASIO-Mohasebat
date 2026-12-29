@@ -37,3 +37,11 @@ Repository: `EngBehroozNabizad/CASIO-Mohasebat`, branch `main`
 
 ## Next engineering step
 After the initial emulator gate, build a separate compact, menu-driven manual input interface for the general T02 frame solver. It must accept user-defined nodes, members, restraints, loads, releases and requested output quantities; it must not hard-code the 54 answer cases. The 54 historical cases will then be converted into representative manual-entry verification scenarios and used to validate the input workflow and solver behavior.
+
+
+## Addendum — validation observed after initial draft (2026-12-30)
+- Local packaging test command: `python -m unittest discover -s tests -v`; observed output: 3 tests, OK.
+- Local compile command: `python -m py_compile calculator/fx_cg50/T02RUN.py tests/test_t02_emulator_runner.py`; exit code 0.
+- The local check used a temporary directory with placeholder files for T02CORE/T02CHECK/T02COMPAT/T02ADV, so it validated the runner's ASCII/line-count/dependency packaging contract only. It did not execute the real T02 engine or probes.
+- GitHub Actions run for the new runner was not returned by the workflow-run lookup; no new CI success is claimed.
+- Windows FX-CG50 emulator has not yet been run. User must execute T02RUN and report its complete output.
