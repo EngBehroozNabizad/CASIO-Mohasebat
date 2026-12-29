@@ -88,7 +88,8 @@ class T02Batch08(unittest.TestCase):
         ]
         restraints = {
             0:(True,True,True),3:(True,True,False),
-            2:(False,True,False),
+            1:(False,True,False),2:(False,True,False),
+            4:(False,True,False),
         }
         result = CORE.analyze(nodes,elements,restraints,{1:(1,0,0)},
             rigid_links=[{"master":2,"slave":5}],
