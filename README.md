@@ -1,6 +1,6 @@
 # پروژه Casio Mohasebat
 
-## وضعیت جاری — 2026-12-29 / REV204 / GitHub تنها مرجع Master Reference
+## وضعیت جاری — 2026-12-29 / REV205 / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
 - Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV205.md` (پس از راستی‌آزمایی نهایی).
