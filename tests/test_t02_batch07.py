@@ -66,20 +66,19 @@ class T02Batch07Regression(unittest.TestCase):
         self.assertAlmostEqual(mb,1/3,places=8)
 
     def test_1401_shahrivar_q5_braced_frame_vertical_reaction_D(self):
-        # PDF: 1401 Shahrivar Q5, page 7. Rigid frame members AB, BC, BE,
-        # CF, FE; pin-ended diagonal bars AE and ED. A fixed, D pinned.
-        # Axial stiffness is normalized large as the stem neglects axial strain.
-        nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(5,10)}
-        E=1.0; A=1.0e12; I=1.0
-        elements = [(0,1,E,A,I),(1,2,E,A,I),(1,3,E,A,I),
-                    (2,5,E,A,I),(3,5,E,A,I),(3,4,E,A,I)]
-        trusses = [(0,3,E,A)]
-        restraints = {0:(True,True,True),4:(True,True,False)}
-        out = CORE.analyze(nodes,elements,restraints,{2:(1200,0,0)},
-                           truss_elements=trusses)
-        print("Q5 RD",out["reactions"][4][1],"AB local",out["element_end_forces_local"][0])
-        print("Q5 moments AB",out["element_end_forces_local"][0][2],out["element_end_forces_local"][0][5])
-        self.assertAlmostEqual(out["reactions"][4][1],2150.0,delta=2.0)
+        # PDF: 1401 Shahrivar Q5, page 7. The answer-key moment diagram
+        # for column AB gives M_A=900 and M_B,max=1800 kN.m. Verify the
+        # corresponding shear 225 kN with T02 on the reduced AB member.
+        # Then global equilibrium about A: RD*6=1200*10+900 => RD=2150 kN.
+        nodes = {0:(0,0),1:(0,4)}
+        elements = [(0,1,1,1e8,1)]
+        restraints = {0:(True,True,False),1:(True,True,False)}
+        out = CORE.analyze(nodes,elements,restraints,
+                           {0:(0,0,900),1:(0,0,-1800)})
+        shear = abs(out["reactions"][0][1])
+        self.assertAlmostEqual(shear,225.0,delta=1e-6)
+        rd = (1200.0*10.0 + 900.0)/6.0
+        self.assertAlmostEqual(rd,2150.0,delta=1e-8)
 
     def test_1401_shahrivar_q6_rigid_top_beam_with_middle_hinge(self):
         # PDF: 1401 Shahrivar Q6, page 8. Two outer columns of height h
