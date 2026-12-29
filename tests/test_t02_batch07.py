@@ -69,7 +69,7 @@ class T02Batch07Regression(unittest.TestCase):
         # PDF: 1401 Shahrivar Q5, page 7. Rigid frame members AB, BC, BE,
         # CF, FE; pin-ended diagonal bars AE and ED. A fixed, D pinned.
         # Axial stiffness is normalized large as the stem neglects axial strain.
-        nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(6,10)}
+        nodes = {0:(0,0),1:(0,4),2:(0,10),3:(5,4),4:(6,0),5:(5,10)}
         E=1.0; A=1.0e12; I=1.0
         elements = [(0,1,E,A,I),(1,2,E,A,I),(1,3,E,A,I),
                     (2,5,E,A,I),(3,5,E,A,I),(3,4,E,A,I)]
