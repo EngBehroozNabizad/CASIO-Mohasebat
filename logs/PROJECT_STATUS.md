@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-30 — Master REV218 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
 
 ## وضعیت جاری
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV218.md؛ پس از read-back کامل REV217، REV216 حذف و fetch آن NOT_FOUND شد؛ REV215 نیز وجود ندارد.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV218.md؛ پس از read-back کامل REV218، REV217 حذف و fetch آن NOT_FOUND شد.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
 - Batch09: CI #72، ID 52608699304، 273/273 تست و py_compile موفق.
 - Batch10: CI #83، ID 52621135454، Job 162835672109، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
@@ -12,7 +12,8 @@
 - گزارش: test-reports/T02_BATCH_10_REGRESSION_STATUS_2026-12-30.md؛ log: logs/2026-12-30-t02-batch-10.md؛ تست: tests/test_t02_batch10.py.
 - فرض‌های عددی: برای حذف تغییر طول محوری از A بزرگ و برای اعضای صلب در Q58 از EI بزرگ استفاده شده است؛ این‌ها تقریب مدل‌اند، نه خواص واقعی عضو.
 - محدودیت‌ها: اجرای Batch10 در شبیه‌ساز رسمی Windows و سخت‌افزار FX-CG50 انجام نشده است. ماشین‌حساب فیزیکی خریداری نشده؛ CI میزبان سازگاری MicroPython یا دستگاه را اثبات نمی‌کند؛ T02 برای استفاده آزمونی تأیید نیست.
-- گام بعد: ممیزی کیفیت 54 سؤال دوبعدی و تفکیک مدل‌های reduced/idealized از مدل‌های مستقیم؛ سپس آماده‌سازی runner مستقل MicroPython برای اجرای مجموعه در شبیه‌ساز رسمی Windows. Grillage سه‌بعدی جداگانه بررسی شود.
+- Runner اولیه `calculator/fx_cg50/T02RUN.py` آماده است: 26 probe در سه ماژول. تست بسته‌بندی محلی 3/3 و py_compile موفق با فایل‌های placeholder؛ منطق واقعی T02 در این تست اجرا نشد. GitHub Actions تازه برای Runner مشاهده نشده و اجرای Windows emulator در انتظار خروجی کاربر است.
+- گام بعد: اجرای T02RUN در شبیه‌ساز؛ سپس طراحی رابط عمومی ورود دستی گره‌ها، اعضا، تکیه‌گاه‌ها، بارها، releaseها و انتخاب خروجی، بدون hard-code کردن پاسخ 54 سؤال.
 
 ## تفکیک وضعیت
 1. نوشته و ثبت‌شده: تست Batch10، گزارش، log، README، PROJECT_STATUS و Master REV218 در GitHub ثبت و read-back شدند.
@@ -294,3 +295,10 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - This is not yet a 54-question emulator suite. The 54 historical question cases remain a separate conversion task because current cases are desktop unittest methods.
 - GitHub Actions and read-back verification pending; Windows emulator has not yet been run. No runtime pass is claimed.
 - Next: verify host CI, run T02RUN in Windows emulator, then implement the general manual-input T02 UI (nodes, elements, restraints, loads, releases and result selection) without hard-coded question answers.
+
+
+## Runner T02 — ثبت و اجرای مشاهده‌شده
+- Runner و تست بسته‌بندی در GitHub ثبت و بازخوانی شدند؛ Runner 29 خط و ASCII-only است.
+- محلی: `python -m unittest discover -s tests -v` با 3 تست PASS؛ `python -m py_compile calculator/fx_cg50/T02RUN.py tests/test_t02_emulator_runner.py` با exit code 0. تست‌ها از فایل‌های probe placeholder استفاده کردند و محاسبات واقعی T02 را اجرا نکردند.
+- GitHub Actions برای تغییر Runner: run قابل مشاهده/بازیابی نبود؛ PASS جدید CI ادعا نمی‌شود.
+- Windows FX-CG50 emulator: هنوز اجرا نشده است.
