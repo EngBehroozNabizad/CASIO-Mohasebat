@@ -3,7 +3,7 @@
 ## وضعیت جاری — 2026-12-29 / REV210 + Batch09 در حال اصلاح / GitHub تنها مرجع Master Reference
 
 - **Master Reference فقط در GitHub نگهداری می‌شود؛ Project Sources برای PDF آزمون‌های گذشته و منابع مقرراتی است و عمداً Master در آن قرار نمی‌گیرد.**
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV210.md.
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV211.md.
 - مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ RASTA خارج از محدوده است.
 - Master REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف و fetch آن NOT_FOUND شد؛ REV209 پس از read-back REV210 نیز حذف و کنترل خواهد شد.
 - دسته هفتم: CI Run #40، 254 تست OK و 10/10 PASS.
