@@ -1,0 +1,193 @@
+"""Six additional historical T02 regressions using the flat FX-CG50 solver.
+
+The four previously registered models (1399 Mehr Q4, 1402 Mehr Q1,
+1403 Mordad Q3, 1403 Aban Q3) plus these six cases form a 10-question
+sample. All model inputs are normalized; units are internally consistent.
+"""
+import importlib.util
+import unittest
+from pathlib import Path
+
+
+def load_flat_core():
+    path = (Path(__file__).resolve().parents[1] /
+            "calculator" / "fx_cg50" / "T02CORE.py")
+    spec = importlib.util.spec_from_file_location("T02CORE_ten_question", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+CORE = load_flat_core()
+
+
+class T02SixMoreHistoricalQuestions(unittest.TestCase):
+    def test_1405_aban_q16_continuous_beam_end_moment_ratio(self):
+        # PDF: 1405 Aban, Q16, page 25.
+        # AB=BC=L; A and C fixed, B vertical roller; 2P at x=L/2 on AB.
+        # L=EI=P=1 normalization; axial deformation is suppressed exactly.
+        nodes = {0: (0.0, 0.0), 1: (1.0, 0.0), 2: (2.0, 0.0)}
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+        ]
+        restraints = {
+            0: (True, True, True),
+            1: (True, True, False),
+            2: (True, True, True),
+        }
+        result = CORE.analyze(
+            nodes, elements, restraints, {},
+            member_loads=[{"element": 0, "type": "point_local",
+                           "x": 0.5, "py": -2.0}],
+        )
+        forces = result["element_end_forces_local"]
+        ma = abs(forces[0][2])
+        mc = abs(forces[1][5])
+        self.assertAlmostEqual(ma, 10.0 / 16.0, places=9)
+        self.assertAlmostEqual(mc, 2.0 / 16.0, places=9)
+        self.assertAlmostEqual(ma / mc, 5.0, places=9)
+
+    def test_1405_aban_q19_l_frame_stiffness_ratio(self):
+        # PDF: 1405 Aban, Q19, pages 28-29.
+        # AB horizontal beam, BC vertical column; both length L.
+        # A,C fixed; axial deformations neglected; q acts on AB.
+        # For I2/I1=1.5 the answer-key condition |MA|=4|MC| is satisfied.
+        nodes = {0: (0.0, 0.0), 1: (1.0, 0.0), 2: (1.0, -1.0)}
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.5, False),
+        ]
+        restraints = {
+            0: (True, True, True),
+            1: (True, True, False),
+            2: (True, True, True),
+        }
+        result = CORE.analyze(
+            nodes, elements, restraints, {},
+            member_loads=[{"element": 0, "type": "uniform_local", "qy": -1.0}],
+        )
+        forces = result["element_end_forces_local"]
+        ma = abs(forces[0][2])
+        mc = abs(forces[1][5])
+        self.assertAlmostEqual(ma, 0.1, places=9)
+        self.assertAlmostEqual(mc, 0.025, places=9)
+        self.assertAlmostEqual(ma / mc, 4.0, places=9)
+
+    def test_1403_mordad_q59_zero_fixed_end_moment(self):
+        # PDF: 1403 Mordad, Q59, page 97.
+        # Flexible AB=L, rigid overhang BC=L; A fixed, B vertical support.
+        # q on AB and downward P at C. The exact rigid link transfers P to B.
+        # qL/P=4; normalized q=L=1 and P=1/4; expected MA=0.
+        nodes = {
+            0: (0.0, 0.0),
+            1: (1.0, 0.0),
+            2: (2.0, 0.0),
+        }
+        elements = [(0, 1, 1.0, 1.0, 1.0, False)]
+        restraints = {
+            0: (True, True, True),
+            1: (True, True, False),
+        }
+        result = CORE.analyze(
+            nodes, elements, restraints, {2: (0.0, -0.25, 0.0)},
+            member_loads=[{"element": 0, "type": "uniform_local", "qy": -1.0}],
+            rigid_links=[{"master": 1, "slave": 2}],
+        )
+        ma = result["element_end_forces_local"][0][2]
+        self.assertAlmostEqual(ma, 0.0, delta=1.0e-9)
+
+    def test_1404_dey_q57_portal_with_equal_overhangs(self):
+        # PDF: 1404 Dey, Q57, page 80.
+        # Column height L=1; column spacing L; beam overhangs L/2 each.
+        # Fixed column bases, symmetric q over the full 2L beam.
+        # Axial-inextensibility is imposed by the symmetric zero-translation
+        # constraints at the beam nodes; bending DOFs remain free.
+        nodes = {
+            0: (0.0, 1.0),
+            1: (0.5, 1.0),
+            2: (1.5, 1.0),
+            3: (2.0, 1.0),
+            4: (0.5, 0.0),
+            5: (1.5, 0.0),
+        }
+        elements = [
+            (4, 1, 1.0, 1.0, 1.0, False),
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+            (2, 3, 1.0, 1.0, 1.0, False),
+            (5, 2, 1.0, 1.0, 1.0, False),
+        ]
+        restraints = {
+            4: (True, True, True),
+            5: (True, True, True),
+            0: (True, False, False),
+            1: (True, True, False),
+            2: (True, True, False),
+            3: (True, False, False),
+        }
+        member_loads = [
+            {"element": 1, "type": "uniform_local", "qy": -1.0},
+            {"element": 2, "type": "uniform_local", "qy": -1.0},
+            {"element": 3, "type": "uniform_local", "qy": -1.0},
+        ]
+        result = CORE.analyze(nodes, elements, restraints, {}, member_loads=member_loads)
+        base_moment_left = abs(result["element_end_forces_local"][0][2])
+        self.assertAlmostEqual(base_moment_left, 1.0 / 72.0, places=8)
+
+    def test_1404_khordad_q60_inclined_frame_support_reaction(self):
+        # PDF: 1404 Khordad, Q60, page 84.
+        # AC=4L vertical, CB is 3-4-5 diagonal; A fixed, B pin, EI equal.
+        # A unit positive couple at C gives By=7M/(16L), with L=1.
+        nodes = {
+            0: (0.0, 0.0),   # A
+            1: (0.0, 4.0),   # C
+            2: (3.0, 0.0),   # B
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 1.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+        ]
+        restraints = {
+            0: (True, True, True),
+            2: (True, True, False),
+        }
+        result = CORE.analyze(nodes, elements, restraints, {1: (0.0, 0.0, 1.0)})
+        by = result["reactions"][2][1]
+        self.assertAlmostEqual(by, 7.0 / 16.0, places=8)
+
+    def test_1401_dey_q59_pinned_portal_minimum_max_beam_moment(self):
+        # PDF: 1401 Dey, Q59, page 98.
+        # Symmetric portal: beam/column lengths L; pin bases; q on beam.
+        # EI_column/EI_beam=2. With no axial deformation and no sidesway,
+        # the beam end hogging moment and midspan sagging moment are both qL²/16.
+        nodes = {
+            0: (0.0, 0.0),   # left base
+            1: (0.0, 1.0),   # left top
+            2: (1.0, 1.0),   # right top
+            3: (1.0, 0.0),   # right base
+        }
+        elements = [
+            (0, 1, 1.0, 1.0, 2.0, False),
+            (1, 2, 1.0, 1.0, 1.0, False),
+            (3, 2, 1.0, 1.0, 2.0, False),
+        ]
+        restraints = {
+            0: (True, True, False),
+            3: (True, True, False),
+            1: (True, True, False),
+            2: (True, True, False),
+        }
+        result = CORE.analyze(
+            nodes, elements, restraints, {},
+            member_loads=[{"element": 1, "type": "uniform_local", "qy": -1.0}],
+        )
+        beam_forces = result["element_end_forces_local"][1]
+        left_end_moment = abs(beam_forces[2])
+        right_end_moment = abs(beam_forces[5])
+        self.assertAlmostEqual(left_end_moment, 1.0 / 16.0, places=8)
+        self.assertAlmostEqual(right_end_moment, 1.0 / 16.0, places=8)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
