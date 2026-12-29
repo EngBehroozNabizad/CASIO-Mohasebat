@@ -1,4 +1,4 @@
-""""T02 batch09: regression for nine new 2D questions.
+"""T02 batch09: regression for nine new 2D questions.
 
 Source PDFs were extracted from the two supplied RAR archives. The already
 covered 1402 Mehr Q59 is intentionally excluded from this file; it remains
