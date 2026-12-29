@@ -33,7 +33,7 @@
 - اصلاح نرمال‌سازی Q16 انجام شد: برای بار 2P با P=1، |MA|=5/16 و |MC|=1/16 (نه 10/16 و 2/16).
 - مدل Q60 خرداد 1404 با EA=1e8 به‌عنوان تقریب حذف تغییرطول محوری مدل شد؛ جهت لنگر اعمالی با علامت واکنش مثبت By هماهنگ شد.
 - تست Q59 دی 1401 علاوه بر دو لنگر انتهایی، لنگر وسط دهانه را نیز کنترل می‌کند.
-- آخرین commit فایل تست: 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back: 494e0a6234aacc82e926d91501ced6aa351dade0.
+- آخرین commit فایل تست: 0b6226855003515e74081f8d336dbba46f9e1683؛ Blob read-back: 7a0e59330f0b74e207414d4fa037f807d1192137.
 - workflow مستقل .github/workflows/t02-ten-question-regression.yml ساخته و manual workflow_dispatch به آن اضافه شد؛ آخرین commit workflow: 309a858dc7142e1e707dafa4e3c1b78c862a2812.
 - گزارش نمونه: test-reports/T02_TEN_QUESTION_SAMPLE_2026-12-29.md؛ commit نهایی 2cdba2e1be51a46d0bfc32816b21dd19acaca2d6؛ Blob e3a0840948582ac415ac4ba55cab23c8c5aa6847.
 
