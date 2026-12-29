@@ -54,19 +54,20 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(ma, 1.0/7.0, places=8)
 
     def test_1399_mehr_q5_two_columns_rigid_top_beam_drift(self):
-        # Flexible top beam EI joins two pinned-base columns of heights L,2L.
-        # Large EA suppresses axial deformation without making the beam rigid.
+        # The two columns are rigid links pinned at their bases; only the
+        # horizontal beam has flexural EI. This matches the answer's slope
+        # compatibility model (top rotations 2*theta and theta).
         nodes = {0: (0.0, 0.0), 1: (0.0, 1.0),
                  2: (1.0, -1.0), 3: (1.0, 1.0)}
-        elements = [
-            (0, 1, 1.0, 1.0e8, 1.0),
-            (2, 3, 1.0, 1.0e8, 1.0),
-            (1, 3, 1.0, 1.0e8, 1.0),
-        ]
+        elements = [(1, 3, 1.0, 1.0, 1.0, False)]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, False), 2: (True, True, False)},
             {1: (1.0, 0.0, 0.0)},
+            rigid_links=[
+                {"master": 0, "slave": 1},
+                {"master": 2, "slave": 3},
+            ],
         )
         self.assertAlmostEqual(result["displacements"][1][0], 1.0/7.0, places=7)
 
@@ -172,26 +173,28 @@ class T02Batch06Regression(unittest.TestCase):
                 {"master": 2, "slave": 5},
             ],
         )
-        max_moment = max(
-            abs(force[j]) for force in result["element_end_forces_local"]
-            for j in (2, 5)
-        )
-        self.assertAlmostEqual(max_moment, 375.0, places=5)
+        base_moments = [abs(result["reactions"][0][2]),
+                        abs(result["reactions"][3][2])]
+        self.assertAlmostEqual(max(base_moments), 375.0, places=5)
+        self.assertAlmostEqual(abs(result["reactions"][0][1]), 15.0, places=5)
+        self.assertAlmostEqual(abs(result["reactions"][3][1]), 15.0, places=5)
 
     def test_1400_mordad_q11_service_wind_drift_ratio(self):
         # Conditional on answer-key Vser=0.8V (force factor 0.64).
+        # Columns are cantilevers; the top beam is axially inextensible but
+        # has no rotational coupling, represented by an axial-only truss.
         E, I, height = 35.0e3, 1.0, 6.0
         nodes = {0: (0.0, 0.0), 1: (0.0, height),
                  2: (10.0, 0.0), 3: (10.0, height)}
         elements = [
-            (0, 1, E, 1.0e8, I),
-            (2, 3, E, 1.0e8, I),
+            (0, 1, E, 1.0, I, False),
+            (2, 3, E, 1.0, I, False),
         ]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, True), 2: (True, True, True)},
             {1: (6.6*0.64, 0.0, 0.0), 3: (4.8*0.64, 0.0, 0.0)},
-            rigid_links=[{"master": 1, "slave": 3}],
+            truss_elements=[(1, 3, 1.0e8, 1.0)],
         )
         drift = result["displacements"][1][0]
         self.assertAlmostEqual(drift, 0.0075, delta=1.0e-7)
