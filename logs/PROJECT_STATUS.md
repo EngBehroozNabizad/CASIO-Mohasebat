@@ -1,17 +1,21 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-29 — REV209 / دسته هشتم: 10/10 PASS در CI میزبان
+آخرین به‌روزرسانی: 2026-12-29 — REV210 / دسته هشتم: 10/10 PASS در CI میزبان
 
 
-## وضعیت جاری پس از بسته‌شدن دسته هشتم و CI Run #54 — REV209 / 2026-12-29
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV209.md؛ REV208 پس از read-back موفق REV209 حذف خواهد شد.
-- مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat / EngBehroozNabizad / main / push=true؛ HEAD پیش از commit مستندسازی REV209: 535cd5926ffd466e3bcaf13086d6eff8999389df.
-- تطبیق 13 ماتریس: 56 ردیف T02؛ 55 ردیف F01/T02 دقیقاً با نمایه 55تایی منطبق و یک مورد F02/T02 (1405 آبان Q28) cross-family خارج از نمایه است.
-- پنج نامزد ممیزی قبلی به ترتیب T03/T01 طبقه‌بندی شدند؛ سؤال جدیدی به بانک F01/T02 اضافه نمی‌شود. موارد تکمیلی 1400 مرداد Q2 (T01)، 1401 شهریور Q60 (T62) و 1398 مهر Q3–Q5 (T03) نیز خارج از T02 هستند.
-- تست‌های داده‌ای Batch01–05، T02CORE را اجرا نمی‌کنند. 38 سؤال یکتا در تست‌های سؤال‌محور، مستقیماً نسخه تخت calculator/fx_cg50/T02CORE.py را در CI میزبان اجرا می‌کنند؛ 17 مورد بدون تست مستقیم باقی است که یک Grillage سه‌بعدی خارج از حل‌گر 2D و 16 سؤال 2D قابل پیگیری‌اند.
-- دسته هفتم: GitHub Actions Run #40، ID 52578783815، 254 تست OK و 10/10 PASS؛ اجرای Windows emulator یا سخت‌افزار فیزیکی در این دسته انجام نشد.
-- دسته هشتم آزمایشی: CI #44 با 258 تست، 254 موفق و 4 failure؛ py_compile پس از failure اجرا نشد. تست آزمایشی حذف و Workflow restore شد؛ هیچ PASS جدیدی ثبت نشد.
-- گزارش اصلاح ممیزی: docs/question-archive/T02_NEW_CANDIDATES_AUDIT_CORRECTION_2026-12-29.md؛ log: logs/2026-12-29-t02-bank-coverage-audit.md.
-- گام بعد: انتخاب ده سؤال از 26 سؤال 2D تست‌نشده، بازبینی PDF و مدل‌سازی مستقل با T02CORE. تا پیش از اجرای واقعی و کنترل مستقل، PASS یا اعتبارسنجی مهندسی اعلام نشود.
+## وضعیت جاری پس از ثبت دسته هشتم و Master REV210 — 2026-12-29
+- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV210.md.
+- REV208 در commit a65b4b78592ffe6659d38b8316bb13c9cec5d211 حذف شد؛ fetch آن NOT_FOUND و فهرست docs فقط REV209 را نشان داد. REV209 پس از read-back موفق REV210 حذف و عدم وجود آن بررسی خواهد شد.
+- مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat / EngBehroozNabizad / main / push=true؛ HEAD پیش از این commit: a65b4b78592ffe6659d38b8316bb13c9cec5d211.
+- تطبیق 13 ماتریس: 55/55 شناسه F01/T02 با نمایه منطبق؛ یک مورد F02/T02 (1405 آبان Q28) cross-family بیرون نمایه باقی می‌ماند.
+- پنج نامزد اولیه ممیزی REV207 به T01/T03 تعلق دارند و به T02 افزوده نشدند؛ سؤال جدیدی خارج از نمایه ساخته نشد.
+- پوشش تست سؤال‌محور مستقیم T02CORE در CI میزبان: 38 شناسه یکتا از 55؛ 17 مورد باقی‌مانده شامل یک Grillage سه‌بعدی خارج از حل‌گر 2D و 16 سؤال دوبعدی است.
+- دسته هفتم: GitHub Actions Run #40، ID 52578783815، 254 تست OK و 10/10 PASS؛ اجرای Windows emulator یا سخت‌افزار فیزیکی برای آن دسته انجام نشد.
+- دسته هشتم: GitHub Actions Run #54، ID 52594538428، head SHA 535cd5926ffd466e3bcaf13086d6eff8999389df؛ Ubuntu/CPython 3.13.18؛ 264 tests OK؛ 10/10 PASS؛ py_compile موفق؛ exit code صفر.
+- CIهای آزمایشی دسته هشتم #51 (3 failure/2 error)، #52 (2 failure/2 error) و #53 (1 failure/1 error) حفظ شده‌اند؛ نتیجه نهایی #54 موفق است.
+- تست‌های Batch01–05 فقط استخراج/ساختار داده‌اند و T02CORE را اجرا نمی‌کنند.
+- سؤال 1404 دی Q59 با دو زیرمدل طره و سازگاری دوران حل شده و PASS_REDUCED است؛ چند مدل دیگر از truss با EA بزرگ برای تقریب عدم تغییر طول محوری استفاده می‌کنند.
+- گزارش دسته هشتم: test-reports/T02_BATCH_08_REGRESSION_STATUS_2026-12-29.md؛ JSON: docs/question-archive/T02_BATCH_08_EXTRACTED.json؛ log: logs/2026-12-29-t02-batch-08-regression.md.
+- گام بعد: ساخت runner سازگار با MicroPython برای ده مدل دسته هشتم؛ سپس کاربر آن را در شبیه‌ساز رسمی Windows اجرا کند. پس از آن بسته بعدی از 16 سؤال دوبعدی تست‌نشده انتخاب شود. CI میزبان معادل شبیه‌ساز یا سخت‌افزار نیست.
 
 ## تصحیح محیط اجرا
 - کاربر تأیید کرد تمام برنامه‌ها و بسته‌های T02 را روی شبیه‌ساز رسمی Casio fx-CG Manager PLUS در Windows آزمایش می‌کند.

@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "batch": 8,
+  "date": "2026-12-29",
+  "family": "F01",
+  "type": "T02",
+  "index_path": "docs/question-archive/T02_QUESTION_BANK_55_INDEX.csv",
+  "test_file": "tests/test_t02_batch08.py",
+  "test_file_sha": "25e6985ea24a33785ab3bbca5b60ca9840d599a6",
+  "workflow_file": ".github/workflows/t02-ten-question-regression.yml",
+  "workflow_sha": "ca32f6735eaffea84bb53873c4a73950fad38a5b",
+  "ci": {
+    "workflow": "T02 Ten-Question Regression",
+    "run_number": 54,
+    "run_id": 52594538428,
+    "head_sha": "535cd5926ffd466e3bcaf13086d6eff8999389df",
+    "environment": "ubuntu-latest / CPython 3.13.18",
+    "test_command": "python -m unittest discover -s tests -v",
+    "test_result": "264 tests OK; batch08 10/10 PASS",
+    "compile_command": "python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py tests/test_t02_batch06.py tests/test_t02_batch07.py tests/test_t02_batch08.py",
+    "compile_result": "success",
+    "exit_code": 0
+  },
+  "questions": [
+    {
+      "id": "T02-1402-Ordibehesht-Q2",
+      "exam": "1402 اردیبهشت",
+      "question": 2,
+      "pdf_pages": [
+        3
+      ],
+      "test": "test_1402_ordibehesht_q2_rigid_column_beam_tip_displacement",
+      "expected": "ΔC=PL^3/(3EI)",
+      "actual_normalized": 0.33333333333155557,
+      "status": "PASS",
+      "model_note": "Rigid column by rigid_link; high-EA truss approximates beam axial inextensibility."
+    },
+    {
+      "id": "T02-1402-Mehr-Q59",
+      "exam": "1402 مهر",
+      "question": 59,
+      "pdf_pages": [
+        32
+      ],
+      "test": "test_1402_mehr_q59_rigid_arm_zero_midcolumn_displacement",
+      "expected": "Δmid=0 at x=5L/6",
+      "actual_normalized": 4.625929269271485e-18,
+      "status": "PASS",
+      "model_note": "Exact rigid_link for arm; column axial DOFs restrained."
+    },
+    {
+      "id": "T02-1403-Aban-Q1",
+      "exam": "1403 آبان",
+      "question": 1,
+      "pdf_pages": [
+        1
+      ],
+      "test": "test_1403_aban_q1_roller_support_horizontal_displacement",
+      "expected": "ΔC=7PL^3/(48EI)",
+      "actual_normalized": 0.14583333333027085,
+      "status": "PASS",
+      "model_note": "Column axial DOF restrained; high-EA truss approximates beam axial inextensibility."
+    },
+    {
+      "id": "T02-1403-Aban-Q2",
+      "exam": "1403 آبان",
+      "question": 2,
+      "pdf_pages": [
+        1,
+        2
+      ],
+      "test": "test_1403_aban_q2_frame_tip_vertical_displacement_under_couple",
+      "expected": "|ΔC|=13ML^2/(22EI)",
+      "actual_normalized": 0.5909090909090914,
+      "status": "PASS",
+      "model_note": "2D frame with member-axis translations restrained."
+    },
+    {
+      "id": "T02-1403-Aban-Q60",
+      "exam": "1403 آبان",
+      "question": 60,
+      "pdf_pages": [
+        68,
+        69
+      ],
+      "test": "test_1403_aban_q60_portal_midspan_moment_equals_end_moment",
+      "expected": "Mmid=Mend at L/h=1.5",
+      "actual_normalized": {
+        "Mmid": 0.06250000000023731,
+        "Mend": 0.06249999999976269
+      },
+      "status": "PASS",
+      "model_note": "High-EA truss approximates top-beam axial inextensibility."
+    },
+    {
+      "id": "T02-1403-Mordad-Q1",
+      "exam": "1403 مرداد",
+      "question": 1,
+      "pdf_pages": [
+        1
+      ],
+      "test": "test_1403_mordad_q1_rigid_lower_column_rigid_top_beam_displacement",
+      "expected": "ΔB=3PL^3/(2EI)",
+      "actual_normalized": 1.5000000000000056,
+      "status": "PASS",
+      "model_note": "Rigid lower column and top beam by exact rigid_links."
+    },
+    {
+      "id": "T02-1403-Mordad-Q2",
+      "exam": "1403 مرداد",
+      "question": 2,
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "test": "test_1403_mordad_q2_portal_beam_moment_ratio",
+      "expected": "Mpositive/Mnegative=2 at L/h=4/3",
+      "actual_normalized": 2.000000000002,
+      "status": "PASS",
+      "model_note": "High-EA truss approximates beam axial inextensibility."
+    },
+    {
+      "id": "T02-1404-Khordad-Q2",
+      "exam": "1404 خرداد",
+      "question": 2,
+      "pdf_pages": [
+        2,
+        3
+      ],
+      "test": "test_1404_khordad_q2_symmetric_continuous_beam_moments",
+      "expected": "MB=3PL/56; MA=11PL/56",
+      "actual_normalized": {
+        "MB": 0.053571428571428575,
+        "MA": 0.19642857142857142
+      },
+      "status": "PASS",
+      "model_note": "Symmetry half-model; central load P/2 at symmetry boundary."
+    },
+    {
+      "id": "T02-1404-Dey-Q59",
+      "exam": "1404 دی",
+      "question": 59,
+      "pdf_pages": [
+        83
+      ],
+      "test": "test_1404_dey_q59_rigid_link_rotation_from_cantilever_deflections",
+      "expected": "θBC=43qL^3/(5184EI)",
+      "actual_normalized": 0.008294753086419755,
+      "status": "PASS_REDUCED",
+      "model_note": "Two separate T02CORE cantilever submodels with q and qL/4 tip forces; rotation from compatibility, not a full integrated frame."
+    },
+    {
+      "id": "T02-1405-Aban-Q18",
+      "exam": "1405 آبان",
+      "question": 18,
+      "pdf_pages": [
+        27,
+        28
+      ],
+      "test": "test_1405_aban_q18_rigid_floor_frame_displacement",
+      "expected": "ΔB=2PL^3/(19EI)",
+      "actual_normalized": 0.10526315789473684,
+      "status": "PASS",
+      "model_note": "Three-column/two-rigid-floor frame with exact rigid_links and axial DOF restraints."
+    }
+  ],
+  "excluded_exploratory_models": [
+    {
+      "id": "T02-1402-Ordibehesht-Q59",
+      "reason": "Initial full-frame model gave 1/3 rather than source-key 5/6; unresolved boundary/axial compatibility interpretation."
+    },
+    {
+      "id": "T02-1402-Ordibehesht-Q60",
+      "reason": "Initial full-frame model did not reproduce zero rotation at source-key load position; excluded pending source/model reconciliation."
+    },
+    {
+      "id": "T02-1402-Mehr-Q58",
+      "reason": "Internal-hinge model produced singular stiffness; excluded from final batch."
+    },
+    {
+      "id": "T02-1402-Mehr-Q60",
+      "reason": "Simplified shear-restraint interpretation did not match source solution; excluded from final batch."
+    }
+  ],
+  "limitations": [
+    "CI host is not Windows fx-CG Manager PLUS emulator execution.",
+    "No physical fx-CG50 hardware test was performed.",
+    "Some models approximate axial inextensibility with high-EA trusses.",
+    "1404 Dey Q59 is PASS_REDUCED using separate cantilever submodels and compatibility, not a full integrated frame.",
+    "PASS in CI is regression evidence, not comprehensive independent engineering validation."
+  ]
+}
