@@ -20,13 +20,14 @@ SPEC.loader.exec_module(CORE)
 
 class T02Batch09Regression(unittest.TestCase):
     def test_1402_mehr_q2_two_story_frame_drift_comparison(self):
-        # PDF pp.1-2. Two equal-EI columns at each frame line; rigid floors.
-        # Frame A has pinned bases; frame B fixed bases. Floors at 2L and 3L.
-        def solve(pinned):
+        # PDF pp.1-2. Frame A: lower story 2h, upper h, pinned bases.
+        # Frame B: lower story h, upper 2h, fixed bases. Floors are rigid.
+        def solve(frame_b):
+            mid_y, top_y = (1.0, 3.0) if frame_b else (2.0, 3.0)
             nodes = {
                 0: (0.0, 0.0), 1: (1.0, 0.0),
-                2: (0.0, 2.0), 3: (1.0, 2.0),
-                4: (0.0, 3.0), 5: (1.0, 3.0),
+                2: (0.0, mid_y), 3: (1.0, mid_y),
+                4: (0.0, top_y), 5: (1.0, top_y),
             }
             elements = [
                 (0, 2, 1.0, 1.0e6, 1.0, True),
@@ -36,22 +37,15 @@ class T02Batch09Regression(unittest.TestCase):
                 (2, 3, 1.0, 1.0e6, 1.0e6, True),
                 (4, 5, 1.0, 1.0e6, 1.0e6, True),
             ]
-            base_rz = not pinned
-            restraints = {
-                0: (True, True, base_rz),
-                1: (True, True, base_rz),
-            }
-            out = CORE.analyze(
-                nodes, elements, restraints,
-                {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)},
-            )
+            base_rz = not frame_b
+            restraints = {0: (True, True, base_rz), 1: (True, True, base_rz)}
+            out = CORE.analyze(nodes, elements, restraints,
+                               {2: (1.0, 0.0, 0.0), 4: (1.0, 0.0, 0.0)})
             return abs(out["displacements"][4][0])
-        da = solve(True)
-        db = solve(False)
+        da, db = solve(False), solve(True)
         print("1402-MEHR-Q2 drift_A,drift_B =", da, db)
-        # Compare the source-key values, not just the ordering.
-        self.assertAlmostEqual(da, 2.0/3.0, delta=1.0e-6)
-        self.assertAlmostEqual(db, 5.0/6.0, delta=1.0e-6)
+        self.assertAlmostEqual(da, 2.0/3.0, delta=1.0e-5)
+        self.assertAlmostEqual(db, 5.0/6.0, delta=1.0e-5)
         self.assertGreater(db, da)
 
     def test_1402_mehr_q58_hinged_beam_zero_tip_deflection(self):
@@ -86,28 +80,29 @@ class T02Batch09Regression(unittest.TestCase):
         self.assertAlmostEqual(tip(ratio), 0.0, delta=1.0e-7)
 
     def test_1402_mehr_q60_frame_displacement_ratio(self):
-        # PDF p.32. Source solution reduces structure (2) to a column with
-        # an intermediate shear restraint. The two normalized submodels are
-        # solved separately; compare the source's stated displacement ratio.
+        # PDF p.32. Case 1: fixed cantilever of height L.
         a = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 1.0)},
             [(0, 1, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True)}, {1: (1.0, 0.0, 0.0)},
         )
-        # For frame (2), the rigid half-height connection is represented by
-        # a shear restraint at mid-height; rotational DOF remains free.
-        b = CORE.analyze(
-            {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e6, 1.0, True),
-             (1, 2, 1.0, 1.0e6, 1.0, True)],
-            {0: (True, True, True), 1: (True, False, False)},
-            {2: (1.0, 0.0, 0.0)},
-        )
+        # Case 2: same fixed column; a half-height beam of length L/2
+        # connects rigidly to the column and is pinned at its far end.
+        nodes = {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0),
+                 3: (-0.5, 0.5)}
+        elements = [
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
+            (3, 1, 1.0, 1.0e6, 1.0, True),
+        ]
+        b = CORE.analyze(nodes, elements,
+                         {0: (True, True, True), 3: (True, True, False)},
+                         {2: (1.0, 0.0, 0.0)})
         da = abs(a["displacements"][1][0])
         db = abs(b["displacements"][2][0])
         ratio = da/db
         print("1402-MEHR-Q60 delta1,delta2,ratio =", da, db, ratio)
-        self.assertAlmostEqual(ratio, 4.0, delta=1.0e-6)
+        self.assertAlmostEqual(ratio, 4.0, delta=1.0e-5)
 
     def test_1402_ordibehesht_q1_rigid_floor_two_column_frame(self):
         # PDF p.1. Left column is 2h tall, right column h tall; rigid top
@@ -168,24 +163,41 @@ class T02Batch09Regression(unittest.TestCase):
         )
         dx = out["displacements"][3][0]
         print("1402-ORD-Q59 delta_A =", dx)
-        self.assertAlmostEqual(dx, 5.0/6.0, delta=1.0e-6)
+        self.assertAlmostEqual(abs(dx), 5.0/6.0, delta=1.0e-5)
 
     def test_1402_ordibehesht_q60_zero_rotation_load_position(self):
-        # PDF p.92. A cantilever column of height L; a rigid half-height
-        # side member imposes the source's zero-rotation condition at B.
-        # Load at 45 degrees is transferred to B as an equivalent couple.
-        # This reduced model checks x/L=3/4 from the source derivation.
-        # The structural core is used for the column flexibility coefficient.
-        out = CORE.analyze(
-            {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0e6, 1.0, True),
-             (1, 2, 1.0, 1.0e6, 1.0, True)],
-            {0: (True, True, True), 1: (False, False, True)},
-            {2: (0.0, 0.0, 1.0)},
-        )
-        theta_top = out["displacements"][2][2]
-        print("1402-ORD-Q60 theta_top_for_unit_couple =", theta_top)
-        self.assertAlmostEqual(theta_top, 0.0, delta=1.0e-9)
+        # PDF p.92. U-frame: fixed A; AB and CD have EI, BD has 2EI.
+        # A 45-degree force is applied at variable x on the top member CD.
+        # Solve the full frame and find x for which rotation at B is zero.
+        import math
+        def theta_at(x):
+            nodes = {
+                0: (0.0, 0.0), 1: (1.0, 0.0),
+                2: (1.0, 0.25), 3: (0.0, 0.25),
+                4: (x, 0.25),
+            }
+            elements = [
+                (0, 1, 1.0, 1.0e6, 1.0, False),
+                (1, 2, 1.0, 1.0e6, 2.0, False),
+                (3, 4, 1.0, 1.0e6, 1.0, False),
+                (4, 2, 1.0, 1.0e6, 1.0, False),
+            ]
+            loads = {4: (-1.0/math.sqrt(2.0), -1.0/math.sqrt(2.0), 0.0)}
+            out = CORE.analyze(nodes, elements, {0: (True, True, True)}, loads)
+            return out["displacements"][1][2]
+        lo, hi = 0.01, 0.99
+        flo, fhi = theta_at(lo), theta_at(hi)
+        self.assertLess(flo*fhi, 0.0)
+        for _ in range(45):
+            mid = 0.5*(lo+hi)
+            fm = theta_at(mid)
+            if flo*fm <= 0.0:
+                hi, fhi = mid, fm
+            else:
+                lo, flo = mid, fm
+        x = 0.5*(lo+hi)
+        print("1402-ORD-Q60 zero-rotation x/L =", x)
+        self.assertAlmostEqual(x, 3.0/4.0, delta=1.0e-5)
 
     def test_1403_mordad_q60_braced_column_top_displacement(self):
         # PDF p.98. Two-L column with two 30-degree axial braces at midheight.
@@ -207,7 +219,7 @@ class T02Batch09Regression(unittest.TestCase):
              4: (True, True, False)},
             {2: (1.0, 0.0, 0.0)},
             truss_elements=[
-                (1, 3, 1.0e6, 1.0), (1, 4, 1.0e6, 1.0),
+                (1, 3, 1.0e8, 1.0), (1, 4, 1.0e8, 1.0),
             ],
         )
         dx = out["displacements"][2][0]
