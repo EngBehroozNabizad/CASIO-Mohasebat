@@ -152,8 +152,8 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(result["displacements"][6][0], 1.0/20.0, places=7)
 
     def test_1400_mordad_q5_two_story_frame_maximum_column_moment(self):
-        # Two equal-EI columns, 6 m apart, story heights 4 m and 3 m.
-        # Rigid beams connect columns at each floor; 60 kN at both roof joints.
+        # Two columns (4 m + 3 m) connected only by the intermediate beam.
+        # The roof joints are free; 60 kN horizontal load acts at each roof.
         nodes = {
             0: (0.0, 0.0), 1: (0.0, 4.0), 2: (0.0, 7.0),
             3: (6.0, 0.0), 4: (6.0, 4.0), 5: (6.0, 7.0),
@@ -163,15 +163,12 @@ class T02Batch06Regression(unittest.TestCase):
             (1, 2, 1.0, 1.0e8, 1.0),
             (3, 4, 1.0, 1.0e8, 1.0),
             (4, 5, 1.0, 1.0e8, 1.0),
+            (1, 4, 1.0, 1.0e8, 1.0),
         ]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, True), 3: (True, True, True)},
             {2: (60.0, 0.0, 0.0), 5: (60.0, 0.0, 0.0)},
-            rigid_links=[
-                {"master": 1, "slave": 4},
-                {"master": 2, "slave": 5},
-            ],
         )
         base_moments = [abs(result["reactions"][0][2]),
                         abs(result["reactions"][3][2])]
@@ -181,14 +178,14 @@ class T02Batch06Regression(unittest.TestCase):
 
     def test_1400_mordad_q11_service_wind_drift_ratio(self):
         # Conditional on answer-key Vser=0.8V (force factor 0.64).
-        # Columns are cantilevers; the top beam is axially inextensible but
-        # has no rotational coupling, represented by an axial-only truss.
+        # Columns are cantilevers with large EA; an axial-only top tie enforces
+        # equal horizontal translation while leaving their end rotations free.
         E, I, height = 35.0e3, 1.0, 6.0
         nodes = {0: (0.0, 0.0), 1: (0.0, height),
                  2: (10.0, 0.0), 3: (10.0, height)}
         elements = [
-            (0, 1, E, 1.0, I, False),
-            (2, 3, E, 1.0, I, False),
+            (0, 1, E, 1.0e8, I),
+            (2, 3, E, 1.0e8, I),
         ]
         result = CORE.analyze(
             nodes, elements,
