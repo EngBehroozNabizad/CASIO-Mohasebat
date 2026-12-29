@@ -1,5 +1,6 @@
 name: T02 Ten-Question Regression
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths:
