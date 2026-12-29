@@ -85,13 +85,13 @@ class T02Batch09Regression(unittest.TestCase):
         # but permits horizontal translation; compare top displacement.
         a = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0, 1.0, True)],
+            [(0, 1, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True)}, {1: (1.0, 0.0, 0.0)},
         )
         b = CORE.analyze(
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
-            [(0, 1, 1.0, 1.0, 1.0, True),
-             (1, 2, 1.0, 1.0, 1.0, True)],
+            [(0, 1, 1.0, 1.0e6, 1.0, True),
+             (1, 2, 1.0, 1.0e6, 1.0, True)],
             {0: (True, True, True), 1: (False, False, True)},
             {2: (1.0, 0.0, 0.0)},
         )
@@ -106,9 +106,9 @@ class T02Batch09Regression(unittest.TestCase):
         nodes = {0: (0.0, 0.0), 1: (0.0, 1.0), 2: (0.0, 2.0),
                  3: (1.0, 1.0), 4: (1.0, 2.0)}
         elements = [
-            (0, 1, 1.0, 1.0, 1.0, True),
-            (1, 2, 1.0, 1.0, 1.0, True),
-            (3, 4, 1.0, 1.0, 1.0, True),
+            (0, 1, 1.0, 1.0e6, 1.0, True),
+            (1, 2, 1.0, 1.0e6, 1.0, True),
+            (3, 4, 1.0, 1.0e6, 1.0, True),
         ]
         restraints = {0: (True, True, True), 3: (True, True, True)}
         out = CORE.analyze(
@@ -117,7 +117,7 @@ class T02Batch09Regression(unittest.TestCase):
         )
         delta = out["displacements"][2][0]
         print("1402-ORD-Q1 delta_top =", delta)
-        self.assertAlmostEqual(delta, 5.0/198.0, delta=1.0e-6)
+        self.assertAlmostEqual(delta, 1.0/27.0, delta=1.0e-6)
 
     def test_1402_ordibehesht_q3_zero_support_moments_truss_action(self):
         # PDF p.4. The answer key states that, with axial/bending shear
