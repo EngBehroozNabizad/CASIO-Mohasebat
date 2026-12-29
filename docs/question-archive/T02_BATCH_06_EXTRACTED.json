@@ -85,5 +85,9 @@
     "Windows_emulator": "not run in this batch",
     "physical_fx_cg50": "not run",
     "independent_validation": "two hand recalculations previously done for 1400 Mordad Q5/Q11; T02 solver results now all pass CI. No hardware validation."
+  },
+  "ci_history": {
+    "exploratory_failed_runs": "GitHub Actions workflow runs #6–#26 (IDs 52566732710 through 52568923181) failed during iterative model/test correction. Failures retained in Actions logs; categories: test-source syntax escape, unstable unconstrained axial DOFs, restraints mistakenly applied to rigid-link slaves, Q17 live-load pattern misread, and model/stiffness calibration mismatches for Q5/Q11.",
+    "final_success": "Run #27 ID 52569001032; 244 tests OK; py_compile success; exit code 0."
   }
 }
