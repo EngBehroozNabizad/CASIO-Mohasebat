@@ -1,4 +1,5 @@
 name: T02 Ten-Question Regression
+# Re-run Batch09 after numerical stiffness scaling in the regression models.
 on:
   workflow_dispatch:
   push:
