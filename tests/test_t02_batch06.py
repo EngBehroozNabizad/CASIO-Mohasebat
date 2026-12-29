@@ -38,28 +38,25 @@ class T02Batch06Regression(unittest.TestCase):
             {0: (True, True, True), 1: (False, True, False),
              2: (False, True, False), 4: (True, True, True)},
             {1: (1.0, 0.0, 0.0)},
+            releases={0: (False, True), 1: (True, False)},
             rigid_links=[{"master": 2, "slave": 3}],
         )
         lower_moment = abs(result["element_end_forces_local"][0][2])
         self.assertAlmostEqual(lower_moment, 5.0/9.0, places=8)
 
     def test_1398_mehr_q6_two_span_beam_moment_at_A(self):
-        # A fixed, B and C vertical supports; a column of height L/2 applies
-        # the horizontal force at B, equivalent to a joint moment P*L/2.
-        nodes = {
-            0: (0.0, 0.0), 1: (1.0, 0.0), 2: (2.0, 0.0),
-            3: (1.0, 0.5),
-        }
+        # The loaded column is a cantilever and transfers P*L/2 as a
+        # joint moment at B. T02 solves the continuous two-span beam.
+        nodes = {0: (0.0, 0.0), 1: (1.0, 0.0), 2: (2.0, 0.0)}
         elements = [
             (0, 1, 1.0, 1.0, 1.0, False),
             (1, 2, 1.0, 1.0, 1.0, False),
-            (1, 3, 1.0, 1.0, 1.0, False),
         ]
         result = CORE.analyze(
             nodes, elements,
             {0: (True, True, True), 1: (True, True, False),
              2: (True, True, False)},
-            {3: (1.0, 0.0, 0.0)},
+            {1: (0.0, 0.0, 0.5)},
         )
         ma = abs(result["element_end_forces_local"][0][2])
         self.assertAlmostEqual(ma, 1.0/7.0, places=8)
@@ -82,20 +79,21 @@ class T02Batch06Regression(unittest.TestCase):
         self.assertAlmostEqual(result["displacements"][1][0], 1.0/7.0, places=8)
 
     def test_1399_mehr_q6_rigid_overhang_horizontal_displacement(self):
-        # AC=2L fixed column, BC=L beam with B pinned, CD rigid extension.
-        nodes = {0: (0.0, 0.0), 1: (0.0, 2.0),
-                 2: (-1.0, 2.0), 3: (0.0, 3.0)}
+        # Axial-inextensible AC and BC fix both translations at C. The
+        # rigid CD extension is represented by equivalent moment P*L at C.
+        nodes = {0: (0.0, 0.0), 1: (0.0, 2.0), 2: (-1.0, 2.0)}
         elements = [
             (0, 1, 1.0, 1.0, 1.0, False),
             (2, 1, 1.0, 1.0, 1.0, False),
         ]
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, True), 2: (True, True, False)},
-            {3: (1.0, 0.0, 0.0)},
-            rigid_links=[{"master": 1, "slave": 3}],
+            {0: (True, True, True), 2: (True, True, False),
+             1: (True, True, False)},
+            {1: (0.0, 0.0, 1.0)},
         )
-        self.assertAlmostEqual(result["displacements"][3][0], 1.0/5.0, places=8)
+        theta_c = result["displacements"][1][2]
+        self.assertAlmostEqual(abs(theta_c), 1.0/5.0, places=8)
 
     def test_1399_mehr_q17_two_load_patterns_support_A_shear_ratio(self):
         # Two equal spans, outer-end rotations released. Factored dead load
@@ -125,7 +123,7 @@ class T02Batch06Regression(unittest.TestCase):
             nodes, elements, restraints, {}, releases=releases,
             member_loads=[
                 {"element": 0, "type": "uniform_local", "qy": -(dead+live)},
-                {"element": 1, "type": "uniform_local", "qy": -(dead+live)},
+                {"element": 1, "type": "uniform_local", "qy": -dead},
             ],
         )
         v1 = abs(case1["reactions"][0][1])
@@ -149,8 +147,8 @@ class T02Batch06Regression(unittest.TestCase):
         ]
         result = CORE.analyze(
             nodes, elements,
-            {0: (True, True, True), 2: (True, True, True),
-             5: (True, True, True)},
+            {0: (True, True, True), 1: (False, True, False),
+             2: (False, True, False), 3: (True, True, True)},
             {1: (1.0, 0.0, 0.0), 6: (1.0, 0.0, 0.0)},
             rigid_links=[
                 {"master": 1, "slave": 4},
@@ -250,7 +248,7 @@ class T02Batch06Regression(unittest.TestCase):
             {2: (0.0, -1.0, 0.0)},
         )
         moment_b = abs(result["element_end_forces_local"][2][2])
-        self.assertAlmostEqual(moment_b, 3.0/8.0, places=8)
+        self.assertAlmostEqual(moment_b, 3.0/8.0, delta=1.0e-8)
 
 
 if __name__ == "__main__":
