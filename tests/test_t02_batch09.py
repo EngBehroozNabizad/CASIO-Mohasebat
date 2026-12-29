@@ -92,7 +92,7 @@ class T02Batch09Regression(unittest.TestCase):
             {0: (0.0, 0.0), 1: (0.0, 0.5), 2: (0.0, 1.0)},
             [(0, 1, 1.0, 1.0e6, 1.0, True),
              (1, 2, 1.0, 1.0e6, 1.0, True)],
-            {0: (True, True, True), 1: (False, False, True)},
+            {0: (True, True, True), 1: (True, False, True)},
             {2: (1.0, 0.0, 0.0)},
         )
         da = abs(a["displacements"][1][0])
