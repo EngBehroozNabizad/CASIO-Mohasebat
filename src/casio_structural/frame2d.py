@@ -503,7 +503,7 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
         axial_forces[element_index] = axial_force
         for j in range(len(F)):
             constraint_force[j] += row[j] * axial_force
-    return q, axial_forces, constraint_force
+    return q, axial_forces, constraint_force, indeterminate
 
 
 def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None, prescribed_displacements=None):
