@@ -1,5 +1,5 @@
 ## Checkpoint — T02 near-dependent regression execution setup (2027-01-01)
-- Master Reference در حال ارتقا به REV232 است؛ REV231 فقط پس از read-back کامل REV232 حذف می‌شود.
+- Master Reference REV232 از GitHub بازخوانی و راستی‌آزمایی شد؛ REV231 پس از آن حذف و fetch مجدد آن با NOT_FOUND تأیید شد. تنها Master جاری REV232 است.
 - مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat، مالک EngBehroozNabizad، main، push/admin=true.
 - دو تست نزدیک‌وابسته در هر دو suite موجودند؛ solver production از دو گذر modified Gram-Schmidt و threshold فعلی 1e-10 استفاده می‌کند. تغییر solver بدون خروجی تست و شواهد عددی انجام نشد.
 - workflow جدید .github/workflows/t02-host-regression.yml ثبت و read-back شد؛ شامل unittest discovery، T02CHECK، T02ADV، T02EDGE، T02BENCH، T02STRESS و py_compile با CPython 3.13.
