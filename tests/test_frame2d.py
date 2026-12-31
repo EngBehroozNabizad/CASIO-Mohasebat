@@ -1193,5 +1193,33 @@ class Frame2DTests(unittest.TestCase):
 
 
 
+    def test_frame_axial_deformation_false_is_exact_inextensibility(self):
+        E, A, I, L, load = 2000.0, 3.0, 2.0, 4.0, 120.0
+        r = analyze({0:(0.0,0.0), 1:(L,0.0)}, [(0,1,E,A,I,False)],
+                    {0:(True,True,True), 1:(False,True,True)},
+                    {1:(load,0.0,0.0)})
+        self.assertAlmostEqual(r["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(r["element_end_forces_local"][0][0], -load, places=9)
+        self.assertAlmostEqual(r["element_end_forces_local"][0][3], load, places=9)
+        self.assertAlmostEqual(r["reactions"][0][0], -load, places=9)
+
+    def test_frame_axial_deformation_false_preserves_bending_response(self):
+        E, A, I, L, load = 2000.0, 3.0, 2.0, 4.0, -10.0
+        r = analyze({0:(0.0,0.0), 1:(L,0.0)}, [(0,1,E,A,I,False)],
+                    {0:(True,True,True), 1:(False,False,False)},
+                    {1:(0.0,load,0.0)})
+        self.assertAlmostEqual(r["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(r["displacements"][1][1], load*L**3/(3.0*E*I), places=10)
+        self.assertAlmostEqual(r["displacements"][1][2], load*L**2/(2.0*E*I), places=10)
+
+    def test_frame_axial_deformation_true_retains_elastic_axial_response(self):
+        E, A, I, L, load = 2000.0, 3.0, 2.0, 4.0, 120.0
+        r = analyze({0:(0.0,0.0), 1:(L,0.0)}, [(0,1,E,A,I,True)],
+                    {0:(True,True,True), 1:(False,True,True)},
+                    {1:(load,0.0,0.0)})
+        self.assertAlmostEqual(r["displacements"][1][0], load*L/(E*A), places=12)
+
+
+
 if __name__ == '__main__':
     unittest.main()
