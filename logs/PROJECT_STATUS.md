@@ -1,3 +1,22 @@
+## Checkpoint — rank-aware axial inextensibility and Q1/Q2 regression (2026-12-31)
+- Master جاری در حال ارتقا به REV228 است؛ REV227 تا read-back موفق REV228 حفظ می‌شود.
+- قرارداد N: قید دقیق عدم تغییر طول محوری؛ Y: سختی الاستیک EA/L.
+- هر دو هسته host و flat به rank-check دوگذره مجهز شدند. قیود مستقل به KKT می‌روند؛ قیود dependent سازگار از حل جابه‌جایی حذف و اعضای دارای نیروی محوری نامعین در `axial_force_indeterminate` علامت می‌خورند؛ قیود ناسازگار خطای کنترل‌شده دارند.
+- عضو fully fixed با RHS صفر نیز تحلیل displacement را متوقف نمی‌کند، اما نیروی محوری آن نامعین علامت می‌خورد. T02UI هشدار `NOT UNIQUE` و شماره اعضا را نشان می‌دهد.
+- رگرسیون دقیق Q1 مهر 1402 با N برای هر دو عضو به M/7 رسید؛ Q2 قاب الف با N دقیق و rigid links به |UX5|=2/3؛ قاب ب با N دقیق، rigid links و releases به |UX5|=5/6 رسید. مدل‌ها در host و flat T02CORE تست شدند.
+- تست‌های جدید: duplicate constraints، independent constraints، uniform axial member load with N، fully fixed member N، و هشدار رابط.
+- Host Regression #116 / ID 53035383590 / head 6764d1c8c8b4ce772760a82b55d712dd4c9aeb11: 307/307 تست؛ T02CHECK 3/3، ADV 6/6، EDGE 7/7، BENCH 5/5، STRESS 4/4؛ py_compile موفق.
+- Ten-Question Regression #105 / ID 53035341456 / head 892fb5c018fba803d5b26b9e44a0f65999f8ad38: 303/303 تست؛ py_compile موفق.
+- Host #115 / ID 53035376632: 305/305 و همه probeها موفق؛ پیش از افزودن دو تست آخر.
+- محیط همه CIها GitHub-hosted CPython 3.13.18 است؛ emulator/MicroPython و سخت‌افزار فیزیکی اجرا نشده‌اند.
+- شکست‌های توسعه حفظ شده‌اند: #103 به علت _range تعریف‌نشده؛ چند run بعدی به علت unpack ناسازگار/انتظار غلط metadata و pivot host؛ اصلاح‌ها در #105 و #116 موفق شدند.
+- مسیر دستی 54 سؤال: 2/54 طبق گزارش کاربر؛ 52 باقی؛ بازگشت پس از تأیید اصلاح از سؤال 3 است.
+- کارهای باز: axial point/linear member load، conflict dependent constraints، ترکیب N با initial deformation/temperature/truss/spring، benchmark واقعی حافظه/زمان و regression دستی Q1/Q2 در emulator.
+- گزارش آزمون: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
+- نوشته/ثبت‌شده: سورس، تست و مستندات فوق در GitHub. اجراشده: CIهای بالا. اعتبارسنجی مستقل: تطبیق Q1/Q2 با اهداف عددی؛ FEM مستقل ثالث و اجرای emulator پس از اصلاح هنوز انجام نشده است.
+
+---
+
 ## Checkpoint — exact axial inextensibility implementation v0 (2026-12-31)
 - Master جاری: REV227؛ REV226 پس از read-back موفق REV227 بازنشسته خواهد شد.
 - تغییر N: قید سینماتیکی محوری دقیق با Lagrange multiplier؛ عضو ظرفیت نیروی محوری را حفظ می‌کند. Y همچنان EA/L الاستیک است.
