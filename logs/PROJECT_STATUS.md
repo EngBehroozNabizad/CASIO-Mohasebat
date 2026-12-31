@@ -434,3 +434,13 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - GitHub Actions T02 Ten-Question Regression #91، ID 53011335386: 288 تست OK در 0.155s و py_compile موفق.
 - GitHub Actions T02 Host Regression #90، ID 53011335368: 288 تست OK در 0.192s؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق.
 - CI میزبان اجرای واقعی MicroPython یا رفتار کلید RUN را اثبات نمی‌کند؛ اجرای مجدد کاربر در emulator هنوز pending است.
+
+
+## T02 axial constraint near-dependency boundary — 2027-01-01
+- Added two direct regression tests to both host and flat calculator suites: compatible near-dependent rows (epsilon 1e-12) must flag non-unique member forces; incompatible near-dependent rows must raise T02 axial constraint conflict.
+- Both files were read back from GitHub and test names/imports confirmed.
+- No production solver or tolerance changed. This is a numerical boundary test addition, not a confirmed solver defect/fix.
+- Written/committed: yes. Executed against the actual project suites: no; no workflow run was returned for the contents-API commits and network access to raw.githubusercontent.com failed.
+- A separate Python reproduction of row-space classification returned expected compatible/incompatible classifications; this does not count as project test execution or independent validation.
+- Emulator/hardware and engineering validation: not run.
+- Next: obtain actual host regression and py_compile; then extend combined multi-member/rigid-link/spring/truss topology and conditioning sweep. Manual 54-question path remains paused after Q2.
