@@ -750,7 +750,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
         q[dof] = value
     axial_constraints = []
     transform = rigid_data["transform"] if rigid_data is not None else None
-    for eidx, element in _enumerate(elements):
+    for eidx, element in enumerate(elements):
         axial_enabled = element[5] if len(element) > 5 else True
         if axial_enabled:
             continue
