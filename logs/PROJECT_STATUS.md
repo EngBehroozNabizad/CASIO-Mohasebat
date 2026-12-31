@@ -479,3 +479,10 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - A separate Python reproduction of row-space classification returned expected compatible/incompatible classifications; this does not count as project test execution or independent validation.
 - Emulator/hardware and engineering validation: not run.
 - Next: obtain actual host regression and py_compile; then extend combined multi-member/rigid-link/spring/truss topology and conditioning sweep. Manual 54-question path remains paused after Q2.
+
+
+## Checkpoint — تأیید حل Q1/Q2 با قید دقیق N و A=1 در emulator — 2027-01-01
+- طبق تأیید مستقیم کاربر، Q1 و Q2 مهر 1402 (قاب الف و ب) با T02UI و N و A=1 حل شدند و پاسخ‌های درست به‌دست آمدند.
+- مسیر دستی: 2/54 تکمیل؛ 52 باقی؛ نقطه ادامه Q3.
+- مقادیر خام این اجرای UI ارائه نشده؛ گزارش کاربر ثبت شده و ادعای اعتبارسنجی ثالث/مقایسه مجدد خروجی خام نمی‌شود.
+- گزارش: `test-reports/T02_Q1_Q2_EXACT_AXIAL_EMULATOR_2027-01-01.md`; log: `logs/2027-01-01-t02-q1-q2-exact-axial-emulator-confirmation.md`.
