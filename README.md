@@ -354,3 +354,9 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - Added paired host/flat-core regression cases for nearly dependent compatible and incompatible axial constraints.
 - These are written tests only; actual project-suite execution is pending. No solver threshold was changed and no pass is claimed.
 - See logs/2027-01-01-t02-axial-near-dependency.md and test-reports/T02_AXIAL_NEAR_DEPENDENCY_2027-01-01.md.
+
+
+## وضعیت جاری T02 — 2027-01-01 (REV235)
+- کاربر اجرای T02UI برای Q1 و Q2 مهر 1402 (قاب الف و ب) را با Include axial deformation = N و A=1 و رسیدن به پاسخ‌های درست تأیید کرد.
+- مسیر دستی 54 سؤال: 2/54 تکمیل؛ 52 باقی؛ گام بعدی Q3.
+- گزارش: `test-reports/T02_Q1_Q2_EXACT_AXIAL_EMULATOR_2027-01-01.md`؛ log: `logs/2027-01-01-t02-q1-q2-exact-axial-emulator-confirmation.md`.
