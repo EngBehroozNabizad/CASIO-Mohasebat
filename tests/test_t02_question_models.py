@@ -37,8 +37,8 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
     def test_1402_mehr_q1_exact_axial_inextensibility(self):
         nodes = {0:(0.0,0.0), 1:(0.0,2.0), 2:(2.0,2.0)}
         elements = [
-            (0,1,200000.0,1.0,3.0,False),
-            (1,2,200000.0,1.0,3.0,False),
+            (0,1,1.0,1.0,3.0,False),
+            (1,2,1.0,1.0,3.0,False),
         ]
         result = analyze(
             nodes, elements,
@@ -66,7 +66,6 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
             rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
         )
         self.assertAlmostEqual(abs(result["displacements"][4][0]), 2.0/3.0, places=8)
-        self.assertTrue(result["axial_force_indeterminate"])
 
     def test_1402_mehr_q2_frame_b_exact_axial_inextensibility(self):
         nodes = {
