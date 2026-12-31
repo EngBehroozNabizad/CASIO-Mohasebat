@@ -1233,6 +1233,29 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(result["element_end_forces_local"][1][3], 20.0, places=9)
 
 
+    def test_inextensible_frame_with_uniform_axial_member_load(self):
+        length, q = 4.0, 100.0
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,2000.0,3.0,2.0,False)],
+            {0:(True,True,True), 1:(False,True,True)},
+            {},
+            member_loads=[{"element":0,"type":"uniform_local","qx":q}]
+        )
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(result["reactions"][0][0], -q*length, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][0], -q*length, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][3], 0.0, places=9)
+
+    def test_fully_fixed_inextensible_member_flags_ambiguous_axial_force(self):
+        result = analyze(
+            {0:(0.0,0.0), 1:(4.0,0.0)},
+            [(0,1,2000.0,3.0,2.0,False)],
+            {0:(True,True,True), 1:(True,True,True)},
+            {}
+        )
+        self.assertEqual(result["axial_force_indeterminate"], [0])
+
 class RestrictedBuiltinCompatibilityTests(unittest.TestCase):
     def test_core_runs_without_builtin_enumerate(self):
         source_path = os.path.join(
