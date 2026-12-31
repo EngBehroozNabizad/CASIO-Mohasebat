@@ -1195,6 +1195,40 @@ class Frame2DTests(unittest.TestCase):
 
 
 
+    def test_dependent_axial_constraints_reject_nonunique_member_forces(self):
+        nodes = {0:(0.0,0.0), 1:(4.0,0.0)}
+        elements = [
+            (0,1,2000.0,3.0,2.0,False),
+            (0,1,2000.0,3.0,2.0,False),
+        ]
+        with self.assertRaisesRegex(StructuralError, "axial force indeterminate"):
+            analyze(
+                nodes, elements,
+                {0:(True,True,True), 1:(False,True,True)},
+                {1:(10.0,0.0,0.0)}
+            )
+
+    def test_independent_axial_constraints_remain_solvable(self):
+        nodes = {0:(0.0,0.0), 1:(4.0,0.0), 2:(0.0,3.0)}
+        elements = [
+            (0,1,2000.0,3.0,2.0,False),
+            (0,2,2000.0,3.0,2.0,False),
+        ]
+        result = analyze(
+            nodes, elements,
+            {
+                0:(True,True,True),
+                1:(False,True,True),
+                2:(True,False,True),
+            },
+            {1:(10.0,0.0,0.0), 2:(0.0,20.0,0.0)}
+        )
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(result["displacements"][2][1], 0.0, places=12)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][3], 10.0, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][1][3], 20.0, places=9)
+
+
 class RestrictedBuiltinCompatibilityTests(unittest.TestCase):
     def test_core_runs_without_builtin_enumerate(self):
         source_path = os.path.join(
