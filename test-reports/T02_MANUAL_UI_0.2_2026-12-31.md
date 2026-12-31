@@ -48,3 +48,13 @@ GitHub Actions:
 2. Create a 54-row UI reconstruction checklist tied to the existing question models and feature requirements; exercise each applicable model through manual-entry UI or a deterministic input harness.
 3. Benchmark the UI/core model sizes on the emulator; do not treat host timing as FX-CG50 memory/speed evidence.
 4. After the 54-model UI regression and emulator run, assess remaining gaps and only then describe the UI as covering all 54 historical questions.
+
+
+## Display compatibility update — 2026-12-31
+
+- `T02UI.py` now routes all visible messages through a shared display wrapper with a hard maximum of 21 characters per rendered line.
+- Input prompts are printed through the same wrapper; the actual input cursor uses the short prompt `> ` so long prompt strings do not get clipped by the calculator input field.
+- Existing `if __name__ == "__main__": run() entry point is retained. Launch the file itself from Python File List with RUN; do not start it by importing it from the Python Shell. The previous user interaction used Shell imports, so it did not demonstrate direct file launch.
+- Added a host regression test asserting that every line emitted by the display helper is at most 21 characters.
+- The 21-character width is a conservative implementation target based on the user's emulator screenshot; exact glyph capacity and behavior still require visual confirmation on the user's emulator.
+- This commit records implementation only. No local host test, py_compile, GitHub Actions run, or new emulator execution has yet been observed for this display update.
