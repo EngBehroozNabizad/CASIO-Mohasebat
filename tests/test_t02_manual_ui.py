@@ -86,14 +86,18 @@ class TestT02ManualInput(unittest.TestCase):
             "reactions": {},
             "element_end_forces_local": [(0.0,) * 6],
             "truss_end_forces_local": [(0.0,) * 6],
-            "spring_forces": []
+            "spring_forces": [],
+            "axial_force_indeterminate": [0]
         }
+        output = io.StringIO()
         with patch.object(builtins, "input",
                           side_effect=lambda prompt="": next(answers)):
             with patch.object(T02UI, "analyze", return_value=fake_result) as solver:
-                with contextlib.redirect_stdout(io.StringIO()):
+                with contextlib.redirect_stdout(output):
                     result = T02UI.run()
         self.assertIs(result, fake_result)
+        self.assertIn("NOT UNIQUE", output.getvalue())
+        self.assertIn("FRAME 1", output.getvalue())
         args, kwargs = solver.call_args
         self.assertEqual(len(args[1]), 1)
         self.assertEqual(len(kwargs["truss_elements"]), 1)
