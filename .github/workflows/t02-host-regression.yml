@@ -3,11 +3,6 @@ name: T02 Host Regression
 on:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - "calculator/fx_cg50/**"
-      - "tests/**"
-      - ".github/workflows/t02-host-regression.yml"
   workflow_dispatch:
 
 permissions:
