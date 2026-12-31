@@ -1,19 +1,19 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2027-01-01 — Master REV232 / آماده‌سازی اجرای واقعی regression قیود نزدیک‌وابسته
+آخرین به‌روزرسانی: 2027-01-01 — Master REV233 / Host Regression #9 موفق
 
 ## وضعیت جاری
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`. مجوز push/admin تأیید شده است؛ مخزن RASTA استفاده نشده است.
-- Master Reference جاری پس از راستی‌آزمایی: REV232؛ GitHub تنها مرجع Master است و Master در Project Sources یا Library بارگذاری نمی‌شود.
+- Master Reference جاری پس از راستی‌آزمایی: REV233؛ GitHub تنها مرجع Master است و Master در Project Sources یا Library بارگذاری نمی‌شود.
 - قرارداد T02: Y یعنی سختی محوری الاستیک EA/L؛ N یعنی قید دقیق تغییر طول محوری صفر با حفظ انتقال نیروی محوری.
 - کنترل rank قیود در هر دو هسته میزبان و flat calculator فعال است؛ قیود dependent سازگار حذف و force recovery نامعین هشدار داده می‌شود.
 - رگرسیون Q1 مهر 1402 با N به M/7؛ Q2 قاب الف به |UX5|=2/3 و قاب ب با rigid links/releases به |UX5|=5/6 رسید.
 - بار محوری uniform، point و linear با N تست شدند؛ تعارض prescribed displacement با قید N رد می‌شود.
 - چهار تست تازه: N با گرادیان دمایی و میانگین صفر (PASS)، رد کرنش حرارتی یکنواخت غیرصفر (PASS)، N با فنر انتقالی قائم (PASS)، و N در سری با خرپای محوری (PASS).
 - **محدودیت مهم:** کرنش حرارتی محوری غیرصفر برای عضو قاب N پشتیبانی نمی‌شود و صریحاً رد می‌شود. گرادیان دمایی با میانگین صفر، به‌عنوان انحنای آزاد خمشی پشتیبانی و تست شده است.
-- Host Regression #120 / ID `53039110655`: 321/321 تست موفق روی commit قدیمی `c01f42bc7921078845c661d16db901dbd70f598a`؛ این run دو تست near-dependent افزوده‌شده بعدی را پوشش نمی‌دهد.
+- Host Regression #9 / ID `53043069104`: **325/325 تست موفق** در 0.284s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
 - Host #119 / ID `53039101382`: 317/317 تست و همه probeها/compile موفق.
 - محیط CI، GitHub-hosted CPython 3.13.18 است؛ اجرای MicroPython/FX-CG50 emulator یا سخت‌افزار واقعی را اثبات نمی‌کند.
-- کارهای باز: اجرای suite فعلی شامل دو تست near-dependent، sweep عددی، گسترش حالت‌های ترکیبی، benchmark واقعی حافظه/زمان FX-CG50 و regression دستی Q1/Q2 در emulator.
+- کارهای باز: sweep عددی conditioning، گسترش حالت‌های ترکیبی و اجرای T02CHECK و Q1/Q2 در emulator؛ سخت‌افزار واقعی و benchmark حافظه/زمان FX-CG50 هنوز آزمون نشده‌اند.
 - مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تأیید emulator، از سؤال 3 ادامه می‌یابد.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
@@ -46,8 +46,8 @@
 - N با قید دقیق محوری و rank-check در هر دو هسته اجرا می‌شود؛ اعضای دارای force recovery غیر یکتا در خروجی علامت می‌خورند و UI هشدار می‌دهد.
 - رگرسیون Q1/Q2 با N دقیق موفق است؛ بارهای محوری uniform/point/linear با N نیز تست شده‌اند.
 - N با گرادیان دمایی و mean ΔT صفر، فنر انتقالی قائم و عضو خرپایی سری تست شده است. گرمایش یکنواخت با mean ΔT غیرصفر برای قاب N صریحاً رد می‌شود.
-- Host #120: 321/321 تست روی commit قدیمی؛ تست‌های near-dependent بعدی در آن اجرا نشده‌اند. workflow جدید برای اجرای suite ثبت شده، اما run روی HEAD فعلی هنوز مشاهده نشده است.
-- اجرای تست‌های near-dependent در host هنوز pending است؛ workflow جدید ثبت شده اما run آن مشاهده نشده. benchmark FX-CG50 و اجرای جدید T02UI/T02CHECK در emulator هنوز انجام نشده؛ سخت‌افزار فیزیکی نیز آزمایش نشده است.
+- Host Regression #9 / 53043069104: 325/325 تست و تمام probeها و py_compile موفق روی commit 42704efa8cc429660cc8cf04832b9b43b9d8ffa8.
+- تست‌های near-dependent در host موفق شدند؛ benchmark FX-CG50 و اجرای جدید T02UI/T02CHECK در emulator هنوز انجام نشده؛ سخت‌افزار فیزیکی نیز آزمایش نشده است.
 - گزارش فنی: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
 
 
