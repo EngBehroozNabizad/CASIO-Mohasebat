@@ -45,3 +45,19 @@
 - هیچ سورس T02CORE در این مرحله تغییر نکرده است.
 - هیچ تست جدیدی در این مرحله اجرا نشده است.
 - این checkpoint صرفاً ثبت نتیجه کاربر و حفظ نقطه بازگشت است.
+
+
+## پیگیری فنی Include axial deformation — 2026-12-31
+- سه تست جدید در tests/test_frame2d.py برای N محوری، حفظ خمش با N و پاسخ الاستیک Y افزوده شد.
+- پیاده‌سازی قید دقیق با Lagrange multiplier در هر دو هسته src و calculator ثبت شد.
+- شکست‌های واقعی اولیه:
+  - Run 53033386396 و 53033392585 و 53033392583: استفاده از _enumerate در سورس میزبان، NameError (60 error).
+  - Run 53033523234 و 53033523195: استفاده از enumerate در calculator، ناسازگار با تست restricted builtin؛ یک error.
+- اصلاح iterator محیطی: enumerate در سورس CPython و _enumerate در T02CORE ماشین‌حساب.
+- Host Run 53033518680: 293/293، smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق.
+- Host Run 53033589061: 293/293، همان probeها و py_compile موفق.
+- Ten-Question Run 53033589108: 293/293 و py_compile موفق.
+- محیط: GitHub-hosted CPython 3.13.18؛ خروجی‌ها اثبات اجرای واقعی روی MicroPython/FX-CG50 نیستند.
+- محدودیت فنی: قیود dependent ممکن است KKT را تکین کنند؛ قیود fully fixed بدون RHS ناسازگار حذف می‌شوند و force مستقل آن عضو از این مسیر بازیابی نمی‌شود. بارهای محوری درون‌عضوی و benchmark هدف هنوز تست نشده‌اند.
+- وضعیت سورس: نوشته/ثبت‌شده و read-back لازم؛ اجراشده در CI میزبان؛ اعتبارسنجی مستقل فقط سه حالت بسته ساده، نه FEM مستقل.
+- گام بعد: regressionهای ترکیبی و مدل‌های سؤال 1/2، سپس تست هدفمند emulator و بازگشت به سؤال 3 پس از قبولی.
