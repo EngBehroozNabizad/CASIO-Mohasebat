@@ -1,3 +1,19 @@
+## Checkpoint — N-mode thermal curvature, spring and truss compatibility (2026-12-31)
+- Master در حال ارتقا به REV230 بر پایه REV229 است.
+- چهار تست جدید در host و flat calculator افزوده و اجرا شدند:
+  1. N + thermal gradient با mean ΔT صفر: UX=0؛ جابه‌جایی/دوران خمشی مطابق curvature آزاد؛ نیروهای عضو صفر.
+  2. N + uniform thermal strain غیرصفر: صریحاً StructuralError؛ قرارداد فعلی N صفر بودن تغییر طول کل است و این ورودی پشتیبانی نمی‌شود.
+  3. N + فنر انتقالی قائم در انتهای عضو: قید محوری حفظ شد؛ نیروی فنر و تعادل قائم/لنگر کنترل شد.
+  4. عضو قاب N در سری با خرپای محوری: UX گره اتصال صفر؛ خرپا تغییرشکل الاستیک و نیروی P را منتقل کرد؛ واکنش پایه/نیروها متعادل شدند.
+- Host Regression #119 / ID 53039101382 / head 38de9ac1a9d8a60df979da0d542cc0ad8e139d41: 317/317؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق.
+- Host Regression #120 / ID 53039110655 / head c01f42bc7921078845c661d16db901dbd70f598a: 321/321؛ همه probeها و py_compile موفق.
+- محیط GitHub-hosted CPython 3.13.18 است؛ emulator/MicroPython و سخت‌افزار فیزیکی اجرا نشده‌اند.
+- کرنش حرارتی محوری غیرصفر با N فعلاً محدودیت مستند و ردشده است؛ تغییر معنا به صفر بودن کرنش مکانیکی هنوز تصمیم‌گیری نشده.
+- گام بعد: تست بیشتر حالت‌های ترکیبی و بررسی benchmark زمان/حافظه KKT؛ سپس اجرای T02CHECK و Q1/Q2 از T02UI در emulator. مسیر دستی 54 سؤال همچنان 2/54 طبق گزارش کاربر و نقطه بازگشت سؤال 3 است.
+- گزارش: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
+
+---
+
 ## Checkpoint — axial member load coverage completed (2026-12-31)
 - Master در حال ارتقا به REV229 بر پایه REV228 است.
 - عضو N با بار محوری متمرکز `point_local` و بار محوری خطی متغیر `linear_local` تست شد: تغییرمکان محوری صفر؛ واکنش پایه برابر منفی برآیند بار؛ نیروی محوری ابتدا برابر منفی برآیند و انتها صفر.
