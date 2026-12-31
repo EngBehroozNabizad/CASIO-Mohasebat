@@ -1,6 +1,7 @@
 import unittest
 import math
 from casio_structural.frame2d import analyze, StructuralError, temperature_initial_deformations
+from casio_structural.frame2d import _solve_with_axial_constraints
 
 
 class Frame2DTests(unittest.TestCase):
@@ -1392,6 +1393,26 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(result["reactions"][0][0], -load, places=9)
 
 
+
+
+    def test_nearly_dependent_axial_constraints_are_flagged_without_unstable_kkt(self):
+        epsilon = 1e-12
+        q, forces, constraint_force, indeterminate = _solve_with_axial_constraints(
+            [[1.0,0.0],[0.0,1.0]], [0.0,1.0], [0,1], [], [0.0,0.0],
+            [(0,[1.0,0.0],1.0,0.0),(1,[1.0,epsilon],1.0,epsilon)]
+        )
+        self.assertAlmostEqual(q[0], 0.0, places=12)
+        self.assertAlmostEqual(q[1], 1.0, places=12)
+        self.assertEqual(forces, {0:0.0})
+        self.assertEqual(indeterminate, [0,1])
+        self.assertLessEqual(abs(q[0] + epsilon*q[1]), 1.1e-12)
+
+    def test_nearly_dependent_incompatible_axial_constraints_are_rejected(self):
+        with self.assertRaisesRegex(StructuralError, "axial constraint conflict"):
+            _solve_with_axial_constraints(
+                [[1.0]], [0.0,0.0], [1], [0], [1e-6,0.0],
+                [(0,[0.0,1.0],1.0,0.0),(1,[1.0,1.0],1.0,1e-12)]
+            )
 
 
 if __name__ == '__main__':
