@@ -320,3 +320,10 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - T02UI پیام‌ها را در خطوط حداکثر 21 کاراکتری نمایش می‌دهد و ورودی را با prompt کوتاه دریافت می‌کند.
 - اجرای مستقیم از Python File List با RUN باید توسط کاربر روی شبیه‌ساز تأیید شود؛ اجرای Shell/import قبلی جایگزین آن نیست.
 - GitHub Actions T02 Ten-Question Regression #90: 287 تست OK؛ آزمون عرض 21 کاراکتر و py_compile موفق. اجرای مستقیم emulator هنوز باید توسط کاربر تأیید شود.
+
+
+## T02 User Guide and first user-run question — 2026-12-31
+- Persian T02 quick-use guide: [docs/T02_USER_GUIDE_FA.md](docs/T02_USER_GUIDE_FA.md). A compact three-page A4 PDF was generated locally for printing; the PDF itself is not stored in GitHub.
+- User confirmed direct RUN now opens the node-count prompt without manual import/run.
+- User completed 1402 Mehr Q1 using T02UI and reported the requested support reaction matched the expected official answer. Raw numeric output was not supplied in this session, so no independent numeric revalidation is claimed.
+- In that idealization, B UX/UY constraints enforce zero axial extension for the vertical and horizontal members; they are kinematic constraints, not a physical support. RZ is nodal rotation; Mz is its conjugate moment, while UX/UY pair with Fx/Fy.
