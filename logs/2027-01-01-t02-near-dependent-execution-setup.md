@@ -22,6 +22,15 @@
 - Local git clone failed: could not resolve github.com (DNS failure).
 - Prior Host #120 / 53039110655 ran on old head c01f42bc7921078845c661d16db901dbd70f598a and passed 321/321; it does not include the two new tests.
 
+## Actual host execution — GitHub Actions
+- T02 Host Regression #9 / Run ID 53043069104 completed successfully on commit 42704efa8cc429660cc8cf04832b9b43b9d8ffa8.
+- CPython 3.13.18 on Ubuntu 26.04.1.
+- `python -m unittest discover -s tests -v`: 325 tests in 0.284s, OK.
+- All four near-dependent tests (host + flat core, compatible + incompatible) appeared as `ok` in the job log.
+- T02CHECK 3/3; T02ADV 6/6; T02EDGE 7/7; T02BENCH 5/5; T02STRESS 4/4.
+- py_compile step completed successfully for 14 source/test files.
+- No production solver or threshold change was required/attempted. Emulator and hardware remain untested.
+
 ## Evidence state
 - Written/committed: yes.
 - Actual execution of the newly added tests: no.
