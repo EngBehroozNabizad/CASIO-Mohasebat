@@ -1,19 +1,20 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-30 — Master REV218 / Batch09 و Batch10 از نظر رگرسیون میزبان بسته شدند
+آخرین به‌روزرسانی: 2026-12-31 — Master REV221 / T02UI نسخه 0.2 و CI میزبان موفق
 
 ## وضعیت جاری
-- Master جاری GitHub: docs/MASTER_REFERENCE_CASIO_REV218.md؛ پس از read-back کامل REV218، REV217 حذف و fetch آن NOT_FOUND شد.
-- مخزن انحصاری: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ push=true و admin=true پیش از ثبت کنترل شد؛ RASTA استفاده نشده است.
-- Batch09: CI #72، ID 52608699304، 273/273 تست و py_compile موفق.
-- Batch10: CI #83، ID 52621135454، Job 162835672109، 280/280 تست در 0.170 ثانیه و py_compile موفق؛ Ubuntu / CPython 3.13.18.
-- خروجی واقعی Batch10: Q9 نسبت خیز 0.3620691982 و ΔD,max=21.0000078285 mm؛ Q56 ΔH=0.6666666667؛ Q58 ΔA=0.0156250061؛ Q60 دی 1404 MB=1.3333333393؛ Q34 ΔxA=0.3333333333؛ Q20 RxE=0.8571426918. Q60 اسفند 1402 مفهومی و گزینه B است.
-- پوشش پیش از Batch10 برابر 47/55 بود. Batch10 شش تست عددی مستقیم T02CORE و یک تست مفهومی افزود: پوشش عددی مستقیم 53/55 و پوشش سؤال‌محور 2D برابر 54/55 است.
-- تنها مورد خارج از حل‌گر 2D: 1401 شهریور Q4 از نوع Grillage سه‌بعدی است؛ به‌زور وارد T02CORE نمی‌شود.
-- گزارش: test-reports/T02_BATCH_10_REGRESSION_STATUS_2026-12-30.md؛ log: logs/2026-12-30-t02-batch-10.md؛ تست: tests/test_t02_batch10.py.
-- فرض‌های عددی: برای حذف تغییر طول محوری از A بزرگ و برای اعضای صلب در Q58 از EI بزرگ استفاده شده است؛ این‌ها تقریب مدل‌اند، نه خواص واقعی عضو.
-- محدودیت‌ها: اجرای Batch10 در شبیه‌ساز رسمی Windows و سخت‌افزار FX-CG50 انجام نشده است. ماشین‌حساب فیزیکی خریداری نشده؛ CI میزبان سازگاری MicroPython یا دستگاه را اثبات نمی‌کند؛ T02 برای استفاده آزمونی تأیید نیست.
-- Runner اولیه `calculator/fx_cg50/T02RUN.py` آماده است: 26 probe در سه ماژول. تست بسته‌بندی محلی 3/3 و py_compile موفق با فایل‌های placeholder؛ منطق واقعی T02 در این تست اجرا نشد. GitHub Actions تازه برای Runner مشاهده نشده؛ کاربر اجرای Windows emulator را با 26/26 قبولی گزارش کرده است.
-- گام بعد: اجرای T02RUN در شبیه‌ساز؛ سپس طراحی رابط عمومی ورود دستی گره‌ها، اعضا، تکیه‌گاه‌ها، بارها، releaseها و انتخاب خروجی، بدون hard-code کردن پاسخ 54 سؤال.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV221.md`؛ REV221 کامل read-back شد؛ REV220 پس از تأیید حذف و fetch آن NOT_FOUND شد؛ فقط REV221 در docs باقی است.
+- مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز نوشتن کنترل شده؛ RASTA استفاده نشده است.
+- T02UI اکنون ورودی frame/truss، release، قیود و بارهای گره‌ای، بارهای عضوی محلی، spring، rigid link، initial strain/curvature/temperature و prescribed displacement دارد.
+- خروجی: جابه‌جایی، واکنش، نیروهای انتهایی frame/truss، نیروی فنر و نسبت دو مقدار خام انتخابی.
+- GitHub Actions T02 Ten-Question Regression #88 / ID `53001613527`: 286 tests OK در 0.179 s؛ py_compile موفق؛ CPython 3.13.18.
+- GitHub Actions T02 Host Regression #88 / ID `53001613448`: SUCCESS؛ probeهای موجود T02 و stress sweep موفق.
+- تست‌های UI: 3/3 PASS؛ مدل طره با جابه‌جایی/چرخش کنترل‌شده و دو تست parser/API-forwarding.
+- این تست‌ها میزبان‌اند. اجرای T02UI در شبیه‌ساز Windows و سخت‌افزار فیزیکی انجام نشده است.
+- پوشش سؤال‌محور قبلی T02CORE: 54/55 دوبعدی (53 تست عددی مستقیم + یک سؤال مفهومی)؛ این آمار به معنی اجرای end-to-end هر 54 سؤال از مسیر T02UI نیست.
+- Grillage سه‌بعدی 1401 شهریور Q4 خارج از دامنه حل‌گر دوبعدی است.
+- سقف‌های موقت رابط: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر، 12 rigid link؛ هیچ‌یک حداکثر ظرفیت تأییدشده سخت‌افزار نیست.
+- فایل‌ها: `calculator/fx_cg50/T02UI.py`، `tests/test_t02_manual_ui.py`، `docs/T02_MANUAL_INPUT_GUIDE.md`، `test-reports/T02_MANUAL_UI_0.2_2026-12-31.md`، `logs/2026-12-31-t02-manual-ui-02.md`.
+- گام بعد: اجرای T02UI در Windows FX-CG50 emulator با مدل طره؛ سپس بازسازی end-to-end هر 54 سؤال و benchmark مدل‌ها.
 
 ## تفکیک وضعیت
 1. نوشته و ثبت‌شده: تست Batch10، گزارش، log، README، PROJECT_STATUS و Master REV218 در GitHub ثبت و read-back شدند.
