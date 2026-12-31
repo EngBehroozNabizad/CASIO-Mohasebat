@@ -1,3 +1,17 @@
+## Checkpoint — axial member load coverage completed (2026-12-31)
+- Master در حال ارتقا به REV229 بر پایه REV228 است.
+- عضو N با بار محوری متمرکز `point_local` و بار محوری خطی متغیر `linear_local` تست شد: تغییرمکان محوری صفر؛ واکنش پایه برابر منفی برآیند بار؛ نیروی محوری ابتدا برابر منفی برآیند و انتها صفر.
+- قید N fully fixed با جابه‌جایی تجویزی ناسازگار اکنون با خطای کنترل‌شده `T02 axial constraint conflict` رد می‌شود.
+- تست‌های point/linear/conflict در هر دو suite host و flat calculator افزوده شدند.
+- Host Regression #118 / ID 53035994038 / head bee3cb295f5c58bde0ea3497c3f29f93d8a6a241: **313/313 تست موفق** در 0.168s؛ T02CHECK=3/3، ADV=6/6، EDGE=7/7، BENCH=5/5، STRESS=4/4 و py_compile موفق.
+- Host Regression #117 / ID 53035986045 / head 6d65ca20dcdf9f2048bd0d4632af2bf79e71eaf3: 310/310 تست و همه probeها/compile موفق؛ پیش از سه تست flat نهایی.
+- محیط GitHub Actions CPython 3.13.18 است؛ emulator/MicroPython و سخت‌افزار فیزیکی هنوز اجرا نشده‌اند.
+- کارهای باز: N با initial deformation/temperature، ترکیب spring/truss/rigid link پیچیده، benchmark حافظه/زمان FX-CG50، و اجرای T02CHECK/Q1/Q2 از مسیر T02UI در emulator.
+- مسیر دستی: 2/54 طبق گزارش کاربر؛ 52 سؤال باقی و نقطه بازگشت سؤال 3 است.
+- گزارش: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
+
+---
+
 ## Checkpoint — rank-aware axial inextensibility and Q1/Q2 regression (2026-12-31)
 - Master جاری در حال ارتقا به REV228 است؛ REV227 تا read-back موفق REV228 حفظ می‌شود.
 - قرارداد N: قید دقیق عدم تغییر طول محوری؛ Y: سختی الاستیک EA/L.
