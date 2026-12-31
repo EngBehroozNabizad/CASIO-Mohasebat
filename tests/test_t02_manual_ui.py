@@ -33,6 +33,14 @@ class TestT02ManualInput(unittest.TestCase):
         self.assertIn("ANALYSIS COMPLETE", output.getvalue())
         self.assertIn("FRAME END FORCES", output.getvalue())
 
+    def test_display_output_is_wrapped_to_21_columns(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            T02UI._say("THIS IS A LONG DISPLAY MESSAGE")
+        lines = output.getvalue().splitlines()
+        self.assertTrue(lines)
+        self.assertLessEqual(max(len(line) for line in lines), 21)
+
     def test_dof_parser_rejects_invalid_values_then_accepts(self):
         answers = iter(["12x", "101"])
         with patch.object(builtins, "input",
