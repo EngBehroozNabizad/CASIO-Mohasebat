@@ -1,18 +1,19 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV228 / کنترل رتبه قیود محوری و رگرسیون Q1/Q2
+آخرین به‌روزرسانی: 2026-12-31 — Master REV229 / تکمیل بارهای محوری و کنترل تعارض قیود
 
 ## وضعیت جاری
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`. مجوز push/admin تأیید شده است؛ مخزن RASTA استفاده نشده است.
-- Master Reference جاری پس از راستی‌آزمایی: REV228 (GitHub تنها مرجع Master است؛ Masterها در Project Sources یا Library قرار نمی‌گیرند).
+- Master Reference جاری پس از راستی‌آزمایی: REV229؛ GitHub تنها مرجع Master است و Master در Project Sources یا Library بارگذاری نمی‌شود.
 - قرارداد T02: Y یعنی سختی محوری الاستیک EA/L؛ N یعنی قید دقیق تغییر طول محوری صفر با حفظ انتقال نیروی محوری.
-- کنترل rank قیود در هر دو هسته میزبان و flat calculator افزوده شده است. قیود dependent سازگار از KKT حذف می‌شوند و عضوهای دارای force recovery نامعین در `axial_force_indeterminate` ثبت می‌شوند؛ ناسازگاری قیود خطای کنترل‌شده می‌دهد.
-- T02UI برای اعضای دارای نیروی محوری نامعین هشدار می‌دهد؛ توزیع نیروی نمایش‌داده‌شده برای این اعضا یکتا نیست.
-- رگرسیون Q1 مهر 1402 با N دقیق به M/7 رسید؛ Q2 قاب الف با N دقیق و rigid links به |UX5|=2/3؛ قاب ب با N دقیق، rigid links و release دوران به |UX5|=5/6 رسید. تست‌ها هم در موتور میزبان و هم flat T02CORE اجرا شدند.
-- Host Regression #116 / ID `53035383590`: **307/307 تست موفق**؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
-- Ten-Question Regression #105 / ID `53035341456`: **303/303 تست موفق** و py_compile موفق. Host #115 نیز 305/305 و همه probeها را گذراند.
-- محیط CI، GitHub-hosted CPython 3.13.18 است؛ اجرای MicroPython/FX-CG50 emulator و سخت‌افزار واقعی را اثبات نمی‌کند.
-- کارهای باز: بار محوری متمرکز/خطی متغیر با N، تعارض قیود dependent، ترکیب N با initial deformation/temperature/truss/spring، benchmark واقعی حافظه/سرعت و regression دستی Q1/Q2 در emulator.
-- مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تکمیل اصلاح هسته، از سؤال 3 ادامه می‌یابد.
+- کنترل rank قیود در هر دو هسته میزبان و flat calculator فعال است. قیود dependent سازگار در حل displacement حذف و اعضای دارای نیروی محوری نامعین در `axial_force_indeterminate` ثبت می‌شوند؛ قیود ناسازگار خطای کنترل‌شده دارند.
+- T02UI برای نیروهای محوری نامعین هشدار می‌دهد.
+- رگرسیون دقیق Q1 مهر 1402 با N به M/7؛ Q2 قاب الف به |UX5|=2/3 و قاب ب با rigid links و releases به |UX5|=5/6 رسید؛ هر سه در host و flat T02CORE تست شدند.
+- بار محوری متمرکز و خطی متغیر با N نیز تست شدند: تغییرمکان محوری صفر و واکنش/نیروی ابتدا مطابق برآیند بار؛ عضو fully fixed با prescribed displacement ناسازگار با خطای کنترل‌شده رد می‌شود.
+- Host Regression #118 / ID `53035994038`: **313/313 تست موفق**؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
+- Host #116 / ID `53035383590`: 307/307 و همه probeها/compile موفق؛ Ten-Question #105 / ID `53035341456`: 303/303 و py_compile موفق.
+- محیط CI، GitHub-hosted CPython 3.13.18 است؛ اجرای MicroPython/FX-CG50 emulator یا سخت‌افزار واقعی را اثبات نمی‌کند.
+- کارهای باز: N با initial deformation/temperature و spring/truss، benchmark واقعی حافظه/زمان، و regression دستی Q1/Q2 در emulator.
+- مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تکمیل آزمون emulator، از سؤال 3 ادامه می‌یابد.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
@@ -40,14 +41,13 @@
 
 ## وضعیت T02
 - نمایه رسمی F01/T02 دارای 55 ردیف است؛ 54 مورد دوبعدی و یک مورد Grillage سه‌بعدی خارج از حل‌گر فعلی.
-- تست‌های سؤال‌محور مستقیم T02CORE و بسته‌های تاریخی در سوابق Master نگهداری می‌شوند؛ این پوشش با اجرای end-to-end رابط برای همه سؤال‌ها یکسان نیست.
-- مسیر دستی با T02UI: سؤال 1 و دو قاب سؤال 2 از آزمون مهر 1402 طبق گزارش مستقیم کاربر در emulator حل و با اهداف پاسخ تطبیق داده شدند؛ خروجی خام عددی emulator در دسترس نیست.
-- اصلاح N اکنون با قید دقیق محوری انجام می‌شود، نه با EA بسیار بزرگ. رگرسیون Q1/Q2 با N دقیق در CI میزبان موفق است.
-- قیدهای محوری dependent و fully-fixed می‌توانند بازیابی نیروی محوری یکتا نداشته باشند؛ موتور این وضعیت را در `axial_force_indeterminate` ثبت می‌کند و T02UI هشدار می‌دهد. در این حالت نیروی عضو/واکنش مرتبط نباید پاسخ یکتا تلقی شود.
-- CI #116: 307/307 تست؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4 و py_compile موفق. CI #105: 303/303 تست و py_compile موفق. همه نتایج میزبان CPython 3.13.18 هستند.
-- بار محوری متمرکز/خطی متغیر، ترکیب N با initial deformation/temperature/truss/spring و conflict constraints هنوز باز هستند.
-- آزمون جدید در شبیه‌ساز رسمی Windows و سخت‌افزار فیزیکی انجام نشده؛ آمادگی آزمونی تأیید نیست.
-- گزارش فنی جاری: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ گزارش نشست: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
+- مسیر دستی T02UI: سؤال 1 و دو قاب سؤال 2 از آزمون مهر 1402 طبق گزارش کاربر در emulator حل شده‌اند؛ خروجی خام عددی emulator موجود نیست.
+- N با قید دقیق محوری پیاده‌سازی شده و کنترل رتبه قیود در هر دو هسته انجام می‌شود. عضوهای دارای force recovery غیر یکتا با `axial_force_indeterminate` مشخص می‌شوند و UI هشدار می‌دهد.
+- رگرسیون Q1/Q2 با N دقیق، rigid links و releases موفق است. بار محوری uniform، point و linear نیز تست شده؛ prescribed displacement ناسازگار با N رد می‌شود.
+- Host #118: 313/313 تست؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4 و py_compile موفق. CI میزبان CPython 3.13.18 است.
+- ترکیب N با initial deformation/temperature، springs/truss و مدل‌های پیچیده‌تر هنوز پوشش کامل ندارد؛ benchmark FX-CG50 انجام نشده است.
+- اجرای جدید T02UI/T02CHECK در emulator پس از اصلاح و سخت‌افزار فیزیکی هنوز انجام نشده؛ آمادگی آزمونی تأیید نیست.
+- گزارش فنی: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
 
 
 ## ساختار
