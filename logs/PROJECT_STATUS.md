@@ -324,3 +324,13 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - تست‌های میزبان نوشته شده‌اند ولی هنوز اجرا نشده‌اند؛ py_compile و اجرای شبیه‌ساز برای T02UI نیز pending است. هیچ PASS ادعا نمی‌شود.
 - راهنما: `docs/T02_MANUAL_INPUT_GUIDE.md`؛ گزارش: `test-reports/T02_MANUAL_UI_MVP_01_2026-12-31.md`.
 - گام بعد: اجرای واقعی تست میزبان و py_compile، سپس ورود مدل طره نمونه در شبیه‌ساز؛ هم‌زمان تهیه ماتریس قابلیت‌های 54 سؤال برای تکمیل فرم ورود.
+
+
+## 2026-12-31 — T02UI display compatibility update
+- Current source change: `calculator/fx_cg50/T02UI.py` wraps all printed messages/prompts to 21 characters per line; input uses a short `> ` prompt.
+- Launch contract: select `T02UI.py` in Python File List and press RUN. Shell import is not the intended user workflow. Existing `__main__` entry point remains.
+- Added a host test for the display-width helper and updated the manual guide.
+- Written/committed: yes (individual GitHub commits).
+- Executed: no new host test, compile, CI, or emulator run observed yet.
+- Independently validated: no.
+- Next: run host suite and py_compile, inspect CI, then have user launch T02UI directly from Python File List and confirm screen layout.
