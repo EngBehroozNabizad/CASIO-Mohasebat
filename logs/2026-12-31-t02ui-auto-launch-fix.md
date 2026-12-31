@@ -28,3 +28,8 @@
 - T02 Host Regression #90 / ID `53011335368`: 288 tests OK در 0.192s؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4؛ py_compile موفق.
 - محیط: GitHub-hosted CPython 3.13.18. این CI اجرای MicroPython در emulator را ثابت نمی‌کند.
 - گام بعد: اجرای RUN توسط کاربر و مشاهده prompt تعداد گره‌ها، بدون دستور دستی.
+
+## بازنشست Master قبلی
+- REV223 read-back شد؛ سپس REV222 با commit `4f68982d66240578f23ea8a10c42a2b7b168736a` حذف شد.
+- fetch مجدد REV222 پاسخ NOT_FOUND داد و فهرست docs فقط `MASTER_REFERENCE_CASIO_REV223.md` را نشان داد.
+- REV223 پس از افزودن این تأییدیه دوباره read-back می‌شود.

@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار RUN
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV222.md`؛ REV222 در docs موجود است. README و PROJECT_STATUS قبلی به‌اشتباه REV221 را جاری اعلام می‌کردند؛ این ناسازگاری در checkpoint بعدی اصلاح می‌شود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 پس از آن حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV223 جاری است.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin کنترل شده؛ RASTA استفاده نشده است.
 - T02UI نسخه 0.2 همه گروه‌های ورودی موجود در API فعلی T02CORE را از مسیر تعاملی ارائه می‌کند: frame، truss، release، nodal/member loads، spring، rigid link، initial strain/curvature/temperature و prescribed displacement.
 - خروجی UI شامل displacement، reaction، frame/truss end forces، spring forces و نسبت دو مقدار اسکالر انتخابی است.
@@ -14,7 +14,7 @@
 - Grillage سه‌بعدی 1401 شهریور Q4 خارج از حل‌گر 2D است. سؤال مفهومی نیز خروجی عددی از solver نمی‌گیرد.
 - سقف‌های رابط موقت‌اند: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
 - راهنمای نسخه 0.2: `docs/T02_MANUAL_INPUT_GUIDE.md`؛ گزارش CI و محدودیت‌ها: `test-reports/T02_MANUAL_UI_0.2_2026-12-31.md`؛ log نشست: `logs/2026-12-31-t02-manual-ui-02.md`.
-- اصلاح اجرای مستقیم: RUN در شبیه‌ساز فرمان `from T02UI import *` را اجرا می‌کند؛ guard قبلی `__main__` به همین دلیل فعال نمی‌شد. تغییر auto-run برای MicroPython ثبت شده و CI/اجرای مجدد emulator در انتظار است. گام بعد پس از CI، اجرای T02UI با RUN بدون تایپ دستور دستی است؛ سپس مدل طره و بازسازی 54 سؤال.
+- اصلاح اجرای مستقیم: RUN در شبیه‌ساز فرمان `from T02UI import *` را اجرا می‌کند؛ guard قبلی `__main__` به همین دلیل فعال نمی‌شد. تغییر auto-run برای MicroPython ثبت شده است. CI #91 و Host #90 هر دو با 288 تست و py_compile موفق شدند؛ این نتایج میزبان‌اند و اجرای MicroPython را ثابت نمی‌کنند. گام بعد پس از CI، اجرای T02UI با RUN بدون تایپ دستور دستی است؛ سپس مدل طره و بازسازی 54 سؤال.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 

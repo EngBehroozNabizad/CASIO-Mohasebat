@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار واقعی RUN
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV222.md`؛ REV222 در docs موجود است. متن قبلی این فایل به‌اشتباه REV221 را جاری اعلام کرده بود.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 حذف و fetch آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
 - مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز admin/push تأیید شده است.
 - کاربر تأیید کرد RUN در Python File List به اجرای `from T02UI import *` و ورود به Shell منجر می‌شود؛ guard مبتنی بر `__name__ == "__main__"` اجرا نمی‌شود.
 - اصلاح ثبت‌شده: auto-run هنگام اجرای script یا import در MicroPython؛ import عادی در CPython برای تست‌ها نباید run تعاملی را آغاز کند.
@@ -332,8 +332,9 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - Next: run host suite and py_compile, inspect CI, then have user launch T02UI directly from Python File List and confirm screen layout.
 
 
-## Master checkpoint — REV222
-- Master جاری: docs/MASTER_REFERENCE_CASIO_REV222.md؛ نسخه کامل از REV221 ساخته و read-back شد.
-- REV221 پس از راستی‌آزمایی REV222 حذف می‌شود؛ تأیید حذف در گام بعد انجام خواهد شد.
-- T02UI: خروجی‌های حداکثر 21 کاراکتر در هر خط؛ prompt ورودی کوتاه؛ روش اجرا از Python File List با RUN.
-- GitHub Actions T02 Ten-Question Regression #90 (ID 53008212629) پس از تغییر: SUCCESS؛ 287 تست OK و py_compile موفق. اجرای مستقیم emulator هنوز در انتظار کاربر است.
+## Master Reference جاری — REV223
+- REV223 پس از حفظ کامل REV222 و ثبت مشاهده واقعی RUN/import و اصلاح auto-run ساخته و read-back شد.
+- پس از راستی‌آزمایی REV223، REV222 با commit حذف `4f68982d66240578f23ea8a10c42a2b7b168736a` حذف شد؛ fetch مجدد آن NOT_FOUND و فهرست docs شامل فقط REV223 است.
+- GitHub Actions T02 Ten-Question Regression #91، ID 53011335386: 288 تست OK در 0.155s و py_compile موفق.
+- GitHub Actions T02 Host Regression #90، ID 53011335368: 288 تست OK در 0.192s؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق.
+- CI میزبان اجرای واقعی MicroPython یا رفتار کلید RUN را اثبات نمی‌کند؛ اجرای مجدد کاربر در emulator هنوز pending است.
