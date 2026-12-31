@@ -449,6 +449,30 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
             for i, value in zip(free, values):
                 q[i] = value
         return q, {}, [0.0] * len(F)
+
+    # Check row rank before assembling the saddle-point system. A dependent
+    # constraint leaves individual Lagrange multipliers/member axial forces
+    # non-unique; reject it instead of returning an arbitrary force split.
+    basis_rows, basis_rhs = [], []
+    for item in active:
+        row_free, constraint_rhs = item[4], item[5]
+        scale = max([abs(v) for v in row_free] or [0.0])
+        normalized = [v / scale for v in row_free]
+        residual = normalized[:]
+        residual_rhs = constraint_rhs / scale
+        for pass_index in range(2):
+            for basis, beta in zip(basis_rows, basis_rhs):
+                coefficient = sum(a * b for a, b in zip(residual, basis))
+                residual = [a - coefficient * b for a, b in zip(residual, basis)]
+                residual_rhs -= coefficient * beta
+        residual_norm = max([abs(v) for v in residual] or [0.0])
+        if residual_norm <= 1e-10:
+            if abs(residual_rhs) > 1e-9 * max(1.0, abs(constraint_rhs / scale)):
+                raise StructuralError("T02 axial constraint conflict")
+            raise StructuralError("T02 axial force indeterminate")
+        basis_rows.append([v / residual_norm for v in residual])
+        basis_rhs.append(residual_rhs / residual_norm)
+
     nf, nc = len(free), len(active)
     size = nf + nc
     matrix = _zeros(size)
