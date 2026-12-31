@@ -34,6 +34,60 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
         support_a_moment = result['element_end_forces_local'][0][2]
         self.assertAlmostEqual(abs(support_a_moment), applied_moment/7.0, delta=1.0e-6)
 
+    def test_1402_mehr_q1_exact_axial_inextensibility(self):
+        nodes = {0:(0.0,0.0), 1:(0.0,2.0), 2:(2.0,2.0)}
+        elements = [
+            (0,1,200000.0,1.0,3.0,False),
+            (1,2,200000.0,1.0,3.0,False),
+        ]
+        result = analyze(
+            nodes, elements,
+            {0:(True,True,True), 2:(True,True,False)},
+            {2:(0.0,0.0,14.0)}
+        )
+        self.assertAlmostEqual(abs(result["element_end_forces_local"][0][2]),
+                               14.0/7.0, places=9)
+        self.assertEqual(result["axial_force_indeterminate"], [])
+
+    def test_1402_mehr_q2_frame_a_exact_axial_inextensibility(self):
+        nodes = {
+            0:(0.0,0.0), 1:(1.0,0.0),
+            2:(0.0,1.0), 3:(1.0,1.0),
+            4:(0.0,3.0), 5:(1.0,3.0),
+        }
+        elements = [
+            (0,2,1.0,1.0,1.0,False), (1,3,1.0,1.0,1.0,False),
+            (2,4,1.0,1.0,1.0,False), (3,5,1.0,1.0,1.0,False),
+        ]
+        result = analyze(
+            nodes, elements,
+            {0:(True,True,False), 1:(True,True,False)},
+            {2:(1.0,0.0,0.0), 4:(1.0,0.0,0.0)},
+            rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
+        )
+        self.assertAlmostEqual(abs(result["displacements"][4][0]), 2.0/3.0, places=8)
+        self.assertTrue(result["axial_force_indeterminate"])
+
+    def test_1402_mehr_q2_frame_b_exact_axial_inextensibility(self):
+        nodes = {
+            0:(0.0,0.0), 1:(1.0,0.0),
+            2:(0.0,2.0), 3:(1.0,2.0),
+            4:(0.0,3.0), 5:(1.0,3.0),
+        }
+        elements = [
+            (0,2,1.0,1.0,1.0,False), (1,3,1.0,1.0,1.0,False),
+            (2,4,1.0,1.0,1.0,False), (3,5,1.0,1.0,1.0,False),
+        ]
+        result = analyze(
+            nodes, elements,
+            {0:(True,True,True), 1:(True,True,True)},
+            {2:(1.0,0.0,0.0), 4:(1.0,0.0,0.0)},
+            releases={2:(True,False),3:(True,False)},
+            rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
+        )
+        self.assertAlmostEqual(abs(result["displacements"][4][0]), 5.0/6.0, places=8)
+        self.assertTrue(result["axial_force_indeterminate"])
+
     def test_1403_mordad_q3_brace_force_ratio(self):
         # Original source: 1403 Mordad, Q3, PDF page 4.
         # Reduced model: axial-only braces; top rigid-link group has common
