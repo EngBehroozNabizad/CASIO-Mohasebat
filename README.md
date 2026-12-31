@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2027-01-01 — Master REV233 / Host Regression #9 موفق
+آخرین به‌روزرسانی: 2027-01-01 — Master REV234 / T02CHECK emulator 3/3 تأیید کاربر
 
 ## وضعیت جاری
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`. مجوز push/admin تأیید شده است؛ مخزن RASTA استفاده نشده است.
@@ -13,7 +13,8 @@
 - Host Regression #9 / ID `53043069104`: **325/325 تست موفق** در 0.284s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
 - Host #119 / ID `53039101382`: 317/317 تست و همه probeها/compile موفق.
 - محیط CI، GitHub-hosted CPython 3.13.18 است؛ اجرای MicroPython/FX-CG50 emulator یا سخت‌افزار واقعی را اثبات نمی‌کند.
-- کارهای باز: sweep عددی conditioning، گسترش حالت‌های ترکیبی و اجرای T02CHECK و Q1/Q2 در emulator؛ سخت‌افزار واقعی و benchmark حافظه/زمان FX-CG50 هنوز آزمون نشده‌اند.
+- T02CHECK در شبیه‌ساز Windows FX-CG50 طبق گزارش مستقیم کاربر با خروجی دقیق مورد انتظار و 3/3 موفق اجرا شد؛ گزارش: `test-reports/T02_FXCG50_EMULATOR_SMOKE_CONFIRMATION_2027-01-01.md`.
+- کارهای باز: sweep عددی conditioning، گسترش حالت‌های ترکیبی و رگرسیون هدفمند T02UI برای Q1/Q2 در emulator؛ سخت‌افزار واقعی و benchmark حافظه/زمان FX-CG50 هنوز آزمون نشده‌اند.
 - مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تأیید emulator، از سؤال 3 ادامه می‌یابد.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
