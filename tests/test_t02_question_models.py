@@ -338,6 +338,60 @@ CORE = load_flat_core()
 
 
 class T02SixMoreHistoricalQuestions(unittest.TestCase):
+    def test_1402_mehr_q1_exact_axial_inextensibility_flat_core(self):
+        nodes = {0:(0.0,0.0), 1:(0.0,2.0), 2:(2.0,2.0)}
+        elements = [
+            (0,1,200000.0,1.0,3.0,False),
+            (1,2,200000.0,1.0,3.0,False),
+        ]
+        result = CORE.analyze(
+            nodes, elements,
+            {0:(True,True,True), 2:(True,True,False)},
+            {2:(0.0,0.0,14.0)}
+        )
+        self.assertAlmostEqual(abs(result["element_end_forces_local"][0][2]),
+                               14.0/7.0, places=9)
+        self.assertEqual(result["axial_force_indeterminate"], [])
+
+    def test_1402_mehr_q2_frame_a_exact_axial_inextensibility_flat_core(self):
+        nodes = {
+            0:(0.0,0.0), 1:(1.0,0.0),
+            2:(0.0,1.0), 3:(1.0,1.0),
+            4:(0.0,3.0), 5:(1.0,3.0),
+        }
+        elements = [
+            (0,2,1.0,1.0,1.0,False), (1,3,1.0,1.0,1.0,False),
+            (2,4,1.0,1.0,1.0,False), (3,5,1.0,1.0,1.0,False),
+        ]
+        result = CORE.analyze(
+            nodes, elements,
+            {0:(True,True,False), 1:(True,True,False)},
+            {2:(1.0,0.0,0.0), 4:(1.0,0.0,0.0)},
+            rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
+        )
+        self.assertAlmostEqual(abs(result["displacements"][4][0]), 2.0/3.0, places=8)
+        self.assertTrue(result["axial_force_indeterminate"])
+
+    def test_1402_mehr_q2_frame_b_exact_axial_inextensibility_flat_core(self):
+        nodes = {
+            0:(0.0,0.0), 1:(1.0,0.0),
+            2:(0.0,2.0), 3:(1.0,2.0),
+            4:(0.0,3.0), 5:(1.0,3.0),
+        }
+        elements = [
+            (0,2,1.0,1.0,1.0,False), (1,3,1.0,1.0,1.0,False),
+            (2,4,1.0,1.0,1.0,False), (3,5,1.0,1.0,1.0,False),
+        ]
+        result = CORE.analyze(
+            nodes, elements,
+            {0:(True,True,True), 1:(True,True,True)},
+            {2:(1.0,0.0,0.0), 4:(1.0,0.0,0.0)},
+            releases={2:(True,False),3:(True,False)},
+            rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
+        )
+        self.assertAlmostEqual(abs(result["displacements"][4][0]), 5.0/6.0, places=8)
+        self.assertTrue(result["axial_force_indeterminate"])
+
     def test_1405_aban_q16_continuous_beam_end_moment_ratio(self):
         # PDF: 1405 Aban, Q16, page 25.
         # AB=BC=L; A and C fixed, B vertical roller; 2P at x=L/2 on AB.
