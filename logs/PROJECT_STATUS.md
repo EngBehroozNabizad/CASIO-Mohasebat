@@ -1,3 +1,16 @@
+## Checkpoint — exact axial inextensibility implementation v0 (2026-12-31)
+- Master جاری: REV227؛ REV226 پس از read-back موفق REV227 بازنشسته خواهد شد.
+- تغییر N: قید سینماتیکی محوری دقیق با Lagrange multiplier؛ عضو ظرفیت نیروی محوری را حفظ می‌کند. Y همچنان EA/L الاستیک است.
+- تغییر در src/casio_structural/frame2d.py و calculator/fx_cg50/T02CORE.py؛ سه تست جدید در tests/test_frame2d.py.
+- CI Host Run 53033589061: 293/293، smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4، py_compile موفق.
+- CI Ten-Question Run 53033589108: 293/293، py_compile موفق.
+- CPython 3.13.18؛ MicroPython/FX-CG50 emulator هنوز اجرا نشده است.
+- محدودیت‌های باز: قیود محوری وابسته/تکراری، عضو fully restrained، بار محوری درون‌عضوی و بازیابی کامل نیرو، benchmark KKT.
+- مسیر 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده؛ پس از حل و آزمون emulator مشکل axial، از سؤال 3 بازمی‌گردیم.
+- گزارش آزمون و log این تغییر در حال ثبت است.
+
+---
+
 ## Checkpoint — T02 manual questions 1–2 completed; axial inextensibility fix next (2026-12-31)
 - Master جاری در این checkpoint: REV226؛ REV225 فقط پس از read-back موفق REV226 بازنشسته می‌شود.
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat، مالک EngBehroozNabizad، شاخه main.
