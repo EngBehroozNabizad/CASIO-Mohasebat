@@ -5,12 +5,12 @@
 - Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin تأیید شده است؛ RASTA استفاده نشده است.
 - RUN در Python File List در شبیه‌ساز به Shell با دستور `from T02UI import *` می‌رسد؛ علت، اجرا نشدن guard `__main__` هنگام import ماژول بود.
-- اصلاح ثبت‌شده: T02UI در runtime با `sys.implementation.name == "micropython"` هنگام import، تابع `run()` را خودکار اجرا می‌کند؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
+- اصلاح ثبت‌شده REV224: نسخه قبلی به‌دلیل نبود `sys` در محیط Python ماشین‌حساب خطای خط 4 می‌داد. import بالاسری `sys` حذف و تشخیص runtime به import محافظت‌شده با fallback به MicroPython تغییر داده شد؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
 - GitHub Actions T02 Ten-Question Regression #91 / ID `53011335386`: 288/288 تست میزبان موفق در 0.155s؛ py_compile موفق.
 - GitHub Actions T02 Host Regression #90 / ID `53011335368`: 288/288 تست میزبان موفق در 0.192s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile موفق.
 - چهار تست UI در suite میزبان اجرا می‌شوند؛ تست جدید سیاست auto-run سه حالت script، MicroPython import و CPython import را کنترل می‌کند.
 - نتایج فوق فقط اجرای GitHub-hosted CPython 3.13.18 هستند؛ اجرای واقعی MicroPython در emulator پس از اصلاح هنوز انجام نشده و باید توسط کاربر تأیید شود.
-- معیار گام بعد: انتخاب T02UI.py از Python File List و فشردن RUN؛ باید بدون تایپ دستور دستی، مستقیماً درخواست تعداد گره‌ها ظاهر شود.
+- معیار گام بعد پس از ثبت و CI: جایگزینی T02UI.py و انتخاب آن از Python File List با RUN؛ باید بدون تایپ دستور دستی، مستقیماً درخواست تعداد گره‌ها ظاهر شود. اجرای این اصلاح هنوز توسط کاربر تأیید نشده است.
 - T02CORE پوشش سؤال‌محور 54/55 سؤال دوبعدی دارد (53 عددی + یک مفهومی)؛ این آمار معادل پوشش end-to-end رابط نیست. Grillage سه‌بعدی خارج از دامنه است.
 - سقف‌های موقت رابط: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.

@@ -37,6 +37,20 @@ class TestT02ManualInput(unittest.TestCase):
         self.assertTrue(T02UI._should_autorun("__main__", "cpython"))
         self.assertTrue(T02UI._should_autorun("T02UI", "micropython"))
         self.assertFalse(T02UI._should_autorun("T02UI", "cpython"))
+    def test_runtime_detection_falls_back_when_sys_is_unavailable(self):
+        real_import = builtins.__import__
+
+        def import_without_sys(name, *args, **kwargs):
+            if name == "sys":
+                raise ImportError("sys module is unavailable")
+            return real_import(name, *args, **kwargs)
+
+        with patch("builtins.__import__", side_effect=import_without_sys):
+            self.assertEqual(T02UI._runtime_name(), "micropython")
+
+    def test_runtime_detection_keeps_cpython_identifiable(self):
+        self.assertEqual(T02UI._runtime_name(), "cpython")
+
     def test_display_output_is_wrapped_to_21_columns(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

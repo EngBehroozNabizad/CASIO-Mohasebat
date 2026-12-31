@@ -1,7 +1,6 @@
 # General manual-entry interface for the T02 2D structural solver.
 # Keep this file beside T02CORE.py in the FX-CG50 Python folder.
 import math
-import sys
 from T02CORE import analyze
 
 
@@ -468,8 +467,17 @@ def _should_autorun(module_name, implementation_name):
     return (module_name == "__main__"
             or implementation_name == "micropython")
 
-_runtime = getattr(sys, "implementation", None)
-_runtime_name = getattr(_runtime, "name", "")
+def _runtime_name():
+    # Some FX-CG50 Python builds do not provide the sys module.
+    # Treat an unavailable sys module (or implementation metadata) as
+    # the calculator runtime; CPython reports its own implementation.
+    try:
+        import sys as runtime_sys
+        runtime = getattr(runtime_sys, "implementation", None)
+        return getattr(runtime, "name", "micropython")
+    except:
+        return "micropython"
 
-if _should_autorun(__name__, _runtime_name):
+
+if _should_autorun(__name__, _runtime_name()):
     run()

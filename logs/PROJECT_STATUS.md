@@ -5,19 +5,24 @@
 - Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back شد؛ REV222 حذف و fetch آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
 - مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز admin/push تأیید شده است.
 - کاربر مشاهده کرد RUN در Python File List عبارت `from T02UI import *` را اجرا می‌کند؛ guard `__main__` به همین دلیل فعال نمی‌شد.
-- اصلاح ثبت‌شده: auto-run هنگام اجرای script یا import در MicroPython؛ import عادی CPython برای تست‌ها نباید run تعاملی را آغاز کند.
+- خطای جدید کاربر: FX-CG50 Python ماژول `sys` را نمی‌شناسد و نسخه قبلی در خط 4 متوقف شد. اصلاح REV224: حذف import بالاسری `sys` و تشخیص runtime با import محافظت‌شده و fallback به MicroPython؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
 - GitHub Actions T02 Ten-Question Regression #91 / ID `53011335386`: 288/288 تست موفق در 0.155s؛ py_compile موفق.
 - GitHub Actions T02 Host Regression #90 / ID `53011335368`: 288/288 تست موفق در 0.192s؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4؛ py_compile موفق.
 - چهار تست UI در suite میزبان اجرا شده‌اند؛ تست جدید سیاست auto-run سه حالت script/MicroPython import/CPython import را کنترل می‌کند.
 - محیط هر دو workflow، GitHub-hosted CPython 3.13.18 است؛ این CI اجرای واقعی MicroPython یا کلید RUN در emulator را اثبات نمی‌کند.
-- اجرای مجدد T02UI با RUN پس از اصلاح هنوز توسط کاربر تأیید نشده است؛ معیار قبولی نمایش مستقیم prompt تعداد گره‌ها بدون دستور دستی است.
+- اجرای مجدد T02UI با RUN پس از اصلاح REV224 هنوز توسط کاربر تأیید نشده است؛ معیار قبولی نمایش مستقیم prompt تعداد گره‌ها بدون دستور دستی است.
 - پوشش 54/55 سؤال دوبعدی همچنان پوشش سؤال‌محور T02CORE است، نه پوشش end-to-end رابط؛ Grillage سه‌بعدی خارج از دامنه است.
 - سخت‌افزار فیزیکی FX-CG50 آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
-## تفکیک وضعیت
-1. نوشته و ثبت‌شده: اصلاح T02UI، تست سیاست اجرا، راهنما، گزارش و log در GitHub ثبت و read-back شده‌اند.
-2. واقعاً اجراشده: دو workflow میزبان فوق؛ 288 تست در هرکدام و py_compile موفق.
-3. مستقلاً اعتبارسنجی‌شده: سیاست انتخاب runtime در CPython با تست واحد کنترل شده؛ رفتار واقعی MicroPython و RUN هنوز pending است.
+## تفکیک وضعیت تا REV223
+1. نوشته و ثبت‌شده: اصلاح auto-run متکی بر sys و تست‌های آن در GitHub ثبت شده بود؛ کاربر ناسازگاری آن را در FX-CG50 گزارش کرد.
+2. واقعاً اجراشده: دو workflow میزبان REV223 با 288 تست موفق و py_compile موفق؛ این شواهد برای نسخه ناسازگار قبلی هستند.
+3. مستقلاً اعتبارسنجی‌شده: سیاست انتخاب runtime در CPython با تست واحد کنترل شده بود؛ رفتار واقعی MicroPython و RUN تأیید نشده بود.
+
+## اصلاح REV224 در انتظار CI
+- حذف وابستگی اجباری به `sys` و fallback به runtime ماشین‌حساب در صورت نبود ماژول/metadata.
+- دو تست میزبان جدید برای fallback نبود sys و تشخیص CPython افزوده شده‌اند.
+- اجرای CI و راستی‌آزمایی emulator هنوز pending است.
 آخرین به‌روزرسانی: 2026-12-29 — Master REV215 / Batch09 بسته شد؛ CI #72 موفق
 
 ## وضعیت جاری پس از رفع سؤال 1402 مهر Q2

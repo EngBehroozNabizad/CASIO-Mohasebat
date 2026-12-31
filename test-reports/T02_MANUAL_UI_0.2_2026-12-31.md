@@ -86,3 +86,12 @@ GitHub Actions:
 - T02 Host Regression #90, run ID `53011335368`: SUCCESS; 288 tests OK in 0.192 s; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4; py_compile successful.
 - Both workflows used GitHub-hosted CPython 3.13.18. They validate host behavior and the runtime-selection helper, not actual MicroPython import behavior or the emulator's RUN key.
 - Pending user validation: select T02UI.py in Python File List and press RUN; the first visible prompt must request the number of nodes without manually typing import/run.
+
+
+## Correction: tolerate FX-CG50 builds without `sys` — 2026-12-31
+
+- User reported a runtime error at line 4 because `sys` was not recognized. This is direct evidence that the previous source's unconditional `import sys` is incompatible with the tested calculator Python environment.
+- Removed the unconditional top-level `import sys`. Runtime detection now attempts a guarded local import; if `sys` or implementation metadata is unavailable, it falls back to the calculator runtime label `micropython`. CPython continues to report `cpython` and does not auto-run on ordinary test import.
+- Added host tests for both the missing-`sys` fallback and CPython identification.
+- Expected behavior: RUN imports T02UI in the calculator, fallback identifies the target runtime, and `run()` starts without manually typing a command.
+- Actual calculator/emulator behavior remains pending user execution. Host tests and CI cannot prove that the target's import semantics match this fallback.

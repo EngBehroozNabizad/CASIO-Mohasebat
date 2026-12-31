@@ -33,3 +33,10 @@
 - REV223 read-back شد؛ سپس REV222 با commit `4f68982d66240578f23ea8a10c42a2b7b168736a` حذف شد.
 - fetch مجدد REV222 پاسخ NOT_FOUND داد و فهرست docs فقط `MASTER_REFERENCE_CASIO_REV223.md` را نشان داد.
 - REV223 پس از افزودن این تأییدیه دوباره read-back می‌شود.
+
+
+## Follow-up correction after user runtime error — 2026-12-31
+- User reported that the FX-CG50 Python environment did not recognize `sys` at line 4. The previous unconditional `import sys` was therefore not compatible with the target runtime; previous CPython CI success did not expose this.
+- Removed top-level `import sys`. Added `_runtime_name()` with guarded local import and fallback to `micropython` when `sys` or implementation metadata is unavailable. CPython remains identified as `cpython`.
+- Added two host tests: unavailable-sys fallback and CPython runtime identification.
+- Pending: run full host suite/py_compile in GitHub Actions, then ask user to replace T02UI.py and execute RUN. No target-side success is claimed yet.
