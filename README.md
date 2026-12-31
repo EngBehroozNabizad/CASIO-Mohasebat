@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-31 — Master REV224 / رفع وابستگی T02UI به sys
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 پس از CI و read-back جایگزین REV223 می‌شود؛ REV223 پس از تأیید حذف و fetch مجدد آن NOT_FOUND خواهد شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 پس از CI و read-back جایگزین REV223 شد؛ REV223 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV224 جاری است.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin تأیید شده است؛ RASTA استفاده نشده است.
 - RUN در Python File List در شبیه‌ساز به Shell با دستور `from T02UI import *` می‌رسد؛ علت، اجرا نشدن guard `__main__` هنگام import ماژول بود.
 - اصلاح ثبت‌شده REV224: نسخه REV223 به‌دلیل نبود `sys` در محیط Python ماشین‌حساب خطای خط 4 می‌داد. import بالاسری `sys` حذف و تشخیص runtime به import محافظت‌شده با fallback به MicroPython تغییر داده شد؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود. CIهای #92 و #91 هر دو 290/290 تست و py_compile موفق دارند.

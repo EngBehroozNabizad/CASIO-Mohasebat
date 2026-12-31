@@ -47,3 +47,8 @@
 - T02 Host Regression #91 / ID `53012918583`: SUCCESS; 290 tests in 0.135s; smoke=3/3, advanced=6/6, edge=7/7, benchmark=5/5, stress=4/4; py_compile successful.
 - New tests cover ImportError fallback when sys is unavailable and CPython identification.
 - These workflows used GitHub-hosted CPython; actual calculator RUN behavior remains pending user verification.
+
+## بازنشست REV223 و کنترل Master یکتا
+- REV224 پس از read-back موفق، با commit حذف `770df63479555b521bf0152d160c73ba92f4e748` جایگزین REV223 شد.
+- fetch مجدد REV223 پاسخ NOT_FOUND داد؛ فهرست docs فقط `MASTER_REFERENCE_CASIO_REV224.md` را نشان داد.
+- REV224 با افزودن این تأییدیه دوباره read-back می‌شود.

@@ -1,6 +1,6 @@
 # MASTER_REFERENCE_CASIO_REV224
 
-> **وضعیت جاری REV224 — 2026-12-31:** کاربر گزارش کرد محیط Python ماشین‌حساب در خط 4 ماژول `sys` را نمی‌شناسد؛ REV224 با حذف import بالاسری `sys` و تشخیص runtime با import محافظت‌شده و fallback به MicroPython اصلاح شد. GitHub Actions T02 Ten-Question Regression #92 / Run ID `53012918536`: **290/290 تست موفق** در 0.273s و py_compile موفق؛ T02 Host Regression #91 / Run ID `53012918583`: **290/290 تست موفق** در 0.135s؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق. محیط هر دو workflow میزبان CPython است؛ این نتایج رفتار واقعی Python ماشین‌حساب را ثابت نمی‌کنند. اجرای دوباره T02UI از Python File List با RUN پس از اصلاح هنوز pending است؛ معیار قبولی نمایش prompt تعداد گره‌ها بدون دستور دستی است. REV224 پس از read-back باید جایگزین REV223 شود. سخت‌افزار فیزیکی FX-CG50 آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
+> **وضعیت جاری REV224 — 2026-12-31:** کاربر گزارش کرد محیط Python ماشین‌حساب در خط 4 ماژول `sys` را نمی‌شناسد؛ REV224 با حذف import بالاسری `sys` و تشخیص runtime با import محافظت‌شده و fallback به MicroPython اصلاح شد. GitHub Actions T02 Ten-Question Regression #92 / Run ID `53012918536`: **290/290 تست موفق** در 0.273s و py_compile موفق؛ T02 Host Regression #91 / Run ID `53012918583`: **290/290 تست موفق** در 0.135s؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق. محیط هر دو workflow میزبان CPython است؛ این نتایج رفتار واقعی Python ماشین‌حساب را ثابت نمی‌کنند. REV224 پس از read-back موفق، جایگزین REV223 شد؛ فایل REV223 حذف و fetch آن NOT_FOUND شد و در docs فقط REV224 جاری است. اجرای دوباره T02UI از Python File List با RUN پس از اصلاح هنوز pending است؛ معیار قبولی نمایش prompt تعداد گره‌ها بدون دستور دستی است. سخت‌افزار فیزیکی FX-CG50 آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 > سند مرجع واحد پروژه بررسی و آماده‌سازی ماشین‌حساب برنامه‌پذیر برای آزمون محاسبات عمران
 >
 > **قاعده نام‌گذاری فایل مرجع:** نام فایل ثابت نیست و در هر بازنگری، شماره نسخه در نام فایل افزایش می‌یابد؛ برای مثال:
@@ -14527,3 +14527,9 @@ ALL CHECKS PASSED
 - نوشته و ثبت‌شده: سورس، دو تست جدید، راهنما، گزارش، log، README، PROJECT_STATUS و REV224 در commit `26245c64d9d85118e5832d29b19e7ef585b7231f` ثبت شدند.
 - واقعاً اجراشده: دو workflow فوق با 290/290 تست و py_compile موفق.
 - مستقلاً اعتبارسنجی‌شده: مسیر fallback با شبیه‌سازی ImportError در CPython آزموده شده؛ اجرای RUN در شبیه‌ساز واقعی هنوز توسط کاربر تأیید نشده است.
+
+### 249-7. بازنشست REV223 و تأیید Master یکتا
+- پس از read-back کامل REV224 و کنترل عنوان، محتوای حفظ‌شده، بخش 249، نتایج CI و انتهای فایل، REV223 با commit حذف `770df63479555b521bf0152d160c73ba92f4e748` بازنشست شد.
+- fetch مجدد `docs/MASTER_REFERENCE_CASIO_REV223.md` پاسخ NOT_FOUND داد.
+- فهرست `docs/` بازخوانی شد و فقط `MASTER_REFERENCE_CASIO_REV224.md` به‌عنوان Master وجود دارد.
+- REV224 پس از این ثبت نهایی نیز مجدداً از GitHub بازخوانی می‌شود.

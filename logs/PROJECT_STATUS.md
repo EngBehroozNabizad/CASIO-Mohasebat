@@ -2,7 +2,7 @@
 آخرین به‌روزرسانی: 2026-12-31 — Master REV224 / رفع وابستگی T02UI به sys و CI موفق
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 با نتایج CI ثبت و read-back می‌شود؛ REV223 پس از تأیید حذف خواهد شد.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 با نتایج CI ثبت و read-back شد؛ REV223 پس از آن حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV224 جاری است.
 - مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز admin/push تأیید شده است.
 - کاربر مشاهده کرد RUN در Python File List عبارت `from T02UI import *` را اجرا می‌کند؛ guard `__main__` به همین دلیل فعال نمی‌شد.
 - خطای کاربر در REV223: FX-CG50 Python ماژول `sys` را نمی‌شناسد و نسخه قبلی در خط 4 متوقف شد. اصلاح REV224: حذف import بالاسری `sys` و تشخیص runtime با import محافظت‌شده و fallback به MicroPython؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
