@@ -472,14 +472,14 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
     size = nf + nc
     matrix = _zeros(size)
     rhs_all = [0.0] * size
-    for i, dof_i in _enumerate(free):
+    for i, dof_i in enumerate(free):
         rhs_all[i] = F[dof_i] - sum(K[dof_i][j] * q[j] for j in fixed)
-        for j, dof_j in _enumerate(free):
+        for j, dof_j in enumerate(free):
             matrix[i][j] = K[dof_i][dof_j]
-    for k, item in _enumerate(active):
+    for k, item in enumerate(active):
         element_index, row, c, s, row_free, constraint_rhs = item
         rhs_all[nf+k] = constraint_rhs
-        for j, value in _enumerate(row_free):
+        for j, value in enumerate(row_free):
             matrix[j][nf+k] = value
             matrix[nf+k][j] = value
     solution = solve_linear(matrix, rhs_all)
@@ -487,7 +487,7 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
         q[dof] = value
     axial_forces = {}
     constraint_force = [0.0] * len(F)
-    for k, item in _enumerate(active):
+    for k, item in enumerate(active):
         element_index, row, c, s, row_free, constraint_rhs = item
         axial_force = solution[nf+k]
         axial_forces[element_index] = axial_force
