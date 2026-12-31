@@ -428,6 +428,55 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
     }
 
 
+def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
+    """Solve free DOFs with exact zero-extension frame constraints."""
+    active = []
+    for item in constraints:
+        element_index, row, c, s = item
+        row_free = [row[i] for i in free]
+        row_norm = max([abs(v) for v in row_free] or [0.0])
+        rhs = -sum(row[i] * q[i] for i in fixed)
+        if row_norm <= 1e-12:
+            if abs(rhs) > 1e-10:
+                raise StructuralError("T02 axial constraint conflict")
+            continue
+        active.append((element_index, row, c, s, row_free, rhs))
+    if not active:
+        if free:
+            kff = [[K[i][j] for j in free] for i in free]
+            ff = [F[i] - sum(K[i][j] * q[j] for j in fixed) for i in free]
+            values = solve_linear(kff, ff)
+            for i, value in zip(free, values):
+                q[i] = value
+        return q, {}, [0.0] * len(F)
+    nf, nc = len(free), len(active)
+    size = nf + nc
+    matrix = _zeros(size)
+    rhs_all = [0.0] * size
+    for i, dof_i in _enumerate(free):
+        rhs_all[i] = F[dof_i] - sum(K[dof_i][j] * q[j] for j in fixed)
+        for j, dof_j in _enumerate(free):
+            matrix[i][j] = K[dof_i][dof_j]
+    for k, item in _enumerate(active):
+        element_index, row, c, s, row_free, constraint_rhs = item
+        rhs_all[nf+k] = constraint_rhs
+        for j, value in _enumerate(row_free):
+            matrix[j][nf+k] = value
+            matrix[nf+k][j] = value
+    solution = solve_linear(matrix, rhs_all)
+    for dof, value in zip(free, solution[:nf]):
+        q[dof] = value
+    axial_forces = {}
+    constraint_force = [0.0] * len(F)
+    for k, item in _enumerate(active):
+        element_index, row, c, s, row_free, constraint_rhs = item
+        axial_force = solution[nf+k]
+        axial_forces[element_index] = axial_force
+        for j in range(len(F)):
+            constraint_force[j] += row[j] * axial_force
+    return q, axial_forces, constraint_force
+
+
 def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None, springs=None, rigid_links=None, truss_elements=None, initial_deformations=None, prescribed_displacements=None):
     """Analyze a 2D frame.
 
@@ -680,20 +729,33 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     q = [0.0] * len(F)
     for dof, value in prescribed_values.items():
         q[dof] = value
-    if free:
-        kff = [[K[i][j] for j in free] for i in free]
-        ff = [
-            F[i] - sum(K[i][j] * q[j] for j in fixed_ordered)
-            for i in free
-        ]
-        qf = solve_linear(kff, ff)
-        for i, val in zip(free, qf):
-            q[i] = val
+    axial_constraints = []
+    transform = rigid_data["transform"] if rigid_data is not None else None
+    for eidx, element in _enumerate(elements):
+        axial_enabled = element[5] if len(element) > 5 else True
+        if axial_enabled:
+            continue
+        n1, n2 = element[:2]
+        x1, y1 = nodes[n1]
+        x2, y2 = nodes[n2]
+        length = math.sqrt((x2-x1)*(x2-x1) + (y2-y1)*(y2-y1))
+        c, s = (x2-x1)/length, (y2-y1)/length
+        row = [0.0] * len(K_global)
+        i1, i2 = index[n1], index[n2]
+        row[3*i1], row[3*i1+1] = -c, -s
+        row[3*i2], row[3*i2+1] = c, s
+        if transform is not None:
+            row = [sum(row[k]*transform[k][j] for k in range(len(row)))
+                   for j in range(len(F))]
+        axial_constraints.append((eidx, row, c, s))
+    q, axial_forces, constraint_force = _solve_with_axial_constraints(
+        K, F, free, fixed_ordered, q, axial_constraints
+    )
     if rigid_data is not None:
         u = _mat_vec(rigid_data["transform"], q)
     else:
         u = q
-    reactions_all = [v - f for v, f in zip(_mat_vec(K, q), F)]
+    reactions_all = [v - f + c for v, f, c in zip(_mat_vec(K, q), F, constraint_force)]
     reactions = {nid: tuple(reactions_all[3*solve_index[nid]+j] for j in range(3))
                  for nid in solve_ids
                  if any(abs(reactions_all[3*solve_index[nid]+j]) > 1e-9 for j in range(3))}
@@ -707,6 +769,9 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
                                          active, released, kqq, kqr)
         fl = _mat_vec(kl, ul)
         fl = [fl[j] - member_vectors[eidx][j] for j in range(6)]
+        if eidx in axial_forces:
+            fl[0] -= axial_forces[eidx]
+            fl[3] += axial_forces[eidx]
         end_forces.append(tuple(fl))
     truss_end_forces = []
     for dofs, c, s, axial_stiffness, length, epsilon_0 in truss_data:
