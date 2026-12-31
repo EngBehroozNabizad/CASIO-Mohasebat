@@ -457,6 +457,12 @@ def run():
         _say("Check stability, links, supports, IDs, units and input.")
         return None
     _say("ANALYSIS COMPLETE")
+    indeterminate = result.get("axial_force_indeterminate", [])
+    if indeterminate:
+        _say("WARN: AXIAL FORCE")
+        _say("NOT UNIQUE; FRAMES")
+        for element_index in indeterminate:
+            _say("FRAME", element_index + 1)
     _show_selected(result, node_count, len(elements), len(trusses))
     return result
 
