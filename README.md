@@ -1,19 +1,20 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV229 / تکمیل بارهای محوری و کنترل تعارض قیود
+آخرین به‌روزرسانی: 2026-12-31 — Master REV230 / سازگاری N با گرادیان دما، فنر و خرپا
 
 ## وضعیت جاری
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`. مجوز push/admin تأیید شده است؛ مخزن RASTA استفاده نشده است.
-- Master Reference جاری پس از راستی‌آزمایی: REV229؛ GitHub تنها مرجع Master است و Master در Project Sources یا Library بارگذاری نمی‌شود.
+- Master Reference جاری پس از راستی‌آزمایی: REV230؛ GitHub تنها مرجع Master است و Master در Project Sources یا Library بارگذاری نمی‌شود.
 - قرارداد T02: Y یعنی سختی محوری الاستیک EA/L؛ N یعنی قید دقیق تغییر طول محوری صفر با حفظ انتقال نیروی محوری.
-- کنترل rank قیود در هر دو هسته میزبان و flat calculator فعال است. قیود dependent سازگار در حل displacement حذف و اعضای دارای نیروی محوری نامعین در `axial_force_indeterminate` ثبت می‌شوند؛ قیود ناسازگار خطای کنترل‌شده دارند.
-- T02UI برای نیروهای محوری نامعین هشدار می‌دهد.
-- رگرسیون دقیق Q1 مهر 1402 با N به M/7؛ Q2 قاب الف به |UX5|=2/3 و قاب ب با rigid links و releases به |UX5|=5/6 رسید؛ هر سه در host و flat T02CORE تست شدند.
-- بار محوری متمرکز و خطی متغیر با N نیز تست شدند: تغییرمکان محوری صفر و واکنش/نیروی ابتدا مطابق برآیند بار؛ عضو fully fixed با prescribed displacement ناسازگار با خطای کنترل‌شده رد می‌شود.
-- Host Regression #118 / ID `53035994038`: **313/313 تست موفق**؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
-- Host #116 / ID `53035383590`: 307/307 و همه probeها/compile موفق؛ Ten-Question #105 / ID `53035341456`: 303/303 و py_compile موفق.
+- کنترل rank قیود در هر دو هسته میزبان و flat calculator فعال است؛ قیود dependent سازگار حذف و force recovery نامعین هشدار داده می‌شود.
+- رگرسیون Q1 مهر 1402 با N به M/7؛ Q2 قاب الف به |UX5|=2/3 و قاب ب با rigid links/releases به |UX5|=5/6 رسید.
+- بار محوری uniform، point و linear با N تست شدند؛ تعارض prescribed displacement با قید N رد می‌شود.
+- چهار تست تازه: N با گرادیان دمایی و میانگین صفر (PASS)، رد کرنش حرارتی یکنواخت غیرصفر (PASS)، N با فنر انتقالی قائم (PASS)، و N در سری با خرپای محوری (PASS).
+- **محدودیت مهم:** کرنش حرارتی محوری غیرصفر برای عضو قاب N پشتیبانی نمی‌شود و صریحاً رد می‌شود. گرادیان دمایی با میانگین صفر، به‌عنوان انحنای آزاد خمشی پشتیبانی و تست شده است.
+- Host Regression #120 / ID `53039110655`: **321/321 تست موفق**؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4 و py_compile موفق.
+- Host #119 / ID `53039101382`: 317/317 تست و همه probeها/compile موفق.
 - محیط CI، GitHub-hosted CPython 3.13.18 است؛ اجرای MicroPython/FX-CG50 emulator یا سخت‌افزار واقعی را اثبات نمی‌کند.
-- کارهای باز: N با initial deformation/temperature و spring/truss، benchmark واقعی حافظه/زمان، و regression دستی Q1/Q2 در emulator.
-- مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تکمیل آزمون emulator، از سؤال 3 ادامه می‌یابد.
+- کارهای باز: گسترش حالت‌های ترکیبی، benchmark واقعی حافظه/زمان FX-CG50 و regression دستی Q1/Q2 در emulator.
+- مسیر دستی 54 سؤال: سؤال‌های 1 و 2 طبق گزارش کاربر انجام شده‌اند؛ 52 سؤال باقی است و پس از تأیید emulator، از سؤال 3 ادامه می‌یابد.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
@@ -42,11 +43,11 @@
 ## وضعیت T02
 - نمایه رسمی F01/T02 دارای 55 ردیف است؛ 54 مورد دوبعدی و یک مورد Grillage سه‌بعدی خارج از حل‌گر فعلی.
 - مسیر دستی T02UI: سؤال 1 و دو قاب سؤال 2 از آزمون مهر 1402 طبق گزارش کاربر در emulator حل شده‌اند؛ خروجی خام عددی emulator موجود نیست.
-- N با قید دقیق محوری پیاده‌سازی شده و کنترل رتبه قیود در هر دو هسته انجام می‌شود. عضوهای دارای force recovery غیر یکتا با `axial_force_indeterminate` مشخص می‌شوند و UI هشدار می‌دهد.
-- رگرسیون Q1/Q2 با N دقیق، rigid links و releases موفق است. بار محوری uniform، point و linear نیز تست شده؛ prescribed displacement ناسازگار با N رد می‌شود.
-- Host #118: 313/313 تست؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4 و py_compile موفق. CI میزبان CPython 3.13.18 است.
-- ترکیب N با initial deformation/temperature، springs/truss و مدل‌های پیچیده‌تر هنوز پوشش کامل ندارد؛ benchmark FX-CG50 انجام نشده است.
-- اجرای جدید T02UI/T02CHECK در emulator پس از اصلاح و سخت‌افزار فیزیکی هنوز انجام نشده؛ آمادگی آزمونی تأیید نیست.
+- N با قید دقیق محوری و rank-check در هر دو هسته اجرا می‌شود؛ اعضای دارای force recovery غیر یکتا در خروجی علامت می‌خورند و UI هشدار می‌دهد.
+- رگرسیون Q1/Q2 با N دقیق موفق است؛ بارهای محوری uniform/point/linear با N نیز تست شده‌اند.
+- N با گرادیان دمایی و mean ΔT صفر، فنر انتقالی قائم و عضو خرپایی سری تست شده است. گرمایش یکنواخت با mean ΔT غیرصفر برای قاب N صریحاً رد می‌شود.
+- Host #120: 321/321 تست؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4 و py_compile موفق. CI میزبان CPython 3.13.18 است.
+- benchmark FX-CG50 و اجرای جدید T02UI/T02CHECK در emulator هنوز انجام نشده؛ سخت‌افزار فیزیکی نیز آزمایش نشده است.
 - گزارش فنی: `test-reports/T02_AXIAL_INEXTENSIBILITY_MPC_2026-12-31.md`؛ log: `logs/2026-12-31-t02-emulator-questions-01-02.md`.
 
 
