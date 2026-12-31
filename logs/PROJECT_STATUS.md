@@ -334,3 +334,10 @@ CI Run #72 (52178284445)، Job 161349434400: 226 تست واحد OK؛ T02CHECK=3
 - Executed: no new host test, compile, CI, or emulator run observed yet.
 - Independently validated: no.
 - Next: run host suite and py_compile, inspect CI, then have user launch T02UI directly from Python File List and confirm screen layout.
+
+
+## Master checkpoint — REV222
+- Master جاری: docs/MASTER_REFERENCE_CASIO_REV222.md؛ نسخه کامل از REV221 ساخته و read-back شد.
+- REV221 پس از راستی‌آزمایی REV222 حذف می‌شود؛ تأیید حذف در گام بعد انجام خواهد شد.
+- T02UI: خروجی‌های حداکثر 21 کاراکتر در هر خط؛ prompt ورودی کوتاه؛ روش اجرا از Python File List با RUN.
+- تست میزبان، py_compile و اجرای مستقیم emulator برای این تغییر هنوز انجام نشده‌اند.
