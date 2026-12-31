@@ -1,3 +1,17 @@
+## Checkpoint — T02 near-dependent regression execution setup (2027-01-01)
+- Master Reference در حال ارتقا به REV232 است؛ REV231 فقط پس از read-back کامل REV232 حذف می‌شود.
+- مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat، مالک EngBehroozNabizad، main، push/admin=true.
+- دو تست نزدیک‌وابسته در هر دو suite موجودند؛ solver production از دو گذر modified Gram-Schmidt و threshold فعلی 1e-10 استفاده می‌کند. تغییر solver بدون خروجی تست و شواهد عددی انجام نشد.
+- workflow جدید .github/workflows/t02-host-regression.yml ثبت و read-back شد؛ شامل unittest discovery، T02CHECK، T02ADV، T02EDGE، T02BENCH، T02STRESS و py_compile با CPython 3.13.
+- commit workflow: d4cb64515a57c1be6b812baeaa3b7da7decfcc86 و 814f8c19db05b50e8249df456b74cdc3f0a899df؛ fetch run برای push روی commit دوم خالی برگشت.
+- clone محلی به علت DNS failure برای github.com شکست خورد؛ اجرای suite جدید انجام نشده است.
+- Host #120 / 53039110655 با 321/321 روی commit قدیمی c01f42bc7921078845c661d16db901dbd70f598a اجرا شده و دو تست near-dependent جدید را شامل نمی‌شود.
+- وضعیت شواهد: نوشته/ثبت‌شده بله؛ اجرای واقعی دو تست جدید خیر؛ اعتبارسنجی مستقل مهندسی خیر؛ emulator و سخت‌افزار خیر.
+- گام بعد: اجرای workflow روی HEAD جاری از GitHub Actions UI یا رفع علت عدم trigger؛ دریافت run ID و log؛ رفع هر failure واقعی. سپس sweep عددی و topology tests. مسیر دستی 54 سؤال همچنان 2/54؛ Q3 تا قبولی host و emulator Q1/Q2 متوقف است.
+- گزارش: logs/2027-01-01-t02-near-dependent-execution-setup.md؛ گزارش تست: test-reports/T02_NEAR_DEPENDENT_EXECUTION_SETUP_2027-01-01.md.
+
+---
+
 ## Checkpoint — N-mode thermal curvature, spring and truss compatibility (2026-12-31)
 - Master در حال ارتقا به REV230 بر پایه REV229 است.
 - چهار تست جدید در host و flat calculator افزوده و اجرا شدند:
