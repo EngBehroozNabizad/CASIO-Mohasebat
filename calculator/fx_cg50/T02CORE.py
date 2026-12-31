@@ -481,10 +481,10 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
         for pass_index in range(2):
             for basis, beta in zip(basis_rows, basis_rhs):
                 coefficient = 0.0
-                for j in _range(len(residual)):
-                    coefficient += residual[j] * basis[j]
-                for j in _range(len(residual)):
-                    residual[j] -= coefficient * basis[j]
+                for j, value in _enumerate(residual):
+                    coefficient += value * basis[j]
+                residual = [value - coefficient * basis[j]
+                            for j, value in _enumerate(residual)]
                 residual_rhs -= coefficient * beta
         residual_norm = max([abs(v) for v in residual] or [0.0])
         if residual_norm <= 1e-10:
