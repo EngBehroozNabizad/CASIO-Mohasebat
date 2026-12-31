@@ -429,8 +429,8 @@ def _build_rigid_link_transform(nodes, ids, node_index, rigid_links):
 
 
 def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
-    """Solve free DOFs with exact zero-extension frame constraints."""
-    active = []
+    """Solve exact axial constraints and report non-unique force recovery."""
+    active, indeterminate = [], []
     for item in constraints:
         element_index, row, c, s = item
         row_free = [row[i] for i in free]
@@ -439,8 +439,37 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
         if row_norm <= 1e-12:
             if abs(rhs) > 1e-10:
                 raise StructuralError("T02 axial constraint conflict")
+            indeterminate.append(element_index)
             continue
         active.append((element_index, row, c, s, row_free, rhs))
+    basis_rows, basis_rhs, basis_elements = [], [], []
+    independent = []
+    for item in active:
+        element_index, row, c, s, row_free, constraint_rhs = item
+        scale = max([abs(v) for v in row_free] or [0.0])
+        normalized = [v / scale for v in row_free]
+        residual, residual_rhs = normalized[:], constraint_rhs / scale
+        dependent_elements = []
+        for pass_index in range(2):
+            for basis_index, (basis, beta) in enumerate(zip(basis_rows, basis_rhs)):
+                coefficient = sum(a * b for a, b in zip(residual, basis))
+                if abs(coefficient) > 1e-10:
+                    dependent_elements.append(basis_elements[basis_index])
+                residual = [a - coefficient * b for a, b in zip(residual, basis)]
+                residual_rhs -= coefficient * beta
+        residual_norm = max([abs(v) for v in residual] or [0.0])
+        if residual_norm <= 1e-10:
+            if abs(residual_rhs) > 1e-9 * max(1.0, abs(constraint_rhs / scale)):
+                raise StructuralError("T02 axial constraint conflict")
+            indeterminate.append(element_index)
+            indeterminate.extend(dependent_elements)
+            continue
+        basis_rows.append([v / residual_norm for v in residual])
+        basis_rhs.append(residual_rhs / residual_norm)
+        basis_elements.append(element_index)
+        independent.append(item)
+    active = independent
+    indeterminate = sorted(set(indeterminate))
     if not active:
         if free:
             kff = [[K[i][j] for j in free] for i in free]
@@ -448,31 +477,7 @@ def _solve_with_axial_constraints(K, F, free, fixed, q, constraints):
             values = solve_linear(kff, ff)
             for i, value in zip(free, values):
                 q[i] = value
-        return q, {}, [0.0] * len(F)
-
-    # Check row rank before assembling the saddle-point system. A dependent
-    # constraint leaves individual Lagrange multipliers/member axial forces
-    # non-unique; reject it instead of returning an arbitrary force split.
-    basis_rows, basis_rhs = [], []
-    for item in active:
-        row_free, constraint_rhs = item[4], item[5]
-        scale = max([abs(v) for v in row_free] or [0.0])
-        normalized = [v / scale for v in row_free]
-        residual = normalized[:]
-        residual_rhs = constraint_rhs / scale
-        for pass_index in range(2):
-            for basis, beta in zip(basis_rows, basis_rhs):
-                coefficient = sum(a * b for a, b in zip(residual, basis))
-                residual = [a - coefficient * b for a, b in zip(residual, basis)]
-                residual_rhs -= coefficient * beta
-        residual_norm = max([abs(v) for v in residual] or [0.0])
-        if residual_norm <= 1e-10:
-            if abs(residual_rhs) > 1e-9 * max(1.0, abs(constraint_rhs / scale)):
-                raise StructuralError("T02 axial constraint conflict")
-            raise StructuralError("T02 axial force indeterminate")
-        basis_rows.append([v / residual_norm for v in residual])
-        basis_rhs.append(residual_rhs / residual_norm)
-
+        return q, {}, [0.0] * len(F), indeterminate
     nf, nc = len(free), len(active)
     size = nf + nc
     matrix = _zeros(size)
@@ -772,7 +777,7 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
             row = [sum(row[k]*transform[k][j] for k in range(len(row)))
                    for j in range(len(F))]
         axial_constraints.append((eidx, row, c, s))
-    q, axial_forces, constraint_force = _solve_with_axial_constraints(
+    q, axial_forces, constraint_force, axial_force_indeterminate = _solve_with_axial_constraints(
         K, F, free, fixed_ordered, q, axial_constraints
     )
     if rigid_data is not None:
@@ -823,7 +828,8 @@ def analyze(nodes, elements, restraints, loads, member_loads=None, releases=None
     result = {"displacements": displacements, "reactions": reactions,
               "element_end_forces_local": end_forces,
               "truss_end_forces_local": truss_end_forces,
-              "global_stiffness": K_global, "spring_forces": spring_forces}
+              "global_stiffness": K_global, "spring_forces": spring_forces,
+              "axial_force_indeterminate": axial_force_indeterminate}
     if rigid_data is not None:
         result["rigid_link_stiffness"] = K
     return result
