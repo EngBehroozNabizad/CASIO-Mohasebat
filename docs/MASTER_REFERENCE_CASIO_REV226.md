@@ -1,4 +1,4 @@
-# MASTER_REFERENCE_CASIO_REV225
+# MASTER_REFERENCE_CASIO_REV226
 
 > **وضعیت جاری REV225 — 2026-12-31:** کاربر گزارش کرد محیط Python ماشین‌حساب در خط 4 ماژول `sys` را نمی‌شناسد؛ REV224 با حذف import بالاسری `sys` و تشخیص runtime با import محافظت‌شده و fallback به MicroPython اصلاح شد. GitHub Actions T02 Ten-Question Regression #92 / Run ID `53012918536`: **290/290 تست موفق** در 0.273s و py_compile موفق؛ T02 Host Regression #91 / Run ID `53012918583`: **290/290 تست موفق** در 0.135s؛ smoke 3/3، advanced 6/6، edge 7/7، benchmark 5/5، stress 4/4 و py_compile موفق. محیط هر دو workflow میزبان CPython است؛ این نتایج رفتار واقعی Python ماشین‌حساب را ثابت نمی‌کنند. REV224 پس از read-back موفق، جایگزین REV223 شد؛ فایل REV223 حذف و fetch آن NOT_FOUND شد و در docs فقط REV224 جاری است. اجرای دوباره T02UI از Python File List با RUN پس از اصلاح هنوز pending است؛ معیار قبولی نمایش prompt تعداد گره‌ها بدون دستور دستی است. سخت‌افزار فیزیکی FX-CG50 آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 > سند مرجع واحد پروژه بررسی و آماده‌سازی ماشین‌حساب برنامه‌پذیر برای آزمون محاسبات عمران
