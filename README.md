@@ -1,5 +1,5 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV226 / checkpoint دو سؤال اول و اصلاح axial deformation
+آخرین به‌روزرسانی: 2026-12-31 — Master REV227 / checkpoint دو سؤال اول و اصلاح axial deformation
 
 ## وضعیت جاری
 - Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV226.md`؛ REV226 پس از read-back جایگزین REV225 می‌شود؛ بازنشست REV225 پس از راستی‌آزمایی نسخه جدید انجام می‌شود.
@@ -336,3 +336,13 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - گزارش نشست: logs/2026-12-31-t02-emulator-questions-01-02.md.
 - گزارش آزمون دستی: test-reports/T02_EMULATOR_QUESTIONS_01_02_2026-12-31.md.
 - Include axial deformation: گزینه N در T02CORE فعلی EA/L را صفر می‌کند؛ هدف اصلاح، قید دقیق تغییر طول محوری صفر با حفظ نیروی محوری است. روش/پیاده‌سازی/تست هنوز انجام نشده است.
+
+
+## Include axial deformation — پیاده‌سازی اولیه در دست اعتبارسنجی
+- Y: سختی محوری الاستیک EA/L فعال است.
+- N: قید دقیق صفر بودن تغییر طول محوری با ضرایب لاگرانژ اعمال می‌شود؛ عضو همچنان نیروی محوری منتقل می‌کند.
+- تغییر در src/casio_structural/frame2d.py و calculator/fx_cg50/T02CORE.py ثبت شده است.
+- سه تست مستقل برای قید محوری، حفظ خمش و حالت Y افزوده شد.
+- CI نهایی: T02 Host Regression Run ID 53033589061 و T02 Ten-Question Regression Run ID 53033589108؛ هر دو 293/293 تست و py_compile موفق. محیط CPython 3.13.18 است.
+- محدودیت‌های rank-deficient constraints، force recovery در قیود fully-fixed و benchmark/اجرای emulator هنوز بازند؛ این اصلاح هنوز تأیید نهایی یا تأیید سخت‌افزاری نیست.
+- مسیر حل دستی سؤال‌ها پس از سؤال ۲ متوقف است؛ پس از regression کامل و اجرای emulator، از سؤال ۳ ادامه می‌یابد.
