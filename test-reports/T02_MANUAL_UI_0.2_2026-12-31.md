@@ -58,3 +58,13 @@ GitHub Actions:
 - Added a host regression test asserting that every line emitted by the display helper is at most 21 characters.
 - The 21-character width is a conservative implementation target based on the user's emulator screenshot; exact glyph capacity and behavior still require visual confirmation on the user's emulator.
 - This commit records implementation only. No local host test, py_compile, GitHub Actions run, or new emulator execution has yet been observed for this display update.
+
+
+## Host CI after display update
+- T02 Ten-Question Regression run #90, run ID 53008212629: SUCCESS.
+- Full host suite: 287 tests, OK (0.198 s).
+- The new test_display_output_is_wrapped_to_21_columns passed.
+- py_compile step included calculator/fx_cg50/T02CORE.py, T02UI.py, T02RUN.py, tests/test_t02_manual_ui.py and the T02 historical regression suites; step completed successfully.
+- T02 Host Regression run #89, ID 53008196164: SUCCESS; 286 tests OK and its existing smoke/compile steps passed. Run #90 is the run that includes the new display-width test.
+- Environment: GitHub-hosted CPython; this does not validate MicroPython runtime or actual emulator screen fit.
+- Still pending: direct RUN launch and visual inspection by user in Windows FX-CG50 emulator; physical calculator not tested.
