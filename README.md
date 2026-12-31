@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV224 / رفع وابستگی T02UI به sys
+آخرین به‌روزرسانی: 2026-12-31 — Master REV226 / checkpoint دو سؤال اول و اصلاح axial deformation
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 پس از CI و read-back جایگزین REV223 شد؛ REV223 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV224 جاری است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV226.md`؛ REV226 پس از read-back جایگزین REV225 می‌شود؛ بازنشست REV225 پس از راستی‌آزمایی نسخه جدید انجام می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin تأیید شده است؛ RASTA استفاده نشده است.
 - RUN در Python File List در شبیه‌ساز به Shell با دستور `from T02UI import *` می‌رسد؛ علت، اجرا نشدن guard `__main__` هنگام import ماژول بود.
 - اصلاح ثبت‌شده REV224: نسخه REV223 به‌دلیل نبود `sys` در محیط Python ماشین‌حساب خطای خط 4 می‌داد. import بالاسری `sys` حذف و تشخیص runtime به import محافظت‌شده با fallback به MicroPython تغییر داده شد؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود. CIهای #92 و #91 هر دو 290/290 تست و py_compile موفق دارند.
@@ -10,7 +10,7 @@
 - GitHub Actions T02 Host Regression #91 / ID `53012918583`: 290/290 تست میزبان موفق در 0.135s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile موفق.
 - چهار تست UI در suite میزبان اجرا می‌شوند؛ تست جدید سیاست auto-run سه حالت script، MicroPython import و CPython import را کنترل می‌کند.
 - نتایج فوق فقط اجرای GitHub-hosted CPython 3.13.18 هستند؛ اجرای واقعی MicroPython در emulator پس از اصلاح هنوز انجام نشده و باید توسط کاربر تأیید شود.
-- معیار گام بعد پس از ثبت و CI: جایگزینی T02UI.py و انتخاب آن از Python File List با RUN؛ باید بدون تایپ دستور دستی، مستقیماً درخواست تعداد گره‌ها ظاهر شود. اجرای این اصلاح هنوز توسط کاربر تأیید نشده است.
+- اجرای مستقیم T02UI.py با RUN توسط کاربر تأیید شده است؛ سؤال ۱ مهر ۱۴۰۲ و هر دو قاب سؤال ۲ مهر ۱۴۰۲ با گزارش انطباق موفق اجرا شده‌اند. مسیر 54 سؤال پس از سؤال ۲ موقتاً متوقف است؛ بازگشت از سؤال ۳ پس از اصلاح Include axial deformation.
 - T02CORE پوشش سؤال‌محور 54/55 سؤال دوبعدی دارد (53 عددی + یک مفهومی)؛ این آمار معادل پوشش end-to-end رابط نیست. Grillage سه‌بعدی خارج از دامنه است.
 - سقف‌های موقت رابط: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
 - سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
@@ -46,7 +46,7 @@
 - سؤال 1404 دی Q9: بار مرده شیبدار با ضریب هندسی 1/cos(alpha) وارد شد؛ نسبت خیز با T02 و ترکیب بهره‌برداری D+0.5S طبق مبحث 6، بند 6-2-5-1 کنترل شد.
 - سؤال 1404 دی Q56: جابه‌جایی 2M0L²/(3EI)؛ Q58: qL³/(64EI)؛ Q60: 4PL/3؛ سؤال 1404 خرداد Q34: PL³/(3EI)؛ سؤال 1405 آبان Q20: 6M/(7L). خروجی‌های واقعی و فرض‌های مدل در گزارش Batch10 آمده‌اند.
 - Q60 اسفند 1402 مفهومی است؛ پاسخنامه گزینه B را می‌دهد و به مدل عددی T02CORE تبدیل نشده است.
-- برخی مدل‌ها برای حذف تغییر طول محوری از A بزرگ و برای اعضای صلب از EI بزرگ استفاده می‌کنند؛ این‌ها فرض‌های عددی مستندند و باید در ممیزی مهندسی جداگانه بررسی شوند.
+- ممیزی Include axial deformation: در T02CORE فعلی N سختی محوری EA/L را صفر می‌کند، نه اینکه تغییر طول محوری را با حفظ انتقال نیروی محوری مقید کند. استفاده از A بزرگ در سؤال ۲ تقریب عددی بوده است. اصلاح دقیق در جریان است؛ تا قبولی regression پذیرفته نیست.
 - T02CORE اصلی در Batch10 تغییر نکرد؛ فقط مدل‌های سؤال‌محور و workflow رگرسیون به‌روزرسانی شدند.
 - CI میزبان جایگزین شبیه‌ساز رسمی Windows یا سخت‌افزار FX-CG50 نیست؛ ماشین‌حساب فیزیکی هنوز خریداری نشده و T02 برای استفاده آزمونی تأیید نیست.
 
@@ -327,3 +327,12 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - User confirmed direct RUN now opens the node-count prompt without manual import/run.
 - User completed 1402 Mehr Q1 using T02UI and reported the requested support reaction matched the expected official answer. Raw numeric output was not supplied in this session, so no independent numeric revalidation is claimed.
 - In that idealization, B UX/UY constraints enforce zero axial extension for the vertical and horizontal members; they are kinematic constraints, not a physical support. RZ is nodal rotation; Mz is its conjugate moment, while UX/UY pair with Fx/Fy.
+
+
+## Checkpoint حل دستی و توقف کنترل‌شده — 2026-12-31
+- سؤال ۱ مهر ۱۴۰۲: کاربر اجرای T02UI در emulator و انطباق واکنش هدف را گزارش کرد؛ مقدار خام در گفتگو ثبت نشده است.
+- سؤال ۲ مهر ۱۴۰۲: کاربر هر دو قاب الف و ب را در دو اجرای T02UI اجرا کرد و انطباق دقیق با هدف‌های |UX5|=2/3 و |UX5|=5/6 را گزارش کرد.
+- طبق گزارش کاربر، 2 از 54 سؤال دستی تکمیل شده و 52 سؤال باقی است. نقطه بازگشت پس از کار فنی: سؤال ۳.
+- گزارش نشست: logs/2026-12-31-t02-emulator-questions-01-02.md.
+- گزارش آزمون دستی: test-reports/T02_EMULATOR_QUESTIONS_01_02_2026-12-31.md.
+- Include axial deformation: گزینه N در T02CORE فعلی EA/L را صفر می‌کند؛ هدف اصلاح، قید دقیق تغییر طول محوری صفر با حفظ نیروی محوری است. روش/پیاده‌سازی/تست هنوز انجام نشده است.
