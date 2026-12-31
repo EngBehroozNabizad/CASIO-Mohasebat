@@ -38,4 +38,4 @@
 - Emulator / physical FX-CG50: no.
 
 ## Next
-Run the new workflow on current main (or enable/dispatch it from GitHub UI), capture run ID and complete logs, then resolve any failures. Keep manual Q3 paused until host regression and emulator Q1/Q2 checks pass.
+Host Regression #9 has now completed successfully on commit 42704efa8cc429660cc8cf04832b9b43b9d8ffa8 (325/325, all probes, py_compile). Next: run T02CHECK and targeted Q1/Q2 on the Windows FX-CG50 emulator. Keep manual Q3 paused until emulator confirmation.
