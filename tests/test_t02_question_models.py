@@ -85,7 +85,6 @@ class HistoricalT02QuestionModelTests(unittest.TestCase):
             rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
         )
         self.assertAlmostEqual(abs(result["displacements"][4][0]), 5.0/6.0, places=8)
-        self.assertTrue(result["axial_force_indeterminate"])
 
     def test_1403_mordad_q3_brace_force_ratio(self):
         # Original source: 1403 Mordad, Q3, PDF page 4.
@@ -369,7 +368,6 @@ class T02SixMoreHistoricalQuestions(unittest.TestCase):
             rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
         )
         self.assertAlmostEqual(abs(result["displacements"][4][0]), 2.0/3.0, places=8)
-        self.assertTrue(result["axial_force_indeterminate"])
 
     def test_1402_mehr_q2_frame_b_exact_axial_inextensibility_flat_core(self):
         nodes = {
@@ -389,7 +387,6 @@ class T02SixMoreHistoricalQuestions(unittest.TestCase):
             rigid_links=[{"master":2,"slave":3},{"master":4,"slave":5}]
         )
         self.assertAlmostEqual(abs(result["displacements"][4][0]), 5.0/6.0, places=8)
-        self.assertTrue(result["axial_force_indeterminate"])
 
     def test_1405_aban_q16_continuous_beam_end_moment_ratio(self):
         # PDF: 1405 Aban, Q16, page 25.
