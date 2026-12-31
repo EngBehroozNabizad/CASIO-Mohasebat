@@ -1195,18 +1195,22 @@ class Frame2DTests(unittest.TestCase):
 
 
 
-    def test_dependent_axial_constraints_reject_nonunique_member_forces(self):
+    def test_dependent_axial_constraints_flag_nonunique_member_forces(self):
         nodes = {0:(0.0,0.0), 1:(4.0,0.0)}
         elements = [
             (0,1,2000.0,3.0,2.0,False),
             (0,1,2000.0,3.0,2.0,False),
         ]
-        with self.assertRaisesRegex(StructuralError, "axial force indeterminate"):
-            analyze(
-                nodes, elements,
-                {0:(True,True,True), 1:(False,True,True)},
-                {1:(10.0,0.0,0.0)}
-            )
+        result = analyze(
+            nodes, elements,
+            {0:(True,True,True), 1:(False,True,True)},
+            {1:(10.0,0.0,0.0)}
+        )
+        self.assertEqual(result["axial_force_indeterminate"], [0, 1])
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        # The selected independent multiplier is only one valid force split.
+        self.assertAlmostEqual(result["element_end_forces_local"][0][3], 10.0, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][1][3], 0.0, places=9)
 
     def test_independent_axial_constraints_remain_solvable(self):
         nodes = {0:(0.0,0.0), 1:(4.0,0.0), 2:(0.0,3.0)}
