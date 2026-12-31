@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV222 / سازگاری نمایشگر T02UI
+آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار RUN
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV221.md`؛ REV221 از REV220 کامل ساخته و read-back شد؛ سپس REV220 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV221 جاری است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV222.md`؛ REV222 در docs موجود است. README و PROJECT_STATUS قبلی به‌اشتباه REV221 را جاری اعلام می‌کردند؛ این ناسازگاری در checkpoint بعدی اصلاح می‌شود.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin کنترل شده؛ RASTA استفاده نشده است.
 - T02UI نسخه 0.2 همه گروه‌های ورودی موجود در API فعلی T02CORE را از مسیر تعاملی ارائه می‌کند: frame، truss، release، nodal/member loads، spring، rigid link، initial strain/curvature/temperature و prescribed displacement.
 - خروجی UI شامل displacement، reaction، frame/truss end forces، spring forces و نسبت دو مقدار اسکالر انتخابی است.
@@ -14,7 +14,7 @@
 - Grillage سه‌بعدی 1401 شهریور Q4 خارج از حل‌گر 2D است. سؤال مفهومی نیز خروجی عددی از solver نمی‌گیرد.
 - سقف‌های رابط موقت‌اند: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
 - راهنمای نسخه 0.2: `docs/T02_MANUAL_INPUT_GUIDE.md`؛ گزارش CI و محدودیت‌ها: `test-reports/T02_MANUAL_UI_0.2_2026-12-31.md`؛ log نشست: `logs/2026-12-31-t02-manual-ui-02.md`.
-- گام بعد: اجرای T02UI در Windows FX-CG50 emulator با مدل طره، سپس بازسازی و کنترل ورودی end-to-end هر 54 سؤال دوبعدی.
+- اصلاح اجرای مستقیم: RUN در شبیه‌ساز فرمان `from T02UI import *` را اجرا می‌کند؛ guard قبلی `__main__` به همین دلیل فعال نمی‌شد. تغییر auto-run برای MicroPython ثبت شده و CI/اجرای مجدد emulator در انتظار است. گام بعد پس از CI، اجرای T02UI با RUN بدون تایپ دستور دستی است؛ سپس مدل طره و بازسازی 54 سؤال.
 
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 

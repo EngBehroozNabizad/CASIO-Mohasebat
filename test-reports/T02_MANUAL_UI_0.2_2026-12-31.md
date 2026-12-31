@@ -68,3 +68,13 @@ GitHub Actions:
 - T02 Host Regression run #89, ID 53008196164: SUCCESS; 286 tests OK and its existing smoke/compile steps passed. Run #90 is the run that includes the new display-width test.
 - Environment: GitHub-hosted CPython; this does not validate MicroPython runtime or actual emulator screen fit.
 - Still pending: direct RUN launch and visual inspection by user in Windows FX-CG50 emulator; physical calculator not tested.
+
+
+## اصلاح مسیر اجرای RUN در FX-CG50 — 2026-12-31
+
+- مشاهده واقعی کاربر: پس از انتخاب RUN، محیط Shell عبارت `from T02UI import *` را نشان داد؛ بنابراین فایل به‌صورت ماژول import می‌شود و `__name__` برابر `__main__` نیست.
+- علت: guard قبلی `if __name__ == "__main__": run()` در مسیر import اجرا نمی‌شود.
+- اصلاح سورس: تابع `_should_autorun` در حالت اجرای اسکریپت یا زمانی که `sys.implementation.name == "micropython"` باشد، `run()` را فعال می‌کند. در CPython، import عادی همچنان بدون شروع تعاملی باقی می‌ماند.
+- تست میزبان جدید سیاست اجرای اسکریپت، import در MicroPython و import در CPython را جدا کنترل می‌کند.
+- وضعیت در لحظه ثبت: سورس و تست نوشته شده‌اند؛ اجرای میزبان/CI و اجرای مجدد در emulator هنوز pending است.
+- اجرای مستقیم MicroPython در emulator هنوز باید توسط کاربر تأیید شود؛ CI میزبان به‌تنهایی رفتار کلید RUN را اثبات نمی‌کند.

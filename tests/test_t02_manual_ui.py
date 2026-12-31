@@ -33,6 +33,10 @@ class TestT02ManualInput(unittest.TestCase):
         self.assertIn("ANALYSIS COMPLETE", output.getvalue())
         self.assertIn("FRAME END FORCES", output.getvalue())
 
+    def test_autorun_policy_supports_fx_cg50_import_launch(self):
+        self.assertTrue(T02UI._should_autorun("__main__", "cpython"))
+        self.assertTrue(T02UI._should_autorun("T02UI", "micropython"))
+        self.assertFalse(T02UI._should_autorun("T02UI", "cpython"))
     def test_display_output_is_wrapped_to_21_columns(self):
         output = io.StringIO()
         with contextlib.redirect_stdout(output):

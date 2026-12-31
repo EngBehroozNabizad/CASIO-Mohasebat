@@ -1,6 +1,7 @@
 # General manual-entry interface for the T02 2D structural solver.
 # Keep this file beside T02CORE.py in the FX-CG50 Python folder.
 import math
+import sys
 from T02CORE import analyze
 
 
@@ -461,5 +462,14 @@ def run():
     return result
 
 
-if __name__ == "__main__":
+def _should_autorun(module_name, implementation_name):
+    # FX-CG50 Python File List launches a file by importing it.
+    # In that case __name__ is the module name, not __main__.
+    return (module_name == "__main__"
+            or implementation_name == "micropython")
+
+_runtime = getattr(sys, "implementation", None)
+_runtime_name = getattr(_runtime, "name", "")
+
+if _should_autorun(__name__, _runtime_name):
     run()

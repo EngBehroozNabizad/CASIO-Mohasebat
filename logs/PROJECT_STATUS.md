@@ -1,26 +1,22 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV221 / T02UI نسخه 0.2 و CI میزبان موفق
+آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار واقعی RUN
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV221.md`؛ REV221 کامل read-back شد؛ REV220 پس از تأیید حذف و fetch آن NOT_FOUND شد؛ فقط REV221 در docs باقی است.
-- مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز نوشتن کنترل شده؛ RASTA استفاده نشده است.
-- T02UI اکنون ورودی frame/truss، release، قیود و بارهای گره‌ای، بارهای عضوی محلی، spring، rigid link، initial strain/curvature/temperature و prescribed displacement دارد.
-- خروجی: جابه‌جایی، واکنش، نیروهای انتهایی frame/truss، نیروی فنر و نسبت دو مقدار خام انتخابی.
-- GitHub Actions T02 Ten-Question Regression #88 / ID `53001613527`: 286 tests OK در 0.179 s؛ py_compile موفق؛ CPython 3.13.18.
-- GitHub Actions T02 Host Regression #88 / ID `53001613448`: SUCCESS؛ probeهای موجود T02 و stress sweep موفق.
-- تست‌های UI: 3/3 PASS؛ مدل طره با جابه‌جایی/چرخش کنترل‌شده و دو تست parser/API-forwarding.
-- این تست‌ها میزبان‌اند. اجرای T02UI در شبیه‌ساز Windows و سخت‌افزار فیزیکی انجام نشده است.
-- پوشش سؤال‌محور قبلی T02CORE: 54/55 دوبعدی (53 تست عددی مستقیم + یک سؤال مفهومی)؛ این آمار به معنی اجرای end-to-end هر 54 سؤال از مسیر T02UI نیست.
-- Grillage سه‌بعدی 1401 شهریور Q4 خارج از دامنه حل‌گر دوبعدی است.
-- سقف‌های موقت رابط: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر، 12 rigid link؛ هیچ‌یک حداکثر ظرفیت تأییدشده سخت‌افزار نیست.
-- فایل‌ها: `calculator/fx_cg50/T02UI.py`، `tests/test_t02_manual_ui.py`، `docs/T02_MANUAL_INPUT_GUIDE.md`، `test-reports/T02_MANUAL_UI_0.2_2026-12-31.md`، `logs/2026-12-31-t02-manual-ui-02.md`.
-- گام بعد: اجرای T02UI در Windows FX-CG50 emulator با مدل طره؛ سپس بازسازی end-to-end هر 54 سؤال و benchmark مدل‌ها.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV222.md`؛ REV222 در docs موجود است. متن قبلی این فایل به‌اشتباه REV221 را جاری اعلام کرده بود.
+- مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز admin/push تأیید شده است.
+- کاربر تأیید کرد RUN در Python File List به اجرای `from T02UI import *` و ورود به Shell منجر می‌شود؛ guard مبتنی بر `__name__ == "__main__"` اجرا نمی‌شود.
+- اصلاح ثبت‌شده: auto-run هنگام اجرای script یا import در MicroPython؛ import عادی در CPython برای تست‌ها نباید run تعاملی را آغاز کند.
+- تست جدید سیاست auto-run به تست‌های UI افزوده شد؛ full suite اکنون انتظاراً 288 تست دارد، اما اجرای آن هنوز pending است.
+- ورودی/خروجی T02UI نسخه 0.2 و wrapper نمایش 21 کاراکتری حفظ شده‌اند.
+- CI قبلی #90 با 287 تست و py_compile موفق، مربوط به قبل از اصلاح auto-run است و نتیجه اصلاح جدید محسوب نمی‌شود.
+- شبیه‌ساز Windows هنوز پس از اصلاح auto-run اجرا نشده؛ سخت‌افزار فیزیکی نیز آزمون نشده است.
+- پوشش 54/55 سؤال دوبعدی همچنان پوشش سؤال‌محور T02CORE است، نه پوشش end-to-end رابط.
+- گام بعد: بررسی CI جدید، سپس اجرای T02UI از Python File List با RUN و بدون تایپ دستور دستی؛ معیار قبولی، نمایش درخواست تعداد گره‌ها است.
 
 ## تفکیک وضعیت
-1. نوشته و ثبت‌شده: تست Batch10، گزارش، log، README، PROJECT_STATUS و Master REV218 در GitHub ثبت و read-back شدند.
-2. واقعاً اجراشده: CI #83 با 280/280 تست و py_compile موفق روی CPython 3.13.18.
-3. مستقلاً کنترل‌شده: شش خروجی عددی با روابط و مقادیر پاسخ تشریحی مقایسه شدند؛ این تطبیق در چارچوب فرض‌های مدل است و اعتبارسنجی مستقل جامع یا آزمون سخت‌افزار نیست.
-
+1. نوشته و ثبت‌شده: اصلاح T02UI، تست سیاست اجرا، راهنما، گزارش و log این نشست.
+2. واقعاً اجراشده: تا زمان این checkpoint هنوز اجرای تست/compile/CI جدید مشاهده نشده است.
+3. مستقلاً اعتبارسنجی‌شده: هنوز رفتار MicroPython و RUN پس از اصلاح تأیید نشده است.
 آخرین به‌روزرسانی: 2026-12-29 — Master REV215 / Batch09 بسته شد؛ CI #72 موفق
 
 ## وضعیت جاری پس از رفع سؤال 1402 مهر Q2
