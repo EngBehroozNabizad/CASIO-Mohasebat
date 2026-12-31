@@ -190,8 +190,10 @@ def _show_selected(result, node_count, frame_count, truss_count):
                 element = _truss_id("Truss ID: ", truss_count)
                 print(result["truss_end_forces_local"][element])
         elif choice == 6:
-            for index, spring in enumerate(result["spring_forces"]):
-                print("SPRING", index + 1, spring)
+            spring_index = 0
+            for spring in result["spring_forces"]:
+                spring_index += 1
+                print("SPRING", spring_index, spring)
         else:
             print("Numerator:")
             numerator = _value_from_result(
