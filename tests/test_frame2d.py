@@ -1251,6 +1251,47 @@ class Frame2DTests(unittest.TestCase):
         self.assertAlmostEqual(result["element_end_forces_local"][0][0], -q*length, places=9)
         self.assertAlmostEqual(result["element_end_forces_local"][0][3], 0.0, places=9)
 
+    def test_inextensible_frame_with_point_axial_member_load(self):
+        length, load, location = 4.0, 100.0, 1.5
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,2000.0,3.0,2.0,False)],
+            {0:(True,True,True), 1:(False,True,True)},
+            {},
+            member_loads=[{"element":0,"type":"point_local",
+                           "x":location,"px":load}]
+        )
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(result["reactions"][0][0], -load, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][0], -load, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][3], 0.0, places=9)
+
+    def test_inextensible_frame_with_linear_axial_member_load(self):
+        length, q0, q1 = 4.0, 20.0, 60.0
+        resultant = length * (q0 + q1) / 2.0
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,2000.0,3.0,2.0,False)],
+            {0:(True,True,True), 1:(False,True,True)},
+            {},
+            member_loads=[{"element":0,"type":"linear_local",
+                           "qx0":q0,"qx1":q1}]
+        )
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(result["reactions"][0][0], -resultant, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][0], -resultant, places=9)
+        self.assertAlmostEqual(result["element_end_forces_local"][0][3], 0.0, places=9)
+
+    def test_inconsistent_fully_fixed_axial_constraint_is_rejected(self):
+        with self.assertRaisesRegex(StructuralError, "axial constraint conflict"):
+            analyze(
+                {0:(0.0,0.0), 1:(4.0,0.0)},
+                [(0,1,2000.0,3.0,2.0,False)],
+                {0:(True,True,True), 1:(True,True,True)},
+                {},
+                prescribed_displacements=[{"node":1,"dof":"ux","value":0.01}]
+            )
+
     def test_fully_fixed_inextensible_member_flags_ambiguous_axial_force(self):
         result = analyze(
             {0:(0.0,0.0), 1:(4.0,0.0)},
