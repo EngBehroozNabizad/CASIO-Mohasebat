@@ -347,3 +347,9 @@ Q32 (صفحه 41، F06/T32) و Q50 (صفحه 71، F05/T49) نیز بازبینی
 - CI نهایی: T02 Host Regression Run ID 53033589061 و T02 Ten-Question Regression Run ID 53033589108؛ هر دو 293/293 تست و py_compile موفق. محیط CPython 3.13.18 است.
 - محدودیت‌های rank-deficient constraints، force recovery در قیود fully-fixed و benchmark/اجرای emulator هنوز بازند؛ این اصلاح هنوز تأیید نهایی یا تأیید سخت‌افزاری نیست.
 - مسیر حل دستی سؤال‌ها پس از سؤال ۲ متوقف است؛ پس از regression کامل و اجرای emulator، از سؤال ۳ ادامه می‌یابد.
+
+
+## Exact axial-constraint numerical boundary — 2027-01-01
+- Added paired host/flat-core regression cases for nearly dependent compatible and incompatible axial constraints.
+- These are written tests only; actual project-suite execution is pending. No solver threshold was changed and no pass is claimed.
+- See logs/2027-01-01-t02-axial-near-dependency.md and test-reports/T02_AXIAL_NEAR_DEPENDENCY_2027-01-01.md.
