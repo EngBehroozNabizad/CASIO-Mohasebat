@@ -1,0 +1,50 @@
+# T02 manual input UI — expanded solver API coverage 0.2
+
+Date: 2026-12-31
+Repository: `EngBehroozNabizad/CASIO-Mohasebat` / `main`
+Source commit under test: `856557a0d813e478301f89f3adb7db54a999bc28`
+
+## Implementation
+`calculator/fx_cg50/T02UI.py` now exposes the supported `T02CORE.analyze` inputs:
+- 2D nodes and frame members with E/A/I and axial-deformation toggle.
+- Independent axial truss members (E/A).
+- Frame end rotational releases.
+- UX/UY/RZ restraints and nodal Fx/Fy/Mz.
+- Uniform, linearly varying and point local frame-member loads (including local couple).
+- Grounded translational springs at a user-entered direction angle and rotational springs.
+- Exact rigid links using master/slave node IDs.
+- Frame/truss initial axial strain; frame initial curvature.
+- Temperature input converted to the core's documented strain/curvature fields.
+- Prescribed displacement/rotation at a restrained DOF.
+- Output views for displacements, reactions, frame/truss end forces, spring forces and ratio of two selected scalar results.
+
+No historical answer or question model is embedded in the program.
+
+## Tests actually executed
+GitHub Actions:
+- T02 Ten-Question Regression run #88, run ID `53001613527`, commit `856557a0d813e478301f89f3adb7db54a999bc28`: SUCCESS.
+- Full host suite: `python -m unittest discover -s tests -v`; 286 tests, OK (0.179 s).
+- `python -m py_compile calculator/fx_cg50/T02CORE.py tests/test_t02_question_models.py tests/test_t02_batch06.py tests/test_t02_batch07.py tests/test_t02_batch08.py tests/test_t02_batch09.py tests/test_t02_batch10.py calculator/fx_cg50/T02RUN.py calculator/fx_cg50/T02UI.py tests/test_t02_manual_ui.py`: completed successfully.
+- T02 Host Regression run #88, run ID `53001613448`: SUCCESS; existing T02 smoke, advanced, boundary, benchmark and stress probes completed successfully.
+- Three manual UI tests passed: cantilever manual entry, invalid DOF parser recovery, and forwarding of truss/spring/rigid-link/initial-deformation/prescribed-displacement inputs to the solver API.
+
+## What is and is not validated
+- Written/registered: expanded UI, three UI tests and updated guide are committed to GitHub.
+- Actually executed: the above host CI runs and 286-test suite; py_compile succeeded.
+- Independently validated: the cantilever UI test checks the known core displacement/rotation values; the extended-input test uses a mocked solver to verify API argument forwarding, not physical correctness of every advanced feature.
+- Not yet executed: T02UI on Windows FX-CG50 emulator or physical FX-CG50.
+- Not yet established: manual re-entry and answer-key comparison for each of the 54 2D historical questions through T02UI. Existing 54/55 question-oriented core coverage is not equivalent to UI end-to-end coverage.
+- The one conceptual 2D item does not produce a numeric solver result. The Grillage 3D question is outside the 2D solver scope.
+
+## Known limits
+- Temporary UI caps remain 12 nodes, 20 frame members, 20 truss members, 30 member loads, 12 springs and 12 rigid links. They are not hardware benchmark-derived maximums.
+- The core does not accept independent distributed/point member loads on truss elements; truss loading is nodal.
+- No model save/restore.
+- Ratio mode computes a raw scalar ratio only; it does not apply code-prescribed load combinations.
+- Unit conversion is manual and user-managed.
+
+## Next actions
+1. Run T02UI in Windows FX-CG50 emulator with the documented cantilever input and capture the full output.
+2. Create a 54-row UI reconstruction checklist tied to the existing question models and feature requirements; exercise each applicable model through manual-entry UI or a deterministic input harness.
+3. Benchmark the UI/core model sizes on the emulator; do not treat host timing as FX-CG50 memory/speed evidence.
+4. After the 54-model UI regression and emulator run, assess remaining gaps and only then describe the UI as covering all 54 historical questions.
