@@ -1297,6 +1297,77 @@ class Frame2DTests(unittest.TestCase):
         )
         self.assertEqual(result["axial_force_indeterminate"], [0])
 
+
+    def test_inextensible_frame_with_thermal_gradient_and_zero_mean_temperature(self):
+        E, A, I, length = 200000.0, 0.01, 8e-6, 4.0
+        alpha, gradient = 1.2e-5, 50.0
+        curvature = -alpha * gradient
+        initial = temperature_initial_deformations([{
+            "member_type":"frame", "element":0,
+            "alpha":alpha, "delta_T_mean":0.0, "gradient_y":gradient
+        }])
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,E,A,I,False)],
+            {0:(True,True,True)}, {},
+            initial_deformations=initial
+        )
+        ux, uy, rz = result["displacements"][1]
+        self.assertAlmostEqual(ux, 0.0, places=12)
+        self.assertAlmostEqual(uy, curvature*length**2/2.0, places=12)
+        self.assertAlmostEqual(rz, curvature*length, places=12)
+        for force in result["element_end_forces_local"][0]:
+            self.assertAlmostEqual(force, 0.0, places=8)
+
+    def test_inextensible_frame_rejects_nonzero_uniform_thermal_strain(self):
+        initial = temperature_initial_deformations([{
+            "member_type":"frame", "element":0,
+            "alpha":1.2e-5, "delta_T_mean":20.0
+        }])
+        with self.assertRaises(StructuralError):
+            analyze(
+                {0:(0.0,0.0), 1:(4.0,0.0)},
+                [(0,1,200000.0,0.01,8e-6,False)],
+                {0:(True,True,True)}, {},
+                initial_deformations=initial
+            )
+
+    def test_inextensible_frame_with_transverse_grounded_spring(self):
+        E, A, I, length, load, spring_k = 2000.0, 3.0, 2.0, 4.0, -10.0, 25.0
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0)},
+            [(0,1,E,A,I,False)],
+            {0:(True,True,True)}, {1:(0.0,load,0.0)},
+            springs=[{"node":1,"type":"translational",
+                      "k":spring_k,"angle_rad":math.pi/2.0}]
+        )
+        ux, uy, rz = result["displacements"][1]
+        spring = result["spring_forces"][0]
+        self.assertAlmostEqual(ux, 0.0, places=12)
+        self.assertAlmostEqual(spring["fy"], -spring_k*uy, places=10)
+        self.assertAlmostEqual(result["reactions"][0][1] + load + spring["fy"], 0.0, places=9)
+        self.assertAlmostEqual(result["reactions"][0][2] + length*(load+spring["fy"]), 0.0, places=9)
+
+    def test_inextensible_frame_in_series_with_truss_axial_load_path(self):
+        E, A, I, length, load = 1000.0, 2.0, 3.0, 2.0, 100.0
+        result = analyze(
+            {0:(0.0,0.0), 1:(length,0.0), 2:(2.0*length,0.0)},
+            [(0,1,E,A,I,False)],
+            {0:(True,True,True), 1:(False,True,True), 2:(False,True,True)},
+            {2:(load,0.0,0.0)},
+            truss_elements=[(1,2,E,A)]
+        )
+        self.assertAlmostEqual(result["displacements"][1][0], 0.0, places=12)
+        self.assertAlmostEqual(result["displacements"][2][0], load*length/(E*A), places=12)
+        truss = result["truss_end_forces_local"][0]
+        self.assertAlmostEqual(truss[0], -load, places=9)
+        self.assertAlmostEqual(truss[3], load, places=9)
+        frame = result["element_end_forces_local"][0]
+        self.assertAlmostEqual(frame[0], -load, places=9)
+        self.assertAlmostEqual(frame[3], load, places=9)
+        self.assertAlmostEqual(result["reactions"][0][0], -load, places=9)
+
+
 class RestrictedBuiltinCompatibilityTests(unittest.TestCase):
     def test_core_runs_without_builtin_enumerate(self):
         source_path = os.path.join(
