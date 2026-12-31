@@ -1,3 +1,16 @@
+## Checkpoint — T02 host regression passed for near-dependent axial constraints (2027-01-01)
+- Master Reference REV232 در حال ارتقا به REV233 است؛ REV232 پس از read-back موفق REV233 بازنشسته می‌شود.
+- T02 Host Regression #9 / Run ID 53043069104 / commit 42704efa8cc429660cc8cf04832b9b43b9d8ffa8: **325/325 تست موفق** در 0.284s.
+- چهار تست نزدیک‌وابسته (سازگار/ناسازگار در host و flat core) در لاگ به صورت ok دیده شدند.
+- T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile برای 14 فایل completed/success.
+- محیط: GitHub-hosted Ubuntu 26.04.1، CPython 3.13.18. این نتیجه اجرای MicroPython/FX-CG50 emulator یا سخت‌افزار را ثابت نمی‌کند.
+- هیچ تغییر production solver یا threshold انجام نشد؛ تست‌های مرزی در نسخه فعلی پاس شدند. sweep جامع conditioning و توپولوژی‌های پیچیده هنوز بازند.
+- گام بعدی: اجرای T02CHECK و Q1/Q2 از T02UI در emulator؛ پس از تأیید کاربر، مسیر دستی از Q3 ادامه یابد.
+- مسیر دستی 54 سؤال: 2/54 طبق گزارش کاربر؛ 52 سؤال باقی.
+- گزارش: test-reports/T02_NEAR_DEPENDENT_EXECUTION_SETUP_2027-01-01.md؛ log: logs/2027-01-01-t02-near-dependent-execution-setup.md.
+
+---
+
 ## Checkpoint — T02 near-dependent regression execution setup (2027-01-01)
 - Master Reference REV232 از GitHub بازخوانی و راستی‌آزمایی شد؛ REV231 پس از آن حذف و fetch مجدد آن با NOT_FOUND تأیید شد. تنها Master جاری REV232 است.
 - مخزن/مالک/شاخه/مجوز: EngBehroozNabizad/CASIO-Mohasebat، مالک EngBehroozNabizad، main، push/admin=true.
