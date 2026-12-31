@@ -78,3 +78,11 @@ GitHub Actions:
 - تست میزبان جدید سیاست اجرای اسکریپت، import در MicroPython و import در CPython را جدا کنترل می‌کند.
 - وضعیت در لحظه ثبت: سورس و تست نوشته شده‌اند؛ اجرای میزبان/CI و اجرای مجدد در emulator هنوز pending است.
 - اجرای مستقیم MicroPython در emulator هنوز باید توسط کاربر تأیید شود؛ CI میزبان به‌تنهایی رفتار کلید RUN را اثبات نمی‌کند.
+
+## Host CI after auto-launch correction — 2026-12-31
+
+- Commit: `639cd97d057a3cbd66ec754f0fd78ca1f9cfd8a9`.
+- T02 Ten-Question Regression #91, run ID `53011335386`: SUCCESS; 288 tests OK in 0.155 s; py_compile step completed successfully.
+- T02 Host Regression #90, run ID `53011335368`: SUCCESS; 288 tests OK in 0.192 s; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4; py_compile successful.
+- Both workflows used GitHub-hosted CPython 3.13.18. They validate host behavior and the runtime-selection helper, not actual MicroPython import behavior or the emulator's RUN key.
+- Pending user validation: select T02UI.py in Python File List and press RUN; the first visible prompt must request the number of nodes without manually typing import/run.

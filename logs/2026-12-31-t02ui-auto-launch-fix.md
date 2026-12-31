@@ -21,3 +21,10 @@
 - سپس کاربر فایل T02UI.py را از Python File List با RUN اجرا کند؛ نباید دستور دستی وارد شود.
 - معیار موفقیت: اولین prompt برنامه، درخواست تعداد گره‌ها باشد.
 - اگر فقط Shell prompt ظاهر شد، خروجی دقیق و مقدار runtime باید دوباره بررسی شود.
+
+## نتیجه CI میزبان پس از commit
+- Commit: `639cd97d057a3cbd66ec754f0fd78ca1f9cfd8a9`.
+- T02 Ten-Question Regression #91 / ID `53011335386`: 288 tests OK در 0.155s؛ py_compile موفق.
+- T02 Host Regression #90 / ID `53011335368`: 288 tests OK در 0.192s؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4؛ py_compile موفق.
+- محیط: GitHub-hosted CPython 3.13.18. این CI اجرای MicroPython در emulator را ثابت نمی‌کند.
+- گام بعد: اجرای RUN توسط کاربر و مشاهده prompt تعداد گره‌ها، بدون دستور دستی.
