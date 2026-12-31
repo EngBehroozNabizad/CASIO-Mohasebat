@@ -1,3 +1,11 @@
+## Checkpoint — T02CHECK user-confirmed on Windows FX-CG50 emulator (2027-01-01)
+- کاربر اجرای T02CHECK در شبیه‌ساز Windows FX-CG50 را با خروجی دقیق مورد انتظار و 3/3 موفق تأیید کرد.
+- این اجرای شبیه‌ساز از Host Regression #9 با 325/325 جداست؛ اجرای سخت‌افزار فیزیکی یا اعتبارسنجی مستقل ثالث ادعا نمی‌شود.
+- گام بعدی: رگرسیون T02UI برای Q1 و Q2 قاب الف/ب در emulator؛ سپس در صورت موفقیت، بازگشت به مسیر 54 سؤال از Q3.
+- گزارش: `test-reports/T02_FXCG50_EMULATOR_SMOKE_CONFIRMATION_2027-01-01.md`؛ log: `logs/2027-01-01-t02-emulator-smoke-confirmation.md`.
+
+---
+
 ## Checkpoint — T02 host regression passed for near-dependent axial constraints (2027-01-01)
 - Master Reference REV232 در حال ارتقا به REV233 است؛ REV232 پس از read-back موفق REV233 بازنشسته می‌شود.
 - T02 Host Regression #9 / Run ID 53043069104 / commit 42704efa8cc429660cc8cf04832b9b43b9d8ffa8: **325/325 تست موفق** در 0.284s.
