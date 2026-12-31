@@ -1,13 +1,13 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — Master REV223 / اصلاح اجرای خودکار T02UI
+آخرین به‌روزرسانی: 2026-12-31 — Master REV224 / رفع وابستگی T02UI به sys
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV224.md`؛ REV224 پس از CI و read-back جایگزین REV223 می‌شود؛ REV223 پس از تأیید حذف و fetch مجدد آن NOT_FOUND خواهد شد.
 - مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin تأیید شده است؛ RASTA استفاده نشده است.
 - RUN در Python File List در شبیه‌ساز به Shell با دستور `from T02UI import *` می‌رسد؛ علت، اجرا نشدن guard `__main__` هنگام import ماژول بود.
-- اصلاح ثبت‌شده REV224: نسخه قبلی به‌دلیل نبود `sys` در محیط Python ماشین‌حساب خطای خط 4 می‌داد. import بالاسری `sys` حذف و تشخیص runtime به import محافظت‌شده با fallback به MicroPython تغییر داده شد؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
-- GitHub Actions T02 Ten-Question Regression #91 / ID `53011335386`: 288/288 تست میزبان موفق در 0.155s؛ py_compile موفق.
-- GitHub Actions T02 Host Regression #90 / ID `53011335368`: 288/288 تست میزبان موفق در 0.192s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile موفق.
+- اصلاح ثبت‌شده REV224: نسخه REV223 به‌دلیل نبود `sys` در محیط Python ماشین‌حساب خطای خط 4 می‌داد. import بالاسری `sys` حذف و تشخیص runtime به import محافظت‌شده با fallback به MicroPython تغییر داده شد؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود. CIهای #92 و #91 هر دو 290/290 تست و py_compile موفق دارند.
+- GitHub Actions T02 Ten-Question Regression #92 / ID `53012918536`: 290/290 تست میزبان موفق در 0.273s؛ py_compile موفق.
+- GitHub Actions T02 Host Regression #91 / ID `53012918583`: 290/290 تست میزبان موفق در 0.135s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile موفق.
 - چهار تست UI در suite میزبان اجرا می‌شوند؛ تست جدید سیاست auto-run سه حالت script، MicroPython import و CPython import را کنترل می‌کند.
 - نتایج فوق فقط اجرای GitHub-hosted CPython 3.13.18 هستند؛ اجرای واقعی MicroPython در emulator پس از اصلاح هنوز انجام نشده و باید توسط کاربر تأیید شود.
 - معیار گام بعد پس از ثبت و CI: جایگزینی T02UI.py و انتخاب آن از Python File List با RUN؛ باید بدون تایپ دستور دستی، مستقیماً درخواست تعداد گره‌ها ظاهر شود. اجرای این اصلاح هنوز توسط کاربر تأیید نشده است.

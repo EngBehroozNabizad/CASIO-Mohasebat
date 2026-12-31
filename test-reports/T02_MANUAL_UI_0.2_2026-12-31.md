@@ -95,3 +95,13 @@ GitHub Actions:
 - Added host tests for both the missing-`sys` fallback and CPython identification.
 - Expected behavior: RUN imports T02UI in the calculator, fallback identifies the target runtime, and `run()` starts without manually typing a command.
 - Actual calculator/emulator behavior remains pending user execution. Host tests and CI cannot prove that the target's import semantics match this fallback.
+
+
+## CI evidence for guarded sys fallback — 2026-12-31
+
+- Commit: `26245c64d9d85118e5832d29b19e7ef585b7231f`.
+- T02 Ten-Question Regression #92 / run ID `53012918536`: SUCCESS; 290 tests in 0.273 s; `py_compile` completed successfully for T02UI and its tests.
+- T02 Host Regression #91 / run ID `53012918583`: SUCCESS; 290 tests in 0.135 s; smoke 3/3, advanced 6/6, edge 7/7, benchmark 5/5, stress 4/4; `py_compile` successful.
+- New UI tests verify that runtime detection falls back to `micropython` when importing `sys` raises ImportError, and that CPython remains identifiable as `cpython`.
+- Both workflows run on GitHub-hosted CPython. They do not establish actual FX-CG50 emulator RUN behavior.
+- Pending user acceptance: replace T02UI.py and press RUN from Python File List; the program should immediately request node count without manually entering a command.
