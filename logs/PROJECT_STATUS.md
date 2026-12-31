@@ -1,22 +1,23 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار واقعی RUN
+آخرین به‌روزرسانی: 2026-12-31 — Master REV223 / اصلاح اجرای خودکار T02UI و CI میزبان موفق
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 حذف و fetch آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back شد؛ REV222 حذف و fetch آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
 - مخزن: `EngBehroozNabizad/CASIO-Mohasebat` / مالک `EngBehroozNabizad` / شاخه `main`؛ مجوز admin/push تأیید شده است.
-- کاربر تأیید کرد RUN در Python File List به اجرای `from T02UI import *` و ورود به Shell منجر می‌شود؛ guard مبتنی بر `__name__ == "__main__"` اجرا نمی‌شود.
-- اصلاح ثبت‌شده: auto-run هنگام اجرای script یا import در MicroPython؛ import عادی در CPython برای تست‌ها نباید run تعاملی را آغاز کند.
-- تست جدید سیاست auto-run به تست‌های UI افزوده شد؛ full suite اکنون انتظاراً 288 تست دارد، اما اجرای آن هنوز pending است.
-- ورودی/خروجی T02UI نسخه 0.2 و wrapper نمایش 21 کاراکتری حفظ شده‌اند.
-- CI قبلی #90 با 287 تست و py_compile موفق، مربوط به قبل از اصلاح auto-run است و نتیجه اصلاح جدید محسوب نمی‌شود.
-- شبیه‌ساز Windows هنوز پس از اصلاح auto-run اجرا نشده؛ سخت‌افزار فیزیکی نیز آزمون نشده است.
-- پوشش 54/55 سؤال دوبعدی همچنان پوشش سؤال‌محور T02CORE است، نه پوشش end-to-end رابط.
-- گام بعد: بررسی CI جدید، سپس اجرای T02UI از Python File List با RUN و بدون تایپ دستور دستی؛ معیار قبولی، نمایش درخواست تعداد گره‌ها است.
+- کاربر مشاهده کرد RUN در Python File List عبارت `from T02UI import *` را اجرا می‌کند؛ guard `__main__` به همین دلیل فعال نمی‌شد.
+- اصلاح ثبت‌شده: auto-run هنگام اجرای script یا import در MicroPython؛ import عادی CPython برای تست‌ها نباید run تعاملی را آغاز کند.
+- GitHub Actions T02 Ten-Question Regression #91 / ID `53011335386`: 288/288 تست موفق در 0.155s؛ py_compile موفق.
+- GitHub Actions T02 Host Regression #90 / ID `53011335368`: 288/288 تست موفق در 0.192s؛ smoke=3/3، advanced=6/6، edge=7/7، benchmark=5/5، stress=4/4؛ py_compile موفق.
+- چهار تست UI در suite میزبان اجرا شده‌اند؛ تست جدید سیاست auto-run سه حالت script/MicroPython import/CPython import را کنترل می‌کند.
+- محیط هر دو workflow، GitHub-hosted CPython 3.13.18 است؛ این CI اجرای واقعی MicroPython یا کلید RUN در emulator را اثبات نمی‌کند.
+- اجرای مجدد T02UI با RUN پس از اصلاح هنوز توسط کاربر تأیید نشده است؛ معیار قبولی نمایش مستقیم prompt تعداد گره‌ها بدون دستور دستی است.
+- پوشش 54/55 سؤال دوبعدی همچنان پوشش سؤال‌محور T02CORE است، نه پوشش end-to-end رابط؛ Grillage سه‌بعدی خارج از دامنه است.
+- سخت‌افزار فیزیکی FX-CG50 آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 
 ## تفکیک وضعیت
-1. نوشته و ثبت‌شده: اصلاح T02UI، تست سیاست اجرا، راهنما، گزارش و log این نشست.
-2. واقعاً اجراشده: تا زمان این checkpoint هنوز اجرای تست/compile/CI جدید مشاهده نشده است.
-3. مستقلاً اعتبارسنجی‌شده: هنوز رفتار MicroPython و RUN پس از اصلاح تأیید نشده است.
+1. نوشته و ثبت‌شده: اصلاح T02UI، تست سیاست اجرا، راهنما، گزارش و log در GitHub ثبت و read-back شده‌اند.
+2. واقعاً اجراشده: دو workflow میزبان فوق؛ 288 تست در هرکدام و py_compile موفق.
+3. مستقلاً اعتبارسنجی‌شده: سیاست انتخاب runtime در CPython با تست واحد کنترل شده؛ رفتار واقعی MicroPython و RUN هنوز pending است.
 آخرین به‌روزرسانی: 2026-12-29 — Master REV215 / Batch09 بسته شد؛ CI #72 موفق
 
 ## وضعیت جاری پس از رفع سؤال 1402 مهر Q2

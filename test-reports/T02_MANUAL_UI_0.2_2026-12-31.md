@@ -82,7 +82,7 @@ GitHub Actions:
 ## Host CI after auto-launch correction — 2026-12-31
 
 - Commit: `639cd97d057a3cbd66ec754f0fd78ca1f9cfd8a9`.
-- T02 Ten-Question Regression #91, run ID `53011335386`: SUCCESS; 288 tests OK in 0.155 s; py_compile step completed successfully.
+- T02 Ten-Question Regression #91, run ID `53011335386`: SUCCESS; 288 tests OK in 0.155 s; all four T02UI tests passed, including the auto-launch policy test; py_compile step completed successfully.
 - T02 Host Regression #90, run ID `53011335368`: SUCCESS; 288 tests OK in 0.192 s; T02CHECK 3/3, T02ADV 6/6, T02EDGE 7/7, T02BENCH 5/5, T02STRESS 4/4; py_compile successful.
 - Both workflows used GitHub-hosted CPython 3.13.18. They validate host behavior and the runtime-selection helper, not actual MicroPython import behavior or the emulator's RUN key.
 - Pending user validation: select T02UI.py in Python File List and press RUN; the first visible prompt must request the number of nodes without manually typing import/run.

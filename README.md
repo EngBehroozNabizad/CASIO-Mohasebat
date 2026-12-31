@@ -1,21 +1,19 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2026-12-31 — اصلاح اجرای خودکار T02UI پس از مشاهده رفتار RUN
+آخرین به‌روزرسانی: 2026-12-31 — Master REV223 / اصلاح اجرای خودکار T02UI
 
 ## وضعیت جاری
-- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 پس از آن حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV223 جاری است.
-- مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin کنترل شده؛ RASTA استفاده نشده است.
-- T02UI نسخه 0.2 همه گروه‌های ورودی موجود در API فعلی T02CORE را از مسیر تعاملی ارائه می‌کند: frame، truss، release، nodal/member loads، spring، rigid link، initial strain/curvature/temperature و prescribed displacement.
-- خروجی UI شامل displacement، reaction، frame/truss end forces، spring forces و نسبت دو مقدار اسکالر انتخابی است.
-- GitHub Actions T02 Ten-Question Regression #88، ID `53001613527`: 286/286 تست میزبان موفق؛ py_compile موفق.
-- GitHub Actions T02 Host Regression #88، ID `53001613448`: SUCCESS؛ probeهای core/advanced/edge/benchmark/stress موفق.
-- سه تست UI پاس شدند: طره دستی، بازیابی parser پس از ورودی نامعتبر و انتقال ورودی‌های پیشرفته به API.
-- این نتایج فقط اجرای میزبان CPython 3.13.18 هستند؛ T02UI هنوز در شبیه‌ساز Windows یا سخت‌افزار فیزیکی اجرا نشده است.
-- پوشش سؤال‌محور قبلی T02CORE برابر 54/55 سؤال دوبعدی است (53 تست عددی مستقیم و یک سؤال مفهومی). این آمار هنوز معادل بازسازی end-to-end تمام سؤال‌ها از مسیر T02UI نیست.
-- Grillage سه‌بعدی 1401 شهریور Q4 خارج از حل‌گر 2D است. سؤال مفهومی نیز خروجی عددی از solver نمی‌گیرد.
-- سقف‌های رابط موقت‌اند: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
-- راهنمای نسخه 0.2: `docs/T02_MANUAL_INPUT_GUIDE.md`؛ گزارش CI و محدودیت‌ها: `test-reports/T02_MANUAL_UI_0.2_2026-12-31.md`؛ log نشست: `logs/2026-12-31-t02-manual-ui-02.md`.
-- اصلاح اجرای مستقیم: RUN در شبیه‌ساز فرمان `from T02UI import *` را اجرا می‌کند؛ guard قبلی `__main__` به همین دلیل فعال نمی‌شد. تغییر auto-run برای MicroPython ثبت شده است. CI #91 و Host #90 هر دو با 288 تست و py_compile موفق شدند؛ این نتایج میزبان‌اند و اجرای MicroPython را ثابت نمی‌کنند. گام بعد پس از CI، اجرای T02UI با RUN بدون تایپ دستور دستی است؛ سپس مدل طره و بازسازی 54 سؤال.
-
+- Master جاری GitHub: `docs/MASTER_REFERENCE_CASIO_REV223.md`؛ REV223 read-back و کنترل شد؛ REV222 حذف و fetch مجدد آن NOT_FOUND شد؛ در docs فقط REV223 باقی است.
+- مخزن انحصاری: `EngBehroozNabizad/CASIO-Mohasebat`؛ مالک `EngBehroozNabizad`؛ شاخه `main`؛ مجوز push/admin تأیید شده است؛ RASTA استفاده نشده است.
+- RUN در Python File List در شبیه‌ساز به Shell با دستور `from T02UI import *` می‌رسد؛ علت، اجرا نشدن guard `__main__` هنگام import ماژول بود.
+- اصلاح ثبت‌شده: T02UI در runtime با `sys.implementation.name == "micropython"` هنگام import، تابع `run()` را خودکار اجرا می‌کند؛ import عادی CPython برای تست‌ها تعاملی نمی‌شود.
+- GitHub Actions T02 Ten-Question Regression #91 / ID `53011335386`: 288/288 تست میزبان موفق در 0.155s؛ py_compile موفق.
+- GitHub Actions T02 Host Regression #90 / ID `53011335368`: 288/288 تست میزبان موفق در 0.192s؛ T02CHECK=3/3، T02ADV=6/6، T02EDGE=7/7، T02BENCH=5/5، T02STRESS=4/4؛ py_compile موفق.
+- چهار تست UI در suite میزبان اجرا می‌شوند؛ تست جدید سیاست auto-run سه حالت script، MicroPython import و CPython import را کنترل می‌کند.
+- نتایج فوق فقط اجرای GitHub-hosted CPython 3.13.18 هستند؛ اجرای واقعی MicroPython در emulator پس از اصلاح هنوز انجام نشده و باید توسط کاربر تأیید شود.
+- معیار گام بعد: انتخاب T02UI.py از Python File List و فشردن RUN؛ باید بدون تایپ دستور دستی، مستقیماً درخواست تعداد گره‌ها ظاهر شود.
+- T02CORE پوشش سؤال‌محور 54/55 سؤال دوبعدی دارد (53 عددی + یک مفهومی)؛ این آمار معادل پوشش end-to-end رابط نیست. Grillage سه‌بعدی خارج از دامنه است.
+- سقف‌های موقت رابط: 12 گره، 20 frame، 20 truss، 30 بار عضوی، 12 فنر و 12 rigid link؛ benchmark سخت‌افزار FX-CG50 انجام نشده است.
+- سخت‌افزار فیزیکی FX-CG50 هنوز آزمون نشده و T02 برای استفاده آزمونی تأیید نیست.
 ## فایل‌های T02 برای آزمایش در شبیه‌ساز FX-CG50
 
 - [T02CORE.py — موتور اصلی](calculator/fx_cg50/T02CORE.py)
