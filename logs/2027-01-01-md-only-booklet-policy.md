@@ -30,13 +30,13 @@
 - کنترل حفظ محتوا: بخش قبل از سیاست و بخش Q59 بعد از سیاست با نسخه قبلی تطبیق ساختاری شد؛ فقط عنوان/وضعیت بالای سند و بخش سیاست موردنظر تغییر کرد و بخش‌های معتبر قبلی حفظ شدند.
 - Instructions جدید: docs/PROJECT_INSTRUCTIONS_REV07.md؛ blob SHA: 06a3875be1326f7597c6e0b64649826dafd27ff8؛ read-back موفق؛ 7,658 کاراکتر (کمتر از 8,000).
 - README.md، logs/PROJECT_STATUS.md و این گزارش نشست در commit نخست ثبت و بازخوانی شدند.
-- در commit دوم، Master قدیمی REV238، Instructions قدیمی REV06 و workflow ساخت PDF حذف می‌شوند؛ پس از آن حذف‌ها از GitHub بازخوانی می‌شوند.
+- Commit دوم 78428cd045b045d4e1e1d28837075112b7949940 Master قدیمی REV238، Instructions قدیمی REV06 و workflow ساخت PDF را حذف کرد؛ fetch مستقیم هر سه مسیر پس از حذف NOT_FOUND برگرداند.
 
 ## وضعیت سه‌گانه
 - تصمیم: توسط کاربر صریحاً درخواست و تأیید شده است.
-- نوشته/ثبت‌شده: در commit این گزارش و فایل‌های مرتبط ثبت می‌شود؛ پس از read-back SHAها و محتوا ثبت می‌شوند.
-- اجراشده: گردش‌کار PDF پس از حذف از شاخه main دیگر قابل trigger نخواهد بود؛ نتیجه این حذف از GitHub بازخوانی می‌شود.
-- مستقلاً اعتبارسنجی‌شده: صحت سیاست با بازخوانی Master/Instructions/README/PROJECT_STATUS و کنترل نبودن workflow PDF بررسی می‌شود؛ PDF محلی کاربر موضوع این تغییر نیست.
+- نوشته/ثبت‌شده: REV239 و REV07 در commit 122411d0832d1aac7d9d5b8bed82a8c2edfad878؛ حذف نسخه‌های قدیمی و workflow در commit 78428cd045b045d4e1e1d28837075112b7949940؛ REV240 و اسناد همگام در commit بعدی ثبت شدند.
+- اجراشده: fetch مستقیم workflow حذف‌شده، Master REV238 و Instructions REV06 پاسخ NOT_FOUND داد؛ فایل docs/EXAM_STUDY_BOOKLET.pdf نیز موجود نیست (NOT_FOUND).
+- مستقلاً اعتبارسنجی‌شده: REV240 با blob SHA 536d462e42839f9bfbd7e1224cfbac31f438ef56، 1,175,695 نویسه و 15,001 خط از GitHub read-back شد؛ REV07 با SHA 06a3875be1326f7597c6e0b64649826dafd27ff8 و 7,658 کاراکتر read-back شد. README و PROJECT_STATUS نیز به REV240 همگام و read-back شدند؛ workflow و نسخه‌های قدیمی حذف‌شده NOT_FOUND شدند.
 
 ## گام بعد
 ادامه مسیر دستی T02 از سؤال پنجم؛ هر نکته جدید به docs/EXAM_STUDY_BOOKLET.md افزوده و فقط همان Markdown در GitHub نگهداری می‌شود.
