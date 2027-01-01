@@ -1,7 +1,7 @@
 ## Checkpoint جاری — سیاست قطعی MD-only جزوه و Master REV240 (2027-01-01)
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ مجوز admin/push تأیید شده است.
 - HEAD قبل از تغییر سیاست: d917a0cd3c6a1244836f84d062234f7b6cd8bdaf؛ commitهای سیاست: 122411d0832d1aac7d9d5b8bed82a8c2edfad878، 78428cd045b045d4e1e1d28837075112b7949940 و commit فعلی همگام‌سازی REV240.
-- Master جاری: docs/MASTER_REFERENCE_CASIO_REV240.md؛ blob SHA=536d462e42839f9bfbd7e1224cfbac31f438ef56؛ 1,175,695 نویسه و 15,001 خط؛ read-back موفق.
+- Master جاری: docs/MASTER_REFERENCE_CASIO_REV240.md؛ blob SHA=e423cc326c00ae9f9aea02f515715b4c1fb020f8؛ 1,175,952 نویسه و 15,001 خط؛ read-back موفق.
 - Instructions جاری: docs/PROJECT_INSTRUCTIONS_REV07.md؛ blob SHA=06a3875be1326f7597c6e0b64649826dafd27ff8؛ 7,658 کاراکتر، کمتر از 8,000؛ read-back موفق.
 - Master قبلی REV238، Instructions قبلی REV06 و workflow .github/workflows/build-exam-study-booklet.yml حذف شده‌اند؛ fetch مستقیم هر سه مسیر پس از حذف NOT_FOUND برگرداند.
 - PDF جزوه در docs/EXAM_STUDY_BOOKLET.pdf موجود نیست؛ fetch مستقیم NOT_FOUND. هیچ PDF در این تغییر ساخته، منتشر یا در Personal Library بارگذاری نشده است.
