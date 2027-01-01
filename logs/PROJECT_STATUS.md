@@ -1,3 +1,11 @@
+## تأیید نهایی انتشار جزوه و Master — 2027-01-01
+- جزوه نهایی: docs/EXAM_STUDY_BOOKLET.md؛ 16,957 نویسه؛ blob SHA=021ea3b18f10768d5512e5fcfdfc7aaae50b9c17؛ commit اصلاح LaTeX=37bd4f1c4239d8a4b404b1a4781a3a2c2d86b2d0؛ read-back دقیق.
+- Master جاری: docs/MASTER_REFERENCE_CASIO_REV241.md؛ 1,179,742 نویسه؛ blob SHA=23785c8995c9885dd5702bd3792ed7044c14698f؛ commit نهایی=e51b79e65cccf50e5f39ce917de887b8dac16525؛ read-back موفق.
+- Master REV240 در commit 1c450c6173204cc832223a0e832ba81046fbbb99 حذف شد؛ fetch مستقیم NOT_FOUND و فهرست docs فقط REV241 را نشان می‌دهد.
+- README و گزارش نشست با وضعیت نهایی همگام شده‌اند. جزوه فقط Markdown است؛ هیچ PDF ساخته/ذخیره/بارگذاری نشده است.
+
+---
+
 ## Checkpoint جاری — جزوه خودبسنده Q58/Q59 و Master REV241 (2027-01-01)
 - مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ دسترسی admin و push تأیید شده است.
 - HEAD پیش از شروع تغییر جزوه: 68f7e1d10a2feae03b8cad0cbf507de24338aa4c؛ commitهای این checkpoint در گزارش نشست ثبت شده‌اند.
