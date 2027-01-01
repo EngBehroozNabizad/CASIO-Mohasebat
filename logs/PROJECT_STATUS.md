@@ -1,13 +1,14 @@
-## Checkpoint جاری — جایگزینی سیاست جزوه با MD-only (2027-01-01)
-- مخزن رسمی: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ پیش از تغییر، HEAD=d917a0cd3c6a1244836f84d062234f7b6cd8bdaf و دسترسی push/admin تأیید شد.
-- Master پیش از تغییر REV238 با blob SHA 4849612cf5149af61446387b73d2041477e66994 بود؛ نسخه کامل بعدی REV239 ساخته می‌شود.
-- تصمیم قطعی کاربر: دستیار فقط فایل Markdown جزوه را ایجاد/تکمیل و در GitHub نگهداری می‌کند؛ کاربر MD را دانلود و در سیستم خود PDF می‌سازد.
-- ساخت PDF توسط دستیار، تولید خودکار PDF در GitHub Actions و بارگذاری/نگهداری PDF جزوه در Personal Library از سیاست حذف شده‌اند. هیچ PDF در این تغییر ساخته یا بررسی نمی‌شود.
-- منبع جاری جزوه: docs/EXAM_STUDY_BOOKLET.md. محتوای آموزشی جزوه در این تغییر دست‌کاری نشده است.
-- گردش‌کار خودکار .github/workflows/build-exam-study-booklet.yml در commit نهایی این تغییر حذف و از GitHub بازخوانی/عدم وجود آن کنترل می‌شود؛ هیچ workflow ساخت PDF جزوه باقی نمی‌ماند.
-- وضعیت مسیر دستی T02 طبق گزارش کاربر: Q1، Q2، Q58 و Q59 تکمیل؛ 4/54. گام بعدی محتوایی سؤال پنجم است.
-- وضعیت سه‌گانه سیاست: تصمیم توسط کاربر تأیید شده؛ ثبت GitHub در همین تغییر انجام می‌شود؛ اجرای/اعتبارسنجی PDF موضوعیت ندارد.
-- گام بعد: read-back فایل‌های REV239 و REV07؛ سپس حذف REV238، REV06 و workflow PDF و کنترل نهایی یکتایی Master.
+## Checkpoint جاری — سیاست قطعی MD-only جزوه و Master REV240 (2027-01-01)
+- مخزن: EngBehroozNabizad/CASIO-Mohasebat؛ مالک EngBehroozNabizad؛ شاخه main؛ مجوز admin/push تأیید شده است.
+- HEAD قبل از تغییر سیاست: d917a0cd3c6a1244836f84d062234f7b6cd8bdaf؛ commitهای سیاست: 122411d0832d1aac7d9d5b8bed82a8c2edfad878، 78428cd045b045d4e1e1d28837075112b7949940 و commit فعلی همگام‌سازی REV240.
+- Master جاری: docs/MASTER_REFERENCE_CASIO_REV240.md؛ blob SHA=536d462e42839f9bfbd7e1224cfbac31f438ef56؛ 1,175,695 نویسه و 15,001 خط؛ read-back موفق.
+- Instructions جاری: docs/PROJECT_INSTRUCTIONS_REV07.md؛ blob SHA=06a3875be1326f7597c6e0b64649826dafd27ff8؛ 7,658 کاراکتر، کمتر از 8,000؛ read-back موفق.
+- Master قبلی REV238، Instructions قبلی REV06 و workflow .github/workflows/build-exam-study-booklet.yml حذف شده‌اند؛ fetch مستقیم هر سه مسیر پس از حذف NOT_FOUND برگرداند.
+- PDF جزوه در docs/EXAM_STUDY_BOOKLET.pdf موجود نیست؛ fetch مستقیم NOT_FOUND. هیچ PDF در این تغییر ساخته، منتشر یا در Personal Library بارگذاری نشده است.
+- سیاست قطعی: فقط docs/EXAM_STUDY_BOOKLET.md در GitHub ایجاد/تکمیل و نگهداری می‌شود؛ کاربر MD را دانلود و شخصاً در سیستم خود به PDF تبدیل می‌کند. ساخت/نگهداری PDF توسط دستیار و workflow خودکار PDF ممنوع است.
+- مسیر دستی T02 طبق گزارش کاربر Q1، Q2، Q58 و Q59 را پوشش داده است؛ 4/54 تکمیل و سؤال پنجم گام بعدی است.
+- وضعیت سه‌گانه: تصمیم کاربر تأیید شده؛ فایل‌های MD و مستندات در GitHub ثبت و read-back شده‌اند؛ اجرای PDF موضوعیت ندارد و هیچ اجرای PDF ادعا نمی‌شود.
+- گام بعد: ادامه مسیر دستی T02 از سؤال پنجم؛ نکات جدید فقط به MD جزوه افزوده و در GitHub ثبت/read-back شوند.
 
 
 ## Checkpoint جاری — انتخاب Q58 مهر 1402 برای ادامه مسیر F01/T02 (2027-01-01)
