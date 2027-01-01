@@ -15,8 +15,6 @@ pandoc "$SOURCE" \
   --toc-depth=2 \
   --pdf-engine=xelatex \
   --include-in-header="$PREAMBLE" \
-  --metadata title="جزوه جامع مرور آزمون محاسبات" \
-  --metadata lang=fa-IR \
   --variable papersize=a4 \
   --output="$OUTPUT"
 test -s "$OUTPUT"
