@@ -1,8 +1,8 @@
 # وضعیت جاری پروژه Casio Mohasebat
-آخرین به‌روزرسانی: 2027-01-01 — Master REV239 / سیاست MD-only جزوه
+آخرین به‌روزرسانی: 2027-01-01 — Master REV240 / سیاست MD-only جزوه
 
 ## وضعیت جاری
-- مرجع جاری Master پس از این تغییر REV239 است؛ تنها در GitHub نگهداری می‌شود و در Project Sources یا Personal Library قرار نمی‌گیرد.
+- مرجع جاری Master پس از این تغییر REV240 است؛ تنها در GitHub نگهداری می‌شود و در Project Sources یا Personal Library قرار نمی‌گیرد.
 - جزوه جامع آزمون فقط به‌صورت Markdown در docs/EXAM_STUDY_BOOKLET.md نگهداری می‌شود. دستیار فقط MD را به‌روزرسانی و در GitHub ثبت می‌کند؛ کاربر فایل MD را دانلود و شخصاً در سیستم خود به PDF تبدیل می‌کند.
 - ساخت PDF توسط دستیار، workflow خودکار PDF در GitHub Actions و نگهداری PDF جزوه در Personal Library حذف شده‌اند.
 - مسیر دستی T02 طبق گزارش کاربر تا چهار سؤال (Q1، Q2، Q58 و Q59 مهر 1402) پیش رفته است؛ نقطه ادامه سؤال پنجم از 54 سؤال است.
